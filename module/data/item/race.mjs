@@ -32,7 +32,7 @@ export default class RaceData extends ItemDataModel.mixin(AdvancementTemplate, I
   static defineSchema() {
     return this.mergeSchema(super.defineSchema(), {
       movement: new MovementField(
-        { bonus: false, multiplier: false, special: false },
+        { bonus: false, custom: false, multiplier: false, special: false },
         { initialUnits: defaultUnits("length") }
       ),
       senses: new SensesField({}, { initialUnits: defaultUnits("length") }),

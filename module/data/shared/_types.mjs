@@ -16,6 +16,8 @@
  * @property {string} ritual  Simple label, joined with "Ritual" if the item can be ritually cast.
  */
 
+/* -------------------------------------------- */
+
 /**
  * @typedef CreatureTypeData
  * @property {string} value    Actor's type as defined in the system configuration.
@@ -24,10 +26,14 @@
  * @property {string} custom   Custom type beyond what is available in the configuration.
  */
 
+/* -------------------------------------------- */
+
 /**
  * @typedef CurrencyTemplateData
  * @property {Record<string, number>} currency  Currencies stored in the actor or container.
  */
+
+/* -------------------------------------------- */
 
 /**
  * @typedef D20RollModificationData
@@ -36,6 +42,8 @@
  * @property {number} max    Maximum number on the die rolled.
  * @property {number} mode   Should the roll be with disadvantage or advantage by default?
  */
+
+/* -------------------------------------------- */
 
 /**
  * @typedef DamageData
@@ -65,6 +73,8 @@
  * @property {string} bonus  Bonus added to the roll.
  */
 
+/* -------------------------------------------- */
+
 /**
  * @typedef DurationData
  * @property {string} value             Scalar value for the activity's duration.
@@ -79,9 +89,12 @@
  * @property {string} concentration  Simple label, wrapped in "Concentration, up to ..." where appropriate.
  */
 
+/* -------------------------------------------- */
+
 /**
  * @typedef MovementData
  * @property {string} bonus                         Bonus applied to all movement types that already have a speed.
+ * @property {CustomMovementData[]} custom          Custom movement types.
  * @property {number} multiplier                    Multiplier for each movement type.
  * @property {string} special                       Semi-colon separated list of special movement information.
  * @property {Record<string, string>} speeds        Speeds for various movement types.
@@ -89,6 +102,14 @@
  * @property {boolean} hover                        This flying creature able to hover in place.
  * @property {Set<string>} ignoredDifficultTerrain  Types of difficult terrain ignored.
  */
+
+/**
+ * @typedef CustomMovementData
+ * @property {string} label  Label for custom movement.
+ * @property {number} value  Movement speed.
+ */
+
+/* -------------------------------------------- */
 
 /**
  * @typedef RangeData
@@ -104,11 +125,15 @@
  * @property {string} description  Range label with the units spelled out (e.g. "120 feet").
  */
 
+/* -------------------------------------------- */
+
 /**
  * @typedef RollConfigData
  * @property {string} ability    Default ability associated with this roll.
  * @property {D20RollModificationData} roll
  */
+
+/* -------------------------------------------- */
 
 /**
  * @typedef RulesDetails
@@ -118,12 +143,16 @@
  * @property {RollData} rollData  Roll data with which to filter the rules.
  */
 
+/* -------------------------------------------- */
+
 /**
  * @typedef SensesData
  * @property {Record<string, number} ranges  Ranges of various senses.
  * @property {string} units                  Distance units used to measure senses.
  * @property {string} special                Description of any special senses or restrictions.
  */
+
+/* -------------------------------------------- */
 
 /**
  * @typedef SourceData
@@ -134,6 +163,8 @@
  * @property {number} revision  Revision count for this item.
  * @property {string} rules     Version of the rules for this document (e.g. 2014 vs. 2024).
  */
+
+/* -------------------------------------------- */
 
 /**
  * @typedef TargetData
@@ -164,6 +195,8 @@
  * @property {string} template.statblock    Counted template label with its primary size (e.g. "20 ft sphere").
  * @property {string} template.type         Localized template type (e.g. "Sphere").
  */
+
+/* -------------------------------------------- */
 
 /**
  * @typedef UsesData
