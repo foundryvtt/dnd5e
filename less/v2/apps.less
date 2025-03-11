@@ -436,6 +436,7 @@
     box-shadow: 0 0 6px var(--dnd5e-shadow-45);
     color: var(--dnd5e-color-gold);
     display: grid;
+    flex: 0 0 var(--button-size);
     font-size: var(--font-size-14);
     inline-size: var(--button-size);
     line-height: normal;
@@ -1412,6 +1413,10 @@ dialog.dnd5e2 {
     margin-inline: calc(var(--dnd5e-spacer-10) * -1);
     padding-block: 3px var(--dnd5e-spacer-2);
     padding-inline: var(--dnd5e-spacer-10);
+  }
+  fieldset > .gold-button {
+    align-self: flex-end;
+    margin-block-start: 4px;
   }
 }
 
