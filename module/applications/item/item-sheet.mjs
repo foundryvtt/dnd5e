@@ -30,6 +30,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
       deleteRenown: ItemSheet5e.#deleteRenown,
       editDescription: ItemSheet5e.#editDescription,
       modifyAdvancementChoices: ItemSheet5e.#modifyAdvancementChoices,
+      revealDescription: ItemSheet5e.#revealDescription,
       showConfiguration: ItemSheet5e.#showConfiguration,
       showDocument: ItemSheet5e.#showDocument,
       showIcon: ItemSheet5e.#showIcon,
@@ -839,6 +840,19 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
     const level = target.closest("[data-level]")?.dataset.level;
     const manager = AdvancementManager.forModifyChoices(this.actor, this.item.id, Number(level));
     if ( manager.steps.length ) this._renderChild(manager);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Handle toggling the revealed state of the GM-only description.
+   * @this {ItemSheet5e}
+   * @param {Event} event         Triggering click event.
+   * @param {HTMLElement} target  Button that was clicked.
+   */
+  static #revealDescription(event, target) {
+    const revealed = this.document.system.description.revealed;
+    this.document.update({ "system.description.revealed": !revealed });
   }
 
   /* -------------------------------------------- */
