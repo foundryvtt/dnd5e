@@ -21,6 +21,7 @@ import Proficiency from "./proficiency.mjs";
 import SelectChoices from "./select-choices.mjs";
 import * as Trait from "./trait.mjs";
 import ConditionData from "../../data/active-effect/condition.mjs";
+import AttributesFields from "../../data/actor/templates/attributes.mjs";
 
 /**
  * @import { RequestOptions5e } from "../../_types.mjs";
