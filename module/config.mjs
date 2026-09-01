@@ -2461,9 +2461,22 @@ DND5E.damageResistanceTypes = {
     label: "DND5E.DAMAGE.Resistance.Spells",
     icon: "systems/dnd5e/icons/svg/items/spell.svg",
     filter: new Filter({ k: "properties", o: "has", v: "spell" })
+  },
+  maximum: {
+    label: "DND5E.HEAL.Type.Maximum",
+    icon: "systems/dnd5e/icons/svg/damage/maxhp.svg"
   }
 };
 preLocalize("damageResistanceTypes", { key: "label" });
+
+/* -------------------------------------------- */
+
+/**
+ * Additional special types of healing resistance, immunity, or vulnerability available for actors.
+ * @enum {DamageResistanceConfiguration}
+ */
+DND5E.healingResistanceTypes = {};
+preLocalize("healingResistanceTypes", { key: "label" });
 
 /* -------------------------------------------- */
 /*  Movement                                    */
@@ -4417,6 +4430,58 @@ DND5E.traits = {
     configKey: "damageTypes",
     special: {
       configKey: "damageResistanceTypes",
+      label: "DND5E.DAMAGE.Resistance.UniqueCategory"
+    },
+    dataType: Number
+  },
+  hi: {
+    labels: {
+      title: "DND5E.TRAIT.Healing.Immunity.title",
+      localization: "DND5E.TRAIT.Healing.Immunity",
+      all: "DND5E.HEAL.All"
+    },
+    icon: "systems/dnd5e/icons/svg/trait-damage-immunities.svg",
+    configKey: "healingTypes",
+    special: {
+      configKey: "healingResistanceTypes",
+      label: "DND5E.DAMAGE.Resistance.UniqueCategory"
+    }
+  },
+  hr: {
+    labels: {
+      title: "DND5E.TRAIT.Healing.Resistance.title",
+      localization: "DND5E.TRAIT.Healing.Resistance",
+      all: "DND5E.HEAL.All"
+    },
+    icon: "systems/dnd5e/icons/svg/trait-damage-resistances.svg",
+    configKey: "healingTypes",
+    special: {
+      configKey: "healingResistanceTypes",
+      label: "DND5E.DAMAGE.Resistance.UniqueCategory"
+    }
+  },
+  hv: {
+    labels: {
+      title: "DND5E.TRAIT.Healing.Vulnerability.title",
+      localization: "DND5E.TRAIT.Healing.Vulnerability",
+      all: "DND5E.HEAL.All"
+    },
+    icon: "systems/dnd5e/icons/svg/trait-damage-vulnerabilities.svg",
+    configKey: "healingTypes",
+    special: {
+      configKey: "healingResistanceTypes",
+      label: "DND5E.DAMAGE.Resistance.UniqueCategory"
+    }
+  },
+  hm: {
+    labels: {
+      title: "DND5E.TRAIT.Healing.Modification.title",
+      localization: "DND5E.TRAIT.Healing.Modification",
+      all: "DND5E.HEAL.All"
+    },
+    configKey: "healingTypes",
+    special: {
+      configKey: "healingResistanceTypes",
       label: "DND5E.DAMAGE.Resistance.UniqueCategory"
     },
     dataType: Number
