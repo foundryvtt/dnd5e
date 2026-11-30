@@ -232,6 +232,8 @@
  * @property {"spell"|"unarmed"|"weapon"} [attack.classification]  Source of the attack.
  * @property {WeaponAttackMode} [attack.mode]  Selected weapon attack mode.
  * @property {"melee"|"ranged"} [attack.type]  Whether this is a melee or ranged attack.
+ * @property {object} [concentration]
+ * @property {object[]} [concentration.items]  Items being concentrated on.
  * @property {object} [damage]
  * @property {string} [damage.type]            Type of damage being applied for a single damage part.
  * @property {object} [item]                   The item used for the roll.

@@ -1669,6 +1669,11 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       proficient: ability?.[type]?.prof?.multiplier >= 1,
       type: config[`${type}Type`] ?? "ability"
     });
+    if ( rollData.roll.type === "concentration" ) {
+      rollData.roll.concentration = {
+        items: Array.from(this.concentration.items, item => item.toObject(false))
+      };
+    }
     const { bonus, ...options } = D20RollModificationField.combineFields(this.system, [
       `abilities.${config.ability}.${type}.roll`, `rolls.ability.${type}`
     ], { rules: { category: type, actor: this, rollData } });
