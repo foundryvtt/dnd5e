@@ -105,7 +105,7 @@ export default class ItemChoiceConfig extends ItemSharedConfig {
           { value: "", label: "" },
           ...Object.entries(CONFIG.DND5E.featureTypes).map(([value, { label }]) => ({ value, label }))
         ],
-        subtypeLabel: _loc("DND5E.ItemFeatureSubtype", {category: selectedType?.label}),
+        subtypeLabel: _loc("DND5E.ItemFeatureSubtype", { category: selectedType?.label }),
         subtypeOptions: selectedType?.subtypes ? [
           { value: "", label: "" },
           ...Object.entries(selectedType.subtypes).map(([value, label]) => ({ value, label }))

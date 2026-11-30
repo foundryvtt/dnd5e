@@ -245,7 +245,7 @@ export default class FeatData extends ItemDataModel.mixin(
    */
   static #migrateType(source) {
     if ( !("type" in source) ) return;
-    if ( !source.type ) source.type = {value: "", subtype: ""};
+    if ( !source.type ) source.type = { value: "", subtype: "" };
   }
 
   /* -------------------------------------------- */

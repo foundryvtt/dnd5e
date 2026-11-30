@@ -17,7 +17,7 @@ import AdvancementManager from "../../advancement/advancement-manager.mjs";
 import ApplicationV2Mixin from "../../api/application-v2-mixin.mjs";
 import PrimarySheetMixin from "../../api/primary-sheet-mixin.mjs";
 import EffectsElement from "../../components/effects.mjs";
-import {createCheckboxInput} from "../../fields.mjs";
+import { createCheckboxInput } from "../../fields.mjs";
 import CreatureTypeConfig from "../../shared/creature-type-config.mjs";
 import MovementSensesConfig from "../../shared/movement-senses-config.mjs";
 import SourceConfig from "../../shared/source-config.mjs";
@@ -1138,7 +1138,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       const slots = document.createElement("div");
       slots.classList.add("pips");
       slots.dataset.prop = `system.spells.${slot}.value`;
-      pips.forEach(({ classes, n, tooltip, label, filled}) => {
+      pips.forEach(({ classes, n, tooltip, label, filled }) => {
         const button = document.createElement("button");
         Object.assign(button, { type: "button", className: classes, ariaLabel: label, ariaPressed: filled });
         Object.assign(button.dataset, { n, tooltip, action: "togglePip" });
@@ -2063,7 +2063,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     }
 
     // Perform the sort
-    const sortUpdates = foundry.utils.performIntegerSort(source, {target, siblings});
+    const sortUpdates = foundry.utils.performIntegerSort(source, { target, siblings });
     const updateData = sortUpdates.map(u => {
       const update = u.update;
       update._id = u.target._id;

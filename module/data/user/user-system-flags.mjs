@@ -19,7 +19,7 @@ export default class UserSystemFlags extends foundry.abstract.DataModel {
         new ForeignDocumentField(foundry.documents.BaseActor, { idOnly: true }), { required: false }
       ),
       creation: new SchemaField({
-        scrollExplanation: new StringField({initial: "reference"})
+        scrollExplanation: new StringField({ initial: "reference" })
       }),
       sheetPrefs: new MappingField(new SchemaField({
         width: new NumberField({ integer: true, positive: true }),

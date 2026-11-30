@@ -960,7 +960,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
       system: {
         type: "concentrating"
       }
-    }, data, {inplace: false});
+    }, data, { inplace: false });
     delete effectData.id;
     if ( item.type === "spell" ) effectData["flags.dnd5e.spellLevel"] = item.system.level;
 

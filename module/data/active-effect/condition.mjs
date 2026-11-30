@@ -107,7 +107,7 @@ export default class ConditionData extends ActiveEffectDataModel {
    */
   async decrease(levels=1) {
     if ( !this.hasLevels ) return this;
-    await this.parent.update({ "system.level": this.level - levels }, { dnd5e: { originalLevel: this.level }});
+    await this.parent.update({ "system.level": this.level - levels }, { dnd5e: { originalLevel: this.level } });
     return this.parent;
   }
 
@@ -121,7 +121,7 @@ export default class ConditionData extends ActiveEffectDataModel {
   async increase(levels=1) {
     if ( !this.hasLevels ) return this;
     const level = Math.clamp(this.level + levels, 0, this.maxLevel);
-    await this.parent.update({ "system.level": level }, { dnd5e: { originalLevel: this.level }});
+    await this.parent.update({ "system.level": level }, { dnd5e: { originalLevel: this.level } });
     return this.parent;
   }
 

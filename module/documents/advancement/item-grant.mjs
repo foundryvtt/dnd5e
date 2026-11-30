@@ -78,7 +78,7 @@ export default class ItemGrantAdvancement extends Advancement {
     else {
       return Object.keys(this.value.added).map(id => {
         const item = this.actor.items.get(id);
-        return item?.toAnchor({classes: ["content-link"]}).outerHTML ?? "";
+        return item?.toAnchor({ classes: ["content-link"] }).outerHTML ?? "";
       }).join("");
     }
   }

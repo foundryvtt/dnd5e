@@ -61,12 +61,12 @@ export default class ItemDirectory5e extends DragDropApplicationMixin(foundry.ap
       toCreate.forEach(d => CONFIG.Item.dataModels[d.type]?.resetData?.(d.system));
       const folder = target?.closest("[data-folder-id]")?.dataset.folderId;
       if ( folder ) toCreate.map(d => d.folder = folder);
-      [item] = await Item5e.createDocuments(toCreate, {keepId: true});
+      [item] = await Item5e.createDocuments(toCreate, { keepId: true });
       if ( behavior === "move" ) fromUuid(data.uuid).then(d => d?.delete({ deleteContents: true }));
     }
 
     // Otherwise, if it is within a container, take it out
-    else if ( item.system.container ) await item.update({"system.container": null});
+    else if ( item.system.container ) await item.update({ "system.container": null });
 
     // Let parent method perform sorting
     super._handleDroppedEntry(target, item.toDragData());

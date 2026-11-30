@@ -147,7 +147,7 @@ export const OPERATOR_FUNCTIONS = {
  * @returns {boolean}
  */
 export function AND(data, filter) {
-  return filter.every(({k, v, o}) => _check(data, k, v, o));
+  return filter.every(({ k, v, o }) => _check(data, k, v, o));
 }
 
 /* -------------------------------------------- */
@@ -159,7 +159,7 @@ export function AND(data, filter) {
  * @returns {boolean}
  */
 export function NAND(data, filter) {
-  return !filter.every(({k, v, o}) => _check(data, k, v, o));
+  return !filter.every(({ k, v, o }) => _check(data, k, v, o));
 }
 
 /* -------------------------------------------- */
@@ -171,7 +171,7 @@ export function NAND(data, filter) {
  * @returns {boolean}
  */
 export function OR(data, filter) {
-  return filter.some(({k, v, o}) => _check(data, k, v, o));
+  return filter.some(({ k, v, o }) => _check(data, k, v, o));
 }
 
 /* -------------------------------------------- */
@@ -183,7 +183,7 @@ export function OR(data, filter) {
  * @returns {boolean}
  */
 export function NOR(data, filter) {
-  return !filter.some(({k, v, o}) => _check(data, k, v, o));
+  return !filter.some(({ k, v, o }) => _check(data, k, v, o));
 }
 
 /* -------------------------------------------- */

@@ -16,9 +16,9 @@ export default class EquippableItemTemplate extends SystemDataModel {
   /** @inheritDoc */
   static defineSchema() {
     return {
-      attunement: new StringField({required: true, label: "DND5E.Attunement"}),
-      attuned: new BooleanField({label: "DND5E.Attuned"}),
-      equipped: new BooleanField({required: true, label: "DND5E.Equipped"})
+      attunement: new StringField({ required: true, label: "DND5E.Attunement" }),
+      attuned: new BooleanField({ label: "DND5E.Attuned" }),
+      equipped: new BooleanField({ required: true, label: "DND5E.Equipped" })
     };
   }
 

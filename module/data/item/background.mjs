@@ -32,7 +32,7 @@ export default class BackgroundData extends ItemDataModel.mixin(
   /** @inheritDoc */
   static metadata = Object.freeze(foundry.utils.mergeObject(super.metadata, {
     singleton: true
-  }, {inplace: false}));
+  }, { inplace: false }));
 
   /* -------------------------------------------- */
   /*  Data Migration                              */
@@ -101,7 +101,7 @@ export default class BackgroundData extends ItemDataModel.mixin(
   _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
     if ( (game.user.id !== userId) || !this.parent.actor?.system.isCharacter ) return;
-    this.parent.actor.update({"system.details.background": this.parent.id});
+    this.parent.actor.update({ "system.details.background": this.parent.id });
   }
 
   /* -------------------------------------------- */
@@ -110,6 +110,6 @@ export default class BackgroundData extends ItemDataModel.mixin(
   async _preDelete(options, user) {
     if ( (await super._preDelete(options, user)) === false ) return false;
     if ( !this.parent.actor?.system.isCharacter ) return;
-    await this.parent.actor.update({"system.details.background": null});
+    await this.parent.actor.update({ "system.details.background": null });
   }
 }

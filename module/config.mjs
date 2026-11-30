@@ -5236,7 +5236,7 @@ function patchConfig(key, fallbackKey, options) {
 
   Object.values(DND5E[key]).forEach(o => {
     if ( foundry.utils.getType(o) !== "Object" ) return;
-    Object.defineProperty(o, "toString", {value: toString});
+    Object.defineProperty(o, "toString", { value: toString });
   });
 }
 

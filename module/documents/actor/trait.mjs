@@ -63,7 +63,7 @@ export async function actorValues(actor, trait) {
   const data = foundry.utils.getProperty(actor._source, keyPath);
   if ( !data ) return {};
   const values = {};
-  const traitChoices = await choices(trait, {prefixed: true});
+  const traitChoices = await choices(trait, { prefixed: true });
 
   const setValue = (k, v) => {
     const result = traitChoices.find(k);

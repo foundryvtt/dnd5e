@@ -29,7 +29,7 @@ export default class TokenPlacement extends BasePlacement {
         // summoner's elevation.
         if ( canvas.scene.getSurfaces({ type: "move" }).length ) {
           const position = { ...document._source, elevation: base };
-          ({elevation=base } = document._findSupportingSurface({ position }) ?? {});
+          ({ elevation=base } = document._findSupportingSurface({ position }) ?? {});
         }
         if ( elevation === document._source.elevation ) return;
         document.updateSource({ elevation });

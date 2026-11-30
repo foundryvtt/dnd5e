@@ -452,7 +452,7 @@ function _configureFonts() {
  */
 function _configureStatusEffects() {
   const statusEffects = {};
-  const addEffect = ({special, ...data}) => {
+  const addEffect = ({ special, ...data }) => {
     data = foundry.utils.deepClone(data);
     data._id = utils.staticID(`dnd5e${data.id}`);
     data.order ??= Infinity;

@@ -154,7 +154,7 @@ export default class AbilityScoreImprovementAdvancement extends Advancement {
     else if ( (this.value.type === "feat") && this.value.feat ) {
       const id = Object.keys(this.value.feat)[0];
       const feat = this.actor.items.get(id);
-      if ( feat ) return feat.toAnchor({classes: ["content-link"]}).outerHTML;
+      if ( feat ) return feat.toAnchor({ classes: ["content-link"] }).outerHTML;
     }
 
     else if ( (this.value.type === "asi") && this.value.assignments ) {

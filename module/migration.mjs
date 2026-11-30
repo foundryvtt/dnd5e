@@ -53,7 +53,7 @@ export async function migrateWorld({ bypassVersionCheck=false }={}) {
       if ( !foundry.utils.isEmpty(updateData) ) {
         log(`Migrating Actor document ${actor.name}`);
         if ( flags.persistSourceMigration ) {
-          updateData = foundry.utils.mergeObject(source, updateData, {inplace: false});
+          updateData = foundry.utils.mergeObject(source, updateData, { inplace: false });
         }
         await actor.update(updateData, {
           enforceTypes: false, diff: valid && !flags.persistSourceMigration,
@@ -106,7 +106,7 @@ export async function migrateWorld({ bypassVersionCheck=false }={}) {
       const updateData = migrateMacroData(m.toObject(), migrationData);
       if ( !foundry.utils.isEmpty(updateData) ) {
         log(`Migrating Macro document ${m.name}`);
-        await m.update(updateData, {enforceTypes: false, render: false});
+        await m.update(updateData, { enforceTypes: false, render: false });
       }
     } catch ( err ) {
       logError(err, "Macro", m.name);
@@ -156,7 +156,7 @@ export async function migrateWorld({ bypassVersionCheck=false }={}) {
       const updateData = migrateSceneData(s, migrationData, { bypassVersionCheck });
       if ( !foundry.utils.isEmpty(updateData) ) {
         log(`Migrating Scene document ${s.name}`);
-        await s.update(updateData, {enforceTypes: false, render: false});
+        await s.update(updateData, { enforceTypes: false, render: false });
       }
     } catch ( err ) {
       logError(err, "Scene", s.name);
@@ -267,7 +267,7 @@ export async function migrateCompendium(pack, { bypassVersionCheck=false, increm
   // Unlock the pack for editing
   const wasLocked = pack.locked;
   try {
-    await pack.configure({locked: false});
+    await pack.configure({ locked: false });
     game.compendiumArt.enabled = false;
 
     // Begin by requesting server-side data model migration and get the migrated content
@@ -420,7 +420,7 @@ export async function refreshCompendium(pack, { bypassVersionCheck, migrate=true
   for ( const doc of documents ) {
     const data = doc.toObject();
     await doc.delete();
-    await DocumentClass.create(data, {keepId: true, keepEmbeddedIds: true, pack: pack.collection});
+    await DocumentClass.create(data, { keepId: true, keepEmbeddedIds: true, pack: pack.collection });
     log(`Refreshed ${pack.documentName} document ${doc.name} in Compendium ${pack.collection}`);
     progress.update({ pct: ++migrated / pack.index.size });
   }
@@ -444,7 +444,7 @@ export async function migrateArmorClass(pack) {
   if ( typeof pack === "string" ) pack = game.packs.get(pack);
   if ( pack.documentName !== "Actor" ) return;
   const wasLocked = pack.locked;
-  await pack.configure({locked: false});
+  await pack.configure({ locked: false });
   const actors = await pack.getDocuments();
   const updates = [];
   const armor = new Set(Object.keys(CONFIG.DND5E.armorTypes));
@@ -453,7 +453,7 @@ export async function migrateArmorClass(pack) {
     try {
       log(`Migrating ${actor.name}...`);
       const src = actor.toObject();
-      const update = {_id: actor.id};
+      const update = { _id: actor.id };
 
       // Perform the normal migration.
       _migrateActorAC(src, update);
@@ -473,9 +473,9 @@ export async function migrateArmorClass(pack) {
     }
   }
 
-  await Actor.implementation.updateDocuments(updates, {pack: pack.collection});
+  await Actor.implementation.updateDocuments(updates, { pack: pack.collection });
   await pack.getDocuments(); // Force a re-prepare of all actors.
-  await pack.configure({locked: wasLocked});
+  await pack.configure({ locked: wasLocked });
   log(`Migrated the AC of all Actors from Compendium ${pack.collection}`);
 }
 
@@ -993,7 +993,7 @@ export async function getMigrationData() {
   try {
     const icons = await fetch("systems/dnd5e/json/icon-migration.json");
     const spellIcons = await fetch("systems/dnd5e/json/spell-icon-migration.json");
-    data.iconMap = {...await icons.json(), ...await spellIcons.json()};
+    data.iconMap = { ...await icons.json(), ...await spellIcons.json() };
   } catch ( err ) {
     console.warn(`Failed to retrieve icon migration data: ${err.message}`);
   }
@@ -1312,22 +1312,22 @@ function _migrateMacroCommands(macro, updateData) {
 export async function purgeFlags(pack) {
   const cleanFlags = flags => {
     const flags5e = flags.dnd5e || null;
-    return flags5e ? {dnd5e: flags5e} : {};
+    return flags5e ? { dnd5e: flags5e } : {};
   };
-  await pack.configure({locked: false});
+  await pack.configure({ locked: false });
   const content = await pack.getDocuments();
   for ( let doc of content ) {
-    const update = {flags: cleanFlags(doc.flags)};
+    const update = { flags: cleanFlags(doc.flags) };
     if ( pack.documentName === "Actor" ) {
       update.items = doc.items.map(i => {
         i.flags = cleanFlags(i.flags);
         return i;
       });
     }
-    await doc.update(update, {recursive: false});
+    await doc.update(update, { recursive: false });
     log(`Purged flags from ${doc.name}`);
   }
-  await pack.configure({locked: true});
+  await pack.configure({ locked: true });
 }
 
 /* -------------------------------------------- */

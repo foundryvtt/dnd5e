@@ -1,6 +1,6 @@
 import Actor5e from "../../documents/actor/actor.mjs";
 import ConditionData from "../../data/active-effect/condition.mjs";
-import {staticID} from "../../utils.mjs";
+import { staticID } from "../../utils.mjs";
 import ContextMenu5e from "../context-menu.mjs";
 
 /**

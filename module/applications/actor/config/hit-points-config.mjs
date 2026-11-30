@@ -67,7 +67,7 @@ export default class HitPointsConfig extends BaseConfigSheet {
     for ( const [key, value] of Object.entries(context.effects) ) {
       context.effects[key] = value
         .filter(e => e.type === "add")
-        .map(e => ({ ...e, anchor: e.document.toAnchor().outerHTML}));
+        .map(e => ({ ...e, anchor: e.document.toAnchor().outerHTML }));
     }
 
     context.levels = this.document.system.details?.level ?? 0;

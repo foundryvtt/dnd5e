@@ -78,7 +78,7 @@ export default class WeaponData extends ItemDataModel.mixin(
         reach: new NumberField({ min: 0 }),
         units: new StringField({ required: true, blank: false, initial: () => defaultUnits("length") })
       }),
-      type: new ItemTypeField({ value: "simpleM", subtype: false }, {label: "DND5E.ItemWeaponType"})
+      type: new ItemTypeField({ value: "simpleM", subtype: false }, { label: "DND5E.ItemWeaponType" })
     });
   }
 
@@ -89,7 +89,7 @@ export default class WeaponData extends ItemDataModel.mixin(
     compendiumGearSource: true,
     hasEffects: true,
     enchantable: true
-  }, {inplace: false}));
+  }, { inplace: false }));
 
   /* -------------------------------------------- */
 

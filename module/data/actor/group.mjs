@@ -46,7 +46,7 @@ export default class GroupData extends GroupTemplate {
   /** @inheritDoc */
   static metadata = Object.freeze(foundry.utils.mergeObject(super.metadata, {
     systemFlagsModel: GroupSystemFlags
-  }, {inplace: false}));
+  }, { inplace: false }));
 
   /* -------------------------------------------- */
   /*  Properties                                  */
@@ -202,7 +202,7 @@ export default class GroupData extends GroupTemplate {
     if ( this.members.ids.has(actor.id) ) return this.parent;
     const membersCollection = this.toObject().members;
     membersCollection.push({ actor: actor.id });
-    return this.parent.update({"system.members": membersCollection});
+    return this.parent.update({ "system.members": membersCollection });
   }
 
   /* -------------------------------------------- */
@@ -272,7 +272,7 @@ export default class GroupData extends GroupTemplate {
     if ( !membersCollection.findSplice(member => member.actor === actorId) ) {
       throw new Error(`Actor id "${actorId}" is not a group member`);
     }
-    return this.parent.update({"system.members": membersCollection});
+    return this.parent.update({ "system.members": membersCollection });
   }
 
   /* -------------------------------------------- */

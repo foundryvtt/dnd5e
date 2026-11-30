@@ -790,10 +790,10 @@ export function linkForUuid(uuid, { tooltip, renderBroken }={}) {
     return "";
   }
   if ( uuid.startsWith("Compendium.") && !(doc instanceof foundry.abstract.Document) ) {
-    const {collection} = foundry.utils.parseUuid(uuid);
+    const { collection } = foundry.utils.parseUuid(uuid);
     const cls = collection.documentClass;
     // Minimal "shell" of a document using index data
-    doc = new cls(foundry.utils.deepClone(doc), {pack: collection.metadata.id});
+    doc = new cls(foundry.utils.deepClone(doc), { pack: collection.metadata.id });
   }
   const a = doc.toAnchor();
   if ( tooltip ) a.dataset.tooltip = tooltip;
@@ -1785,21 +1785,21 @@ export async function synchronizeActorSpells(actorPack, spellsPack) {
   }, {});
 
   // Unlock the pack
-  await actorPack.configure({locked: false});
+  await actorPack.configure({ locked: false });
 
   // Iterate over actors
-  SceneNavigation.displayProgressBar({label: "Synchronizing Spell Data", pct: 0});
+  SceneNavigation.displayProgressBar({ label: "Synchronizing Spell Data", pct: 0 });
   for ( const [i, actor] of actors.entries() ) {
-    const {toDelete, toCreate} = _synchronizeActorSpells(actor, spellsMap);
+    const { toDelete, toCreate } = _synchronizeActorSpells(actor, spellsMap);
     if ( toDelete.length ) await actor.deleteEmbeddedDocuments("Item", toDelete);
-    if ( toCreate.length ) await actor.createEmbeddedDocuments("Item", toCreate, {keepId: true});
+    if ( toCreate.length ) await actor.createEmbeddedDocuments("Item", toCreate, { keepId: true });
     console.debug(`${actor.name} | Synchronized ${toCreate.length} spells`);
-    SceneNavigation.displayProgressBar({label: actor.name, pct: ((i / actors.length) * 100).toFixed(0)});
+    SceneNavigation.displayProgressBar({ label: actor.name, pct: ((i / actors.length) * 100).toFixed(0) });
   }
 
   // Re-lock the pack
-  await actorPack.configure({locked: true});
-  SceneNavigation.displayProgressBar({label: "Synchronizing Spell Data", pct: 100});
+  await actorPack.configure({ locked: true });
+  SceneNavigation.displayProgressBar({ label: "Synchronizing Spell Data", pct: 100 });
 }
 
 /* -------------------------------------------- */
@@ -1815,7 +1815,7 @@ function _synchronizeActorSpells(actor, spellsMap) {
   const spells = actor.itemTypes.spell;
   const toDelete = [];
   const toCreate = [];
-  if ( !spells.length ) return {toDelete, toCreate};
+  if ( !spells.length ) return { toDelete, toCreate };
 
   for ( const spell of spells ) {
     const source = spellsMap[spell.name];
@@ -1826,8 +1826,8 @@ function _synchronizeActorSpells(actor, spellsMap) {
 
     // Combine source data with the preparation and uses data from the actor
     const spellData = source.toObject();
-    const {preparation, uses, save} = spell.toObject().system;
-    Object.assign(spellData.system, {preparation, uses});
+    const { preparation, uses, save } = spell.toObject().system;
+    Object.assign(spellData.system, { preparation, uses });
     spellData.system.save.dc = save.dc;
     foundry.utils.setProperty(spellData, "_stats.compendiumSource", source.uuid);
 
@@ -1835,5 +1835,5 @@ function _synchronizeActorSpells(actor, spellsMap) {
     toDelete.push(spell.id);
     toCreate.push(spellData);
   }
-  return {toDelete, toCreate};
+  return { toDelete, toCreate };
 }

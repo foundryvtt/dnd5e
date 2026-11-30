@@ -429,7 +429,7 @@ export default class AdvancementManager extends Application5e {
       const classLevel = classItem.system.levels + offset;
       const characterLevel = (this.actor.system.details.level ?? 0) + offset;
       const stepData = {
-        type: "reverse", class: {item: classItem, level: classLevel}, automatic: true, level: characterLevel
+        type: "reverse", class: { item: classItem, level: classLevel }, automatic: true, level: characterLevel
       };
       pushSteps(getItemFlows(characterLevel, classLevel).reverse(), stepData);
       pushSteps(this.constructor.flowsForLevel(classItem.subclass, classLevel).reverse(), stepData);
@@ -535,7 +535,7 @@ export default class AdvancementManager extends Application5e {
     if ( this.step?.class ) {
       let level = this.step.class.level;
       if ( this.step.type === "reverse" ) level -= 1;
-      this.step.class.item.updateSource({"system.levels": level});
+      this.step.class.item.updateSource({ "system.levels": level });
       this.clone.reset();
     }
 
@@ -705,7 +705,7 @@ export default class AdvancementManager extends Application5e {
         if ( this.step?.class ) {
           let level = this.step.class.level;
           if ( this.step.type === "reverse" ) level -= 1;
-          this.step.class.item.updateSource({"system.levels": level});
+          this.step.class.item.updateSource({ "system.levels": level });
         }
         this.clone.reset();
       } while ( this.step?.automatic );
@@ -821,7 +821,7 @@ export default class AdvancementManager extends Application5e {
         this.#preEmbeddedItems ??= Array.from(this.clone.items);
 
         // Reverse step based on step type
-        if ( (type === "delete") && this.step.item ) this.clone.updateSource({items: [this.step.item]});
+        if ( (type === "delete") && this.step.item ) this.clone.updateSource({ items: [this.step.item] });
         else if ( (type === "delete") && this.step.advancement ) this.advancement.item.createAdvancement(
           this.advancement.typeName, this.advancement._source, { source: true }
         );
@@ -878,7 +878,7 @@ export default class AdvancementManager extends Application5e {
     if ( result !== "yes" ) return;
     // While there is still a renderable step.
     while ( this.steps.slice(0, this.#stepIndex).some(s => !s.automatic) ) {
-      await this.#backward(event, {render: false});
+      await this.#backward(event, { render: false });
     }
     this.render(true);
   }

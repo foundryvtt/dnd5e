@@ -64,7 +64,7 @@ export default class ItemCompendium5e extends DragDropApplicationMixin(foundry.a
     }
 
     // Otherwise, if it is within a container, take it out
-    else if ( item.system.container ) await item.update({"system.container": null});
+    else if ( item.system.container ) await item.update({ "system.container": null });
 
     // Let parent method perform sorting
     super._handleDroppedEntry(target, item.toDragData());

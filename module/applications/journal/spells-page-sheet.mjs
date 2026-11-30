@@ -316,6 +316,6 @@ export default class JournalSpellListPageSheet extends JournalEntryPageHandlebar
     if ( !spells.length ) return false;
 
     spells.forEach(i => spellUuids.add(i.uuid));
-    await this.document.update({"system.spells": Array.from(spellUuids)});
+    await this.document.update({ "system.spells": Array.from(spellUuids) });
   }
 }

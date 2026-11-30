@@ -8,7 +8,7 @@ import EffectApplicationElement from "./effect-application.mjs";
 import EffectsElement from "./effects.mjs";
 import EnchantmentApplicationElement from "./enchantment-application.mjs";
 import FiligreeBoxElement from "./filigree-box.mjs";
-import {default as FiltersInputElement, FilterOperatorElement} from "./filters-input.mjs";
+import { default as FiltersInputElement, FilterOperatorElement } from "./filters-input.mjs";
 import FilterStateElement from "./filter-state.mjs";
 import IconElement from "./icon.mjs";
 import IdentifierInputElement from "./identifier-input.mjs";

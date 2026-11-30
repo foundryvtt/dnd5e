@@ -1304,7 +1304,7 @@ export default class Item5e extends SystemDocumentMixin(foundry.documents.Item) 
         yes: { callback: (event, button) => {
           const deleteContents = button.form.elements.deleteContents.checked;
           this.delete({ ...operation, deleteContents });
-        }}
+        } }
       }, dialogOptions);
       if ( sheet ) return sheet._confirmDialog(config);
       return foundry.applications.api.DialogV2.confirm(config);

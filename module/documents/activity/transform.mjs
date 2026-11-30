@@ -146,7 +146,7 @@ export default class TransformActivity extends ActivityMixin(BaseTransformActivi
     if ( profile.sizes.size ) makeFilter(profile.sizes, "size");
     if ( profile.types.size ) makeFilter(profile.types, "type");
     if ( profile.movement.size ) makeFilter(profile.movement, "movement", true);
-    return CompendiumBrowser.selectOne({ filters: { locked }});
+    return CompendiumBrowser.selectOne({ filters: { locked } });
   }
 
   /* -------------------------------------------- */

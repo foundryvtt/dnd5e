@@ -444,7 +444,7 @@ export default class VehicleData extends CommonTemplate {
  */
 function makePassengerData(schemaOptions={}) {
   return new SchemaField({
-    name: new StringField({required: true}),
+    name: new StringField({ required: true }),
     quantity: new NumberField({
       required: true, nullable: false, integer: true, initial: 0, min: 0
     })

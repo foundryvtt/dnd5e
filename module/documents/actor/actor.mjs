@@ -1129,7 +1129,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
 
     // Update the actor if the new amount is greater than the current
     const tmp = parseInt(hp.temp) || 0;
-    return amount > tmp ? this.update({"system.attributes.hp.temp": amount}) : this;
+    return amount > tmp ? this.update({ "system.attributes.hp.temp": amount }) : this;
   }
 
   /* -------------------------------------------- */
@@ -2106,7 +2106,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const messageConfig = foundry.utils.mergeObject({
       rollMode: CONFIG.Dice.BasicRoll.getMessageMode(),
       data: {
-        speaker: ChatMessage.implementation.getSpeaker({actor: this}),
+        speaker: ChatMessage.implementation.getSpeaker({ actor: this }),
         flavor,
         title: `${flavor}: ${this.name}`,
         type: "hitDie"
@@ -3663,7 +3663,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const ActiveEffect = getDocumentClass("ActiveEffect");
     let created;
 
-    if ( hasLevels ) created = await ConditionData._applyDelta(statusId, this, { levels: options.levels ?? 1});
+    if ( hasLevels ) created = await ConditionData._applyDelta(statusId, this, { levels: options.levels ?? 1 });
     created ??= await super.toggleStatusEffect(statusId, options);
     const status = CONFIG.statusEffects[statusId];
     if ( !(created instanceof ActiveEffect) || !status.exclusiveGroup ) return created;
