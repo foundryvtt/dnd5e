@@ -32,7 +32,7 @@
   /*  Sheet Tabs                        */
   /* ---------------------------------- */
 
-  [data-application-part=tabs] { padding: 4px 12px 0; }
+  [data-application-part=tabs] { padding: var(--dnd5e-spacer-4) var(--dnd5e-spacer-12) 0; }
 
   nav.tabs {
     [data-tab] {
@@ -62,7 +62,7 @@
     display: flex;
     gap: 0;
     flex: none;
-    padding-inline: 16px;
+    padding-inline: var(--dnd5e-spacer-16);
 
     .sheet-header-buttons {
       position: absolute;
@@ -70,7 +70,7 @@
       top: var(--header-height);
       justify-content: center;
       width: 226px;
-      gap: 4px;
+      gap: var(--dnd5e-spacer-4);
     }
 
     > .left { flex: 0 0 226px; }
@@ -79,13 +79,13 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
 
       > .bottom {
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: var(--dnd5e-spacer-8);
       }
     }
 
@@ -116,12 +116,12 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-inline: 8px;
+        padding-inline: var(--dnd5e-spacer-8);
 
         h3 {
           color: white;
           font-size: var(--font-size-12);
-          padding: 8px 0;
+          padding: var(--dnd5e-spacer-8) 0;
         }
 
         &.travel-pace {
@@ -130,7 +130,7 @@
           h3 { flex: 1; }
 
           .subtitle { padding-top: 1px; }
-          [data-action=showConfiguration] { margin-right: 8px; }
+          [data-action=showConfiguration] { margin-right: var(--dnd5e-spacer-8); }
 
           [data-action=changePace] {
             width: 24px;
@@ -152,8 +152,8 @@
           flex-wrap: wrap;
           align-items: center;
           justify-content: center;
-          row-gap: 6px;
-          padding-block: 6px;
+          row-gap: var(--dnd5e-spacer-6);
+          padding-block: var(--dnd5e-spacer-6);
 
           > li {
             flex: 0 0 33%;
@@ -213,21 +213,21 @@
     inset: 0;
     gap: 0;
 
-    h3 { padding-left: 12px; }
+    h3 { padding-left: var(--dnd5e-spacer-12); }
     > section:first-child h3 { display: none; }
   }
 
   menu.members {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 16px 0 16px 16px;
+    gap: var(--dnd5e-spacer-12);
+    padding: var(--dnd5e-spacer-16) 0 var(--dnd5e-spacer-16) var(--dnd5e-spacer-16);
 
     &.stats {
       .member {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        gap: var(--dnd5e-spacer-12);
       }
 
       .vitals { flex: unset; }
@@ -243,7 +243,7 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 8px;
+        gap: var(--dnd5e-spacer-8);
       }
 
       .name {
@@ -288,7 +288,7 @@
       justify-content: center;
       border: var(--dnd5e-border-gold);
       border-radius: 4px;
-      padding-block: 8px;
+      padding-block: var(--dnd5e-spacer-8);
 
       .empty {
         display: inline grid;
@@ -304,7 +304,7 @@
 
         &:first-child {
           flex: 2;
-          gap: 8px;
+          gap: var(--dnd5e-spacer-8);
           border-right: var(--dnd5e-border-gold);
         }
 
@@ -333,7 +333,7 @@
 
         .skill {
           display: flex;
-          gap: 8px;
+          gap: var(--dnd5e-spacer-8);
           align-items: center;
           justify-content: center;
           font-size: var(--font-size-14);
@@ -366,12 +366,12 @@
     &.active { display: grid; }
 
     .sidebar {
-      padding: 6px 0 0 12px;
+      padding: var(--dnd5e-spacer-6) 0 0 var(--dnd5e-spacer-12);
       overflow-y: auto;
       .scroll-gutter(12px);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
     }
 
     .sidebar .encumbrance {
@@ -385,15 +385,15 @@
 
       .stats {
         display: flex;
-        gap: 8px;
-        padding: 8px;
+        gap: var(--dnd5e-spacer-8);
+        padding: var(--dnd5e-spacer-8);
         align-items: center;
       }
 
       .pane {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
 
         .name {
           font-family: var(--dnd5e-font-roboto-condensed);
@@ -409,7 +409,7 @@
             font-family: var(--dnd5e-font-roboto);
             font-weight: bold;
             line-height: normal;
-            padding: 1px 4px;
+            padding: 1px var(--dnd5e-spacer-4);
           }
         }
       }
@@ -434,7 +434,7 @@
     }
 
     .body {
-      padding: 6px 0 calc(1.5rem + 30px) 4px;
+      padding: var(--dnd5e-spacer-6) 0 var(--dnd5e-spacer-create-child) var(--dnd5e-spacer-4);
       overflow-y: auto;
       .scroll-gutter(12px);
       display: flex;
@@ -444,7 +444,7 @@
     }
   }
 
-  &.vehicle-inventory [data-application-part=inventory] .body { padding-bottom: 8px; }
+  &.vehicle-inventory [data-application-part=inventory] .body { padding-bottom: var(--dnd5e-spacer-8); }
 
   /* -------------------------------------------- */
   /*  Child Creation                              */
@@ -456,8 +456,12 @@
   /*  Effects                           */
   /* ---------------------------------- */
 
-  [data-application-part=effects] > .effects-element { padding: 6px 4px calc(1.5rem + 30px) 12px; }
-  [data-application-part=renown] > .inventory-element { padding: 6px 4px calc(1.5rem + 30px) 12px; }
+  [data-application-part=effects] > .effects-element {
+    padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-4) var(--dnd5e-spacer-create-child) var(--dnd5e-spacer-12);
+  }
+  [data-application-part=renown] > .inventory-element {
+    padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-4) var(--dnd5e-spacer-create-child) var(--dnd5e-spacer-12);
+  }
 
   /* -------------------------------------------- */
   /*  Locked                                      */
@@ -502,8 +506,8 @@
     .sheet-header {
       align-items: stretch;
       display: flex;
-      gap: 8px;
-      padding: 0 16px;
+      gap: var(--dnd5e-spacer-8);
+      padding: 0 var(--dnd5e-spacer-16);
 
       > .left { flex: none; }
 
@@ -519,7 +523,7 @@
         align-items: center;
         display: flex;
         flex: 0 0 96px;
-        gap: 8px;
+        gap: var(--dnd5e-spacer-8);
       }
 
       .portrait {
@@ -567,12 +571,12 @@
       }
     }
 
-    .sheet-tabs { margin-block-start: 8px; }
+    .sheet-tabs { margin-block-start: var(--dnd5e-spacer-8); }
 
     .tab {
       max-block-size: ~"calc(min(max(70vh, 1000px), 95vh) - var(--dnd5e-sheet-header-height))";
       overflow: hidden auto;
-      padding: 16px 0 8px 16px;
+      padding: var(--dnd5e-spacer-16) 0 var(--dnd5e-spacer-8) var(--dnd5e-spacer-16);
       .scroll-gutter(16px);
     }
 
@@ -583,19 +587,19 @@
     .tab[data-tab=members] {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--dnd5e-spacer-12);
 
       .pill-lg.empty {
         max-width: unset;
-        margin-inline: 16px;
-        margin-bottom: 8px;
+        margin-inline: var(--dnd5e-spacer-16);
+        margin-bottom: var(--dnd5e-spacer-8);
       }
 
-      .member { padding-inline: 16px; }
+      .member { padding-inline: var(--dnd5e-spacer-16); }
 
       .card {
         flex: 1;
-        padding-inline-end: 16px;
+        padding-inline-end: var(--dnd5e-spacer-16);
       }
 
       .name-stacked {
@@ -619,14 +623,14 @@
 .dnd5e2.sheet.actor {
   &.group, &.encounter, &.faction {
     .tab[data-tab=biography], .tab[data-tab=description] {
-      padding-block: 8px;
-      gap: 16px;
+      padding-block: var(--dnd5e-spacer-8);
+      gap: var(--dnd5e-spacer-16);
 
       :is(.middle, .bottom) {
-        padding-inline: 16px;
+        padding-inline: var(--dnd5e-spacer-16);
 
         > h3 {
-          margin-right: 24px;
+          margin-right: var(--dnd5e-spacer-24);
           position: relative;
 
           .editor-edit {
@@ -644,8 +648,8 @@
         menu { border-radius: 0; }
 
         .editor-content {
-          padding: 0 4px 0 16px;
-          margin-right: 4px;
+          padding: 0 var(--dnd5e-spacer-4) 0 var(--dnd5e-spacer-16);
+          margin-right: var(--dnd5e-spacer-4);
         }
       }
     }
@@ -660,7 +664,7 @@
   &.encounter, &.faction {
     .tab[data-tab=description] {
       &.editing {
-        padding: 8px 0;
+        padding: var(--dnd5e-spacer-8) 0;
         margin: 0;
         scrollbar-gutter: auto;
       }
@@ -698,7 +702,7 @@
 
       .tab[data-tab=biography] {
         h3 {
-          margin-right: 1.5rem;
+          margin-right: var(--dnd5e-spacer-24);
           position: relative;
 
           i.fa-feather {

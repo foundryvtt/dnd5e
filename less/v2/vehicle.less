@@ -60,11 +60,11 @@
     padding-inline: var(--sidebar-padding);
     margin-right: var(--sidebar-margin);
     overflow: hidden auto;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
     transition: margin-left 450ms ease;
 
     label.slide-toggle {
-      margin: 2px 0 0;
+      margin: var(--dnd5e-spacer-2) 0 0;
       line-height: var(--form-field-height);
     }
 
@@ -94,7 +94,7 @@
     }
 
     .name {
-      margin-bottom: 2px;
+      margin-bottom: var(--dnd5e-spacer-2);
 
       em {
         display: block;
@@ -104,15 +104,15 @@
       }
 
       select {
-        padding: 4px;
+        padding: var(--dnd5e-spacer-4);
         background: var(--npc-header-input-background);
         font-family: var(--dnd5e-font-roboto-condensed);
       }
     }
 
     .pills-group {
-      padding-left: 8px;
-      margin-top: 6px;
+      padding-left: var(--dnd5e-spacer-8);
+      margin-top: var(--dnd5e-spacer-6);
 
       h3 {
         padding: 0;
@@ -142,7 +142,7 @@
         .fa-arrows-left-right.fa-rotate-by { --fa-rotate-angle: 135deg; }
       }
 
-      .pills { padding-top: 6px; }
+      .pills { padding-top: var(--dnd5e-spacer-6); }
 
       &.edit-inline {
 
@@ -152,7 +152,7 @@
 
         select {
           text-align: left;
-          padding-inline: 4px;
+          padding-inline: var(--dnd5e-spacer-4);
         }
 
         &.units select {
@@ -164,7 +164,7 @@
         .counter {
           display: flex;
           align-items: center;
-          gap: 4px;
+          gap: var(--dnd5e-spacer-4);
         }
       }
 
@@ -206,14 +206,14 @@
 
     /* Inventory */
     .inventory-element {
-      padding: 8px 0 0;
+      padding: var(--dnd5e-spacer-8) 0 0;
       flex: 1;
 
       .encumbrance .breakpoint { display: none; }
     }
 
     /* Effects */
-    .effects-element { padding: 8px 0 0; }
+    .effects-element { padding: var(--dnd5e-spacer-8) 0 0; }
 
   }
 
@@ -229,10 +229,10 @@
   /* -------------------------------------------- */
 
   .sheet-stations {
-    padding: 8px 0 0 8px;
+    padding: var(--dnd5e-spacer-8) 0 0 var(--dnd5e-spacer-8);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--dnd5e-spacer-16);
     overflow: hidden auto;
     .scroll-gutter(12px);
 
@@ -240,7 +240,7 @@
     .abilities {
       display: grid;
       grid-template-columns: 16px 1fr 1fr 1fr 1fr 16px 16px 1fr 1fr 1fr 1fr 16px;
-      gap: 4px;
+      gap: var(--dnd5e-spacer-4);
 
       .header, .ability {
         display: grid;
@@ -299,18 +299,18 @@
     .stations {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
 
       .station {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
         border: var(--dnd5e-border-gold);
         background: var(--dnd5e-background-card);
         border-radius: 5px;
         box-shadow: 0 0 6px var(--dnd5e-shadow-15);
         position: relative;
-        padding: 8px;
+        padding: var(--dnd5e-spacer-8);
 
         > * { position: relative; }
         > .controls { position: absolute; }
@@ -331,7 +331,7 @@
       .station-header {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: var(--dnd5e-spacer-8);
 
         .name-stacked {
           flex: 1;
@@ -344,7 +344,7 @@
       }
 
       .bars {
-        margin-top: 4px;
+        margin-top: var(--dnd5e-spacer-4);
 
         &.rollable:hover {
           cursor: var(--cursor-pointer);
@@ -380,7 +380,7 @@
     .drop-areas {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
     }
   }
 
@@ -393,7 +393,7 @@
   }
 
   .sheet-crew {
-    padding-top: 8px;
+    padding-top: var(--dnd5e-spacer-8);
     container: crew / inline-size;
     grid-template: "a a" min-content "c c" min-content;
 
@@ -417,12 +417,12 @@
     .crew-area {
       border: var(--dnd5e-border-gold);
       border-radius: 4px;
-      padding: 8px;
+      padding: var(--dnd5e-spacer-8);
 
       header {
         color: var(--dnd5e-color-gold);
         text-align: center;
-        margin-bottom: 4px;
+        margin-bottom: var(--dnd5e-spacer-4);
 
         .quantity { float: right; }
       }
@@ -434,9 +434,9 @@
 
       .crew {
         display: flex;
-        gap: 8px;
+        gap: var(--dnd5e-spacer-8);
         align-items: center;
-        padding-block: 4px;
+        padding-block: var(--dnd5e-spacer-4);
         border-bottom: 1px dotted var(--dnd5e-color-gold);
 
         &:last-child {
@@ -448,7 +448,7 @@
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 4px;
+          gap: var(--dnd5e-spacer-4);
           flex: 0 0 60px;
           font-weight: bold;
 
@@ -482,25 +482,25 @@
   /* -------------------------------------------- */
 
   .sheet-description {
-    padding-top: 8px;
+    padding-top: var(--dnd5e-spacer-8);
 
     .editor.prosemirror.sized {
       .editor-container {
         overflow: hidden;
         scrollbar-gutter: auto;
-        margin: 0 0 0 8px;
+        margin: 0 0 0 var(--dnd5e-spacer-8);
         padding-inline-end: 0;
       }
 
       .editor-content {
         position: absolute;
-        padding-right: 4px;
+        padding-right: var(--dnd5e-spacer-4);
       }
     }
 
     .prosemirror menu { border-radius: 6px; }
 
-    &:not(.editing) .editor-content { padding-inline: 8px; }
+    &:not(.editing) .editor-content { padding-inline: var(--dnd5e-spacer-8); }
   }
 
   /* -------------------------------------------- */

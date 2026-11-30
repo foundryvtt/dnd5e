@@ -1,12 +1,12 @@
 #context-menu {
   [data-group-id]:has(li) {
     position: relative;
-    margin-block-start: 0.5rem;
+    margin-block-start: var(--dnd5e-spacer-8);
     &::before {
       content: "";
       position: absolute;
-      inset-inline: 1rem;
-      inset-block-start: -0.25rem;
+      inset-inline: var(--dnd5e-spacer-16);
+      inset-block-start: calc(var(--dnd5e-spacer-4) * -1);
       border-block-start: 1px solid rgb(255 255 255 / 0.15);
     }
     &:first-child::before { content: none; }
@@ -27,7 +27,7 @@
 
     .context-item {
       border: none;
-      padding: 0 .75rem;
+      padding: 0 var(--dnd5e-spacer-12);
       margin: 0;
       cursor: var(--cursor-pointer);
       display: flex;
@@ -76,7 +76,7 @@
       &::after {
         color: var(--dnd5e-color-gold);
         font-family: var(--font-awesome);
-        inset-inline-end: 8px;
+        inset-inline-end: var(--dnd5e-spacer-8);
         position: absolute;
       }
     }

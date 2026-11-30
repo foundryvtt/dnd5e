@@ -27,7 +27,9 @@
   /*  Inventory                                   */
   /* -------------------------------------------- */
 
-  .tab[data-tab=inventory] { padding: 8px 4px calc(1.5rem + 30px) 16px; }
+  .tab[data-tab=inventory] {
+    padding: var(--dnd5e-spacer-8) var(--dnd5e-spacer-4) var(--dnd5e-spacer-create-child) var(--dnd5e-spacer-16);
+  }
 
   /* -------------------------------------------- */
   /*  Members                                     */
@@ -41,14 +43,14 @@
     .members {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: var(--dnd5e-spacer-12);
     }
 
     .member, .renown {
       align-items: center;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--dnd5e-spacer-6);
       inline-size: 72px;
       justify-content: start;
       padding-inline: 0;

@@ -10,7 +10,7 @@
 
     .window-content {
       display: grid;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
 
       &:has(> .column-container:nth-of-type(2)) {
         grid-template-columns: [left] var(--grid-column-left-size) [right] var(--grid-column-right-size);
@@ -32,7 +32,7 @@
   }
 
   .editor.prosemirror.slim {
-    margin-inline: -10px;
+    margin-inline: calc(var(--dnd5e-spacer-10) * -1);
     menu { border-radius: 0; }
   }
 }
@@ -46,9 +46,9 @@
     contain: layout;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: var(--dnd5e-spacer-20);
     text-align: center;
-    padding-top: 4px;
+    padding-top: var(--dnd5e-spacer-4);
 
     li {
       display: grid;
@@ -56,7 +56,7 @@
         "label label label label"
         "minus value value plus"
         "minus delta delta plus";
-      row-gap: 4px;
+      row-gap: var(--dnd5e-spacer-4);
       margin: 0;
       &.hint {
         display: block;
@@ -89,7 +89,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
         font-size: var(--font-size-12);
         > dnd5e-checkbox {
           width: 14px;
@@ -126,7 +126,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
         i { font-size: var(--font-size-12); }
       }
       .locked {
@@ -134,7 +134,7 @@
       }
     }
   }
-  .feat-section { gap: 8px; }
+  .feat-section { gap: var(--dnd5e-spacer-8); }
 }
 
 /* ----------------------------------------- */
@@ -156,7 +156,7 @@
   }
 }
 .advancement.flow[data-type="ItemChoice"] {
-  [data-application-part="content"] { gap: 12px; }
+  [data-application-part="content"] { gap: var(--dnd5e-spacer-12); }
   .item-list {
     .item-controls {
       flex: 0 0 50px;
@@ -191,7 +191,7 @@
 /* ----------------------------------------- */
 
 .advancement.flow[data-type="HitPoints"] {
-  [data-application-part="content"] { gap: 8px; }
+  [data-application-part="content"] { gap: var(--dnd5e-spacer-8); }
   .breakdown > .form-fields {
     justify-content: center;
     font-size: var(--font-size-18);
@@ -201,7 +201,7 @@
       flex: 0 0 max-content;
     }
     .separator {
-      padding-top: 10px;
+      padding-top: var(--dnd5e-spacer-10);
       color: var(--color-text-secondary);
     }
     input { width: 4em; }
@@ -218,8 +218,8 @@
 
 .dnd5e2.advancement.modify-item.sheet {
   .separated-list {
-    margin-block-start: 4px;
-    li.flexcol { gap: 4px; }
+    margin-block-start: var(--dnd5e-spacer-4);
+    li.flexcol { gap: var(--dnd5e-spacer-4); }
     li.empty {
       color: var(--color-text-secondary);
       font-style: italic;
@@ -235,7 +235,7 @@
     .linked-items .item-row {
       position: relative;
       border-block-start: var(--activity-row-border);
-      padding-left: 20px;
+      padding-left: var(--dnd5e-spacer-20);
 
       &::before {
         content: "┗";
@@ -297,7 +297,7 @@
   [data-application-part="content"] {
     display: grid;
     grid-template-columns: 1fr min-content 1fr;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
     font-size: var(--font-size-18);
   }
   .initial-scale-value {
@@ -312,8 +312,8 @@
 
 .dnd5e2.advancement.size.sheet {
   .trait-list {
-    column-gap: 24px;
-    row-gap: 6px;
+    column-gap: var(--dnd5e-spacer-24);
+    row-gap: var(--dnd5e-spacer-6);
   }
 }
 
@@ -325,13 +325,13 @@
   .selected-trait {
     li {
       display: flex;
-      gap: 6px;
-      &:not(:first-of-type) { padding-block-start: 6px; }
+      gap: var(--dnd5e-spacer-6);
+      &:not(:first-of-type) { padding-block-start: var(--dnd5e-spacer-6); }
     }
     label {
       flex-grow: 1;
       display: flex;
-      gap: 12px;
+      gap: var(--dnd5e-spacer-12);
       align-items: baseline;
       &.selected { font-weight: bold; }
       &:not(.selected) {
@@ -354,7 +354,7 @@
 
 .dnd5e2.advancement.manager.application {
   [data-application-part="manager"] {
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
 
     > .step {
       h3 {
@@ -363,7 +363,7 @@
         font-family: var(--dnd5e-font-roboto-condensed);
         font-size: var(--font-size-20);
         text-shadow: none;
-        margin-bottom: 8px;
+        margin-bottom: var(--dnd5e-spacer-8);
       }
       &.dnd5e {
         h4 {
@@ -372,7 +372,7 @@
           text-shadow: none;
         }
       }
-      [data-application-part="content"].standard-form { gap: 12px; }
+      [data-application-part="content"].standard-form { gap: var(--dnd5e-spacer-12); }
       .item-list .item-controls {
         flex: 0 0 50px;
         align-items: center;
@@ -381,7 +381,7 @@
       }
     }
 
-    nav { gap: 6px; }
+    nav { gap: var(--dnd5e-spacer-6); }
 
     /* V1 Compatibility */
     button { height: var(--input-height); }
@@ -403,7 +403,7 @@
       max-width: unset;
       &.locked { opacity: .7; }
       .name-stacked { flex: 1; }
-      .control-button { padding-inline: 4px; }
+      .control-button { padding-inline: var(--dnd5e-spacer-4); }
       img[data-action] {
         cursor: var(--cursor-pointer);
         &:hover { box-shadow: 0 0 12px var(--dnd5e-color-gold); }
@@ -434,7 +434,7 @@
       font-weight: normal;
       font-family: var(--dnd5e-font-roboto);
       font-variant: all-small-caps;
-      padding: 4px 4px 6px 6px;
+      padding: var(--dnd5e-spacer-4) var(--dnd5e-spacer-4) var(--dnd5e-spacer-6) var(--dnd5e-spacer-6);
     }
 
     .item-name .title { font-size: var(--font-size-12); }
@@ -451,7 +451,7 @@
 .advancement-visualizer {
   .step {
     position: relative;
-    padding: 4px;
+    padding: var(--dnd5e-spacer-4);
 
     &.current {
       border-color: rebeccapurple;
@@ -476,7 +476,7 @@
 /* ----------------------------------------- */
 
 .dnd5e2.advancement-deletion {
-  .window-content > section { gap: 8px; }
+  .window-content > section { gap: var(--dnd5e-spacer-8); }
 }
 
 /* ----------------------------------------- */
@@ -488,9 +488,9 @@
 
   .items {
     grid-template-columns: [name] 1fr [controls] 30px;
-    .item, .item-name { gap: 8px; }
+    .item, .item-name { gap: var(--dnd5e-spacer-8); }
   }
   .form-group.hint {
-    padding: 0 8px 8px;
+    padding: 0 var(--dnd5e-spacer-8) var(--dnd5e-spacer-8);
   }
 }

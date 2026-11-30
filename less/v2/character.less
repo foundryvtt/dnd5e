@@ -56,10 +56,10 @@
 
     /* Name & Class */
     > .left {
-      padding: 0 1.5rem 0 3rem;
+      padding: 0 var(--dnd5e-spacer-24) 0 3rem;
       display: flex;
       flex-direction: column;
-      gap: .25rem;
+      gap: var(--dnd5e-spacer-4);
 
       &.optional-ability-1 {
         padding-right: 8.5rem;
@@ -147,7 +147,7 @@
         font-size: var(--font-size-15);
         font-family: var(--dnd5e-font-roboto-slab);
         display: flex;
-        padding-top: 4px;
+        padding-top: var(--dnd5e-spacer-4);
         text-shadow: 0 0 2px black;
       }
 
@@ -155,8 +155,8 @@
       > div:last-child {
         display: flex;
         flex-direction: column;
-        gap: .25rem;
-        margin-top: -.5rem;
+        gap: var(--dnd5e-spacer-4);
+        margin-top: calc(var(--dnd5e-spacer-8) * -1);
 
         /* Resting & Special Traits */
         .sheet-header-buttons {
@@ -169,13 +169,13 @@
           color: var(--dnd5e-color-gold);
           font-size: var(--font-size-12);
           display: flex;
-          gap: .25rem;
+          gap: var(--dnd5e-spacer-4);
           align-items: center;
 
           > input {
             width: 55px;
             text-align: right;
-            padding: .125rem .25rem;
+            padding: var(--dnd5e-spacer-2) var(--dnd5e-spacer-4);
           }
         }
 
@@ -212,7 +212,7 @@
   }
 
   input.document-name {
-    padding: 5px 12px;
+    padding: 5px var(--dnd5e-spacer-12);
     border-radius: 6px;
   }
 
@@ -232,10 +232,10 @@
     .main-content {
       display: grid;
       grid-template-columns: var(--dnd5e-sheet-sidebar-width) 1fr;
-      gap: 12px;
+      gap: var(--dnd5e-spacer-12);
       position: absolute;
       inset: 0;
-      padding: 8px;
+      padding: var(--dnd5e-spacer-8);
       overflow: hidden auto;
       transition: all 450ms ease;
       .scrollbar();
@@ -246,7 +246,7 @@
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--dnd5e-spacer-16);
       transition: margin-left 450ms ease;
 
       /* Character Card */
@@ -294,7 +294,7 @@
         /* Collapser */
         .card-tab.collapser {
           position: absolute;
-          inset: .5rem auto auto 100%;
+          inset: var(--dnd5e-spacer-8) auto auto 100%;
           transform: translateZ(-1px);
           width: 16px;
         }
@@ -328,7 +328,7 @@
           > label.slide-toggle {
             position: absolute;
             z-index: 1;
-            padding: 1rem 0;
+            padding: var(--dnd5e-spacer-16) 0;
             width: 100%;
             text-align: center;
             color: var(--dnd5e-color-gold);
@@ -344,7 +344,7 @@
               object-fit: contain;
               object-position: center;
               border-radius: 0;
-              margin-bottom: -1rem;
+              margin-bottom: calc(var(--dnd5e-spacer-16) * -1);
               border: none;
               filter: drop-shadow(0 0 8px var(--dnd5e-color-black));
             }
@@ -353,7 +353,7 @@
 
         /* Stats */
         .stats {
-          padding-bottom: .5rem;
+          padding-bottom: var(--dnd5e-spacer-8);
           border-radius: 0 0 3px 3px;
 
           .top {
@@ -366,7 +366,7 @@
             .pips {
               flex-wrap: wrap;
               justify-content: center;
-              padding: 10px;
+              padding: var(--dnd5e-spacer-10);
             }
 
             .pips .pip.filled.death::before {
@@ -380,7 +380,7 @@
           .lozenges {
             display: flex;
             justify-content: space-evenly;
-            padding: 0 .5rem;
+            padding: 0 var(--dnd5e-spacer-8);
             margin-top: -7px;
 
             .lozenge {
@@ -413,7 +413,7 @@
                 color: var(--dnd5e-color-gold);
               }
 
-              &:nth-child(2) { margin-top: 24px; }
+              &:nth-child(2) { margin-top: var(--dnd5e-spacer-24); }
 
               &.rollable:hover .value {
                 cursor: var(--cursor-pointer);
@@ -433,9 +433,9 @@
 
         /* Hit Points & Hit Dice */
         .meter-group {
-          padding: 0 .5rem;
+          padding: 0 var(--dnd5e-spacer-8);
 
-          + .meter-group { margin-top: .5rem; }
+          + .meter-group { margin-top: var(--dnd5e-spacer-8); }
 
           > .label {
             font-size: var(--font-size-11);
@@ -459,7 +459,7 @@
           display: flex;
           flex-direction: column;
           align-items: center;
-          padding: 0 8px;
+          padding: 0 var(--dnd5e-spacer-8);
           position: absolute;
           width: 100%;
           top: calc(100% - var(--tray-height));
@@ -533,7 +533,7 @@
         > h3 {
           border-bottom-color: currentcolor;
           color: var(--dnd5e-color-gold);
-          margin-bottom: .5rem;
+          margin-bottom: var(--dnd5e-spacer-8);
         }
 
         > ul {
@@ -541,10 +541,10 @@
           li {
             display: flex;
             align-items: center;
-            gap: .5rem;
+            gap: var(--dnd5e-spacer-8);
             border-top: var(--dnd5e-border-separator-faint);
-            padding-top: .375rem;
-            margin-top: .375rem;
+            padding-top: var(--dnd5e-spacer-6);
+            margin-top: var(--dnd5e-spacer-6);
 
             &:first-child:not(.drop) {
               margin: 0;
@@ -568,11 +568,11 @@
             border: 2px dashed var(--drop-region-border-color);
             border-radius: 4px;
             color: var(--drop-region-text-color);
-            padding: .625rem .5rem;
+            padding: var(--dnd5e-spacer-10) var(--dnd5e-spacer-8);
             font-size: var(--font-size-13);
             opacity: .25;
             justify-content: center;
-            margin-top: .75rem;
+            margin-top: var(--dnd5e-spacer-12);
           }
 
           figure {
@@ -649,7 +649,7 @@
 
               .passive {
                 font-size: var(--font-size-13);
-                margin-left: .25rem;
+                margin-left: var(--dnd5e-spacer-4);
               }
             }
 
@@ -671,23 +671,23 @@
         --skills-col-width: 260px;
         display: grid;
         grid-template-columns: var(--skills-col-width) 1fr;
-        gap: .75rem;
+        gap: var(--dnd5e-spacer-12);
 
         > .left, .right {
           display: flex;
           flex-direction: column;
-          gap: .5rem;
+          gap: var(--dnd5e-spacer-8);
         }
 
         .right .top {
-          gap: .5rem;
+          gap: var(--dnd5e-spacer-8);
           align-items: start;
         }
       }
 
       .tab:not([data-tab="details"], [data-tab="biography"], [data-tab="bastion"], [data-tab="specialTraits"]) {
         // enough room that the "create new" button doesn't overlap when scrolled all the way down
-        padding-bottom: calc(1.5rem + 30px);
+        padding-bottom: var(--dnd5e-spacer-create-child);
       }
     }
 
@@ -695,14 +695,14 @@
     .skills, .tools, .saves {
       > ul {
         list-style: none;
-        padding: 0 1rem .75rem;
+        padding: 0 var(--dnd5e-spacer-16) var(--dnd5e-spacer-12);
         margin: 0;
 
         > li {
           display: flex;
-          gap: .5rem;
+          gap: var(--dnd5e-spacer-8);
           align-items: center;
-          padding: .375rem;
+          padding: var(--dnd5e-spacer-6);
           border-bottom: var(--dnd5e-border-dotted);
 
           &:last-child { border: none; }
@@ -774,7 +774,7 @@
 
           &.concentration {
             --icon-fill: var(--dnd5e-color-gold);
-            padding-left: 8px;
+            padding-left: var(--dnd5e-spacer-8);
             .name { text-align: center; }
           }
 
@@ -807,7 +807,7 @@
     [data-tab="details"] .pills-lg {
       display: flex;
       flex-direction: column;
-      gap: .5rem;
+      gap: var(--dnd5e-spacer-8);
 
       > div { width: 100%; }
     }
@@ -859,9 +859,9 @@
 
     /* Senses & Traits */
     .pills-group {
-      margin-top: .5rem;
+      margin-top: var(--dnd5e-spacer-8);
 
-      h3 { margin-bottom: 2px; }
+      h3 { margin-bottom: var(--dnd5e-spacer-2); }
 
       &.empty {
         opacity: .4;
@@ -872,20 +872,20 @@
         font-family: var(--dnd5e-font-roboto);
         font-weight: bold;
         line-height: normal;
-        padding: .25rem .5rem;
+        padding: var(--dnd5e-spacer-4) var(--dnd5e-spacer-8);
         text-transform: uppercase;
       }
     }
 
     /* Item Sections */
     .inventory-element {
-      gap: 16px;
-      .items-list { gap: 16px; }
+      gap: var(--dnd5e-spacer-16);
+      .items-list { gap: var(--dnd5e-spacer-16); }
     }
 
     .effects-element {
-      gap: 16px;
-      .effects-list { gap: 16px; }
+      gap: var(--dnd5e-spacer-16);
+      .effects-list { gap: var(--dnd5e-spacer-16); }
     }
   }
 
@@ -896,7 +896,7 @@
     flex-direction: column;
 
     h3 {
-      margin-right: 1.5rem;
+      margin-right: var(--dnd5e-spacer-24);
       position: relative;
 
       i.fa-feather {
@@ -914,7 +914,7 @@
   }
 
   /* Features */
-  .tab[data-tab=features] { gap: 16px; }
+  .tab[data-tab=features] { gap: var(--dnd5e-spacer-16); }
 
   /* ---------------------------------- */
   /*  Ability Scores                    */
@@ -929,7 +929,7 @@
     container-type: inline-size;
 
     .rows {
-      padding: 76px 0 76px 24px;
+      padding: 76px 0 76px var(--dnd5e-spacer-24);
       display: flex;
       flex-wrap: wrap;
       width: 546px;
@@ -945,7 +945,7 @@
       width: unset;
       margin: 0;
       justify-content: center;
-      padding-inline: 12px;
+      padding-inline: var(--dnd5e-spacer-12);
     }
 
     .top {
@@ -963,7 +963,7 @@
       justify-content: space-between;
       align-items: center;
       font-family: var(--dnd5e-font-roboto);
-      padding-top: 12px;
+      padding-top: var(--dnd5e-spacer-12);
       filter: drop-shadow(0 0 6px var(--dnd5e-shadow-45));
       pointer-events: all;
 
@@ -976,10 +976,10 @@
       }
 
       &.flipped {
-        padding: 0 0 8px 0;
+        padding: 0 0 var(--dnd5e-spacer-8) 0;
         height: 72px;
         justify-content: start;
-        gap: 2px;
+        gap: var(--dnd5e-spacer-2);
 
         &::before { transform: scaleY(-1); }
         .mod { padding: 0; }
@@ -999,15 +999,15 @@
       .score {
         width: 50px;
         height: 23px;
-        padding: 4px;
+        padding: var(--dnd5e-spacer-4);
         color: var(--dnd5e-color-gold);
         background: var(--dnd5e-color-black);
         border-radius: 3px;
-        margin-top: -2px;
+        margin-top: calc(var(--dnd5e-spacer-2) * -1);
 
         > input {
           --input-background-color: transparent;
-          padding: 4px;
+          padding: var(--dnd5e-spacer-4);
           color: var(--dnd5e-color-gold);
           width: 50px;
           height: 23px;
@@ -1038,7 +1038,7 @@
         }
 
         .ability-score.flipped {
-          padding: 12px 0 0;
+          padding: var(--dnd5e-spacer-12) 0 0;
           height: 64px;
           justify-content: space-between;
           gap: unset;
@@ -1047,7 +1047,7 @@
           .mod { padding: 3px 0; }
 
           .score {
-            margin: -2px 0 0;
+            margin: calc(var(--dnd5e-spacer-2) * -1) 0 0;
             order: unset;
           }
         }
@@ -1064,12 +1064,12 @@
   .tab[data-tab="spells"].active {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--dnd5e-spacer-16);
   }
 
   .tab[data-tab="spells"] .top {
     display: flex;
-    gap: 1rem;
+    gap: var(--dnd5e-spacer-16);
     flex-wrap: wrap;
     justify-content: center;
 
@@ -1096,25 +1096,25 @@
     &.active {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: var(--dnd5e-spacer-16);
       height: 100%;
     }
 
     > .top {
       display: flex;
-      padding-left: .25rem;
-      margin-bottom: 1.5rem;
+      padding-left: var(--dnd5e-spacer-4);
+      margin-bottom: var(--dnd5e-spacer-24);
     }
 
     > .middle {
       display: flex;
-      gap: 1rem;
+      gap: var(--dnd5e-spacer-16);
 
       > * {
         flex: 1;
         display: flex;
         flex-direction: column;
-        gap: .5rem;
+        gap: var(--dnd5e-spacer-8);
       }
 
       .right .textbox-half:last-child textarea { height: 156px; }
@@ -1126,12 +1126,12 @@
       width: 520px;
       display: grid;
       grid-template-columns: 180px 160px 140px;
-      gap: 1rem;
+      gap: var(--dnd5e-spacer-16);
 
       label {
         display: flex;
         align-items: center;
-        gap: .5rem;
+        gap: var(--dnd5e-spacer-8);
 
         .label { font-size: var(--font-size-10); }
 
@@ -1142,7 +1142,7 @@
 
         input {
           height: unset;
-          padding: .25rem;
+          padding: var(--dnd5e-spacer-4);
           background: transparent;
           border: 1px solid var(--color-border-light-tertiary);
         }
@@ -1157,7 +1157,7 @@
     .textbox-half {
       p {
         font-size: var(--font-size-12);
-        padding: .375rem;
+        padding: var(--dnd5e-spacer-6);
 
         &:empty {
           padding: 0;
@@ -1174,14 +1174,14 @@
 
   .tab[data-tab="bastion"] {
     flex-direction: column;
-    gap: 16px;
+    gap: var(--dnd5e-spacer-16);
 
     &.active { display: flex; }
 
     .name {
       flex: none;
-      padding: 6px 6px 0;
-      margin-bottom: -8px;
+      padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-6) 0;
+      margin-bottom: calc(var(--dnd5e-spacer-8) * -1);
       font-size: var(--font-size-42);
       text-align: center;
 
@@ -1195,7 +1195,7 @@
       flex: none;
       display: grid;
       grid-template: "a a" auto "b c" 1fr / minmax(0, 1fr) minmax(0, 1fr);
-      gap: 16px;
+      gap: var(--dnd5e-spacer-16);
 
       .roster { grid-area: a; }
       .facilities.basic { grid-area: b; }
@@ -1209,7 +1209,7 @@
     .contents > section ul {
       flex-wrap: wrap;
       display: flex;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
 
       li {
         border: 2px solid var(--dnd5e-color-gold);
@@ -1256,7 +1256,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--dnd5e-spacer-4);
       overflow: hidden;
 
       > * { position: relative; }
@@ -1301,8 +1301,8 @@
       .facility-header {
         display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 8px 8px 0;
+        gap: var(--dnd5e-spacer-8);
+        padding: var(--dnd5e-spacer-8) var(--dnd5e-spacer-8) 0;
 
         .name-stacked { flex: 1; }
         .title { font-size: var(--font-size-13); }
@@ -1325,15 +1325,15 @@
           border-radius: 0;
         }
 
-        & + .facility-header { margin-top: -4px; }
+        & + .facility-header { margin-top: calc(var(--dnd5e-spacer-4) * -1); }
       }
 
-      .facility-occupants { padding-inline: 8px; }
+      .facility-occupants { padding-inline: var(--dnd5e-spacer-8); }
 
       .order-slot {
         --icon-size: 22px;
         --icon-fill: var(--dnd5e-color-gold);
-        padding: 4px;
+        padding: var(--dnd5e-spacer-4);
         box-shadow: inset 0 0 3px var(--dnd5e-shadow-45);
 
         &.empty::before {
@@ -1349,7 +1349,7 @@
 
       .occupant-slot { --slot-size: 26px; }
 
-      > :last-child { padding-bottom: 8px; }
+      > :last-child { padding-bottom: var(--dnd5e-spacer-8); }
     }
 
     .defender {
@@ -1377,7 +1377,7 @@
     }
 
     .sheet-header > .left:is(.optional-ability-1, .optional-ability-2) {
-      padding-right: 24px;
+      padding-right: var(--dnd5e-spacer-24);
       .document-name { font-size: var(--font-size-46); }
     }
 
@@ -1396,8 +1396,8 @@
 
     .sheet-header {
       display: flex;
-      gap: 1.5rem;
-      padding: 1rem 1.5rem;
+      gap: var(--dnd5e-spacer-24);
+      padding: var(--dnd5e-spacer-16) var(--dnd5e-spacer-24);
 
       > * { flex: unset; }
 
@@ -1423,7 +1423,7 @@
 
     .tab-body { padding-top: 0; }
     .tab[data-tab="biography"] > .bottom {
-      padding: .5rem;
+      padding: var(--dnd5e-spacer-8);
       .editor { min-height: unset; }
     }
 
@@ -1439,7 +1439,7 @@
     .ability-scores .ability-score .score { padding: 0; }
 
     :is(.skills, .tools, .saves) {
-      > ul > li { gap: .25rem; }
+      > ul > li { gap: var(--dnd5e-spacer-4); }
     }
   }
 

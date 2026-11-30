@@ -30,7 +30,7 @@
     .source-book {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: var(--dnd5e-spacer-4);
     }
 
     button {
@@ -53,8 +53,8 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 0 12px 8px;
-    gap: 8px;
+    padding: 0 var(--dnd5e-spacer-12) var(--dnd5e-spacer-8);
+    gap: var(--dnd5e-spacer-8);
   }
 
   &.minimized {
@@ -74,10 +74,10 @@
 
   .sheet-header {
     display: flex;
-    padding: 0 12px;
-    margin-top: 8px;
+    padding: 0 var(--dnd5e-spacer-12);
+    margin-top: var(--dnd5e-spacer-8);
     align-items: stretch;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
     min-height: 104px;
     --dnd5e-document-image-size: 96px;
 
@@ -119,7 +119,7 @@
       flex-wrap: wrap;
       font-family: var(--dnd5e-font-roboto-condensed);
       font-size: var(--font-size-14);
-      gap: 4px;
+      gap: var(--dnd5e-spacer-4);
       inline-size: 100%;
       justify-content: center;
 
@@ -128,7 +128,7 @@
       li {
         &::after {
           content: "•";
-          margin-left: 4px;
+          margin-left: var(--dnd5e-spacer-4);
         }
 
         &:last-child::after, &:has(+ .full-width)::after {
@@ -177,24 +177,24 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 12px;
+      padding: var(--dnd5e-spacer-12);
     }
 
     /* Weight, Price, & Quantity */
     .common-fields {
       color: var(--color-text-secondary);
       font-size: var(--font-size-13);
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
 
       &.physical {
         justify-content: start;
-        padding-top: 10px;
+        padding-top: var(--dnd5e-spacer-10);
       }
 
       .weight, .price, .quantity {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
       }
 
       input { text-align: center; }
@@ -235,7 +235,7 @@
     }
   }
 
-  form > hr.ampersand { margin-bottom: -4px; }
+  form > hr.ampersand { margin-bottom: calc(var(--dnd5e-spacer-4) * -1); }
 
   /* ---------------------------------- */
   /*  Sheet Body                        */
@@ -246,15 +246,15 @@
     overflow: auto;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin: -6px 0 -6px -6px;
-    padding: 6px 0 6px 6px;
+    gap: var(--dnd5e-spacer-8);
+    margin: calc(var(--dnd5e-spacer-6) * -1) 0 calc(var(--dnd5e-spacer-6) * -1) calc(var(--dnd5e-spacer-6) * -1);
+    padding: var(--dnd5e-spacer-6) 0 var(--dnd5e-spacer-6) var(--dnd5e-spacer-6);
     .scrollbar();
     .scroll-gutter(12px);
     margin-inline-end: calc(-1 * (var(--dnd5e-scroll-pad) + var(--dnd5e-scrollbar-width)));
 
     &:not(.active) { display: none; }
-    &.effects, &.activities { padding: 12px var(--dnd5e-scroll-pad) 58px 6px; }
+    &.effects, &.activities { padding: var(--dnd5e-spacer-12) var(--dnd5e-scroll-pad) 58px var(--dnd5e-spacer-6); }
 
     &.single-description {
       padding-right: 9px;
@@ -263,23 +263,23 @@
 
     &.editing {
       scrollbar-gutter: auto;
-      margin-inline: -12px;
+      margin-inline: calc(var(--dnd5e-spacer-12) * -1);
       padding-inline: 0;
 
-      .pills { padding-inline: 12px; }
+      .pills { padding-inline: var(--dnd5e-spacer-12); }
     }
   }
 
   .spell-block {
     width: 250px;
-    margin: 4px auto 4px;
+    margin: var(--dnd5e-spacer-4) auto var(--dnd5e-spacer-4);
   }
 
   .info-block {
     display: flex;
     justify-content: space-evenly;
     align-items: center;
-    gap: 16px;
+    gap: var(--dnd5e-spacer-16);
 
     > div {
       flex: 1;
@@ -302,7 +302,7 @@
       }
 
       &.info-sm div.value {
-        margin-top: 4px;
+        margin-top: var(--dnd5e-spacer-4);
         font-size: var(--font-size-11);
       }
 
@@ -320,7 +320,7 @@
       &.info-grid div.value {
         display: grid;
         grid-template-columns: auto auto;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
       }
 
       &.damage div.value {
@@ -334,10 +334,10 @@
   .item-descriptions {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
 
     .description {
-      padding: 8px;
+      padding: var(--dnd5e-spacer-8);
       font-family: var(--dnd5e-font-roboto-condensed);
       box-shadow: 0 0 6px var(--dnd5e-shadow-15);
 
@@ -393,7 +393,7 @@
         .editor { overflow: hidden; }
       }
 
-      .editor { padding: 0 6px; }
+      .editor { padding: 0 var(--dnd5e-spacer-6); }
     }
   }
 
@@ -424,13 +424,13 @@
 
   /* Advancements */
   .tab.advancement {
-    padding: 12px 2px 58px 6px;
+    padding: var(--dnd5e-spacer-12) var(--dnd5e-spacer-2) 58px var(--dnd5e-spacer-6);
 
     .items-header {
       .item-controls {
         align-items: center;
         justify-content: end;
-        padding-right: 12px;
+        padding-right: var(--dnd5e-spacer-12);
       }
 
       .info-control, .item-control {
@@ -443,7 +443,7 @@
       .name {
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: var(--dnd5e-spacer-2);
       }
 
       .tags { --icon-size: 18px; }
@@ -486,7 +486,7 @@
       font-family: var(--dnd5e-font-roboto-condensed);
 
       &.empty {
-        padding: 8px;
+        padding: var(--dnd5e-spacer-8);
         text-align: center;
         font-style: italic;
         color: var(--color-text-secondary);
@@ -496,7 +496,7 @@
     }
 
     .form-group .sep.unit {
-      margin-inline: 4px;
+      margin-inline: var(--dnd5e-spacer-4);
       font-weight: bold;
     }
 
@@ -511,7 +511,7 @@
   fieldset.harvesting {
     display: grid;
     grid-template: "a a" "b c" / 1fr 60px;
-    column-gap: 8px;
+    column-gap: var(--dnd5e-spacer-8);
 
     > .form-group { grid-area: a; }
     .facility-craft { grid-area: b; }
@@ -520,7 +520,7 @@
       grid-area: c;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
 
       .separator { color: var(--color-text-secondary); }
     }
@@ -533,8 +533,8 @@
   form.editable {
     .sheet-header {
       .common-fields {
-        gap: 4px;
-        .separator { padding: 0 4px 0 6px; }
+        gap: var(--dnd5e-spacer-4);
+        .separator { padding: 0 var(--dnd5e-spacer-4) 0 var(--dnd5e-spacer-6); }
         &.physical {
           justify-content: center;
           padding: 0;
@@ -567,11 +567,11 @@
     margin-block-end: 0;
     padding: 0;
     list-style: none;
-    gap: 12px;
+    gap: var(--dnd5e-spacer-12);
   }
   li[data-entry-id] {
     position: relative;
-    padding: 8px;
+    padding: var(--dnd5e-spacer-8);
     background: var(--background-depth-1);
     border: var(--dnd5e-border-gold);
     border-radius: 4px;
@@ -581,10 +581,10 @@
     &[data-depth="2"] { background: var(--background-depth-2); }
     &[data-depth="3"] { background: var(--background-depth-3); }
 
-    .controls, .data { gap: 4px; }
+    .controls, .data { gap: var(--dnd5e-spacer-4); }
     .controls {
       justify-content: space-between;
-      margin-block-end: 4px;
+      margin-block-end: var(--dnd5e-spacer-4);
     }
     [data-action="delete-entry"] {
       --size: 26px;
@@ -608,7 +608,7 @@
     .require-proficiency {
       flex: 0.66;
       align-items: center;
-      gap: 4px;
+      gap: var(--dnd5e-spacer-4);
       font-size: var(--font-size-11);
       text-align: end;
 

@@ -103,7 +103,7 @@
     margin: 0;
 
     .editor-content {
-      margin: 0 0 0 16px;
+      margin: 0 0 0 var(--dnd5e-spacer-16);
       .scroll-gutter(16px);
     }
   }
@@ -111,8 +111,8 @@
   /* Navigation */
   &.journal-entry .book-navigation {
     flex-grow: 0;
-    padding: 5px 0px;
-    margin: 0 10px 10px;
+    padding: 5px 0;
+    margin: 0 var(--dnd5e-spacer-10) var(--dnd5e-spacer-10);
     border: none;
     opacity: 0.2;
     transition: opacity 0.5s ease-out;
@@ -123,7 +123,7 @@
       display: flex;
       gap: 5px;
       margin: 0;
-      padding-inline: 1rem;
+      padding-inline: var(--dnd5e-spacer-16);
       list-style: none;
     }
     li { flex: 1 1 33%; }
@@ -140,7 +140,7 @@
         content: "\f060";
         font-family: var(--font-awesome);
         font-weight: bold;
-        padding-inline-end: 2px;
+        padding-inline-end: var(--dnd5e-spacer-2);
       }
     }
     a[rel="next"] {
@@ -149,7 +149,7 @@
         content: "\f061";
         font-family: var(--font-awesome);
         font-weight: bold;
-        padding-inline-start: 2px;
+        padding-inline-start: var(--dnd5e-spacer-2);
       }
     }
     a.parent {
@@ -267,7 +267,7 @@
 
     .editor-container {
       overflow-y: auto;
-      margin: 0 4px 0 16px;
+      margin: 0 var(--dnd5e-spacer-4) 0 var(--dnd5e-spacer-16);
     }
 
     .editor-content {
@@ -285,7 +285,7 @@
   &.titlebar .window-title { visibility: hidden; }
 
   &.text {
-    .journal-header { gap: 1rem; }
+    .journal-header { gap: var(--dnd5e-spacer-16); }
     .journal-footer { display: none; }
 
     .window-content {
@@ -297,7 +297,7 @@
   }
 
   &.video, &.image, &.pdf {
-    .window-content .standard-form { gap: 8px; }
+    .window-content .standard-form { gap: var(--dnd5e-spacer-8); }
   }
 }
 
@@ -307,7 +307,7 @@
     min-inline-size: 400px;
   }
 
-  .standard-form { gap: 8px; }
+  .standard-form { gap: var(--dnd5e-spacer-8); }
 }
 
 .journal-entry-page.sheet.class {
@@ -322,13 +322,13 @@
   .items-list .item {
     align-items: center;
     padding-block: 0.35em;
-    padding-inline: 2px;
+    padding-inline: var(--dnd5e-spacer-2);
     margin: 0;
 
     .item-controls {
       flex: 0;
       flex-wrap: nowrap;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
     }
   }
 }
@@ -336,7 +336,7 @@
 .journal-entry-page.class {
   .core-traits {
     caption, th { text-align: start; }
-    th, td { padding-inline: 8px; }
+    th, td { padding-inline: var(--dnd5e-spacer-8); }
   }
 
   .features-table {
@@ -379,7 +379,7 @@
     > div {
       flex: 1;
       display: flex;
-      gap: 1rem;
+      gap: var(--dnd5e-spacer-16);
     }
 
     [name="system.code"] {
@@ -408,24 +408,24 @@
   }
 
   .window-content {
-    padding: 0 4px 0 0;
+    padding: 0 var(--dnd5e-spacer-4) 0 0;
     display: grid;
     grid-template-columns: auto 280px;
     overflow: hidden;
     gap: 0;
 
     > .left {
-      padding: 16px 8px 16px 16px;
+      padding: var(--dnd5e-spacer-16) var(--dnd5e-spacer-8) var(--dnd5e-spacer-16) var(--dnd5e-spacer-16);
       overflow-x: hidden;
     }
 
     > .right {
       overflow-y: auto;
-      padding: 16px 0 16px 8px;
+      padding: var(--dnd5e-spacer-16) 0 var(--dnd5e-spacer-16) var(--dnd5e-spacer-8);
       .scroll-gutter(12px);
     }
 
-    h3 { margin-block-start: 1rem; }
+    h3 { margin-block-start: var(--dnd5e-spacer-16); }
     .control-button { color: white; }
 
     .editor-content {
@@ -447,13 +447,13 @@
 
     .items-list {
       .empty {
-        margin: 2px -4px -6px;
+        margin: var(--dnd5e-spacer-2) calc(var(--dnd5e-spacer-4) * -1) calc(var(--dnd5e-spacer-6) * -1);
         display: flex;
         align-items: center;
         justify-content: center;
         border: 1px dashed var(--color-border-light-2);
         border-radius: 4px;
-        padding: 8px;
+        padding: var(--dnd5e-spacer-8);
       }
     }
 
@@ -635,7 +635,7 @@
     padding: 0 5px 5px;
     margin-bottom: 1em;
 
-    :is(h3, h4) { margin: 0 10px 0 0; }
+    :is(h3, h4) { margin: 0 var(--dnd5e-spacer-10) 0 0; }
 
     .inline { margin: 0; }
   }
@@ -644,7 +644,7 @@
     display: flex;
     flex-grow: 1;
     align-items: center;
-    margin: 10px 0;
+    margin: var(--dnd5e-spacer-10) 0;
   }
 
   .highlight {
@@ -653,7 +653,7 @@
   }
 
   .label, .label:is(h4, h5) {
-    margin: 0 10px 0 0;
+    margin: 0 var(--dnd5e-spacer-10) 0 0;
     text-align: left;
   }
 

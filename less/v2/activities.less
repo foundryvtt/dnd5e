@@ -4,14 +4,14 @@
   .window-content { overflow-y: auto; }
 
   .additional-tray {
-    margin-block-start: 4px;
+    margin-block-start: var(--dnd5e-spacer-4);
     transition: all 250ms ease;
 
-    &.collapsed { margin-block-end: -2px; }
+    &.collapsed { margin-block-end: calc(var(--dnd5e-spacer-2) * -1); }
 
     .wrapper {
-      padding-inline: 6px;
-      > :first-child { margin-block-start: 8px; }
+      padding-inline: var(--dnd5e-spacer-6);
+      > :first-child { margin-block-start: var(--dnd5e-spacer-8); }
       > :last-child { margin-block-end: 3px; }
     }
 
@@ -19,7 +19,7 @@
       cursor: var(--cursor-pointer);
       display: flex;
       justify-content: center;
-      gap: .25rem;
+      gap: var(--dnd5e-spacer-4);
       font-size: var(--font-size-10);
 
       > span { flex: none; }
@@ -34,9 +34,9 @@
     }
   }
   .separated-list {
-    margin-top: 4px;
+    margin-top: var(--dnd5e-spacer-4);
     > li {
-      padding: 6px;
+      padding: var(--dnd5e-spacer-6);
       box-shadow: 0 0 6px var(--dnd5e-shadow-15);
 
       &.empty {
@@ -84,7 +84,7 @@
   }
 
   .editor.prosemirror.slim {
-    margin-inline: -10px;
+    margin-inline: calc(var(--dnd5e-spacer-10) * -1);
     menu { border-radius: 0; }
   }
 }
@@ -150,20 +150,20 @@
   [data-application-part=order] {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
   }
   .description {
-    padding: 16px;
+    padding: var(--dnd5e-spacer-16);
     display: flex;
     justify-content: center;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
     font-family: var(--dnd5e-font-roboto-condensed);
     font-size: var(--font-size-16);
   }
   fieldset.harvesting {
     display: flex;
     flex-direction: row;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
 
     > ul, > document-tags { flex: 1 }
 
@@ -171,7 +171,7 @@
       flex: 0 0 60px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
 
       .separator { color: var(--color-text-secondary); }
     }
@@ -191,7 +191,7 @@
 .activity-choice menu {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--dnd5e-spacer-8);
 
   button {
     --button-size: 38px;
@@ -199,7 +199,7 @@
     align-items: center;
     display: flex;
     inline-size: 100%;
-    padding: 6px 56px 6px 6px;
+    padding: var(--dnd5e-spacer-6) 56px var(--dnd5e-spacer-6) var(--dnd5e-spacer-6);
     position: relative;
 
     > .name {
@@ -214,7 +214,7 @@
       align-items: center;
       color: var(--color-text-secondary);
       display: flex;
-      gap: 2px;
+      gap: var(--dnd5e-spacer-2);
       inline-size: 56px;
       inset-inline-end: 0;
       justify-content: center;

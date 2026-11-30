@@ -3,7 +3,7 @@
 /* ---------------------------------- */
 
 :is(.chat-popout, #chat-log, .chat-log) .message:not(.compact) {
-  padding: .5rem;
+  padding: var(--dnd5e-spacer-8);
   border: var(--dnd5e-border-gold);
   border-block-end-width: 2px;
   border-radius: 6px;
@@ -23,14 +23,14 @@
   /* Header */
   .message-header {
     color: var(--color-text-secondary);
-    margin-bottom: .375rem;
+    margin-bottom: var(--dnd5e-spacer-6);
 
     .message-delete { display: none; }
 
     .message-sender {
       display: flex;
       align-items: start;
-      gap: .75rem;
+      gap: var(--dnd5e-spacer-12);
       white-space: unset;
 
       .avatar {
@@ -83,8 +83,8 @@
     }
 
     .flavor-text {
-      margin-block-start: 4px;
-      margin-block-end: -4px;
+      margin-block-start: var(--dnd5e-spacer-4);
+      margin-block-end: calc(var(--dnd5e-spacer-4) * -1);
       font-style: italic;
     }
   }
@@ -103,7 +103,7 @@
 .dice-tooltip {
   .tooltip-part {
     border-top: var(--dnd5e-border-dotted);
-    padding: 2px 0;
+    padding: var(--dnd5e-spacer-2) 0;
 
     &:first-child { border: none; }
     &:last-child { padding-block-end: 0; }
@@ -117,13 +117,13 @@
           color: var(--color-text-secondary);
           flex: 1;
           font-size: var(--font-size-11);
-          margin-inline-start: 10px;
+          margin-inline-start: var(--dnd5e-spacer-10);
           text-transform: uppercase;
         }
 
         > .total {
           align-items: end;
-          margin-inline-end: 20px;
+          margin-inline-end: var(--dnd5e-spacer-20);
         }
       }
     }
@@ -135,7 +135,7 @@
 
     .dice-rolls {
       flex: 1;
-      margin: 5px 0 5px 10px;
+      margin: 5px 0 5px var(--dnd5e-spacer-10);
       display: flex;
       flex-wrap: wrap;
       gap: 1px;
@@ -149,12 +149,12 @@
         font-family: var(--font-primary);
         font-weight: bold;
         font-size: var(--font-size-18);
-        margin-left: .25rem;
+        margin-left: var(--dnd5e-spacer-4);
 
         .sign {
           font-weight: normal;
           color: var(--color-text-tertiary);
-          margin-right: 2px;
+          margin-right: var(--dnd5e-spacer-2);
         }
       }
     }
@@ -193,7 +193,7 @@
       .sign {
         color: var(--color-text-tertiary);
         font-weight: normal;
-        margin-right: 2px;
+        margin-right: var(--dnd5e-spacer-2);
       }
     }
   }
@@ -218,15 +218,15 @@
     flex: auto;
     line-height: normal;
     margin: 0;
-    padding: .25rem;
+    padding: var(--dnd5e-spacer-4);
   }
 
   .dice-formula { font-family: var(--dnd5e-font-roboto-condensed); }
 
   .dice-total {
     font-weight: bold;
-    padding: .125rem;
-    margin-top: .25rem;
+    padding: var(--dnd5e-spacer-2);
+    margin-top: var(--dnd5e-spacer-4);
     font-family: var(--font-primary);
     position: relative;
 
@@ -247,7 +247,7 @@
       display: grid;
       font-family: var(--font-awesome);
       font-size: var(--font-size-12);
-      padding: 0 12px;
+      padding: 0 var(--dnd5e-spacer-12);
       place-content: center;
       transition: all 250ms ease;
     }
@@ -273,7 +273,7 @@
 
     > .icons {
       position: absolute;
-      inset: 0 auto 0 8px;
+      inset: 0 auto 0 var(--dnd5e-spacer-8);
       display: flex;
       align-items: center;
       opacity: .35;
@@ -331,7 +331,7 @@
     }
   }
   a + a {
-    margin-inline-start: 2px;
+    margin-inline-start: var(--dnd5e-spacer-2);
   }
 }
 
@@ -358,7 +358,7 @@
     border: none;
     inset: 0 0 auto 0;
     z-index: 1;
-    padding: 7px 6px 0 8px;
+    padding: 7px var(--dnd5e-spacer-6) 0 var(--dnd5e-spacer-8);
     background: none;
 
     :is(a, button).header-button, .header-control {
@@ -419,12 +419,12 @@
 .dnd5e2:not(.compact) .chat-card {
   display: flex;
   flex-direction: column;
-  gap: .375rem;
+  gap: var(--dnd5e-spacer-6);
 
-  + .dice-roll { margin-top: .375rem; }
+  + .dice-roll { margin-top: var(--dnd5e-spacer-6); }
 
   .description {
-    padding: .5rem;
+    padding: var(--dnd5e-spacer-8);
     border: var(--dnd5e-border-gold);
     border-radius: 3px;
     background: var(--dnd5e-background-card);
@@ -433,7 +433,7 @@
     .summary {
       display: flex;
       align-items: center;
-      gap: .5rem;
+      gap: var(--dnd5e-spacer-8);
 
       > img {
         width: 32px;
@@ -442,13 +442,13 @@
 
       .name-stacked {
         flex: 1;
-        padding-right: .5rem;
+        padding-right: var(--dnd5e-spacer-8);
       }
 
       > i {
         font-size: var(--font-size-14);
         color: var(--color-text-secondary);
-        margin-right: 8px;
+        margin-right: var(--dnd5e-spacer-8);
         transition: all 250ms ease;
       }
     }
@@ -464,7 +464,7 @@
       > .wrapper {
         display: flex;
         flex-direction: column;
-        gap: .25rem;
+        gap: var(--dnd5e-spacer-4);
         overflow: hidden;
 
         /* Immediate children vert margins
@@ -474,7 +474,7 @@
 
       p {
         margin: 0;
-        &:first-child { padding-top: .5rem; }
+        &:first-child { padding-top: var(--dnd5e-spacer-8); }
       }
     }
 
@@ -501,7 +501,7 @@
   .card-buttons {
     display: flex;
     flex-direction: column;
-    gap: .375rem;
+    gap: var(--dnd5e-spacer-6);
     [hidden] { display: none; }
   }
 
@@ -512,7 +512,7 @@
 }
 
 .message:not(.compact) .dice-roll + .chat-card {
-  margin-block-start: .375rem;
+  margin-block-start: var(--dnd5e-spacer-6);
 }
 
 .chat-sidebar, .chat-popout, #chat-notifications {
@@ -527,17 +527,17 @@
     margin: 0;
     font-size: var(--font-size-11);
     color: var(--color-text-secondary);
-    padding: 0 .25rem;
+    padding: 0 var(--dnd5e-spacer-4);
 
     > strong {
       color: var(--color-text-primary);
       text-transform: uppercase;
       font-size: var(--font-size-10);
-      margin-right: .25rem;
+      margin-right: var(--dnd5e-spacer-4);
     }
   }
 
-  .dice-roll + p.supplement { margin: .5rem 0; }
+  .dice-roll + p.supplement { margin: var(--dnd5e-spacer-8) 0; }
 }
 
 /* Damage & Effects Trays */
@@ -557,10 +557,10 @@
 /* ---------------------------------- */
 
 enchantment-application.dnd5e2 {
-  margin: 4px 0 -6px;
+  margin: var(--dnd5e-spacer-4) 0 calc(var(--dnd5e-spacer-6) * -1);
 
   .drop-area {
-    gap: 4px;
+    gap: var(--dnd5e-spacer-4);
     place-content: normal;
     text-align: start;
 
@@ -580,11 +580,11 @@ enchantment-application.dnd5e2 {
     .preview {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--dnd5e-spacer-6);
 
       &:not(:last-child) {
         border-block-end: var(--dnd5e-border-dotted);
-        padding-block-end: 4px;
+        padding-block-end: var(--dnd5e-spacer-4);
       }
 
       > img {
@@ -604,7 +604,7 @@ enchantment-application.dnd5e2 {
   }
 
   .count-area {
-    margin: 4px 4px 0;
+    margin: var(--dnd5e-spacer-4) var(--dnd5e-spacer-4) 0;
     font-size: var(--font-size-10);
     text-align: end;
     text-transform: uppercase;
@@ -618,13 +618,13 @@ enchantment-application.dnd5e2 {
 :is(.chat-popout, #chat-log, .chat-log) .message .evaluation {
   display: flex;
   flex-direction: column;
-  gap: .25rem;
+  gap: var(--dnd5e-spacer-4);
 
   .target {
     display: flex;
     align-items: center;
-    gap: .5rem;
-    padding: 0 8px;
+    gap: var(--dnd5e-spacer-8);
+    padding: 0 var(--dnd5e-spacer-8);
     cursor: var(--cursor-pointer);
 
     > i { font-size: var(--font-size-14); }
@@ -653,7 +653,7 @@ enchantment-application.dnd5e2 {
     .ac {
       display: flex;
       align-items: center;
-      gap: .25rem;
+      gap: var(--dnd5e-spacer-4);
       font-size: var(--font-size-14);
       margin-left: auto;
       opacity: .75;
