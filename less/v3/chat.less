@@ -11,7 +11,7 @@
     color: var(--color-text-primary);
     font-family: var(--dnd5e-font-roboto);
     font-size: var(--font-size-13);
-    padding: 8px;
+    padding: var(--dnd5e-spacer-8);
 
     &.blind, &.emote, &.whisper { border-block-end-width: 3px; }
     &.emote { border-block-end-color: #e5af29; }
@@ -22,7 +22,7 @@
       color: var(--color-text-primary);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--dnd5e-spacer-4);
       overflow: visible;
     }
 
@@ -32,7 +32,7 @@
       align-items: center;
       color: var(--color-text-primary);
 
-      &:has(+ .message-content .card-header) { margin-block-end: 4px; }
+      &:has(+ .message-content .card-header) { margin-block-end: var(--dnd5e-spacer-4); }
 
       .whisper-to {
         color: var(--color-text-secondary);
@@ -68,16 +68,16 @@
     .chat-card {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--dnd5e-spacer-4);
     }
 
     .card-header {
       --icon-size: 24px;
       display: flex;
-      gap: 4px;
+      gap: var(--dnd5e-spacer-4);
 
       &[data-action] { cursor: var(--cursor-pointer); }
-      &.no-description { margin-block-end: 4px; }
+      &.no-description { margin-block-end: var(--dnd5e-spacer-4); }
 
       .activity-icon, .item-icon {
         --size: 24px;
@@ -96,7 +96,7 @@
         &:has(> dnd5e-icon) {
           border: 1px solid transparent;
           border-radius: 4px;
-          padding: 2px;
+          padding: var(--dnd5e-spacer-2);
         }
 
         dnd5e-icon { --icon-size: calc(var(--size) - 6px); }
@@ -140,34 +140,34 @@
       border-block: 1px dashed var(--dnd5e-color-blue-gray-3);
       font-family: var(--dnd5e-font-roboto);
       font-size: var(--font-size-11);
-      margin-inline: -8px;
-      padding-inline: 16px;
+      margin-inline: calc(var(--dnd5e-spacer-8) * -1);
+      padding-inline: var(--dnd5e-spacer-10);
       text-align: justify;
 
       &.collapsed { border: none; }
 
       .wrapper {
-        p:first-child { margin-block-start: 12px; }
-        p:last-child { margin-block-end: 12px; }
+        p:first-child { margin-block-start: var(--dnd5e-spacer-12); }
+        p:last-child { margin-block-end: var(--dnd5e-spacer-12); }
       }
     }
 
     .icon-row {
       align-items: center;
       display: flex;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
 
       > i {
         color: var(--dnd5e-color-gold);
         flex: 0 0 var(--fa-width);
         font-size: var(--font-size-12);
-        padding-block-start: 2px;
+        padding-block-start: var(--dnd5e-spacer-2);
       }
 
       > ul {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
         justify-content: end;
         margin-inline-start: auto;
       }
@@ -181,7 +181,7 @@
       > strong {
         color: var(--color-text-primary);
         font-size: var(--font-size-10);
-        margin-inline-end: .25rem;
+        margin-inline-end: var(--dnd5e-spacer-4);
         text-transform: uppercase;
       }
     }
@@ -212,7 +212,7 @@
         font-family: var(--dnd5e-font-roboto-condensed);
         font-size: var(--font-size-11);
         font-weight: normal;
-        padding-inline: 6px;
+        padding-inline: var(--dnd5e-spacer-6);
         text-transform: none;
       }
 
@@ -223,7 +223,7 @@
     .card-buttons {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--dnd5e-spacer-4);
 
       button {
         --input-height: 28px;
@@ -247,12 +247,12 @@
       .icons, .result {
         align-items: center;
         display: flex;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
       }
 
       .icons {
         font-size: var(--font-size-10);
-        inset-inline-start: 8px;
+        inset-inline-start: var(--dnd5e-spacer-8);
         position: absolute;
       }
 
@@ -260,7 +260,7 @@
         block-size: 24px;
         inline-size: 22px;
         inset-block-start: 50%;
-        inset-inline-end: 8px;
+        inset-inline-end: var(--dnd5e-spacer-8);
         position: absolute;
         transform: translateY(-50%);
 
@@ -324,7 +324,7 @@
       color: var(--dnd5e-color-gold);
       font-size: var(--font-size-12);
       inline-size: 1.25em;
-      margin-inline-start: -4px;
+      margin-inline-start: calc(var(--dnd5e-spacer-4) * -1);
 
       &::before {
         content: "\f140";
@@ -339,8 +339,8 @@
     /* Deltas */
     .deltas {
       border-block-start: 1px dashed var(--dnd5e-color-blue-gray-3);
-      margin: 4px -8px 0;
-      padding: 4px 8px 0;
+      margin: var(--dnd5e-spacer-4) calc(var(--dnd5e-spacer-8) * -1) 0;
+      padding: var(--dnd5e-spacer-4) var(--dnd5e-spacer-8) 0;
 
       > strong { font-size: var(--font-size-12); }
 
@@ -358,9 +358,9 @@
       border-block-start: 1px dashed var(--dnd5e-color-blue-gray-3);
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      margin: 4px -8px 0;
-      padding: 6px 8px 0;
+      gap: var(--dnd5e-spacer-4);
+      margin: var(--dnd5e-spacer-4) calc(var(--dnd5e-spacer-8) * -1) 0;
+      padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-8) 0;
 
       .save-summary {
         anchor-name: --save-summary;
@@ -397,7 +397,7 @@
 /* -------------------------------------------- */
 
 .dnd5e2 .card-tray {
-  margin: 4px -8px -8px;
+  margin: var(--dnd5e-spacer-4) calc(var(--dnd5e-spacer-8) * -1) calc(var(--dnd5e-spacer-8) * -1);
 
   > label {
     align-items: center;
@@ -406,7 +406,7 @@
     display: flex;
     font-size: var(--font-size-11);
     font-weight: normal;
-    gap: 4px;
+    gap: var(--dnd5e-spacer-4);
     justify-content: center;
 
     > span { flex: none; }
@@ -423,8 +423,8 @@
   .collapsible-content > .wrapper {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 4px 8px 8px;
+    gap: var(--dnd5e-spacer-8);
+    padding: var(--dnd5e-spacer-4) var(--dnd5e-spacer-8) var(--dnd5e-spacer-8);
   }
 
   .apply-button {
@@ -439,7 +439,7 @@
   .effects {
     display: flex;
     flex-direction: column;
-    margin-block: -4px;
+    margin-block: calc(var(--dnd5e-spacer-4) * -1);
     user-select: none;
 
     .effect > button {
@@ -448,9 +448,9 @@
       color: inherit;
       cursor: var(--cursor-pointer);
       display: flex;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
       inline-size: 100%;
-      padding: 4px 0;
+      padding: var(--dnd5e-spacer-4) 0;
       text-align: start;
       text-transform: none;
 
@@ -524,7 +524,7 @@
     block-size: unset;
     font-size: var(--font-size-11);
     font-weight: normal;
-    padding-block: 2px;
+    padding-block: var(--dnd5e-spacer-2);
 
     &:first-child {
       border-end-start-radius: 3px;
@@ -547,11 +547,11 @@
   ul.action-list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin-block-start: 8px;
+    gap: var(--dnd5e-spacer-4);
+    margin-block-start: var(--dnd5e-spacer-8);
 
     li {
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
       align-items: center;
     }
 
@@ -607,12 +607,12 @@
 
     .bastion {
       border-block-start: 1px dashed var(--dnd5e-color-blue-gray-3);
-      margin: 4px -8px 0;
-      padding: 8px 8px 0;
+      margin: var(--dnd5e-spacer-4) calc(var(--dnd5e-spacer-8) * -1) 0;
+      padding: var(--dnd5e-spacer-8) var(--dnd5e-spacer-8) 0;
 
       p {
         font-size: var(--font-size-12);
-        margin-block-start: 4px;
+        margin-block-start: var(--dnd5e-spacer-4);
       }
     }
   }
@@ -623,14 +623,14 @@
 /* -------------------------------------------- */
 
 .dnd5e2 .chat-card.order-card {
-  padding-block-start: 4px;
+  padding-block-start: var(--dnd5e-spacer-4);
 }
 
 .dnd5e2 .chat-card {
-  &.order-card { padding-block-start: 4px; }
+  &.order-card { padding-block-start: var(--dnd5e-spacer-4); }
 
   .order-description {
-    padding: 8px;
+    padding: var(--dnd5e-spacer-8);
     text-align: center;
     text-wrap: balance;
 
@@ -640,19 +640,19 @@
   .bastion-card {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--dnd5e-spacer-6);
   }
 
   .order-summary {
     display: flex;
     flex-direction: column;
     font-size: var(--font-size-12);
-    gap: 6px;
+    gap: var(--dnd5e-spacer-6);
   }
 
   .item-summary {
     display: flex;
-    gap: 4px;
+    gap: var(--dnd5e-spacer-4);
 
     li {
       block-size: 28px;

@@ -5,13 +5,13 @@
     text-align: start;
     color: var(--color-text-primary);
     border-radius: 5px;
-    padding: 6px 8px;
+    padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-8);
     background: var(--dnd5e-application-background);
     box-shadow: 0 0 16px var(--dnd5e-shadow-45);
     border: var(--dnd5e-border-gold);
     border-width: 2px;
 
-    .content { padding: 0 .5rem .25rem; }
+    .content { padding: 0 var(--dnd5e-spacer-8) var(--dnd5e-spacer-4); }
 
     h1, h2, h3, h4 {
       line-height: normal;
@@ -62,7 +62,7 @@
     .loading {
       display: flex;
       justify-content: center;
-      padding: .75rem;
+      padding: var(--dnd5e-spacer-12);
       font-size: var(--font-size-24);
       opacity: .25;
     }
@@ -70,16 +70,16 @@
     .header {
       display: flex;
       flex-direction: column;
-      gap: .5rem;
+      gap: var(--dnd5e-spacer-8);
       --header-image-size: 64px;
-      padding-top: .75rem;
+      padding-top: var(--dnd5e-spacer-12);
 
       .top {
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
-        gap: .75rem;
+        gap: var(--dnd5e-spacer-12);
 
         .subtitle { font-size: var(--font-size-11); }
       }
@@ -96,7 +96,7 @@
 
       .images {
         display: flex;
-        gap: 8px;
+        gap: var(--dnd5e-spacer-8);
         --header-image-size: 48px;
 
         dnd5e-icon {
@@ -115,7 +115,7 @@
         width: 70px;
         display: flex;
         align-items: center;
-        gap: .25rem;
+        gap: var(--dnd5e-spacer-4);
 
         span { height: 14px; }
       }
@@ -130,7 +130,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: .25rem;
+        gap: var(--dnd5e-spacer-4);
       }
 
       .school {
@@ -148,14 +148,14 @@
       line-height: normal;
       max-height: 450px;
       overflow: hidden;
-      padding-right: .5rem;
-      margin-right: -.5rem;
+      padding-right: var(--dnd5e-spacer-8);
+      margin-right: calc(var(--dnd5e-spacer-8) * -1);
       .scrollbar(var(--dnd5e-color-gold));
 
       table { display: none; }
 
       &.overflowing { mask-image: linear-gradient(to bottom, black 90%, transparent); }
-      &:empty { margin-bottom: .5rem; }
+      &:empty { margin-bottom: var(--dnd5e-spacer-8); }
     }
 
     .extras {
@@ -167,7 +167,7 @@
       .prerequisite::after {
         font-family: var(--font-awesome);
         font-weight: 900;
-        padding-inline-start: 4px;
+        padding-inline-start: var(--dnd5e-spacer-4);
       }
       .prerequisite.valid::after {
         content: "\f00c";
@@ -195,19 +195,19 @@
     max-width: unset;
 
     .header {
-      margin-block: 6px 10px;
+      margin-block: var(--dnd5e-spacer-6) var(--dnd5e-spacer-10);
     }
 
     .party {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px 20px;
+      gap: var(--dnd5e-spacer-12) var(--dnd5e-spacer-20);
 
       .member {
         display: grid;
         grid-template-columns: max-content 140px 20px max-content;
         align-items: center;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
       }
       img {
         width: 38px;
@@ -220,7 +220,7 @@
         background: var(--dnd5e-background-alt-1);
       }
       .name {
-        padding-inline-start: 4px;
+        padding-inline-start: var(--dnd5e-spacer-4);
         font-size: var(--font-size-14);
         font-family: var(--dnd5e-font-roboto-slab);
         font-weight: bold;
@@ -256,7 +256,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-block: 6px 10px;
+      margin-block: var(--dnd5e-spacer-6) var(--dnd5e-spacer-10);
     }
   }
 }
@@ -314,9 +314,9 @@
     display: flex;
     flex-direction: row;
     font-size: var(--font-size-14);
-    gap: .5rem;
+    gap: var(--dnd5e-spacer-8);
 
-    + .row { margin-top: 4px; }
+    + .row { margin-top: var(--dnd5e-spacer-4); }
     .value { font-weight: bold; }
     .label { flex: 1; }
     .units, .unit {

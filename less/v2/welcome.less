@@ -10,8 +10,8 @@
 
   [data-application-part="modules"] {
     h3 {
-      margin-block-start: 12px;
-      margin-block-end: 6px;
+      margin-block-start: var(--dnd5e-spacer-12);
+      margin-block-end: var(--dnd5e-spacer-6);
       border: none;
       font-family: var(--dnd5e-font-roboto-slab);
     }
@@ -36,17 +36,17 @@
       font-weight: bold;
     }
     .module-list {
-      gap: 10px;
+      gap: var(--dnd5e-spacer-10);
 
       .module-entry {
         align-items: stretch;
-        gap: 8px;
+        gap: var(--dnd5e-spacer-8);
       }
       .module-content {
         display: grid;
         grid-template-rows: min-content auto min-content;
       }
-      .status { gap: 8px; }
+      .status { gap: var(--dnd5e-spacer-8); }
     }
   }
 }

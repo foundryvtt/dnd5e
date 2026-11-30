@@ -35,7 +35,7 @@
         border-radius: 4px;
         background: var(--dnd5e-color-black);
         color: var(--dnd5e-color-gold);
-        padding: 8px;
+        padding: var(--dnd5e-spacer-8);
         transition: all 250ms ease;
 
         label { font-weight: bold; }
@@ -63,7 +63,7 @@
     .quantity {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--dnd5e-spacer-8);
 
       .adjustment-button { color: var(--item-control-active-color); }
     }
@@ -96,7 +96,7 @@
       width: 20px;
       height: 20px;
       font-size: var(--font-size-10);
-      margin-top: -2px;
+      margin-top: calc(var(--dnd5e-spacer-2) * -1);
       color: var(--item-control-active-color);
     }
 
@@ -106,7 +106,7 @@
       bottom: -8px;
       margin-top: auto;
       display: flex;
-      gap: 6px;
+      gap: var(--dnd5e-spacer-6);
 
       .difficulty {
         border: var(--dnd5e-border-gold);
@@ -124,7 +124,7 @@
   /* -------------------------------------------- */
 
   .tab[data-tab=inventory] {
-    padding: 8px var(--dnd5e-scroll-pad) calc(1.5rem + 30px) 16px;
+    padding: var(--dnd5e-spacer-8) var(--dnd5e-scroll-pad) var(--dnd5e-spacer-create-child) var(--dnd5e-spacer-16);
   }
 
 }

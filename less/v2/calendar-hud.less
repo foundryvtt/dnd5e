@@ -18,8 +18,8 @@
   display: flex;
   gap: var(--calendar-gap);
   block-size: var(--control-size);
-  margin-block-start: 16px;
-  margin-inline: 16px;
+  margin-block-start: var(--dnd5e-spacer-16);
+  margin-inline: var(--dnd5e-spacer-16);
 
   align-content: center;
   color: var(--control-icon-color);
@@ -67,7 +67,7 @@
     button {
       block-size: 100%;
       inline-size: 100%;
-      padding: 6px;
+      padding: var(--dnd5e-spacer-6);
       background: none;
       border: none;
       color: inherit;
@@ -80,10 +80,10 @@
     grid-template-columns: minmax(110px, 1fr) 80px minmax(110px, 1fr);
     // TODO: Allow width to be customized
     align-items: center;
-    gap: 6px;
+    gap: var(--dnd5e-spacer-6);
   }
   .calendar-date, .calendar-time {
-    padding: 6px;
+    padding: var(--dnd5e-spacer-6);
     text-align: center;
   }
   .calendar-widget {
@@ -91,7 +91,7 @@
     --sky-bottom-color: rgb(161 176 209);
 
     position: relative;
-    margin-block: 2px;
+    margin-block: var(--dnd5e-spacer-2);
     align-self: stretch;
     border: 1px solid var(--dnd5e-color-gold);
     border-radius: 3px;

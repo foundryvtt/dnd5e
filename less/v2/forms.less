@@ -29,13 +29,13 @@
     &:hover, &:focus { background: none; }
   }
   button.dice-button {
-    padding: 6px 8px;
+    padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-8);
     > i { margin: 0; }
   }
 
   fieldset.unfieldset {
     display: contents;
-    + fieldset.unfieldset > .form-group.full-width { margin-top: 2px; }
+    + fieldset.unfieldset > .form-group.full-width { margin-top: var(--dnd5e-spacer-2); }
   }
 
   /* Inputs & Buttons */
@@ -56,7 +56,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: .25rem;
+    gap: var(--dnd5e-spacer-4);
     min-height: unset;
 
     &:not(.icon) {
@@ -106,7 +106,7 @@
       --button-background-hover-color: var(--control-background-color, transparent);
       border-radius: 0;
       border-inline-end-width: 0;
-      padding: 0 8px;
+      padding: 0 var(--dnd5e-spacer-8);
       box-shadow: none;
 
       &:first-child {
@@ -161,7 +161,7 @@
   .form-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: .75rem;
+    gap: var(--dnd5e-spacer-12);
     justify-content: center;
 
     &.form-grid-20 > * { flex-basis: 20%; }
@@ -175,7 +175,7 @@
       --input-background-color: var(--dnd5e-background-parchment);
       border: 2px solid var(--dnd5e-color-gold);
       border-radius: 8px;
-      padding: .5rem;
+      padding: var(--dnd5e-spacer-8);
       font-size: var(--font-size-14);
       height: unset;
       width: 100%;
@@ -205,7 +205,7 @@
     cursor: var(--cursor-pointer);
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--dnd5e-spacer-4);
 
     &:has(input[type=checkbox]:disabled, dnd5e-checkbox[disabled]) { cursor: var(--cursor-default); }
     > span { line-height: calc(var(--form-field-height) + 1px); }
@@ -216,7 +216,7 @@
   fieldset {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--dnd5e-spacer-4);
     border-radius: 4px;
     border: 1px solid var(--color-fieldset-border);
     margin: 0;
@@ -227,7 +227,7 @@
       font-size: var(--font-size-11);
       color: var(--fieldset-legend-color);
       inline-size: max-content;
-      padding: 0 6px;
+      padding: 0 var(--dnd5e-spacer-6);
 
       > label.checkbox {
         --checkbox-size: 14px;
@@ -239,20 +239,20 @@
     }
 
     > .empty {
-      padding: 6px;
+      padding: var(--dnd5e-spacer-6);
       font-style: italic;
       text-align: center;
       color: var(--color-text-secondary);
     }
 
     &.card {
-      &:not(:has(legend)) { padding-block-start: 10px; }
+      &:not(:has(legend)) { padding-block-start: var(--dnd5e-spacer-10); }
 
       > legend {
         background: var(--dnd5e-background-card);
         position: relative;
         border-radius: 2px;
-        padding: 2px 6px 0;
+        padding: var(--dnd5e-spacer-2) var(--dnd5e-spacer-6) 0;
 
         &::before {
           content: "";
@@ -293,7 +293,7 @@
       --label-height: 10px;
       flex-direction: column;
       align-items: stretch;
-      gap: 2px;
+      gap: var(--dnd5e-spacer-2);
 
       > * { flex: unset; }
 
@@ -337,7 +337,7 @@
         position: relative;
 
         :is(multi-select, string-tags) {
-          &:has(.input-element-tags:empty) { margin-block-start: 8px; }
+          &:has(.input-element-tags:empty) { margin-block-start: var(--dnd5e-spacer-8); }
           .tags.input-element-tags {
             min-height: 16px;
             padding-left: 40%;
@@ -377,13 +377,13 @@
 
       .field-group {
         display: flex;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
         > .form-group { flex: 1; }
       }
 
       .form-group {
         flex-wrap: nowrap;
-        &:not(.label-top, .checkbox) { gap: 4px; }
+        &:not(.label-top, .checkbox) { gap: var(--dnd5e-spacer-4); }
         > * { flex: unset; }
       }
 
@@ -394,7 +394,7 @@
 
       .singleton {
         align-self: center;
-        margin: 0 6px;
+        margin: 0 var(--dnd5e-spacer-6);
       }
 
       > :is(.fas, .fa-solid) { flex: 0; }
@@ -404,17 +404,17 @@
 
     &.split-group.full-width > .form-fields {
       position: relative;
-      padding-right: 20px;
+      padding-right: var(--dnd5e-spacer-20);
     }
 
     &.split-group .form-group.formula-input { flex: 1 1 min-content; }
 
     /* Full-Width Groups */
     &.full-width {
-      padding: 6px;
+      padding: var(--dnd5e-spacer-6);
       box-shadow: 0 0 6px var(--dnd5e-shadow-15);
 
-      & + .full-width { margin-top: 2px; }
+      & + .full-width { margin-top: var(--dnd5e-spacer-2); }
     }
 
     &.card {
@@ -430,7 +430,7 @@
     --color-form-hint: var(--color-text-secondary);
     --color-form-hint-hover: var(--color-form-hint);
     font-size: var(--font-size-11);
-    margin: 4px 0 0;
+    margin: var(--dnd5e-spacer-4) 0 0;
   }
 
   /* Form Fields */
@@ -460,11 +460,11 @@
   }
   select, input[type="text"], input[type="number"], input[type="search"], input[type="file"] {
     --input-height: var(--form-field-height);
-    padding: 0 6px;
+    padding: 0 var(--dnd5e-spacer-6);
   }
   textarea {
     border: 1px solid var(--input-border-color);
-    padding: 6px;
+    padding: var(--dnd5e-spacer-6);
     background: rgba(0, 0, 0, 0.1);
     font-size: var(--font-size-11);
   }
@@ -535,7 +535,7 @@
 
   input.full-width {
     flex: 0 0 100%;
-    margin-top: 4px;
+    margin-top: var(--dnd5e-spacer-4);
   }
 
   option, optgroup { --color-select-option-bg: var(--dnd5e-background-parchment); }
@@ -578,9 +578,9 @@
   }
 
   document-tags.drop-area {
-    margin-block-start: 4px;
+    margin-block-start: var(--dnd5e-spacer-4);
     min-block-size: var(--form-field-height);
-    padding-block: 8px;
+    padding-block: var(--dnd5e-spacer-8);
     > .input-group { display: none; }
     &::after { content: attr(data-drop-hint); }
   }
@@ -659,7 +659,7 @@
   .form-group.checkbox {
     justify-content: space-evenly;
     flex: none;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
   }
 
   /* Checkbox Grid */
@@ -710,14 +710,14 @@
 
   .form-fields > .control-button, .form-fields .field-group > .control-button {
     &:not(.middle) { align-self: end; }
-    padding: 0 4px;
+    padding: 0 var(--dnd5e-spacer-4);
   }
 
   /* Pips */
   .pips, &.standard-form .pips {
     display: flex;
     gap: 5px;
-    padding: 10px 12px;
+    padding: var(--dnd5e-spacer-10) var(--dnd5e-spacer-12);
 
     .pip {
       --pip-size: 16px;
@@ -773,7 +773,7 @@
   }
 
   :is(document-tags, multi-select, string-tags) .tags.input-element-tags .tag {
-    padding: 1px 4px;
+    padding: 1px var(--dnd5e-spacer-4);
     color: var(--color-text-primary);
     height: unset;
     opacity: unset;

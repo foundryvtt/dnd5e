@@ -1,7 +1,7 @@
 .dnd5e2 .inventory-element {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--dnd5e-spacer-8);
 
   /* ------------------------------------ */
   /*  Searching & Filtering, & Attunement */
@@ -9,19 +9,19 @@
 
   .middle {
     display: flex;
-    gap: .5rem;
+    gap: var(--dnd5e-spacer-8);
 
     item-list-controls { flex: 1; }
 
     .attunement {
       display: flex;
-      gap: .5rem;
+      gap: var(--dnd5e-spacer-8);
       align-items: center;
       background: var(--dnd5e-background-card);
       border-radius: 4px;
       box-shadow: 0 0 6px var(--dnd5e-shadow-45);
       border: var(--dnd5e-border-gold);
-      padding: 0 .875rem 0 .5rem;
+      padding: 0 .875rem 0 var(--dnd5e-spacer-8);
       font-weight: bold;
 
       .fa-sun, .separator { color: var(--dnd5e-color-gold); }
@@ -52,7 +52,7 @@
     bottom: 0;
     margin-top: auto;
     display: flex;
-    gap: 6px;
+    gap: var(--dnd5e-spacer-6);
 
     .encumbrance {
       border: var(--dnd5e-border-gold);
@@ -123,7 +123,7 @@
   .items-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
     container-type: inline-size;
   }
 
@@ -143,12 +143,12 @@
       .item-name {
         flex: 1;
         display: flex;
-        gap: .5rem;
+        gap: var(--dnd5e-spacer-8);
         align-items: center;
         line-height: 1;
         position: relative;
 
-        &:not(h3) { padding: .25rem; }
+        &:not(h3) { padding: var(--dnd5e-spacer-4); }
 
         &.rollable {
           cursor: var(--cursor-pointer);
@@ -167,12 +167,12 @@
           font-size: var(--font-size-14);
           display: flex;
           align-items: center;
-          gap: .25rem;
+          gap: var(--dnd5e-spacer-4);
         }
 
         > .concentration {
           position: absolute;
-          inset: .25rem auto .25rem .25rem;
+          inset: var(--dnd5e-spacer-4) auto var(--dnd5e-spacer-4) var(--dnd5e-spacer-4);
           width: 32px;
           font-size: var(--font-size-24);
           display: grid;
@@ -219,7 +219,7 @@
 
       /* Item Weight & Price */
       .item-weight, .item-price {
-        gap: .25rem;
+        gap: var(--dnd5e-spacer-4);
 
         i {
           font-size: var(--font-size-9);
@@ -233,7 +233,7 @@
       .item-price {
         width: 80px;
         justify-content: end;
-        padding-right: .5rem;
+        padding-right: var(--dnd5e-spacer-8);
       }
 
       /* Item Quantity & Uses */
@@ -286,7 +286,7 @@
       .item-header.item-renown {
         font-family: var(--dnd5e-font-roboto);
         font-size: var(--font-size-14);
-        padding-block-start: 2px;
+        padding-block-start: var(--dnd5e-spacer-2);
         text-shadow: 0 0 8px var(--dnd5e-color-gold);
       }
 
@@ -389,9 +389,9 @@
         width: 70px;
         align-items: stretch;
         justify-content: center;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
         color: var(--item-control-color);
-        padding: 0 38px 0 4px;
+        padding: 0 38px 0 var(--dnd5e-spacer-4);
         position: relative;
 
         > .control-button { color: var(--item-control-color); }
@@ -417,7 +417,7 @@
           display: flex;
           align-items: center;
           justify-content: end;
-          padding: 0 10px 0 5px;
+          padding: 0 var(--dnd5e-spacer-10) 0 5px;
         }
 
         [data-toggle-description] {
@@ -430,7 +430,7 @@
 
       /* Effect Controls */
       .item-header.effect-controls {
-        padding-right: .75rem;
+        padding-right: var(--dnd5e-spacer-12);
         justify-content: end;
         color: var(--item-control-header-color);
         align-items: center;
@@ -440,7 +440,7 @@
       .item-description .item-summary {
         font-family: var(--dnd5e-font-roboto);
         font-size: var(--font-size-11);
-        padding: 1px 8px 8px;
+        padding: 1px var(--dnd5e-spacer-8) var(--dnd5e-spacer-8);
         background: var(--item-summary-background);
         .item-properties { padding-top: 7px; }
         > * + .item-properties { padding-top: 0; }
@@ -453,7 +453,7 @@
 
       .config-button {
         position: absolute;
-        inset: .5rem 1.5rem auto auto;
+        inset: var(--dnd5e-spacer-8) var(--dnd5e-spacer-24) auto auto;
         color: var(--dnd5e-color-gold);
         font-size: var(--font-size-12);
       }
@@ -485,7 +485,7 @@
     }
 
     .activity.rider {
-      padding-left: 20px;
+      padding-left: var(--dnd5e-spacer-20);
       position: relative;
 
       &::before {
@@ -509,7 +509,7 @@
     .activities .activity-row {
       position: relative;
       border-top: var(--activity-row-border);
-      padding-left: 20px;
+      padding-left: var(--dnd5e-spacer-20);
 
       &:last-child { border-bottom: var(--activity-row-border); }
 
@@ -540,7 +540,7 @@
     .changes .change-row {
       border-block-start: var(--activity-row-border);
       min-block-size: 32px;
-      padding-inline-start: 6px;
+      padding-inline-start: var(--dnd5e-spacer-6);
       position: relative;
 
       &:last-child { border-block-end: var(--activity-row-border); }
@@ -615,7 +615,7 @@
 
 .dnd5e2 section.currency, .dnd5e2 .currency-style {
   display: flex;
-  gap: 8px;
+  gap: var(--dnd5e-spacer-8);
 
   label {
     position: relative;
@@ -641,7 +641,7 @@
 
   input {
     border-radius: 6px;
-    padding: .375rem .5rem .3755rem 1rem;
+    padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-8) var(--dnd5e-spacer-6) var(--dnd5e-spacer-16);
     text-align: right;
     font-family: var(--dnd5e-font-roboto);
     font-weight: bold;
@@ -687,7 +687,7 @@
   [data-tab="convert"] p {
     font-size: var(--font-size-14);
     margin: 0;
-    padding-inline: 4px;
+    padding-inline: var(--dnd5e-spacer-4);
   }
 
   .xp {
@@ -704,7 +704,7 @@
     grid-template-rows: 1fr 1fr;
     gap: var(--award-gap);
     button[data-action] {
-      padding-inline: 6px;
+      padding-inline: var(--dnd5e-spacer-6);
       width: unset;
       line-height: unset;
       font-size: var(--font-size-10);
@@ -712,15 +712,15 @@
     input { max-width: unset; }
   }
 
-  &.award header { margin-bottom: .25rem; }
+  &.award header { margin-bottom: var(--dnd5e-spacer-4); }
 
   .distribution {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: .375rem;
+    gap: var(--dnd5e-spacer-6);
     font-size: var(--font-size-12);
-    margin-bottom: .25rem;
+    margin-bottom: var(--dnd5e-spacer-4);
 
     span:has(+ slide-toggle:not([checked])), slide-toggle[checked] + span { font-weight: bold; }
   }
@@ -728,14 +728,14 @@
   .destinations {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    margin-block: 4px;
+    margin-block: var(--dnd5e-spacer-4);
     text-align: start;
 
     label {
       display: flex;
       gap: 0.5em;
       margin: 0;
-      padding: 4px;
+      padding: var(--dnd5e-spacer-4);
       align-items: center;
       cursor: var(--cursor-pointer);
       --icon-fill: var(--color-text-primary);
