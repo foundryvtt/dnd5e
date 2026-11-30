@@ -34,15 +34,22 @@
 }
 
 /* ---------------------------------- */
+/*  Themes                            */
+/* ---------------------------------- */
+
+:where(.dnd5e-flag-high-contrast) .dnd5e2.sheet.actor.character {
+  .sheet-header { background: light-dark(var(--dnd5e-color-maroon), transparent); }
+  .ability-scores .ability-score .label { color: light-dark(var(--dnd5e-color-dark), var(--color-text-light-1)); }
+}
+
+/* ---------------------------------- */
 /*  Light Mode                        */
 /* ---------------------------------- */
 
 @scope (.dnd5e-flag-high-contrast.theme-light, .dnd5e-flag-high-contrast .theme-light) to (.themed) {
   .dnd5e2.sheet.actor.character, :where(:scope).dnd5e2.sheet.actor.character {
-    .sheet-header { background: var(--dnd5e-color-maroon); }
     .sidebar .favorites > h3 { color: var(--dnd5e-color-dark); }
     .tab.features .classes .class .level > span { color: var(--dnd5e-color-dark); }
-    .ability-scores .ability-score .label { color: var(--dnd5e-color-dark); }
   }
 }
 
@@ -52,12 +59,8 @@
 
 @scope (.dnd5e-flag-high-contrast.theme-dark, .dnd5e-flag-high-contrast .theme-dark) to (.themed) {
   .dnd5e2.sheet.actor.character, :where(:scope).dnd5e2.sheet.actor.character {
-    .sheet-header { background: none; }
     .sidebar .favorites > h3 { color: var(--dnd5e-color-light); }
     .tab.features .classes .class .level > span { color: var(--dnd5e-color-light); }
-    .ability-scores .ability-score {
-      &::before { filter: invert(100%); }
-      .label { color: var(--color-text-light-1); }
-    }
+    .ability-scores .ability-score::before { filter: invert(100%); }
   }
 }

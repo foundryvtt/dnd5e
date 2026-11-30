@@ -10,6 +10,15 @@
 }
 
 /* ---------------------------------- */
+/*  Themes                            */
+/* ---------------------------------- */
+
+:where(.dnd5e-flag-high-contrast) .dnd5e2 .items-section {
+  .item-school { --icon-fill: light-dark(var(--dnd5e-color-black), var(--dnd5e-color-blue-white)); }
+  .item-roll .ability { color: light-dark(var(--color-text-dark-4), var(--color-text-light-4)); }
+}
+
+/* ---------------------------------- */
 /*  Light Mode                        */
 /* ---------------------------------- */
 
@@ -22,8 +31,6 @@
     }
     .items-section {
       :is(.items-header, .item) .item-name .tags { opacity: .5; }
-      .item-school { --icon-fill: var(--dnd5e-color-black); }
-      .item-roll .ability { color: var(--color-text-dark-4); }
     }
   }
 }
@@ -41,8 +48,6 @@
     }
     .items-section {
       :is(.items-header, .item) .item-name .tags { opacity: 1; }
-      .item-school { --icon-fill: var(--dnd5e-color-blue-white); }
-      .item-roll .ability { color: var(--color-text-light-4); }
       .item .item-controls .item-control:not(.active) {
         color: var(--color-text-light-6);
       }
