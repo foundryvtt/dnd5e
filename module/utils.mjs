@@ -1152,7 +1152,6 @@ export async function preloadHandlebarsTemplates() {
     "systems/dnd5e/templates/chat/parts/card-rolls.hbs",
     "systems/dnd5e/templates/chat/parts/card-rows.hbs",
     "systems/dnd5e/templates/chat/parts/damage-breakdown.hbs",
-    "systems/dnd5e/templates/chat/parts/roll.hbs",
 
     // Item Sheet Partials
     "systems/dnd5e/templates/items/details/details-background.hbs",
