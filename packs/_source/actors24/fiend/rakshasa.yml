@@ -465,7 +465,9 @@ system:
       amount: {}
       bypasses: []
     ci:
-      value: []
+      value:
+        - charmed
+        - frightened
       custom: ''
     languages:
       value:
@@ -474,6 +476,62 @@ system:
       custom: ''
       communication: {}
     important: false
+  rolls:
+    ability:
+      check:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      save:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      skill:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      tool:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+    attack:
+      bonus: ''
+      msak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      mwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rsak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      min: null
+      max: null
+      mode: 0
+    damage:
+      msak:
+        bonus: ''
+      mwak:
+        bonus: ''
+      rsak:
+        bonus: ''
+      rwak:
+        bonus: ''
 prototypeToken:
   name: Rakshasa
   displayName: 20
@@ -3689,17 +3747,15 @@ items:
     _key: '!actors.items!mmRakshasa000000.0TJ5MrDshMoTQYgb'
 effects: []
 folder: 3893ZA5FlQZHzMBd
-flags:
-  dnd5e:
-    showTokenPortrait: false
+flags: {}
 _stats:
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.364'
+  coreVersion: '14.371'
   systemId: dnd5e
-  systemVersion: 6.0.0
+  systemVersion: 6.1.2
   createdTime: 1783544182218
-  modifiedTime: 1783544182218
+  modifiedTime: 1796064337607
   lastModifiedBy: dnd5ebuilder0000
 sort: 125587
 ownership:

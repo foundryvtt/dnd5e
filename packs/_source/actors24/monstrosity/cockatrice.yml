@@ -461,13 +461,70 @@ system:
       amount: {}
       bypasses: []
     ci:
-      value: []
+      value:
+        - petrified
       custom: ''
     languages:
       value: []
       custom: ''
       communication: {}
     important: false
+  rolls:
+    ability:
+      check:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      save:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      skill:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      tool:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+    attack:
+      bonus: ''
+      msak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      mwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rsak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      min: null
+      max: null
+      mode: 0
+    damage:
+      msak:
+        bonus: ''
+      mwak:
+        bonus: ''
+      rsak:
+        bonus: ''
+      rwak:
+        bonus: ''
 prototypeToken:
   name: Cockatrice
   displayName: 20
@@ -909,11 +966,11 @@ flags: {}
 _stats:
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.364'
+  coreVersion: '14.371'
   systemId: dnd5e
-  systemVersion: 5.3.0
+  systemVersion: 6.1.2
   createdTime: 1771452699434
-  modifiedTime: 1771452699434
+  modifiedTime: 1796059195076
   lastModifiedBy: dnd5ebuilder0000
 sort: 0
 ownership:

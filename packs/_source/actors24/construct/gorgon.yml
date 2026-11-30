@@ -461,7 +461,9 @@ system:
       amount: {}
       bypasses: []
     ci:
-      value: []
+      value:
+        - exhaustion
+        - petrified
       custom: ''
     languages:
       value: []
@@ -1102,11 +1104,11 @@ flags: {}
 _stats:
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.364'
+  coreVersion: '14.371'
   systemId: dnd5e
-  systemVersion: 5.3.0
+  systemVersion: 6.1.2
   createdTime: 1771452705453
-  modifiedTime: 1771452705453
+  modifiedTime: 1796054871224
   lastModifiedBy: dnd5ebuilder0000
 sort: 0
 ownership:

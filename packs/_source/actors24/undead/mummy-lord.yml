@@ -3373,8 +3373,11 @@ items:
             override: false
           effects:
             - _id: hRSvOovTSlu4Dw8c
+              uuid: null
               onSave: false
-              level: {}
+              level:
+                min: null
+                max: null
           range:
             override: false
             units: ft
@@ -3403,7 +3406,8 @@ items:
                   formula: ''
                 number: 6
                 denomination: 8
-                bonus: ''
+                bonus: '@mod'
+                modifiers: []
                 types:
                   - psychic
                 scaling:
@@ -3415,14 +3419,18 @@ items:
             dc:
               calculation: wis
               formula: 8 + @mod + @prof
+            bonus: ''
           name: Save
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
       uses:
         spent: 0
         recovery: []
@@ -3500,21 +3508,17 @@ items:
           initiative: null
         folder: null
         _key: '!actors.items.effects!mmMummyLord00000.mmDreadfulGlare0.hRSvOovTSlu4Dw8c'
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmDreadfulGlare0
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796062758826
+      modifiedTime: 1796062758826
     ownership:
       default: 0
     sort: 0

@@ -577,7 +577,10 @@ items:
             override: false
           effects:
             - _id: rJ4BcfuckZ3LNG4R
-              level: {}
+              uuid: null
+              level:
+                min: null
+                max: null
           range:
             override: false
             units: self
@@ -602,7 +605,7 @@ items:
             type:
               value: ''
               classification: ''
-            ability: ''
+            ability: str
             bonus: ''
           damage:
             critical:
@@ -610,13 +613,16 @@ items:
             includeBase: true
             parts: []
           name: ''
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
       uses:
         spent: 0
         recovery: []
@@ -721,21 +727,17 @@ items:
         start: null
         folder: null
         _key: '!actors.items.effects!mmMastiff0000000.mmBite0000000000.rJ4BcfuckZ3LNG4R'
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmBite0000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796062533198
+      modifiedTime: 1796062533198
     ownership:
       default: 0
     sort: 0

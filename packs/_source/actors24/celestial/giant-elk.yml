@@ -450,7 +450,9 @@ system:
       custom: ''
     dr:
       bypasses: []
-      value: []
+      value:
+        - necrotic
+        - radiant
       custom: ''
     dv:
       bypasses: []
@@ -551,7 +553,7 @@ prototypeToken:
   movementAction: null
   depth: 3
 items:
-  - _id: mmRam00000000000
+  - _id: IEgyFhy6rMEEnwnL
     name: Ram
     type: weapon
     system:
@@ -575,10 +577,12 @@ items:
             targets: []
           description:
             chatFlavor: ''
+            value: ''
           duration:
             units: inst
             concentration: false
             override: false
+            expiry: null
           effects: []
           range:
             override: false
@@ -588,9 +592,12 @@ items:
               contiguous: false
               units: ft
               type: ''
+              stationary: false
             affects:
               choice: false
-              type: ''
+              type: creature
+              count: '1'
+              special: ''
             override: false
             prompt: true
           uses:
@@ -621,14 +628,19 @@ items:
                   - radiant
                 scaling:
                   number: 1
+                modifiers: []
           name: ''
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
+          behaviors: []
         DaRKtSlKYxdOURUk:
           type: attack
           sort: 0
@@ -636,7 +648,9 @@ items:
             type: action
             value: null
             override: false
-            condition: ''
+            condition: >-
+              If the elk moved 20+ feet straight toward it immediately before
+              the hit
           consumption:
             scaling:
               allowed: false
@@ -644,13 +658,18 @@ items:
             targets: []
           description:
             chatFlavor: ''
+            value: ''
           duration:
             units: inst
             concentration: false
             override: false
+            expiry: null
           effects:
             - _id: HUmtXTzr92ZaAvf3
-              level: {}
+              uuid: null
+              level:
+                min: null
+                max: null
           range:
             override: false
             units: self
@@ -659,9 +678,12 @@ items:
               contiguous: false
               units: ft
               type: ''
+              stationary: false
             affects:
               choice: false
-              type: ''
+              type: creature
+              count: '1'
+              special: Huge or smaller
             override: false
             prompt: true
           uses:
@@ -680,16 +702,17 @@ items:
           damage:
             critical:
               bonus: ''
-            includeBase: true
+            includeBase: false
             parts:
               - custom:
                   enabled: false
                   formula: ''
-                number: 2
-                denomination: 4
-                bonus: ''
+                number: 4
+                denomination: 6
+                bonus: '@mod'
+                modifiers: []
                 types:
-                  - radiant
+                  - bludgeoning
                 scaling:
                   number: 1
               - custom:
@@ -698,37 +721,40 @@ items:
                 number: 2
                 denomination: 4
                 bonus: ''
+                modifiers: []
                 types:
-                  - bludgeoning
+                  - radiant
                 scaling:
                   number: 1
           name: Moving Attack
           _id: DaRKtSlKYxdOURUk
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
+          behaviors: []
       uses:
         spent: 0
         recovery: []
         max: ''
       description:
         value: >-
-          <p class="feature">[[/attack extended]]. [[/damage average extended]].
-          If the target is a Huge or smaller creature and the elk moved 20+ feet
-          straight it immediately before the hit, the target takes an extra
-          [[/damage average activity=i9cI4yuGrjw1or1q]] and has the
-          &amp;Reference[Prone apply=false] condition.</p>
+          <p>[[/attack extended]]. [[/damage average extended]]. If the target
+          is a Huge or smaller creature and the elk moved 20+ feet straight
+          toward it immediately before the hit, the target takes an extra 5
+          (2d4) Bludgeoning damage and has the &amp;Reference[Prone apply=false]
+          condition.</p>
         chat: ''
       identifier: ram
       source:
         revision: 1
         rules: '2024'
-        book: ''
-        license: CC-BY-4.0
       identified: true
       unidentified:
         description: ''
@@ -740,10 +766,7 @@ items:
       price:
         value: 0
         denomination: gp
-      rarity: ''
       attunement: ''
-      attuned: false
-      equipped: true
       armor:
         value: null
       cover: null
@@ -764,6 +787,7 @@ items:
           scaling:
             number: 1
           bonus: ''
+          modifiers: []
         versatile:
           number: null
           denomination: null
@@ -772,6 +796,7 @@ items:
             enabled: false
           scaling:
             number: 1
+          modifiers: []
       properties: []
       proficient: null
       range:
@@ -782,6 +807,9 @@ items:
       mastery: ''
       crew:
         value: []
+      rarities: []
+      attuned: false
+      equipped: true
     folder: pSCWWdqMX9eUATRJ
     img: icons/creatures/mammals/elk-moose-marked-green.webp
     effects:
@@ -792,6 +820,16 @@ items:
         type: base
         system:
           changes: []
+          origin:
+            actor: null
+            behavior: null
+            effect: null
+            item: null
+            message: null
+          conditions: '{}'
+          magical: false
+          rider:
+            statuses: []
         disabled: false
         duration:
           value: null
@@ -809,46 +847,42 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 5.3.0
-          lastModifiedBy: null
-          createdTime: null
-          modifiedTime: null
+          systemVersion: 6.1.2
+          lastModifiedBy: dnd5ebuilder0000
+          createdTime: 1796060856437
+          modifiedTime: 1796060856437
         showIcon: 2
         start: null
         folder: null
-        _key: '!actors.items.effects!mmGiantElk000000.mmRam00000000000.HUmtXTzr92ZaAvf3'
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+        _key: '!actors.items.effects!mmGiantElk000000.IEgyFhy6rMEEnwnL.HUmtXTzr92ZaAvf3'
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmRam00000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796060856437
+      modifiedTime: 1796060856437
     ownership:
       default: 0
     sort: 0
-    _key: '!actors.items!mmGiantElk000000.mmRam00000000000'
+    _key: '!actors.items!mmGiantElk000000.IEgyFhy6rMEEnwnL'
 effects: []
 folder: B4jgCSN5ycmyM4ak
 flags: {}
 _stats:
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.364'
+  coreVersion: '14.371'
   systemId: dnd5e
-  systemVersion: 5.3.0
+  systemVersion: 6.1.2
   createdTime: 1771452703364
-  modifiedTime: 1771452703364
+  modifiedTime: 1796060762599
   lastModifiedBy: dnd5ebuilder0000
 sort: 0
 ownership:

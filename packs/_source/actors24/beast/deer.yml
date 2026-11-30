@@ -599,7 +599,7 @@ items:
       default: 0
     sort: 0
     _key: '!actors.items!mmDeer0000000000.mmAgile000000000'
-  - _id: mmRam00000000000
+  - _id: clYzEPAoBgZr29N2
     name: Ram
     type: weapon
     system:
@@ -623,13 +623,13 @@ items:
             targets: []
           description:
             chatFlavor: ''
+            value: ''
           duration:
             units: inst
             concentration: false
             override: false
-          effects:
-            - _id: HUmtXTzr92ZaAvf3
-              level: {}
+            expiry: null
+          effects: []
           range:
             override: false
             units: self
@@ -638,6 +638,7 @@ items:
               contiguous: false
               units: ft
               type: ''
+              stationary: false
             affects:
               choice: false
               type: ''
@@ -669,6 +670,7 @@ items:
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+          behaviors: []
       uses:
         spent: 0
         recovery: []
@@ -676,15 +678,12 @@ items:
       description:
         value: >-
           <p class="feature">[[/attack extended]]. [[/damage average extended]].
-          If the target is a Medium or smaller creature, it has the
-          &amp;Reference[Prone apply=false] condition.</p>
+          </p>
         chat: ''
       identifier: ram
       source:
         revision: 1
         rules: '2024'
-        book: ''
-        license: CC-BY-4.0
       identified: true
       unidentified:
         description: ''
@@ -696,10 +695,7 @@ items:
       price:
         value: 0
         denomination: gp
-      rarity: ''
       attunement: ''
-      attuned: false
-      equipped: true
       armor:
         value: null
       cover: null
@@ -720,6 +716,7 @@ items:
           scaling:
             number: 1
           bonus: ''
+          modifiers: []
         versatile:
           number: null
           denomination: null
@@ -728,6 +725,7 @@ items:
             enabled: false
           scaling:
             number: 1
+          modifiers: []
       properties: []
       proficient: null
       range:
@@ -738,62 +736,27 @@ items:
       mastery: ''
       crew:
         value: []
+      rarities: []
+      attuned: false
+      equipped: true
     folder: pSCWWdqMX9eUATRJ
     img: icons/creatures/mammals/elk-moose-marked-green.webp
-    effects:
-      - name: Prone
-        img: systems/dnd5e/icons/svg/statuses/prone.svg
-        origin: Compendium.dnd-monster-manual.features.Item.mmRam00000000000
-        _id: HUmtXTzr92ZaAvf3
-        type: base
-        system:
-          changes: []
-        disabled: false
-        duration:
-          value: null
-          units: seconds
-          expiry: null
-          expired: false
-        description: <p>The target has the &amp;Reference[Prone apply=false] condition.</p>
-        tint: '#ffffff'
-        transfer: false
-        statuses:
-          - prone
-        sort: 0
-        flags: {}
-        _stats:
-          compendiumSource: null
-          duplicateSource: null
-          exportSource: null
-          coreVersion: '14.364'
-          systemId: dnd5e
-          systemVersion: 5.3.0
-          lastModifiedBy: null
-          createdTime: null
-          modifiedTime: null
-        showIcon: 2
-        start: null
-        folder: null
-        _key: '!actors.items.effects!mmDeer0000000000.mmRam00000000000.HUmtXTzr92ZaAvf3'
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+    effects: []
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmRam00000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796067007949
+      modifiedTime: 1796067007949
     ownership:
       default: 0
     sort: 1
-    _key: '!actors.items!mmDeer0000000000.mmRam00000000000'
+    _key: '!actors.items!mmDeer0000000000.clYzEPAoBgZr29N2'
 effects: []
 folder: TMBlXc3bnF7vL2Oy
 flags: {}

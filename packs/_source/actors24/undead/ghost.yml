@@ -1534,8 +1534,10 @@ items:
             requireMagic: false
       uses:
         spent: 0
-        recovery: []
-        max: ''
+        recovery:
+          - period: recharge
+            type: recoverAll
+        max: '1'
       description:
         value: >-
           <p class="feature"><em>Charisma Saving Throw:</em> DC [[lookup
@@ -1633,12 +1635,12 @@ items:
       compendiumSource: Item.mmPossession0000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796060158382
+      modifiedTime: 1796060163298
     _key: '!actors.items!mmGhost000000000.MpslHrFN5iU1RjYt'
 effects: []
 folder: fSNeRtZ6WOSjk4f8

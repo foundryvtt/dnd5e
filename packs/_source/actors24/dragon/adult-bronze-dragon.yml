@@ -1683,24 +1683,17 @@ items:
           <p class="feature">The [[lookup @name lowercase]]{monster} casts one
           of the following spells, requiring no Material components and using
           Charisma as the spellcasting ability (spell save DC [[lookup
-          @attributes.spell.dc]], +10 to hit with spell attacks):</p><p
-          class="feature-trait"><strong>At Will:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplDetectMagi]{Detect
-          Magic}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplGuidingBol]{Guiding
-          Bolt}</em> (level 2 version),
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplShapechang]{Shapechange}</em>
-          (Beast or Humanoid form only, no Temporary Hit Points gained from the
-          spell, and no Concentration or Temporary Hit Points required to
-          maintain the spell),
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplSpeakwithA]{Speak with
-          Animals}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplThaumaturg]{Thaumaturgy}</em></p><p
-          class="feature-trait"><strong>1/Day Each:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplDetectThou]{Detect
-          Thoughts}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplWaterBreat]{Water
-          Breathing}</em></p>
+          @attributes.spell.dc]], +10 to hit with spell
+          attacks):</p><p><strong>At Will</strong>: <em>[[/item
+          .Fq2btaoAHlpjfrnn]]{Detect Magic}</em>, <em>[[/item
+          .51zWIywGSeoKks2C]]{Guiding Bolt}</em> (level 2 version), <em>[[/item
+          .0KV8Mei6HOjSVSIJ]]{Shapechange} </em>(Beast or Humanoid form only, no
+          Temporary Hit Points gained from the spell, and no Concentration or
+          Temporary Hit Points required to maintain the spell),, <em>[[/item
+          .h6JPR5HskQHet2YX]]{Speak with Animals}</em>, <em>[[/item
+          .oVhABdKIr7rLqUKQ]]{Thaumaturgy}</em></p><p><strong>1/Day
+          Each</strong>: <em>[[/item .BAy7bb5lPHos564q]]{Detect Thoughts}</em>,
+          <em>[[/item .Ivt24fmab2EsSsFJ]]{Water Breathing}</em></p>
         chat: ''
       identifier: spellcasting
       source:
@@ -1730,12 +1723,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmSpellcasting00
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796055960799
+      modifiedTime: 1796056109107
     ownership:
       default: 0
     sort: 6
@@ -3315,8 +3308,7 @@ items:
       description:
         value: >-
           <p class="feature">The [[lookup @name lowercase]]{monster} uses
-          [[/item Spellcasting]] to cast
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplGuidingBol]{Guiding
+          [[/item Spellcasting]] to cast <em>[[/item .lUJ9dc6cS9834GvY]]{Guiding
           Bolt}</em> (level 2 version).</p>
         chat: ''
       identifier: guiding-light
@@ -3347,12 +3339,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmGuidingLight00
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796056084885
+      modifiedTime: 1796056084885
     ownership:
       default: 0
     sort: 7
@@ -3905,7 +3897,67 @@ items:
       default: 0
     sort: 9
     _key: '!actors.items!mmAdultBronzeDra.mmThunderclap000'
-effects: []
+effects:
+  - name: Spell Save Adjustment
+    _id: 0nT5zsFldHL3mAyx
+    img: systems/dnd5e/icons/svg/documents/active-effect.svg
+    type: base
+    system:
+      changes:
+        - key: system.bonuses.spell.dc
+          type: override
+          value: -1
+          phase: initial
+          _id: L31JlX9QIwVXIqkl
+          conditions: '{}'
+          replacement: ''
+          priority: null
+      origin:
+        actor: null
+        behavior: null
+        effect: null
+        item: null
+        message: null
+      conditions: '{}'
+      magical: false
+      rider:
+        statuses: []
+    disabled: false
+    start:
+      time: 0
+      combat: null
+      combatant: null
+      initiative: null
+      round: null
+      turn: null
+    duration:
+      value: null
+      units: seconds
+      expiry: null
+      expired: false
+    description: >-
+      <p>Even though the Spell DC is correctly calculated as 18 based on the
+      ability score, the printed material lists it as 17, and there is no errata
+      to correct the value at this time.</p>
+    origin: null
+    tint: '#ffffff'
+    transfer: false
+    statuses: []
+    showIcon: 1
+    folder: null
+    sort: 0
+    flags: {}
+    _stats:
+      coreVersion: '14.371'
+      systemId: dnd5e
+      systemVersion: 6.1.2
+      createdTime: 1796055937279
+      modifiedTime: 1796055937279
+      lastModifiedBy: dnd5ebuilder0000
+      compendiumSource: Compendium.dnd-monster-manual.actors.Actor.mmAdultBronzeDra.ActiveEffect.nXS1cpRSa0cNDXnW
+      duplicateSource: null
+      exportSource: null
+    _key: '!actors.effects!mmAdultBronzeDra.0nT5zsFldHL3mAyx'
 folder: xmXOrBADA4LyJOGl
 flags: {}
 _stats:

@@ -813,7 +813,7 @@ items:
         units: ft
         value: null
         long: null
-        reach: null
+        reach: 10
       damage:
         base:
           denomination: 12
@@ -869,12 +869,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmBite0000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796061676135
+      modifiedTime: 1796061676135
     ownership:
       default: 0
     sort: 2
@@ -1298,7 +1298,7 @@ items:
               attack: null
               save: null
               override: false
-            level: 6
+            level: 5
             properties:
               - somatic
               - material
@@ -1342,13 +1342,16 @@ items:
                 type: recoverAll
             max: '1'
           name: ''
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
         PyDVxG4ueV6jaRtE:
           type: cast
           spell:
@@ -1417,18 +1420,13 @@ items:
           <p class="feature">The [[lookup @name lowercase]]{monster} casts one
           of the following spells, requiring no Somatic or Material components
           and using Wisdom as the spellcasting ability (spell save DC [[lookup
-          @attributes.spell.dc]]):</p><p class="feature-trait"><strong>At
-          Will:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplThaumaturg]{Thaumaturgy}</em></p><p
-          class="feature-trait"><strong>1/Day Each:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplClairvoyan]{Clairvoyance}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplCureWounds]{Cure
-          Wounds}</em> (level 6 version),
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplFlameStrik]{Flame
-          Strike}</em> (level 6 version),
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplGeas000000]{Geas}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplTrueSeeing]{True
-          Seeing}</em></p>
+          @attributes.spell.dc]]):</p><p><strong>At Will</strong>: <em>[[/item
+          .tl4x0ljxQrhkPLa5]]{Thaumaturgy}</em></p><p><strong>1/Day
+          Each</strong>: <em>[[/item .csHsn5CL1CeoIsYg]]{Clairvoyance}</em>,
+          <em>[[/item .cB9iefrmlnj9t8Gi]]{Cure Wounds} </em>(level 6 version),
+          <em>[[/item .gkoOKec6rytj6Z7Y]]{Flame Strike} </em>(level 6 version),
+          <em>[[/item .Kl2qli45InLejqV3]]{Geas}</em>, <em>[[/item
+          .BYnLrTSNv9m2NrU2]]{True Seeing}</em></p>
         chat: ''
       identifier: spellcasting
       source:
@@ -1449,21 +1447,17 @@ items:
     folder: 4T18pEvubPMQLzvD
     img: icons/magic/symbols/circled-gem-pink.webp
     effects: []
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmSpellcasting00
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796061738606
+      modifiedTime: 1796061812008
     ownership:
       default: 0
     sort: 4
@@ -2452,18 +2446,27 @@ items:
         origin: null
         system:
           changes:
+            - key: system.method
+              type: override
+              value: spell
+              phase: initial
+              _id: rhHf4o1qt4C0EY1E
+              conditions: '{}'
+              replacement: ''
             - key: system.properties
+              type: add
               value: -somatic
-              priority: null
-              type: add
               phase: initial
-              _id: 3yCxOorAXM7SOCB4
+              _id: 8gz5FXdQOMXRo4XF
+              conditions: '{}'
+              replacement: ''
             - key: system.properties
-              value: -material
-              priority: null
               type: add
+              value: -material
               phase: initial
-              _id: d3vYcr6ipz1vYYhB
+              _id: IcEa2IIjOtZyTZp8
+              conditions: '{}'
+              replacement: ''
         disabled: false
         duration:
           value: null
@@ -2482,12 +2485,12 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 6.0.0
+          systemVersion: 6.1.2
           lastModifiedBy: dnd5ebuilder0000
           createdTime: 1783544179643
-          modifiedTime: 1783544179643
+          modifiedTime: 1796061738628
         start:
           combat: null
           round: null
@@ -2504,20 +2507,17 @@ items:
       default: 0
     flags:
       dnd5e:
-        riders:
-          activity: []
-          effect: []
         cachedFor: .Item.mmSpellcasting00.Activity.OY1v1jqQQPzRcY2C
     _stats:
       compendiumSource: Compendium.dnd5e.spells24.Item.phbsplGeas000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 6.0.0
+      systemVersion: 6.1.2
       lastModifiedBy: dnd5ebuilder0000
       createdTime: 1783544179643
-      modifiedTime: 1783544179643
+      modifiedTime: 1796061738676
     _id: Kl2qli45InLejqV3
     _key: '!actors.items!mmGuardianNaga00.Kl2qli45InLejqV3'
   - name: True Seeing

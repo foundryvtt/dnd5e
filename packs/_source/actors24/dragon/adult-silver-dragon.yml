@@ -908,7 +908,7 @@ items:
       range:
         value: null
         long: null
-        reach: null
+        reach: 10
         units: ft
       mastery: ''
       crew:
@@ -925,12 +925,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmRend0000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796056534452
+      modifiedTime: 1796056534452
     ownership:
       default: 0
     sort: 2
@@ -1589,7 +1589,10 @@ items:
             scaling:
               allowed: false
             spellSlot: true
-            targets: []
+            targets:
+              - type: activityUses
+                value: '1'
+                scaling: {}
           description:
             chatFlavor: ''
           duration:
@@ -1609,16 +1612,21 @@ items:
             prompt: true
           uses:
             spent: 0
-            recovery: []
-            max: ''
+            recovery:
+              - period: day
+                type: recoverAll
+            max: '1'
           name: ''
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
       uses:
         spent: 0
         recovery: []
@@ -1628,23 +1636,17 @@ items:
           <p class="feature">The [[lookup @name lowercase]]{monster} casts one
           of the following spells, requiring no Material components and using
           Charisma as the spellcasting ability (spell save DC [[lookup
-          @attributes.spell.dc]], +11 to hit with spell attacks):</p><p
-          class="feature-trait"><strong>At Will:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplDetectMagi]{Detect
-          Magic}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplHoldMonste]{Hold
-          Monster}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplIceKnife00]{Ice
-          Knife}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplShapechang]{Shapechange}</em>
-          (Beast or Humanoid form only, no Temporary Hit Points gained from the
-          spell, and no Concentration or Temporary Hit Points required to
-          maintain the spell)</p><p class="feature-trait"><strong>1/Day
-          Each:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplIceStorm00]{Ice
-          Storm}</em> (level 5 version),
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplZoneofTrut]{Zone of
-          Truth}</em></p>
+          @attributes.spell.dc]], +11 to hit with spell
+          attacks):</p><p><strong>At Will</strong>: <em>[[/item
+          .xM689Lh3r7eqGpAY]]{Detect Magic}</em>, <em>[[/item
+          .FGKQ5cIUuEwLPYE3]]{Hold Monster}</em>, <em>[[/item
+          .hVcbJwtsvzfFPmZO]]{Ice Knife}</em>, <em>[[/item
+          .zLAU5o1agGKxqPYb]]{Shapechange} </em>(Beast or Humanoid form only, no
+          Temporary Hit Points gained from the spell, and no Concentration or
+          Temporary Hit Points required to maintain the
+          spell)</p><p><strong>1/Day Each</strong>: <em>[[/item
+          .SivIEpMZpBnAAlI3]]{Ice Storm} </em>(level 5 version), <em>[[/item
+          .Tgz7wo84W1pSb5UE]]{Zone of Truth}</em></p>
         chat: ''
       identifier: spellcasting
       source:
@@ -1665,21 +1667,17 @@ items:
     folder: 4T18pEvubPMQLzvD
     img: icons/magic/symbols/circled-gem-pink.webp
     effects: []
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmSpellcasting00
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796056567040
+      modifiedTime: 1796056741656
     ownership:
       default: 0
     sort: 5
@@ -2946,12 +2944,20 @@ items:
         origin: null
         system:
           changes:
-            - key: system.properties
-              value: -material
-              priority: null
-              type: add
+            - key: system.method
+              type: override
+              value: spell
               phase: initial
-              _id: T69BKt3iaeWIg2i8
+              _id: oZBxhO2RaX2DWIBD
+              conditions: '{}'
+              replacement: ''
+            - key: system.properties
+              type: add
+              value: -material
+              phase: initial
+              _id: 4b40uJedAATa5dGD
+              conditions: '{}'
+              replacement: ''
         disabled: false
         duration:
           value: null
@@ -2970,12 +2976,12 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 6.0.0
+          systemVersion: 6.1.2
           lastModifiedBy: dnd5ebuilder0000
           createdTime: 1783544167777
-          modifiedTime: 1783544167777
+          modifiedTime: 1796056575945
         start:
           combat: null
           round: null
@@ -3073,10 +3079,8 @@ items:
       description:
         value: >-
           <p>The [[lookup @name lowercase]]{monster} uses [[/item Spellcasting]]
-          to cast
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplHoldMonste]</em>. The
-          dragon can't take this action again until the start of its next
-          turn.</p>
+          to cast <em>[[/item .gjsupslJSKQGlNdY]]{Hold Monster}</em>. The dragon
+          can't take this action again until the start of its next turn.</p>
         chat: ''
       identifier: chill
       source:
@@ -3106,12 +3110,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmChill000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796056687254
+      modifiedTime: 1796056687254
     ownership:
       default: 0
     sort: 6

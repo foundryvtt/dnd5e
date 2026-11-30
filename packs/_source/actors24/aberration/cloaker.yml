@@ -460,7 +460,8 @@ system:
       amount: {}
       bypasses: []
     ci:
-      value: []
+      value:
+        - frightened
       custom: ''
     languages:
       value:
@@ -469,6 +470,62 @@ system:
       custom: ''
       communication: {}
     important: false
+  rolls:
+    ability:
+      check:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      save:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      skill:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      tool:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+    attack:
+      bonus: ''
+      msak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      mwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rsak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      min: null
+      max: null
+      mode: 0
+    damage:
+      msak:
+        bonus: ''
+      mwak:
+        bonus: ''
+      rsak:
+        bonus: ''
+      rwak:
+        bonus: ''
 prototypeToken:
   name: Cloaker
   displayName: 20
@@ -1718,11 +1775,11 @@ flags: {}
 _stats:
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.364'
+  coreVersion: '14.371'
   systemId: dnd5e
-  systemVersion: 6.0.0
+  systemVersion: 6.1.2
   createdTime: 1783544173787
-  modifiedTime: 1783544173787
+  modifiedTime: 1796059140163
   lastModifiedBy: dnd5ebuilder0000
 sort: 0
 ownership:

@@ -754,12 +754,11 @@ items:
         value: >-
           <p>[[/attack extended]]. [[/damage extended average]]. If the target
           is a [[lookup @target.affects.special activity=iBenqFiBu40bUxkH]]
-          creature and the [[lookup @name lowercase]]{monster} [[lookup
+          creature and the [[lookup @name lowercase]] [[lookup
           @activation.condition activity=iBenqFiBu40bUxkH]] straight toward it
-          immediately before the hit, the target takes an extra [[/damage 2d8
-          average type=piercing]] damage<span style="font-family:'Roboto
-          Condensed', sans-serif"> </span>and has the &amp;Reference[Prone
-          apply=false] condition.</p>
+          immediately before the hit, the target takes an extra 3 (1d6)
+          damage<span style="font-family:'Roboto Condensed, sans-serif'">
+          </span>and has the &amp;Reference[Prone apply=false] condition.</p>
         chat: ''
       identifier: gore
       source:
@@ -868,12 +867,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmGore0000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796066929195
+      modifiedTime: 1796066929195
     ownership:
       default: 0
     sort: 1
