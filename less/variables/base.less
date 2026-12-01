@@ -144,3 +144,213 @@
   /* Font Awesome */
   --fa-width: auto;
 }
+
+/* ----------------------------------------- */
+/*  Theme Variables                          */
+/* ----------------------------------------- */
+
+.dnd5e2 {
+  /* Applications */
+  --dnd5e-item-header-image: light-dark(none, url("ui/official/banner-item-dark.webp"));
+  --dnd5e-encounter-header-image: light-dark(none, url("ui/official/banner-encounter-dark.avif"));
+  --dnd5e-npc-header-image: light-dark(none, url("ui/official/banner-npc-dark.webp"));
+  --dnd5e-group-header-image: light-dark(none, url("ui/official/banner-group-dark.jpg"));
+  --dnd5e-character-background-image: light-dark(none, url("ui/official/banner-character-dark.webp"));
+  --dnd5e-character-header-image: light-dark(url("ui/official/banner-character.jpg"), none);
+  --dnd5e-vehicle-header-image: light-dark(none, url("ui/official/banner-vehicle-dark.webp"));
+  --dnd5e-background-card: light-dark(var(--dnd5e-color-card), var(--dnd5e-color-blue-gray-2));
+  --dnd5e-background-parchment: light-dark(var(--dnd5e-color-parchment), var(--dnd5e-color-blue-gray-2));
+  --dnd5e-background-5: light-dark(rgb(0 0 0 / 5%), var(--dnd5e-highlight-10));
+  --dnd5e-background-alt-1: light-dark(var(--dnd5e-color-light-gray), var(--dnd5e-color-dark-gray));
+  --dnd5e-background-alt-2: light-dark(var(--dnd5e-color-iron-gray), var(--dnd5e-color-blue-gray-2));
+  --dnd5e-gold-icon-background: light-dark(var(--dnd5e-color-light-gray), var(--dnd5e-color-dark-gray));
+  --dnd5e-border-gold: 1px solid light-dark(var(--dnd5e-color-gold), var(--dnd5e-color-blue-gray-1));
+  --dnd5e-border-dotted: 1px dotted light-dark(#bbb, var(--dnd5e-color-blue-gray-3));
+  --dnd5e-border-dashed: 1px dashed light-dark(#999, var(--dnd5e-color-blue-gray-3));
+  --dnd5e-border-dashed-faint: 1px dashed light-dark(#ddd, var(--dnd5e-color-blue-gray-1));
+  --dnd5e-border-dark: 1px solid light-dark(#999, var(--dnd5e-color-blue-gray-3));
+  --dnd5e-border-heading-3: 1px solid light-dark(var(--color-text-dark-primary), var(--color-text-light-6));
+  --dnd5e-border-separator-faint: 1px solid light-dark(#ddd, var(--dnd5e-color-blue-gray-1));
+  --dnd5e-border-separator-heavy: 1px solid light-dark(#ddd, var(--dnd5e-color-blue-gray-3));
+  --dnd5e-border-separator-warning: 1px dotted light-dark(var(--dnd5e-color-gold), var(--dnd5e-color-blue-gray-3));
+  --dnd5e-slot-border: 1px solid light-dark(var(--dnd5e-color-gold), var(--dnd5e-color-blue-gray-3));
+  --dnd5e-card-header-1: light-dark(var(--dnd5e-color-hd-1), #491d25);
+  --dnd5e-card-header-2: light-dark(var(--dnd5e-color-hd-2), #311b1f);
+  --dnd5e-card-header-disabled-1: light-dark(#333, #444);
+  --dnd5e-card-header-disabled-2: light-dark(#999, #333);
+  --dnd5e-attribute-color: light-dark(var(--dnd5e-color-crimson), var(--dnd5e-color-beige));
+  --dnd5e-ability-color: light-dark(var(--color-text-dark-5), var(--dnd5e-color-gold));
+  --dnd5e-ability-mod-color: light-dark(var(--dnd5e-color-black), var(--dnd5e-color-blue-white));
+  --dnd5e-ability-tab: light-dark(url("ui/ability-score-tab.svg"), url("ui/ability-score-tab-dark.svg"));
+  --dnd5e-heading-3-color: light-dark(var(--color-text-dark-primary), var(--color-text-light-6));
+  --dnd5e-condition-hover: light-dark(var(--dnd5e-color-parchment), var(--dnd5e-color-blue-gray-3));
+  --color-text-emphatic: light-dark(var(--color-text-dark-primary), var(--color-text-light-0));
+  --color-text-primary: light-dark(var(--color-text-dark-primary), var(--dnd5e-color-blue-white));
+  --color-text-secondary: light-dark(var(--color-text-dark-5), var(--color-text-light-6));
+  --color-text-tertiary: var(--color-text-light-6);
+  --color-text-inactive: var(--color-text-dark-inactive);
+  --color-text-title: light-dark(var(--color-text-dark-primary), var(--dnd5e-color-gold));
+  --separated-list-item-background-color: light-dark(var(--dnd5e-color-card), var(--dnd5e-background-10));
+  --separated-list-item-border-color: light-dark(var(--dnd5e-color-gold), var(--dnd5e-color-blue-gray-3));
+  --activity-icon-color: light-dark(var(--color-text-dark-primary), var(--dnd5e-color-gold));
+  --activity-row-border: 1px dotted light-dark(#ddd, var(--dnd5e-color-blue-gray-4));
+  --activity-row-indent-color: light-dark(var(--color-text-light-6), var(--dnd5e-color-blue-gray-3));
+  --damage-icon-color: light-dark(var(--color-text-light-6), var(--dnd5e-color-gold));
+  --item-summary-background: light-dark(var(--dnd5e-color-parchment), transparent);
+  --item-control-color: light-dark(var(--color-text-light-6), var(--dnd5e-color-blue-gray-3));
+  --item-control-interactive-color: var(--color-text-light-6);
+  --item-control-active-color: light-dark(var(--dnd5e-color-black), var(--dnd5e-color-gold));
+  --item-control-header-color: light-dark(var(--color-text-light-0), var(--dnd5e-color-gold));
+  --item-state-toggle-active: light-dark(var(--color-text-dark-primary), var(--dnd5e-color-gold));
+  --pill-transparent-color: light-dark(#4e4e4e, var(--color-text-primary));
+  --pill-border: 1px solid light-dark(#666, var(--dnd5e-color-blue-gray-3));
+  --pill-colored-border: 1px solid light-dark(#666, var(--dnd5e-color-blue-gray-1));
+  --pill-background-color: light-dark(color-mix(in oklab, var(--dnd5e-color-parchment), white), var(--dnd5e-color-blue-gray-2));
+  --pill-background-green: light-dark(var(--dnd5e-color-green), color-mix(in srgb, var(--dnd5e-color-green), transparent 25%));
+  --pill-background-maroon: light-dark(var(--dnd5e-color-maroon), color-mix(in srgb, var(--dnd5e-color-maroon), transparent 25%));
+  --pill-colored-text-color: light-dark(var(--color-text-light-0), var(--dnd5e-color-blue-white));
+  --pill-empty-border: 2px dashed light-dark(var(--dnd5e-color-black), white);
+  --pill-empty-text-color: light-dark(var(--dnd5e-color-black), white);
+  --advancement-summary-link-color: light-dark(var(--color-text-dark-primary), var(--color-text-light-6));
+  --npc-header-input-background: light-dark(var(--dnd5e-background-5), rgb(0 0 0 / 45%));
+  --group-vitals-shadow: 0 0 4px light-dark(white, transparent);
+  --group-control-border: light-dark(var(--color-border-light-2), var(--dnd5e-color-blue-gray-3));
+  --group-control-hover-border: light-dark(var(--dnd5e-color-gold), var(--dnd5e-color-blue-gray-3));
+  --meter-background: light-dark(var(--dnd5e-color-light-gray), var(--dnd5e-color-dark-gray));
+  --drop-region-border-color: light-dark(black, white);
+  --filigree-background-color: light-dark(var(--dnd5e-color-card), var(--dnd5e-color-blue-gray-2));
+  --filigree-border-color: light-dark(var(--dnd5e-color-gold), var(--dnd5e-color-blue-gray-3));
+  --filter-control-color: light-dark(var(--color-text-light-6), var(--dnd5e-color-blue-gray-3));
+  --filter-control-active-color: light-dark(var(--color-text-dark-primary), var(--dnd5e-color-gold));
+  --context-entry-hover-background: light-dark(var(--dnd5e-color-parchment), var(--dnd5e-color-blue-gray-3));
+
+  &.compendium-browser {
+    --filter-header-label-color: light-dark(var(--color-text-primary), var(--color-text-secondary));
+    --filter-range-label-color: light-dark(var(--color-text-primary), var(--color-text-secondary));
+  }
+
+  .items-section .item-name { --icon-fill: light-dark(var(--dnd5e-color-black), var(--dnd5e-color-gold)); }
+  .items-section .item .tags { --icon-fill: light-dark(var(--dnd5e-color-black), var(--color-text-light-6)); }
+  .effects-element .conditions-list .condition { --border-style: 1px dashed light-dark(#ddd, var(--dnd5e-color-blue-gray-3)); }
+
+  &.starting-equipment {
+    --background-depth-1: light-dark(var(--dnd5e-background-card), transparent);
+    --background-depth-2: light-dark(var(--dnd5e-background-parchment), var(--dnd5e-background-10));
+    --background-depth-3: light-dark(color-mix(in oklab, var(--dnd5e-color-card), black 10%), var(--dnd5e-background-25));
+  }
+
+  .currency .distribution slide-toggle {
+    --slide-toggle-track-color-unchecked: light-dark(var(--dnd5e-color-olive), var(--dnd5e-color-blue-gray-2));
+  }
+
+  &.actor.character .window-header slide-toggle {
+    --slide-toggle-track-color-unchecked: light-dark(var(--dnd5e-color-light-gray), var(--dnd5e-color-dark-gray));
+  }
+
+  &.roll-table-sheet {
+    table { --icon-fill: light-dark(var(--color-text-dark-primary), var(--dnd5e-color-gold)); }
+  }
+
+  section.secret {
+    --color-secret-bg: light-dark(rgb(53 0 121 / 5%), #35007933);
+    --color-revealed-bg: light-dark(rgb(0 53 0 / 5%), #0035004D);
+  }
+
+  /* Forms */
+  --slide-toggle-track-color-unchecked: light-dark(var(--dnd5e-background-25), var(--dnd5e-color-blue-gray-2));
+  --slide-toggle-track-color-checked: var(--dnd5e-color-gold);
+  --fieldset-legend-color: light-dark(var(--color-text-dark-5), var(--dnd5e-color-gold));
+  --color-fieldset-border: light-dark(var(--color-border-light-tertiary), var(--dnd5e-color-blue-gray-3));
+  --control-button-text-color: light-dark(var(--color-text-dark-5), var(--dnd5e-color-gold));
+  --hint-icon-color: light-dark(var(--color-text-dark-5), var(--dnd5e-color-gold));
+  --multi-select-tag-background: light-dark(var(--dnd5e-color-card), var(--dnd5e-color-blue-gray-2));
+  --multi-select-tag-border: light-dark(var(--dnd5e-color-gold), var(--dnd5e-color-blue-gray-1));
+  --radio-list-hover: light-dark(var(--dnd5e-color-parchment), var(--dnd5e-background-25));
+  --formula-input-icon-color: light-dark(var(--color-text-primary), var(--dnd5e-color-gold));
+
+  button {
+    --button-border-color: light-dark(var(--color-border-light-2), var(--dnd5e-color-blue-gray-1));
+    --button-hover-border-color: light-dark(var(--dnd5e-color-gold), var(--dnd5e-color-blue-gray-1));
+    --button-toggle-depressed-color: light-dark(
+      color-mix(in oklab, var(--dnd5e-background-card), var(--dnd5e-color-gold) 10%),
+      color-mix(in oklab, var(--dnd5e-background-card), var(--dnd5e-color-faint) 20%)
+    );
+    --control-border-color: light-dark(#999, var(--dnd5e-color-blue-gray-3));
+    --control-active-background-color: light-dark(rgb(0 0 0 / 20%), rgb(0 0 0 / 45%));
+  }
+
+  input, textarea, color-picker, file-picker, formula-input, document-tags, string-tags {
+    --input-placeholder-color: light-dark(var(--color-text-light-6), var(--dnd5e-color-blue-gray-3));
+  }
+
+  input, select, color-picker, file-picker, formula-input, document-tags, string-tags {
+    --input-background-color: light-dark(rgb(0 0 0 / 10%), var(--dnd5e-color-blue-gray-2));
+    --input-disabled-background-color: light-dark(rgb(0 0 0 / 20%), var(--dnd5e-color-dark-gray));
+  }
+
+  input:not([type=range]), select, color-picker, file-picker, formula-input, document-tags, string-tags {
+    --input-border-color: light-dark(transparent, var(--dnd5e-color-blue-gray-1));
+    --input-hover-border-color: light-dark(var(--dnd5e-color-gold), transparent);
+  }
+
+  fieldset.card .input-element-tags .tag {
+    --multi-select-tag-background: light-dark(var(--dnd5e-color-card), var(--dnd5e-background-25));
+    --multi-select-tag-border: light-dark(var(--dnd5e-color-gold), var(--dnd5e-color-blue-gray-3));
+  }
+
+  dnd5e-checkbox[disabled]:not([checked]) {
+    --checkbox-border-color: light-dark(var(--color-text-light-6), var(--dnd5e-color-blue-gray-3));
+    --checkbox-empty-color: light-dark(transparent, var(--dnd5e-color-blue-gray-3));
+  }
+
+  .prosemirror menu {
+    --color-hover-bg: light-dark(var(--dnd5e-color-card), var(--dnd5e-color-blue-gray-3));
+    --menu-background: light-dark(rgb(0 0 0 / 10%), var(--dnd5e-color-blue-gray-2));
+    --button-text-color: light-dark(var(--color-text-primary), var(--color-text-light-6));
+    --color-form-label-hover: light-dark(var(--color-dark-1), var(--dnd5e-color-blue-white));
+    button.active { --color-form-label-hover: light-dark(var(--color-dark-1), var(--dnd5e-color-gold)); }
+  }
+
+  /* Journals */
+  --dnd5e-journal-header-background: light-dark(var(--dnd5e-background-10), var(--dnd5e-highlight-10));
+  --dnd5e-color-table-row-odd: light-dark(var(--dnd5e-color-card), var(--dnd5e-color-blue-gray-2));
+  --dnd5e-color-table-row-even: light-dark(var(--dnd5e-color-parchment), color-mix(in oklab, var(--dnd5e-color-table-row-odd), black 10%));
+  --dnd5e-color-table-border: light-dark(var(--dnd5e-color-gold), color-mix(in oklab, var(--dnd5e-color-table-row-even), black 10%));
+  --dnd5e-color-table-header-1: light-dark(var(--dnd5e-color-hd-1), #491d25);
+  --dnd5e-color-table-header-2: light-dark(var(--dnd5e-color-hd-2), #311b1f);
+  --dnd5e-block-background: light-dark(var(--dnd5e-color-card), var(--dnd5e-color-blue-gray-4));
+  --dnd5e-block-border-color: var(--dnd5e-color-gold);
+  --dnd5e-habitat-treasure-color-background: light-dark(oklch(0.941 0.0197 87.52), var(--dnd5e-color-blue-gray-3));
+  --dnd5e-habitat-treasure-color-border: light-dark(oklch(0.7781 0.0671 84.33), var(--dnd5e-color-blue-gray-2));
+  --dnd5e-quote-color: light-dark(var(--dnd5e-color-maroon), var(--dnd5e-color-blue-white));
+  --dnd5e-quote-background: light-dark(var(--dnd5e-color-card), var(--dnd5e-background-25));
+
+  .notable { --dnd5e-block-background: light-dark(rgb(216 227 227), var(--dnd5e-color-blue-gray-4)); }
+
+  table { --table-background-color: light-dark(var(--dnd5e-color-card), var(--dnd5e-color-blue-gray-1)); }
+
+  /* Statblocks */
+  --dnd5e-statblock-background-plain: light-dark(rgb(235 228 214 / .35), rgb(0 0 0 / .35));
+  --dnd5e-statblock-background-parchment: light-dark(rgb(253 242 205 / .5), rgb(0 0 0 / .35));
+  --dnd5e-statblock-ability-border: light-dark(white, black);
+  --dnd5e-statblock-ability-header-1st: light-dark(rgb(234 229 217), rgb(83, 73, 50));
+  --dnd5e-statblock-ability-header-2nd: light-dark(rgb(215 217 208), rgb(62, 68, 48));
+  --dnd5e-statblock-ability-stat-1st: light-dark(rgb(218 211 203), rgb(89, 63, 63));
+  --dnd5e-statblock-ability-stat-2nd: light-dark(rgb(205 201 201), rgb(89, 67, 87));
+  --dnd5e-statblock-border: light-dark(rgb(78 76 74), var(--dnd5e-color-blue-gray-1));
+  --dnd5e-statblock-scroll: light-dark(rgb(237 191 100), rgb(135 51 44));
+  --dnd5e-statblock-separator: rgb(135 51 44);
+  --dnd5e-statblock-text-header: light-dark(rgb(79 29 21), var(--color-text-primary));
+  --dnd5e-statblock-text-primary: light-dark(rgb(31, 30, 30), var(--color-text-primary));
+  --dnd5e-statblock-text-secondary: light-dark(rgb(73 72 73 / .75), color-mix(in oklab, var(--color-text-primary), transparent 25%));
+  --dnd5e-statblock-title-border: light-dark(currentcolor, var(--dnd5e-color-blue-gray-3));
+
+  /* Chat Cards */
+  --dnd5e-chat-description-background: light-dark(transparent, rgb(255 255 255 / 3%));
+  --dnd5e-chat-button-background: light-dark(rgb(0 0 0 / 5%), var(--dnd5e-color-blue-gray-1));
+  --dnd5e-chat-button-border: light-dark(var(--color-border-light-2), var(--dnd5e-color-blue-gray-4));
+  --dnd5e-chat-color-die: light-dark(var(--color-text-light-6), var(--color-text-dark-5));
+  --dnd5e-chat-breakdown-border: 1px solid light-dark(var(--dnd5e-color-gold), var(--dnd5e-color-blue-gray-4));
+  --dnd5e-chat-status-success: light-dark(var(--dnd5e-color-success), var(--color-level-success));
+  --dnd5e-chat-status-failure: light-dark(var(--dnd5e-color-failure), var(--color-level-error));
+}

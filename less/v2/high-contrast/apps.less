@@ -35,18 +35,25 @@
 }
 
 /* ---------------------------------- */
+/*  Themes                            */
+/* ---------------------------------- */
+
+:where(.dnd5e-flag-high-contrast) .dnd5e2.sheet {
+  --color-text-dark-primary: light-dark(#000, #fff);
+  --filigree-background-color: light-dark(#fff, #000);
+  --filigree-border-color: light-dark(var(--dnd5e-color-dark), #999);
+  --dnd5e-background-card: light-dark(#fff, #000);
+  --dnd5e-background-parchment: light-dark(#fff, #000);
+  --dnd5e-border-dark: 1px solid light-dark(#000, #999);
+}
+
+/* ---------------------------------- */
 /*  Light Mode                        */
 /* ---------------------------------- */
 
 @scope (.dnd5e-flag-high-contrast.theme-light, .dnd5e-flag-high-contrast .theme-light) to (.themed) {
   .dnd5e2, :where(:scope).dnd5e2 {
     &.sheet {
-      --color-text-dark-primary: #000000;
-      --filigree-background-color: #ffffff;
-      --filigree-border-color: var(--dnd5e-color-dark);
-      --dnd5e-background-card: #ffffff;
-      --dnd5e-background-parchment: #ffffff;
-      --dnd5e-border-dark: 1px solid #000;
       --proficiency-cycle-enabled-color: color-mix(in oklab, var(--dnd5e-color-blue), black 20%);
       --proficiency-cycle-disabled-color: var(--dnd5e-color-dark);
     }
@@ -60,15 +67,9 @@
 @scope (.dnd5e-flag-high-contrast.theme-dark, .dnd5e-flag-high-contrast .theme-dark) to (.themed) {
   .dnd5e2, :where(:scope).dnd5e2 {
     &.sheet {
-      --color-text-dark-primary: #fff;
       --color-text-dark-secondary: var(--color-text-light-3);
-      --dnd5e-background-card: #000000;
-      --dnd5e-background-parchment: #000000;
-      --dnd5e-border-dark: 1px solid #999;
       --dnd5e-color-blue-white: #fff;
       --dnd5e-color-card: #fff;
-      --filigree-background-color: #000000;
-      --filigree-border-color: #999;
       --proficiency-cycle-enabled-color: unset;
       --proficiency-cycle-disabled-color: unset;
     }
