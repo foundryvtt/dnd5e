@@ -304,12 +304,12 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
 
 .dnd5e2.sheet:is(.active-effect-config, .actor, .item) {
   --dnd5e-create-child-size: 28px;
-  --dnd5e-spacer-create-child: calc(var(--dnd5e-spacer-24) + var(--dnd5e-create-child-size));
+  --dnd5e-spacer-create-child: calc(var(--dnd5e-sheet-gutter) * 2 + var(--dnd5e-create-child-size));
 
   .create-child {
     display: none;
     position: absolute;
-    inset: auto var(--dnd5e-spacer-16) var(--dnd5e-spacer-16) auto;
+    inset: auto var(--dnd5e-sheet-gutter) var(--dnd5e-sheet-gutter) auto;
   }
   &.standard-form .create-child {
     --button-size: var(--dnd5e-create-child-size);

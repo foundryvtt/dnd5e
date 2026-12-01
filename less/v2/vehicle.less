@@ -18,9 +18,10 @@
   }
 
   .window-content {
-    --sidebar-padding: 8px;
-    --sidebar-margin: 8px;
-    --sidebar-size: calc(var(--dnd5e-sheet-sidebar-width) + var(--sidebar-padding) * 2);
+    padding-block-end: var(--dnd5e-sheet-gutter);
+    --sidebar-padding: var(--dnd5e-sheet-gutter);
+    --sidebar-margin: var(--dnd5e-sheet-gutter);
+    --sidebar-size: calc(var(--dnd5e-sheet-sidebar-width) + var(--sidebar-padding));
     --stations-size: 332px;
     display: grid;
     grid-template-columns: calc(var(--sidebar-size) + var(--sidebar-margin)) 1fr;
@@ -51,10 +52,10 @@
   .sheet-sidebar {
     display: flex;
     flex-direction: column;
-    padding-inline: var(--sidebar-padding);
+    padding: var(--sidebar-padding) 0 0 var(--sidebar-padding);
     margin-right: var(--sidebar-margin);
     overflow: hidden auto;
-    gap: var(--dnd5e-spacer-8);
+    gap: var(--dnd5e-sheet-section-gap);
     transition: margin-left 450ms ease;
 
     label.slide-toggle {
@@ -186,7 +187,7 @@
         .tab {
           overflow: hidden auto;
           inset: 0;
-          .scroll-gutter(8px);
+          .scroll-gutter(var(--dnd5e-sheet-gutter));
           position: absolute;
           flex-direction: column;
 
@@ -200,14 +201,14 @@
 
     /* Inventory */
     .inventory-element {
-      padding: var(--dnd5e-spacer-8) 0 0;
+      padding: var(--dnd5e-sheet-gutter) 0 0;
       flex: 1;
 
       .encumbrance .breakpoint { display: none; }
     }
 
     /* Effects */
-    .effects-element { padding: var(--dnd5e-spacer-8) 0 0; }
+    .effects-element { padding: var(--dnd5e-sheet-gutter) 0 0; }
 
   }
 
@@ -223,12 +224,12 @@
   /* -------------------------------------------- */
 
   .sheet-stations {
-    padding: var(--dnd5e-spacer-8) 0 0 var(--dnd5e-spacer-8);
+    padding: var(--dnd5e-sheet-gutter) 0 0;
     display: flex;
     flex-direction: column;
-    gap: var(--dnd5e-spacer-16);
+    gap: var(--dnd5e-sheet-section-gap);
     overflow: hidden auto;
-    .scroll-gutter(12px);
+    .scroll-gutter(var(--dnd5e-sheet-gutter));
 
     /* Abilities */
     .abilities {
@@ -374,7 +375,7 @@
     .drop-areas {
       display: flex;
       flex-direction: column;
-      gap: var(--dnd5e-spacer-8);
+      gap: var(--dnd5e-sheet-section-gap);
     }
   }
 
@@ -476,13 +477,13 @@
   /* -------------------------------------------- */
 
   .sheet-description {
-    padding-top: var(--dnd5e-spacer-8);
+    padding-top: var(--dnd5e-sheet-gutter);
 
     .editor.prosemirror.sized {
       .editor-container {
         overflow: hidden;
         scrollbar-gutter: auto;
-        margin: 0 0 0 var(--dnd5e-spacer-8);
+        margin: 0;
         padding-inline-end: 0;
       }
 
@@ -494,7 +495,6 @@
 
     .prosemirror menu { border-radius: 6px; }
 
-    &:not(.editing) .editor-content { padding-inline: var(--dnd5e-spacer-8); }
   }
 
   /* -------------------------------------------- */

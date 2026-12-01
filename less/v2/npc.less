@@ -13,7 +13,7 @@
   &:not(.minimized, .minimizing, .maximizing) {
     min-width: 700px;
     min-height: 700px;
-    .window-content { overflow: visible; }
+    .window-content { overflow: visible; padding-block-end: var(--dnd5e-sheet-gutter); }
   }
 
   /* ---------------------------------- */
@@ -437,10 +437,10 @@
     position: relative;
     overflow: hidden auto;
     .scrollbar(var(--dnd5e-color-gold));
-    .scroll-gutter(8px);
+    .scroll-gutter(var(--dnd5e-sheet-gutter));
 
     .main-content {
-      --sidebar-padding: 8px;
+      --sidebar-padding: var(--dnd5e-sheet-gutter);
       --sidebar-size: calc(var(--dnd5e-sheet-sidebar-width) + var(--sidebar-padding));
       padding: 0 0 0 var(--sidebar-padding);
       display: flex;
@@ -454,7 +454,7 @@
         flex: 0 0 var(--dnd5e-sheet-sidebar-width);
         display: flex;
         flex-direction: column;
-        gap: var(--dnd5e-spacer-16);
+        gap: var(--dnd5e-sheet-section-gap);
         transition: margin-left 450ms ease;
 
         .pills-group {
@@ -476,8 +476,7 @@
         .tab {
           flex: 1;
           display: flex;
-          padding: var(--dnd5e-spacer-8) var(--dnd5e-scroll-pad) var(--dnd5e-spacer-8) var(--dnd5e-spacer-16);
-          gap: var(--dnd5e-spacer-8);
+          padding: var(--dnd5e-sheet-gutter) var(--dnd5e-scroll-pad) 0 var(--dnd5e-sheet-gutter);
 
           &[data-tab="spells"], &[data-tab="biography"] { flex-direction: column; }
           &:not(.active) { display: none; }
@@ -494,7 +493,6 @@
         flex: 1;
         width: 100%;
 
-        .spells-list { gap: var(--dnd5e-spacer-12); }
       }
 
       /* Spells */

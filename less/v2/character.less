@@ -225,21 +225,21 @@
     .main-content {
       display: grid;
       grid-template-columns: var(--dnd5e-sheet-sidebar-width) 1fr;
-      gap: var(--dnd5e-spacer-12);
+      gap: var(--dnd5e-sheet-gutter);
       position: absolute;
       inset: 0;
-      padding: var(--dnd5e-spacer-8);
+      padding: var(--dnd5e-sheet-gutter) var(--dnd5e-sheet-gutter) var(--dnd5e-spacer-8);
       overflow: hidden auto;
       transition: all 450ms ease;
       .scrollbar();
-      .scroll-gutter(8px);
+      .scroll-gutter(var(--dnd5e-sheet-gutter));
     }
 
     /* Sidebar */
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: var(--dnd5e-spacer-16);
+      gap: var(--dnd5e-sheet-section-gap);
       transition: margin-left 450ms ease;
 
       /* Character Card */
@@ -289,7 +289,7 @@
           position: absolute;
           inset: var(--dnd5e-spacer-8) auto auto 100%;
           transform: translateZ(-1px);
-          width: 16px;
+          width: var(--dnd5e-sheet-gutter);
         }
 
         /* Portrait */
@@ -669,7 +669,7 @@
         > .left, .right {
           display: flex;
           flex-direction: column;
-          gap: var(--dnd5e-spacer-8);
+          gap: var(--dnd5e-sheet-section-gap);
         }
 
         .right .top {
@@ -870,16 +870,6 @@
       }
     }
 
-    /* Item Sections */
-    .inventory-element {
-      gap: var(--dnd5e-spacer-16);
-      .items-list { gap: var(--dnd5e-spacer-16); }
-    }
-
-    .effects-element {
-      gap: var(--dnd5e-spacer-16);
-      .effects-list { gap: var(--dnd5e-spacer-16); }
-    }
   }
 
   /* Editors */
@@ -907,7 +897,6 @@
   }
 
   /* Features */
-  .tab[data-tab=features] { gap: var(--dnd5e-spacer-16); }
 
   /* ---------------------------------- */
   /*  Ability Scores                    */
@@ -1057,7 +1046,7 @@
   .tab[data-tab="spells"].active {
     display: flex;
     flex-direction: column;
-    gap: var(--dnd5e-spacer-16);
+    gap: var(--dnd5e-sheet-section-gap);
   }
 
   .tab[data-tab="spells"] .top {
@@ -1089,7 +1078,7 @@
     &.active {
       display: flex;
       flex-direction: column;
-      gap: var(--dnd5e-spacer-16);
+      gap: var(--dnd5e-sheet-section-gap);
       height: 100%;
     }
 
@@ -1101,7 +1090,7 @@
 
     > .middle {
       display: flex;
-      gap: var(--dnd5e-spacer-16);
+      gap: var(--dnd5e-sheet-section-gap);
 
       > * {
         flex: 1;
@@ -1167,7 +1156,7 @@
 
   .tab[data-tab="bastion"] {
     flex-direction: column;
-    gap: var(--dnd5e-spacer-16);
+    gap: var(--dnd5e-sheet-section-gap);
 
     &.active { display: flex; }
 
@@ -1188,7 +1177,7 @@
       flex: none;
       display: grid;
       grid-template: "a a" auto "b c" 1fr / minmax(0, 1fr) minmax(0, 1fr);
-      gap: var(--dnd5e-spacer-16);
+      gap: var(--dnd5e-sheet-section-gap);
 
       .roster { grid-area: a; }
       .facilities.basic { grid-area: b; }

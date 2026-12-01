@@ -194,6 +194,8 @@
   /*  Sheet Body                        */
   /* ---------------------------------- */
 
+  .tab[data-tab] { gap: var(--dnd5e-sheet-section-gap); }
+
   .sheet-body {
     mask-image: linear-gradient(to bottom, transparent, black 8px);
 
@@ -300,12 +302,6 @@
   /* ---------------------------------- */
   /*  Classes                           */
   /* ---------------------------------- */
-
-  .tab.features.active {
-    display: flex;
-    flex-direction: column;
-    gap: var(--dnd5e-spacer-16);
-  }
 
   .classes.pills-lg {
     display: flex;
@@ -419,7 +415,7 @@
   .sidebar-collapser {
     position: absolute;
     inset: 0 auto 0 var(--sidebar-size);
-    width: 16px;
+    width: var(--dnd5e-sheet-gutter);
     padding: 0;
     color: var(--dnd5e-color-gold);
     transition: left 450ms ease;
