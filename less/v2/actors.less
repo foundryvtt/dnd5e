@@ -543,6 +543,23 @@
 
   .textbox p { white-space: pre-line; }
 
+  .tab:is([data-tab=biography], [data-tab=description]) :is(.middle, .bottom) > h3 {
+    margin-right: var(--dnd5e-spacer-24);
+    position: relative;
+
+    > .editor-edit, > i.fa-feather {
+      position: absolute;
+      font-size: var(--font-size-18);
+    }
+
+    > .editor-edit {
+      inset: auto auto -3px 100%;
+      color: var(--color-text-primary);
+    }
+
+    > i.fa-feather { inset: auto auto -1px 100%; }
+  }
+
   .tab[data-tab=biography] code-mirror .cm-scroller {
     position: absolute;
     inset: 0;

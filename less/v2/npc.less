@@ -3,36 +3,17 @@
 /* ---------------------------------- */
 
 .dnd5e2.sheet.actor.npc {
+  --dnd5e-sheet-banner-content: var(--dnd5e-npc-header-content, none);
+  --dnd5e-sheet-banner-height: 300px;
+  --dnd5e-sheet-banner-image: var(--dnd5e-npc-header-image);
+  --dnd5e-sheet-banner-opacity: .05;
   --dnd5e-sheet-header-height: 68px;
   --dnd5e-sheet-sidebar-width: 180px;
-
-  &:not(.minimized)::before {
-    content: var(--dnd5e-npc-header-content, none);
-    background: var(--dnd5e-npc-header-image) no-repeat top center / cover;
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 300px;
-    border-radius: 5px 5px 0 0;
-    opacity: .05;
-    mask-image: linear-gradient(to bottom, black, transparent);
-  }
 
   &:not(.minimized, .minimizing, .maximizing) {
     min-width: 700px;
     min-height: 700px;
     .window-content { overflow: visible; }
-  }
-
-  /* ---------------------------------- */
-  /*  Outer Window                      */
-  /* ---------------------------------- */
-
-  &:not(.minimized).window-content {
-    display: flex;
-    flex-direction: column;
-    padding-block: var(--dnd5e-spacer-4) 0;
-    gap: 0;
-    margin-top: -26px;
   }
 
   /* ---------------------------------- */
@@ -555,18 +536,6 @@
           gap: var(--dnd5e-spacer-8);
         }
 
-        :is(.middle, .bottom) > h3 {
-          margin-right: var(--dnd5e-spacer-24);
-          position: relative;
-
-          .editor-edit {
-            position: absolute;
-            inset: auto auto -3px 100%;
-            font-size: var(--font-size-18);
-            color: var(--color-text-primary);
-          }
-        }
-
         > .editor { flex: 1; }
       }
     }
@@ -674,10 +643,4 @@
       }
     }
   }
-
-  /* ---------------------------------- */
-  /*  Interactable                      */
-  /* ---------------------------------- */
-
-  form:is(.interactable, .editable) .biography .editor-edit { display: block; }
 }

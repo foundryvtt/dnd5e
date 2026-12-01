@@ -3,19 +3,13 @@
 /* -------------------------------------------- */
 
 .dnd5e2.sheet.actor.vehicle {
+  --dnd5e-sheet-banner-content: var(--dnd5e-vehicle-header-content, none);
+  --dnd5e-sheet-banner-height: 300px;
+  --dnd5e-sheet-banner-image: var(--dnd5e-vehicle-header-image);
+  --dnd5e-sheet-banner-opacity: .1;
+  --dnd5e-sheet-banner-position: bottom center;
+  --dnd5e-sheet-banner-z-index: -1;
   --dnd5e-sheet-sidebar-width: 180px;
-
-  &:not(.minimized)::before {
-    content: var(--dnd5e-vehicle-header-content, none);
-    background: var(--dnd5e-vehicle-header-image) no-repeat bottom center / cover;
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 300px;
-    border-radius: 5px 5px 0 0;
-    opacity: .1;
-    mask-image: linear-gradient(to bottom, black, transparent);
-    z-index: -1;
-  }
 
   &:not(.minimized, .minimizing, .maximizing) {
     min-width: 700px;
