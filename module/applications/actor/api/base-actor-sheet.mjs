@@ -1092,20 +1092,15 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /* -------------------------------------------- */
 
   /**
-   * Render a button for creating items in the inventory tab.
+   * Move the inventory's encumbrance bar into the sheet footer.
    * @protected
    */
-  _renderCreateInventory() {
-    const button = document.createElement("button");
-    Object.assign(button, {
-      type: "button", className: "create-child gold-button",
-      ariaLabel: _loc("SIDEBAR.Create", { type: _loc("DOCUMENT.Item") })
-    });
-    button.dataset.action = "addDocument";
-    button.insertAdjacentHTML("beforeend", '<i class="fa-solid fa-plus" inert></i>');
+  _renderInventoryFooter() {
     const bottom = this.element.querySelector('[data-application-part="inventory"] .bottom');
-    bottom.classList.add("with-child");
-    bottom.append(button);
+    if ( !bottom ) return;
+    const footer = this.element.querySelector(".sheet-footer");
+    footer.querySelector(":scope > .bottom")?.remove();
+    footer.prepend(bottom);
   }
 
   /* -------------------------------------------- */
@@ -1169,8 +1164,9 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /* -------------------------------------------- */
 
   /** @inheritDoc */
-  _onFirstRender(context, options) {
-    super._onFirstRender(context, options);
+  _replaceHTML(result, content, options) {
+    super._replaceHTML(result, content, options);
+    if ( !options.isFirstRender ) return;
 
     let mainContent = this.element.querySelector(".main-content");
     if ( !mainContent && this.element.querySelector(".tab-body") ) {

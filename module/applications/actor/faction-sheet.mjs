@@ -174,13 +174,6 @@ export default class FactionActorSheet extends MultiActorSheet {
 
   /* -------------------------------------------- */
 
-  /** @inheritDoc */
-  async _onRender(context, options) {
-    this._renderContainers(context, options);
-    await super._onRender(context, options);
-  }
-
-  /* -------------------------------------------- */
   /*  Event Listeners and Handlers                */
   /* -------------------------------------------- */
 

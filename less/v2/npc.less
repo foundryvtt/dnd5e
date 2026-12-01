@@ -13,7 +13,10 @@
   &:not(.minimized, .minimizing, .maximizing) {
     min-width: 700px;
     min-height: 700px;
-    .window-content { overflow: visible; padding-block-end: var(--dnd5e-sheet-gutter); }
+    .window-content {
+      overflow: visible;
+      padding-block: calc(var(--header-height) + var(--dnd5e-spacer-2)) var(--dnd5e-sheet-gutter);
+    }
   }
 
   /* ---------------------------------- */
@@ -435,9 +438,7 @@
     display: flex;
     flex-direction: column;
     position: relative;
-    overflow: hidden auto;
-    .scrollbar(var(--dnd5e-color-gold));
-    .scroll-gutter(var(--dnd5e-sheet-gutter));
+    .sheet-scroll();
 
     .main-content {
       --sidebar-padding: var(--dnd5e-sheet-gutter);
@@ -481,7 +482,7 @@
           &[data-tab="spells"], &[data-tab="biography"] { flex-direction: column; }
           &:not(.active) { display: none; }
 
-          &:not([data-tab="biography"], [data-tab="inventory"], [data-tab="specialTraits"]) {
+          &:not([data-tab="biography"], [data-tab="specialTraits"]) {
             // enough room that the "create new" button doesn't overlap when scrolled all the way down
             padding-bottom: var(--dnd5e-spacer-create-child);
           }
@@ -543,7 +544,9 @@
   /*  Child Creation                    */
   /* ---------------------------------- */
 
-  &.tab-inventory .window-content > .create-child { display: none; }
+  .sheet-footer { transition: inset-inline-start 450ms ease; }
+  &.tab-inventory .sheet-footer:has(> .bottom) { inset-inline-start: calc(var(--dnd5e-sheet-sidebar-width) + var(--dnd5e-sheet-gutter) * 2); }
+  &.tab-inventory.sidebar-collapsed .sheet-footer:has(> .bottom) { inset-inline-start: var(--dnd5e-sheet-gutter); }
 
   /* ---------------------------------- */
   /*  Edit Mode                         */

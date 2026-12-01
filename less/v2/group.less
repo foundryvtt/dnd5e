@@ -11,6 +11,7 @@
   --dnd5e-sheet-banner-position: bottom center;
   --dnd5e-sheet-banner-z-index: -1;
   --dnd5e-sheet-header-height: calc(var(--header-height) + 164px);
+  --dnd5e-sheet-sidebar-width: 196px;
 
   &:not(.minimized, .minimizing, .maximizing) {
     min-width: 700px;
@@ -19,7 +20,7 @@
 
   .window-content {
     gap: 0;
-    padding: var(--header-height) 0 0;
+    padding: calc(var(--header-height) * 2 - var(--dnd5e-spacer-6)) 0 0;
   }
 
   /* ---------------------------------- */
@@ -43,9 +44,9 @@
     > .tab {
       position: absolute;
       inset: 0;
-      overflow: hidden auto;
-      .scroll-gutter(var(--dnd5e-sheet-gutter));
     }
+
+    > .tab:not([data-application-part=inventory]) { .sheet-scroll(); }
   }
 
   /* ---------------------------------- */
@@ -192,9 +193,6 @@
   /* ---------------------------------- */
 
   .sheet-body .tab-body [data-application-part=members] {
-    overflow: hidden auto;
-    scrollbar-gutter: stable;
-    inset: 0;
     gap: 0;
 
     h3 { padding-left: var(--dnd5e-sheet-gutter); }
@@ -342,17 +340,14 @@
 
   .tab[data-application-part=inventory] {
     gap: 0;
-    grid-template-columns: 196px auto;
-    scrollbar-gutter: auto;
-    margin-inline-end: 0;
-    padding-inline-end: 0;
+    grid-template-columns: var(--dnd5e-sheet-sidebar-width) auto;
+    overflow: hidden;
 
     &.active { display: grid; }
 
     .sidebar {
       padding: var(--dnd5e-sheet-gutter) 0 0 var(--dnd5e-sheet-gutter);
-      overflow-y: auto;
-      .scroll-gutter(var(--dnd5e-sheet-gutter));
+      .sheet-scroll();
       display: flex;
       flex-direction: column;
       gap: var(--dnd5e-sheet-section-gap);
@@ -419,8 +414,7 @@
 
     .body {
       padding: var(--dnd5e-sheet-gutter) 0 var(--dnd5e-spacer-create-child);
-      overflow-y: auto;
-      .scroll-gutter(var(--dnd5e-sheet-gutter));
+      .sheet-scroll();
       display: flex;
       flex-direction: column;
 
@@ -428,13 +422,12 @@
     }
   }
 
-  &.vehicle-inventory [data-application-part=inventory] .body { padding-bottom: var(--dnd5e-spacer-8); }
 
   /* -------------------------------------------- */
   /*  Child Creation                              */
   /* -------------------------------------------- */
 
-  &.tab-inventory.vehicle-inventory .window-content > .create-child { display: none; }
+  &.tab-inventory.vehicle-inventory .sheet-footer:has(> .bottom) { inset-inline-start: var(--dnd5e-sheet-sidebar-width); }
 
   /* ---------------------------------- */
   /*  Effects                           */

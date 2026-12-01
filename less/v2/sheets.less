@@ -129,6 +129,10 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
     }
   }
 
+  &:not(.minimized) > .window-header {
+    &, &:has(h2:not(:empty)) { margin-block-end: 0; }
+  }
+
   .window-content {
     margin-top: calc(var(--header-height, 30px) * -1);
     padding-inline: 0;
@@ -226,6 +230,7 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
 
     .editor-content {
       position: unset;
+      overflow: visible;
       min-height: 300px;
       padding: 0;
     }
@@ -306,10 +311,41 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
   --dnd5e-create-child-size: 28px;
   --dnd5e-spacer-create-child: calc(var(--dnd5e-sheet-gutter) * 2 + var(--dnd5e-create-child-size));
 
-  .create-child {
-    display: none;
+  .sheet-footer {
     position: absolute;
     inset: auto var(--dnd5e-sheet-gutter) var(--dnd5e-sheet-gutter) auto;
+    display: flex;
+    gap: var(--dnd5e-spacer-6);
+    pointer-events: none;
+
+    > * { pointer-events: auto; }
+
+    > .bottom {
+      display: flex;
+      flex: 1;
+      order: -1;
+
+      .encumbrance {
+        border: var(--dnd5e-border-gold);
+        border-radius: 3px;
+        box-shadow: 0 0 6px var(--dnd5e-shadow-45);
+        flex: 1;
+        overflow: hidden;
+      }
+
+      .meter {
+        border-radius: unset;
+        height: 100%;
+        border: none;
+      }
+    }
+  }
+
+  &:not(.tab-inventory) .sheet-footer > .bottom { display: none; }
+
+  .create-child {
+    display: none;
+    order: 1;
   }
   &.standard-form .create-child {
     --button-size: var(--dnd5e-create-child-size);
