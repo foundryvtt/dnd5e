@@ -11,9 +11,11 @@ const messages = ruleMessages(ruleName, {
 /**
  * Enforce that single-property declarations are written on one line.
  * @param {boolean} enabled
+ * @param {object} [options]
+ * @param {number} [options.maxLineLength=120]
  * @returns {Function}
  */
-function rule(enabled) {
+function rule(enabled, { maxLineLength=120 }={}) {
   return (root, result) => {
     if ( !enabled ) return;
     root.walk(node => {
@@ -22,6 +24,9 @@ function rule(enabled) {
       const decl = node.first;
       if ( decl.toString().includes("\n") ) return;
       if ( !decl.raws.before.includes("\n") && !node.raws.after.includes("\n") ) return;
+      const joined = node.clone();
+      joined.first.raws.before = joined.raws.after = " ";
+      if ( (node.source.start.column - 1 + joined.toString().length) > maxLineLength ) return;
       report({
         node, result, ruleName,
         fix: {
