@@ -1,7 +1,7 @@
 .dnd5e2 .inventory-element {
   display: flex;
   flex-direction: column;
-  gap: var(--dnd5e-spacer-8);
+  gap: var(--dnd5e-sheet-section-gap);
 
   /* ------------------------------------ */
   /*  Searching & Filtering, & Attunement */
@@ -123,8 +123,10 @@
   .items-list {
     display: flex;
     flex-direction: column;
-    gap: var(--dnd5e-spacer-8);
+    gap: var(--dnd5e-sheet-section-gap);
     container-type: inline-size;
+
+    &:not(:has(> :not([hidden]))) { display: none; }
   }
 
   /* Sections / Categories */
