@@ -18,7 +18,7 @@
   }
 
   .window-content {
-    padding-block-end: var(--dnd5e-sheet-gutter);
+    padding-block: calc(var(--header-height) + var(--dnd5e-spacer-2)) var(--dnd5e-sheet-gutter);
     --sidebar-padding: var(--dnd5e-sheet-gutter);
     --sidebar-margin: var(--dnd5e-sheet-gutter);
     --sidebar-size: calc(var(--dnd5e-sheet-sidebar-width) + var(--sidebar-padding));
@@ -45,7 +45,7 @@
   &.sidebar-collapsed {
     .window-content { grid-template-columns: var(--sidebar-margin) 1fr; }
     &.has-stations .window-content { grid-template-columns: var(--sidebar-margin) var(--stations-size) 1fr; }
-    .sheet-sidebar { margin-left: calc(var(--sidebar-size) * -1); }
+    .sheet-sidebar { margin-left: calc((var(--sidebar-size) + var(--sidebar-margin)) * -1); }
     .sidebar-collapser { left: 0; }
   }
 
@@ -53,10 +53,9 @@
     display: flex;
     flex-direction: column;
     padding: var(--sidebar-padding) 0 0 var(--sidebar-padding);
-    margin-right: var(--sidebar-margin);
-    overflow: hidden auto;
     gap: var(--dnd5e-sheet-section-gap);
     transition: margin-left 450ms ease;
+    .sheet-scroll();
 
     label.slide-toggle {
       margin: var(--dnd5e-spacer-2) 0 0;
@@ -185,13 +184,18 @@
         position: relative;
 
         .tab {
-          overflow: hidden auto;
-          inset: 0;
-          .scroll-gutter(var(--dnd5e-sheet-gutter));
           position: absolute;
+          inset: 0;
           flex-direction: column;
+          .sheet-scroll();
 
           &.active { display: flex; }
+
+          &.sheet-description.editing {
+            margin-inline-end: 0;
+            padding-inline-end: 0;
+            scrollbar-gutter: auto;
+          }
         }
       }
     }
@@ -201,14 +205,12 @@
 
     /* Inventory */
     .inventory-element {
-      padding: var(--dnd5e-sheet-gutter) 0 0;
+      padding: var(--dnd5e-sheet-gutter) 0 var(--dnd5e-spacer-create-child);
       flex: 1;
-
-      .encumbrance .breakpoint { display: none; }
     }
 
     /* Effects */
-    .effects-element { padding: var(--dnd5e-sheet-gutter) 0 0; }
+    .effects-element { padding: var(--dnd5e-sheet-gutter) 0 var(--dnd5e-spacer-create-child); }
 
   }
 
@@ -228,8 +230,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--dnd5e-sheet-section-gap);
-    overflow: hidden auto;
-    .scroll-gutter(var(--dnd5e-sheet-gutter));
+    .sheet-scroll();
 
     /* Abilities */
     .abilities {
@@ -480,16 +481,11 @@
     padding-top: var(--dnd5e-sheet-gutter);
 
     .editor.prosemirror.sized {
-      .editor-container {
-        overflow: hidden;
-        scrollbar-gutter: auto;
-        margin: 0;
-        padding-inline-end: 0;
-      }
+      .menu-container { margin-inline-end: var(--dnd5e-sheet-gutter); }
 
-      .editor-content {
-        position: absolute;
-        padding-right: var(--dnd5e-spacer-4);
+      .editor-container {
+        margin-inline-start: 0;
+        .scroll-gutter(var(--dnd5e-sheet-gutter));
       }
     }
 
@@ -501,7 +497,18 @@
   /*  Child Creation                              */
   /* -------------------------------------------- */
 
-  &.tab-inventory .window-content > .create-child { display: none; }
+  .sheet-footer {
+    transition: inset-inline-start 450ms ease;
+    .encumbrance .breakpoint { display: none; }
+  }
+  &.tab-inventory .sheet-footer:has(> .bottom) { inset-inline-start: calc(var(--sidebar-size) + var(--sidebar-margin)); }
+  &.tab-inventory.has-stations .sheet-footer:has(> .bottom) {
+    inset-inline-start: calc(var(--sidebar-size) + var(--sidebar-margin) + var(--stations-size));
+  }
+  &.tab-inventory.sidebar-collapsed .sheet-footer:has(> .bottom) { inset-inline-start: var(--sidebar-margin); }
+  &.tab-inventory.sidebar-collapsed.has-stations .sheet-footer:has(> .bottom) {
+    inset-inline-start: calc(var(--sidebar-margin) + var(--stations-size));
+  }
   &.tab-crew .create-child { display: none; }
 
   /* -------------------------------------------- */

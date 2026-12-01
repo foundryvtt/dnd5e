@@ -16,6 +16,12 @@
   padding-inline-end: var(--dnd5e-scroll-pad);
 }
 
+.sheet-scroll(@color: var(--dnd5e-color-scrollbar)) {
+  overflow: hidden auto;
+  .scrollbar(@color);
+  .scroll-gutter(var(--dnd5e-sheet-gutter));
+}
+
 /* ---------------------------------- */
 /*  All DnD5e Apps                    */
 /* ---------------------------------- */

@@ -13,7 +13,7 @@
     .window-content {
       gap: 0;
       overflow: hidden;
-      padding: 0;
+      padding: calc(var(--header-height) - var(--dnd5e-spacer-6)) 0 0;
     }
 
     /* -------------------------------------------- */
@@ -92,9 +92,8 @@
 
     .tab {
       max-block-size: ~"calc(min(max(70vh, 1000px), 95vh) - var(--dnd5e-sheet-header-height))";
-      overflow: hidden auto;
       padding: var(--dnd5e-sheet-gutter);
-      .scroll-gutter(var(--dnd5e-sheet-gutter));
+      .sheet-scroll();
     }
 
     /* -------------------------------------------- */
@@ -122,7 +121,6 @@
       }
     }
 
-    .tab[data-tab=inventory] { overflow-y: auto; }
 
   }
 }
@@ -183,7 +181,7 @@
 
   &.group, &.encounter, &.faction {
     &.limited {
-      .window-content { padding: 0; }
+      .window-content { padding: calc(var(--header-height) - var(--dnd5e-spacer-6)) 0 0; }
 
       .sheet-header {
         flex-direction: column;

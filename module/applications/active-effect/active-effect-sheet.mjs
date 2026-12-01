@@ -157,7 +157,9 @@ export default class ActiveEffectSheet5e extends ApplicationV2Mixin(ActiveEffect
     await super._onFirstRender(context, options);
     this.element.classList.add(`tab-${this.tabGroups.sheet}`);
 
-    // Create child button
+    // Footer & create child button
+    const footer = document.createElement("footer");
+    footer.classList.add("sheet-footer");
     if ( this.isEditable ) {
       const button = document.createElement("button");
       button.type = "button";
@@ -165,8 +167,9 @@ export default class ActiveEffectSheet5e extends ApplicationV2Mixin(ActiveEffect
       button.classList.add("create-child", "gold-button", "always-interactive");
       button.dataset.action = "addChange";
       button.innerHTML = '<i class="fas fa-plus" inert></i>';
-      this.element.querySelector(".window-content").append(button);
+      footer.append(button);
     }
+    this.element.querySelector(".window-content").append(footer);
   }
 
   /* -------------------------------------------- */

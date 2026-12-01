@@ -527,7 +527,7 @@ export default class NPCActorSheet extends BaseActorSheet {
     await super._onRender(context, options);
 
     if ( !this.actor.limited ) {
-      this._renderCreateInventory();
+      this._renderInventoryFooter();
       this._renderAttunement(context, options);
       this._renderSpellbook(context, options);
     }

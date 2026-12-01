@@ -18,9 +18,7 @@
   }
 
   .window-content {
-    // TODO: Figure out a better way to do this
-    margin-block-start: -65px;
-    padding-block: 0;
+    padding-block: 1px 0;
     gap: 0;
     overflow: visible;
   }
@@ -229,10 +227,8 @@
       position: absolute;
       inset: 0;
       padding: var(--dnd5e-sheet-gutter) var(--dnd5e-sheet-gutter) var(--dnd5e-spacer-8);
-      overflow: hidden auto;
       transition: all 450ms ease;
-      .scrollbar();
-      .scroll-gutter(var(--dnd5e-sheet-gutter));
+      .sheet-scroll();
     }
 
     /* Sidebar */
