@@ -64,7 +64,6 @@
 
     li {
       padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-8);
-      border-bottom: 1px dotted var(--dnd5e-color-gold);
       border-bottom: var(--dnd5e-border-separator-warning);
       &:last-child { border: none; }
 
@@ -108,6 +107,20 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
   /* ---------------------------------- */
   /*  Outer Window                      */
   /* ---------------------------------- */
+
+  &:not(.minimized)::before {
+    background: var(--dnd5e-sheet-banner-image) no-repeat var(--dnd5e-sheet-banner-position, top center) / cover;
+    block-size: var(--dnd5e-sheet-banner-height);
+    border-radius: 5px 5px 0 0;
+    content: var(--dnd5e-sheet-banner-content, none);
+    filter: var(--dnd5e-sheet-banner-filter, none);
+    inset: 0 0 auto 0;
+    mask-image: linear-gradient(to bottom, black, transparent);
+    opacity: var(--dnd5e-sheet-banner-opacity);
+    pointer-events: none;
+    position: absolute;
+    z-index: var(--dnd5e-sheet-banner-z-index, auto);
+  }
 
   &:where(:not(.minimized)) > header {
     > slide-toggle {

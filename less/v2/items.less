@@ -4,19 +4,12 @@
   /*  Outer Window                      */
   /* ---------------------------------- */
 
+  --dnd5e-sheet-banner-content: var(--dnd5e-item-header-content, none);
+  --dnd5e-sheet-banner-height: 150px;
+  --dnd5e-sheet-banner-image: var(--dnd5e-item-header-image);
+  --dnd5e-sheet-banner-opacity: .2;
   --dnd5e-sheet-header-height: 170px;
   border: var(--dnd5e-border-gold);
-
-  &:not(.minimized)::before {
-    content: var(--dnd5e-item-header-content, none);
-    background: var(--dnd5e-item-header-image) no-repeat top center / cover;
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 150px;
-    border-radius: 5px 5px 0 0;
-    opacity: .2;
-    mask-image: linear-gradient(to bottom, black, transparent);
-  }
 
   .window-header { flex-wrap: nowrap; }
 
