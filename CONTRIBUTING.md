@@ -25,7 +25,7 @@ Runs all relevant build scripts:
 
 Converts the LESS in `./less` to the final `dnd5e.css`.
 
-### `npm run build:watch`
+### `npm run watch`
 
 Runs the LESS -> CSS builder in watch mode so that changes made to the LESS files will automatically compile to CSS.
 
