@@ -10,8 +10,10 @@
     "compile": "npm run build:db",
     "dist": "node ./utils/dist.mjs",
     "extract": "npm run build:source",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:css": "stylelint \"less/**/*.less\"",
+    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix",
+    "lint:js": "eslint .",
     "postinstall": "npm run build:css && npm run build:db",
     "watch": "less-watch-compiler less/ ./ dnd5e.less --source-map"
   },
@@ -19,6 +21,7 @@
     "@foundryvtt/foundryvtt-cli": "^3.0.5",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@stylistic/eslint-plugin": "^6.0.1",
+    "@stylistic/stylelint-plugin": "^6.0.1",
     "eslint": "^10.16.0",
     "eslint-plugin-jsdoc": "^65.6.2",
     "fancy-log": "^2.0.0",
@@ -27,6 +30,10 @@
     "less": "^4.9.1",
     "less-watch-compiler": "^1.19.9",
     "rollup": "^4.69.1",
+    "stylelint": "^18.1.0",
+    "stylelint-config-recommended-less": "^5.0.1",
+    "stylelint-order": "^9.0.0",
+    "stylelint-plugin-logical-css": "^2.1.1",
     "yargs": "^18.2.0"
   },
   "allowScripts": {
