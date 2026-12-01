@@ -520,8 +520,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
           icon: a.img,
           classRestriction: a.classRestriction,
           configured: false,
-          tags: this._getAdvancementTags(a),
-          classes: [a.img?.endsWith(".svg") ? "svg" : ""].filterJoin(" ")
+          tags: this._getAdvancementTags(a)
         })),
         configured: "partial"
       };
@@ -540,8 +539,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
         summary: await advancement.summaryForLevel(level, { configMode, legacyDisplay }),
         configured: advancement.configuredForLevel(level),
         tags: this._getAdvancementTags(advancement),
-        value: advancement.displayValueForLevel?.(level),
-        classes: [advancement.img?.endsWith(".svg") ? "svg" : ""].filterJoin(" ")
+        value: advancement.displayValueForLevel?.(level)
       })));
       if ( !items.length ) continue;
       advancement[level] = {
