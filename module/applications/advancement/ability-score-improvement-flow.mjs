@@ -68,16 +68,6 @@ export default class AbilityScoreImprovementFlow extends AdvancementFlow {
   /* -------------------------------------------- */
 
   /** @inheritDoc */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      dragDrop: [{ dropSelector: "form" }],
-      template: "systems/dnd5e/templates/advancement/ability-score-improvement-flow.hbs"
-    });
-  }
-
-  /* -------------------------------------------- */
-
-  /** @inheritDoc */
   async _prepareContentContext(context, options) {
     const { actor, configuration, value } = this.advancement;
 
