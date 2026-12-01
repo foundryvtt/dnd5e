@@ -1205,6 +1205,6 @@ enchantment-application.dnd5e2 {
   }
 
   &:not(.minimized) .window-header { position: absolute; }
-
-  .message-metadata { padding-right: 18px; }
+  &:not(.minimized):has(.message.compact) .window-header { padding-block-start: 11.5px; }
+  .message-metadata { padding-inline-end: 37px; }
 }
