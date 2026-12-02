@@ -30,4 +30,5 @@ export { PrototypeTokenConfig5e, TokenConfig5e } from "./token-config.mjs";
 export { default as WelcomeScreen } from "./welcome-screen.mjs";
 
 // Deprecated
+export { default as DialogMixin } from "./dialog-mixin.mjs";
 export { default as SheetConfig } from "./sheet-config.mjs";
