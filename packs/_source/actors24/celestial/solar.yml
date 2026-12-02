@@ -471,11 +471,69 @@ system:
       custom: ''
     languages:
       value:
-        - standard
-        - exotic
+        - ALL
       custom: ''
-      communication: {}
+      communication:
+        telepathy:
+          value: 120
+          units: ft
     important: false
+  rolls:
+    ability:
+      check:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      save:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      skill:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      tool:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+    attack:
+      bonus: ''
+      msak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      mwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rsak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      min: null
+      max: null
+      mode: 0
+    damage:
+      msak:
+        bonus: ''
+      mwak:
+        bonus: ''
+      rsak:
+        bonus: ''
+      rwak:
+        bonus: ''
 prototypeToken:
   name: Solar
   displayName: 20
@@ -3469,9 +3527,10 @@ items:
           _id: p4mjyjQC8UT8gB3Y
           sort: 0
           activation:
-            type: action
+            type: bonus
             value: null
-            override: false
+            override: true
+            condition: ''
           consumption:
             scaling:
               allowed: false
@@ -3503,13 +3562,16 @@ items:
             recovery: []
             max: ''
           name: ''
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
         kdftfWVcBKDboZFR:
           type: cast
           spell:
@@ -3583,9 +3645,10 @@ items:
           _id: flebrKFGQBiVbl7Z
           sort: 0
           activation:
-            type: action
+            type: bonus
             value: null
-            override: false
+            override: true
+            condition: ''
           consumption:
             scaling:
               allowed: false
@@ -3617,13 +3680,16 @@ items:
             recovery: []
             max: ''
           name: ''
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
       uses:
         spent: 0
         recovery:
@@ -3661,21 +3727,17 @@ items:
       crewed: false
     effects: []
     folder: 4T18pEvubPMQLzvD
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmDivineAid00000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796053607547
+      modifiedTime: 1796053638118
     sort: 0
     ownership:
       default: 0
@@ -3799,12 +3861,30 @@ items:
         origin: null
         system:
           changes:
-            - key: system.properties
-              value: -material
-              priority: null
-              type: add
+            - key: system.method
+              type: override
+              value: spell
               phase: initial
-              _id: slQGMvRurrNzmwKs
+              _id: 7WyamXiIzBt10rVA
+              conditions: '{}'
+              replacement: ''
+            - key: system.activation
+              type: override
+              value:
+                type: bonus
+                value: null
+                condition: ''
+              phase: initial
+              _id: 5MnY6K75Y9Df0WLW
+              conditions: '{}'
+              replacement: ''
+            - key: system.properties
+              type: add
+              value: -material
+              phase: initial
+              _id: WfzibR0mGBY9QcOD
+              conditions: '{}'
+              replacement: ''
         disabled: false
         duration:
           value: null
@@ -3823,12 +3903,12 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 6.0.0
+          systemVersion: 6.1.2
           lastModifiedBy: dnd5ebuilder0000
           createdTime: 1783544182687
-          modifiedTime: 1783544182687
+          modifiedTime: 1796053609569
         start:
           combat: null
           round: null
@@ -4137,12 +4217,30 @@ items:
         origin: null
         system:
           changes:
-            - key: system.properties
-              value: -material
-              priority: null
-              type: add
+            - key: system.method
+              type: override
+              value: spell
               phase: initial
-              _id: Xf1OaFpmzD8SBbQW
+              _id: o02MGEvIpumgxw7n
+              conditions: '{}'
+              replacement: ''
+            - key: system.activation
+              type: override
+              value:
+                type: bonus
+                value: null
+                condition: ''
+              phase: initial
+              _id: csNSgF7uHQzGZiAs
+              conditions: '{}'
+              replacement: ''
+            - key: system.properties
+              type: add
+              value: -material
+              phase: initial
+              _id: 0dipkuDFkXuWq1N9
+              conditions: '{}'
+              replacement: ''
         disabled: false
         duration:
           value: null
@@ -4161,12 +4259,12 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 6.0.0
+          systemVersion: 6.1.2
           lastModifiedBy: dnd5ebuilder0000
           createdTime: 1783544182688
-          modifiedTime: 1783544182688
+          modifiedTime: 1796053638142
         start:
           combat: null
           round: null
@@ -4183,35 +4281,30 @@ items:
       default: 0
     flags:
       dnd5e:
-        riders:
-          activity: []
-          effect: []
         cachedFor: .Item.jb9GlwVmpAclDUSd.Activity.flebrKFGQBiVbl7Z
     _stats:
       compendiumSource: Compendium.dnd5e.spells24.Item.phbsplRemoveCurs
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 6.0.0
+      systemVersion: 6.1.2
       lastModifiedBy: dnd5ebuilder0000
       createdTime: 1783544182688
-      modifiedTime: 1783544182688
+      modifiedTime: 1796053636719
     _id: UBpYC2J5kdms3616
     _key: '!actors.items!mmSolar000000000.UBpYC2J5kdms3616'
 effects: []
 folder: B4jgCSN5ycmyM4ak
-flags:
-  dnd5e:
-    showTokenPortrait: false
+flags: {}
 _stats:
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.364'
+  coreVersion: '14.371'
   systemId: dnd5e
-  systemVersion: 6.0.0
+  systemVersion: 6.1.2
   createdTime: 1783544182683
-  modifiedTime: 1783544182683
+  modifiedTime: 1796064593607
   lastModifiedBy: dnd5ebuilder0000
 sort: 0
 ownership:

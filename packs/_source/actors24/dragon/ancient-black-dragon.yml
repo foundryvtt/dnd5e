@@ -1481,20 +1481,14 @@ items:
           <p class="feature">The [[lookup @name lowercase]]{monster} casts one
           of the following spells, requiring no Material components and using
           Charisma as the spellcasting ability (spell save DC [[lookup
-          @attributes.spell.dc]], +13 to hit with spell attacks):</p><p
-          class="feature-trait"><strong>At Will:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplDetectMagi]{Detect
-          Magic}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplFear000000]{Fear}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplMelfsAcidA]{Melf's Acid
-          Arrow}</em> (level 4 version)</p><p
-          class="feature-trait"><strong>1/Day Each:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplCreateUnde]{Create
-          Undead}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplSpeakwithD]{Speak with
-          Dead},
-          @UUID[Compendium.dnd5e.spells24.Item.phbsplVitriolicS]{Vitriolic
-          Sphere}</em> (level 5 version)</p>
+          @attributes.spell.dc]], +13 to hit with spell
+          attacks):</p><p><strong>At Will</strong>: <em>[[/item
+          .1twiaSI2Uric4bTI]]{Detect Magic}</em>, <em>[[/item
+          .5JLSjcBWRU5O5oKu]]{Fear}</em>, <em>[[/item .cuqkOUrmNhkntoHX]]{Acid
+          Arrow} </em>(level 4 version)</p><p><strong>1/Day Each</strong>:
+          <em>[[/item .UcplL49FOmK57nA4]]{Create Undead}</em>, <em>[[/item
+          .thdt9qqr4Hh0H8ox]]{Speak with Dead}</em>, <em>[[/item
+          .3wJDvk72mq7GaNo2]]{Vitriolic Sphere} </em>(level 5 version)</p>
         chat: ''
       identifier: spellcasting
       source:
@@ -1524,12 +1518,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmSpellcasting00
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796057184946
+      modifiedTime: 1796057404692
     ownership:
       default: 0
     sort: 5
@@ -1975,7 +1969,7 @@ items:
       modifiedTime: 1783544168395
     _id: 5JLSjcBWRU5O5oKu
     _key: '!actors.items!mmAncientBlackDr.5JLSjcBWRU5O5oKu'
-  - name: Melf's Acid Arrow
+  - name: Acid Arrow
     system:
       description:
         value: >-
@@ -2162,6 +2156,7 @@ items:
       method: spell
       prepared: 0
       sourceItem: feat:spellcasting
+      ability: ''
     type: spell
     img: icons/skills/ranged/arrow-flying-poisoned-green.webp
     effects:
@@ -2263,12 +2258,12 @@ items:
       compendiumSource: Compendium.dnd5e.spells24.Item.phbsplMelfsAcidA
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 6.0.0
+      systemVersion: 6.1.2
       lastModifiedBy: dnd5ebuilder0000
       createdTime: 1783544168396
-      modifiedTime: 1783544168396
+      modifiedTime: 1796057216348
     _id: cuqkOUrmNhkntoHX
     _key: '!actors.items!mmAncientBlackDr.cuqkOUrmNhkntoHX'
   - name: Create Undead
@@ -3365,9 +3360,9 @@ items:
       description:
         value: >-
           <p class="feature">The [[lookup @name lowercase]]{monster} casts
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplFear000000]{Fear}</em>.
-          The [[lookup @name lowercase]]{monster} can't take this action again
-          until the start of its next turn.</p>
+          <em>[[/item .VVUgABLlS8lQwH7N]]{Fear}</em>. The [[lookup @name
+          lowercase]]{monster} can't take this action again until the start of
+          its next turn.</p>
         chat: ''
       identifier: frightful-presence
       source:
@@ -3397,12 +3392,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmFrightfulPrese
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796057359503
+      modifiedTime: 1796057359503
     ownership:
       default: 0
     sort: 7

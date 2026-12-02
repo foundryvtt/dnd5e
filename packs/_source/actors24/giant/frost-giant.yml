@@ -778,12 +778,14 @@ items:
         base:
           number: 2
           denomination: 12
-          types: []
+          types:
+            - slashing
           custom:
             enabled: false
           scaling:
             number: 1
           bonus: ''
+          modifiers: []
         versatile:
           number: null
           denomination: null
@@ -816,12 +818,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmFrostAxe000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796060106231
+      modifiedTime: 1796060106231
     ownership:
       default: 0
     sort: 1

@@ -747,12 +747,14 @@ items:
         base:
           number: 1
           denomination: 4
-          types: []
+          types:
+            - slashing
           custom:
             enabled: false
           scaling:
             number: 1
           bonus: ''
+          modifiers: []
         versatile:
           number: null
           denomination: null
@@ -784,12 +786,12 @@ items:
       compendiumSource: Compendium.dnd-players-handbook.equipment.Item.phbwepSickle0000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796059471947
+      modifiedTime: 1796059471947
     ownership:
       default: 0
     sort: 0

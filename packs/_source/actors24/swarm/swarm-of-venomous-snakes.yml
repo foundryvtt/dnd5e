@@ -457,7 +457,10 @@ system:
       custom: ''
     dr:
       bypasses: []
-      value: []
+      value:
+        - bludgeoning
+        - piercing
+        - slashing
       custom: ''
     dv:
       bypasses: []
@@ -467,7 +470,15 @@ system:
       amount: {}
       bypasses: []
     ci:
-      value: []
+      value:
+        - charmed
+        - frightened
+        - grappled
+        - paralyzed
+        - petrified
+        - prone
+        - restrained
+        - stunned
       custom: ''
     languages:
       value: []
@@ -753,7 +764,7 @@ items:
         value: >-
           <p>[[/attack extended]]. [[/damage average extended]], or [[/damage
           average activity=3Yo83eZUNwX51AcE]] if [[lookup @activation.condition
-          activity=3Yo83eZUNwX51AcE]]</p>
+          activity=3Yo83eZUNwX51AcE]].</p>
         chat: ''
       identifier: bites
       source:
@@ -827,12 +838,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmBites000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796066500731
+      modifiedTime: 1796066500731
     ownership:
       default: 0
     sort: 1
@@ -843,11 +854,11 @@ flags: {}
 _stats:
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.364'
+  coreVersion: '14.371'
   systemId: dnd5e
-  systemVersion: 5.3.0
+  systemVersion: 6.1.2
   createdTime: 1771452715779
-  modifiedTime: 1771452715779
+  modifiedTime: 1796066467886
   lastModifiedBy: dnd5ebuilder0000
 sort: 0
 ownership:

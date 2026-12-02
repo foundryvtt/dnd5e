@@ -424,7 +424,8 @@ system:
     habitat:
       value:
         - type: planar
-          subtype: lower planes underdark
+          subtype: lower planes
+        - type: underdark
       custom: ''
     treasure:
       value:
@@ -475,6 +476,62 @@ system:
       custom: ''
       communication: {}
     important: false
+  rolls:
+    ability:
+      check:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      save:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      skill:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      tool:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+    attack:
+      bonus: ''
+      msak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      mwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rsak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      min: null
+      max: null
+      mode: 0
+    damage:
+      msak:
+        bonus: ''
+      mwak:
+        bonus: ''
+      rsak:
+        bonus: ''
+      rwak:
+        bonus: ''
 prototypeToken:
   name: Spirit Naga
   displayName: 20
@@ -818,7 +875,7 @@ items:
         units: ft
         value: null
         long: null
-        reach: null
+        reach: 10
       damage:
         base:
           denomination: 6
@@ -869,12 +926,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmBite0000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796064822039
+      modifiedTime: 1796064822039
     ownership:
       default: 0
     sort: 2
@@ -932,7 +989,7 @@ items:
             type:
               value: ranged
               classification: ''
-            ability: ''
+            ability: dex
             bonus: ''
           damage:
             critical:
@@ -950,13 +1007,16 @@ items:
                 scaling:
                   number: 1
           name: ''
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
       uses:
         spent: 0
         recovery: []
@@ -1028,21 +1088,17 @@ items:
     folder: pSCWWdqMX9eUATRJ
     img: icons/magic/unholy/beam-impact-purple.webp
     effects: []
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmNecroticRay000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796064874566
+      modifiedTime: 1796064874566
     ownership:
       default: 0
     sort: 3
@@ -3316,17 +3372,15 @@ items:
     _key: '!actors.items!mmSpiritNaga0000.etbC3HZq7ExbtgmW'
 effects: []
 folder: 3893ZA5FlQZHzMBd
-flags:
-  dnd5e:
-    showTokenPortrait: false
+flags: {}
 _stats:
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.364'
+  coreVersion: '14.371'
   systemId: dnd5e
-  systemVersion: 6.0.0
+  systemVersion: 6.1.2
   createdTime: 1783544183063
-  modifiedTime: 1783544183063
+  modifiedTime: 1796066351989
   lastModifiedBy: dnd5ebuilder0000
 sort: 125685
 ownership:
