@@ -143,6 +143,7 @@
 /**
  * @typedef SpellItemSystemData
  * @property {string} ability                    Override of default spellcasting ability.
+ * @property {string} [abilityModifier]          Formula overriding the spellcasting ability modifier.
  * @property {ActivationData} activation         Casting time & conditions.
  * @property {DurationData} duration             Duration of the spell effect.
  * @property {number} level                      Base level of the spell.
