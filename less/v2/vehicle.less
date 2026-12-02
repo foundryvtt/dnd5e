@@ -499,7 +499,9 @@
     transition: inset-inline-start 450ms ease;
     .encumbrance .breakpoint { display: none; }
   }
-  &.tab-inventory .sheet-footer:has(> .bottom) { inset-inline-start: calc(var(--sidebar-size) + var(--sidebar-margin)); }
+  &.tab-inventory .sheet-footer:has(> .bottom) {
+    inset-inline-start: calc(var(--sidebar-size) + var(--sidebar-margin));
+  }
   &.tab-inventory.has-stations .sheet-footer:has(> .bottom) {
     inset-inline-start: calc(var(--sidebar-size) + var(--sidebar-margin) + var(--stations-size));
   }

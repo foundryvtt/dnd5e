@@ -92,19 +92,11 @@
       }
     }
   }
-}
 
-/* Modifier Keys */
-.chat-log[data-modifier-shift] {
-  .message :is(.message-header, .card-summary) .message-delete { display: unset; }
-  .message .message-header:has(.message-delete) .chat-control { display: none; }
-}
+  /* -------------------------------------------- */
+  /*  Chat Cards                                  */
+  /* -------------------------------------------- */
 
-/* -------------------------------------------- */
-/*  Chat Cards                                  */
-/* -------------------------------------------- */
-
-.chat-log, .chat-popout {
   .message.compact {
     .message-content {
       color: var(--color-text-primary);
@@ -479,6 +471,12 @@
   }
 }
 
+/* Modifier Keys */
+.chat-log[data-modifier-shift] {
+  .message :is(.message-header, .card-summary) .message-delete { display: unset; }
+  .message .message-header:has(.message-delete) .chat-control { display: none; }
+}
+
 
 /* -------------------------------------------- */
 /*  Trays                                       */
@@ -628,9 +626,9 @@
   }
 }
 
-/* ---------------------------------- */
-/*  Rest & Turn Cards                 */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Rest & Turn Cards                           */
+/* -------------------------------------------- */
 
 .dnd5e2 .chat-card {
   section > strong:first-child { display: block; }
@@ -706,13 +704,11 @@
       }
     }
   }
-}
 
-/* -------------------------------------------- */
-/*  Bastion Cards                               */
-/* -------------------------------------------- */
+  /* -------------------------------------------- */
+  /*  Bastion Cards                               */
+  /* -------------------------------------------- */
 
-.dnd5e2 .chat-card {
   &.order-card { padding-block-start: var(--dnd5e-spacer-4); }
 
   .order-description {

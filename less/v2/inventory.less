@@ -3,9 +3,9 @@
   flex-direction: column;
   gap: var(--dnd5e-sheet-section-gap);
 
-  /* ------------------------------------ */
-  /*  Searching & Filtering, & Attunement */
-  /* ------------------------------------ */
+  /* -------------------------------------------- */
+  /*  Searching & Filtering, & Attunement         */
+  /* -------------------------------------------- */
 
   .middle {
     display: flex;
@@ -42,9 +42,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Spell Slots                       */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Spell Slots                                 */
+  /* -------------------------------------------- */
 
   .spells-list .items-section {
     position: relative;
@@ -82,9 +82,9 @@
   }
 }
 
-/* ---------------------------------- */
-/*  Entries                           */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Entries                                     */
+/* -------------------------------------------- */
 
 .dnd5e2 {
 
@@ -318,6 +318,7 @@
       .item-target, .item-formula { inline-size: 80px; }
 
       .item-formula {
+        display: flex;
         flex-direction: column;
 
         dnd5e-icon {
@@ -330,8 +331,6 @@
           gap: .1875rem;
         }
       }
-
-      .item-formula { display: flex; }
 
       /* Effect Duration */
       .effect-name {
@@ -575,9 +574,9 @@
   }
 }
 
-/* ---------------------------------- */
-/*  Currency                          */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Currency                                    */
+/* -------------------------------------------- */
 
 .dnd5e2 section.currency, .dnd5e2 .currency-style {
   display: flex;
@@ -622,30 +621,28 @@
   }
 }
 
-/* ---------------------------------- */
-/*  Locked                            */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Locked                                      */
+/* -------------------------------------------- */
 
 .dnd5e2 .locked .inventory-element {
   .item :is(.item-quantity, .item-uses, .item-charges) input:is(:focus-visible, :hover) { box-shadow: none; }
 }
 
-/* ---------------------------------- */
-/*  Edit Mode                         */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Edit Mode                                   */
+/* -------------------------------------------- */
 
-.dnd5e2 {
-  &.editable, .editable {
-    .inventory-element .items-section {
-      .pips { display: none; }
-      .item-controls .item-control { color: var(--item-control-interactive-color); }
-    }
+.dnd5e2.editable, .dnd5e2 .editable {
+  .inventory-element .items-section {
+    .pips { display: none; }
+    .item-controls .item-control { color: var(--item-control-interactive-color); }
   }
 }
 
-/* ---------------------------------- */
-/*  Award & Currency                  */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Award & Currency                            */
+/* -------------------------------------------- */
 
 .dnd5e2:is(.award, .currency-manager) {
   --award-gap: 8px;

@@ -121,15 +121,21 @@
       }
     }
 
+    /* -------------------------------------------- */
+    /*  Description                                 */
+    /* -------------------------------------------- */
 
+    .tab[data-tab=description].editing {
+      margin: 0;
+      padding: var(--dnd5e-spacer-8) 0;
+      scrollbar-gutter: auto;
+    }
   }
-}
 
-/* ---------------------------------- */
-/*  Biography                         */
-/* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Biography                                   */
+  /* -------------------------------------------- */
 
-.dnd5e2.sheet.actor {
   &.group, &.encounter, &.faction {
     .tab[data-tab=biography], .tab[data-tab=description] {
       gap: var(--dnd5e-spacer-16);
@@ -150,36 +156,11 @@
         padding: 0 var(--dnd5e-spacer-4) 0 var(--dnd5e-spacer-16);
       }
     }
-  }
-}
 
-/* -------------------------------------------- */
-/*  Description                                 */
-/* -------------------------------------------- */
+    /* -------------------------------------------- */
+    /*  Limited                                     */
+    /* -------------------------------------------- */
 
-.dnd5e2.sheet.actor {
-  &.encounter, &.faction {
-    .tab[data-tab=description].editing {
-      margin: 0;
-      padding: var(--dnd5e-spacer-8) 0;
-      scrollbar-gutter: auto;
-    }
-  }
-}
-
-/* -------------------------------------------- */
-/*  Limited                                     */
-/* -------------------------------------------- */
-
-.dnd5e2.sheet.actor {
-  &.group.limited {
-    &:not(.minimized, .minimizing, .maximizing) {
-      min-block-size: 650px;
-      min-inline-size: 600px;
-    }
-  }
-
-  &.group, &.encounter, &.faction {
     &.limited {
       .window-content { padding: calc(var(--header-height) - var(--dnd5e-spacer-6)) 0 0; }
 
@@ -187,6 +168,13 @@
         align-items: center;
         flex-direction: column;
       }
+    }
+  }
+
+  &.group.limited {
+    &:not(.minimized, .minimizing, .maximizing) {
+      min-block-size: 650px;
+      min-inline-size: 600px;
     }
   }
 }

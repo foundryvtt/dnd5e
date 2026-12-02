@@ -136,7 +136,9 @@
 
   /* Reset select styles */
   select {
+    block-size: var(--form-field-height);
     color: inherit;
+    &:not(:disabled) { cursor: var(--cursor-pointer); }
 
     &.unselect {
       background: transparent;
@@ -531,11 +533,6 @@
   option, optgroup { --color-select-option-bg: var(--dnd5e-background-parchment); }
   input[type=number] { text-align: center; }
 
-  select {
-    block-size: var(--form-field-height);
-    &:not(:disabled) { cursor: var(--cursor-pointer); }
-  }
-
   :is(document-tags, multi-select, string-tags) {
     input { --input-background-color: transparent; }
 
@@ -598,19 +595,16 @@
         }
       }
 
-      &::-moz-range-thumb { transition: all 250ms ease; }
-      &::-moz-range-track { transition: all 250ms ease; }
-      &::-webkit-slider-thumb { transition: all 250ms ease; }
-      &::-webkit-slider-runnable-track { transition: all 250ms ease; }
-
       .range-thumb() {
         border-radius: 100%;
         box-shadow: 0 0 3px var(--dnd5e-shadow-45);
+        transition: all 250ms ease;
       }
 
       .range-track() {
         border: 1px solid var(--range-track-border-color);
         box-shadow: none;
+        transition: all 250ms ease;
       }
 
       &::-moz-range-thumb { .range-thumb(); }

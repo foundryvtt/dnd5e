@@ -1,6 +1,6 @@
-/* ------------------------------------------- */
-/* Inline Rich Text Formatting Utility Classes */
-/* ------------------------------------------- */
+/* -------------------------------------------- */
+/*  Inline Rich Text Formatting Utility Classes */
+/* -------------------------------------------- */
 :is(.dnd5e, .dnd5e2, .dnd5e2-journal) {
 
   .drop-area {
@@ -313,9 +313,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Meters                            */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Meters                                      */
+  /* -------------------------------------------- */
 
   .bar {
     align-items: center;
@@ -410,8 +410,12 @@
       block-size: 8px;
       flex: 1;
 
-      &.hit-points::before { background: linear-gradient(to right, var(--dnd5e-color-hp-1) 0%, var(--dnd5e-color-hp-2) 100%); }
-      &.hit-dice::before { background: linear-gradient(to right, var(--dnd5e-color-hd-1) 0%, var(--dnd5e-color-hd-2) 100%); }
+      &.hit-points::before {
+        background: linear-gradient(to right, var(--dnd5e-color-hp-1) 0%, var(--dnd5e-color-hp-2) 100%);
+      }
+      &.hit-dice::before {
+        background: linear-gradient(to right, var(--dnd5e-color-hd-1) 0%, var(--dnd5e-color-hd-2) 100%);
+      }
       &.uses::before { background: linear-gradient(to right, #023491 0%, var(--dnd5e-color-blue) 100%); }
     }
   }

@@ -1,6 +1,6 @@
-/* ---------------------------------- */
-/*  Scrollbars                        */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Scrollbars                                  */
+/* -------------------------------------------- */
 
 .scrollbar(@color: var(--dnd5e-color-scrollbar)) {
   scrollbar-color: @color transparent;
@@ -22,15 +22,15 @@
   .scroll-gutter(var(--dnd5e-sheet-gutter));
 }
 
-/* ---------------------------------- */
-/*  All DnD5e Apps                    */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  All DnD5e Apps                              */
+/* -------------------------------------------- */
 
 .dnd5e2 {
 
-  /* ---------------------------------- */
-  /*  Frame Styling                     */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Frame Styling                               */
+  /* -------------------------------------------- */
 
   .window-header {
     align-items: center;
@@ -50,9 +50,9 @@
     padding: 0;
   }
 
-  /* ---------------------------------- */
-  /*  Navigation                        */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Navigation                                  */
+  /* -------------------------------------------- */
 
   &.vertical-tabs {
     box-shadow: none;
@@ -124,9 +124,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Common App Components             */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Common App Components                       */
+  /* -------------------------------------------- */
 
   .roboto-upper {
     font-family: var(--dnd5e-font-roboto);
@@ -723,9 +723,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Meters                            */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Meters                                      */
+  /* -------------------------------------------- */
 
   .meter-group {
     display: flex;
@@ -735,9 +735,9 @@
     + .meter-group { margin-block-start: var(--dnd5e-spacer-8); }
   }
 
-  /* ---------------------------------- */
-  /*  Slots                             */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Slots                                       */
+  /* -------------------------------------------- */
 
   .slots {
     display: flex;
@@ -802,9 +802,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Lists                             */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Lists                                       */
+  /* -------------------------------------------- */
 
   .separated-list, &.separated-list {
     gap: var(--dnd5e-spacer-12);
@@ -864,25 +864,42 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  System Badge                      */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  System Badge                                */
+  /* -------------------------------------------- */
 
   &.sidebar-info {
+    margin-block-end: calc(var(--dnd5e-spacer-8) * -1);
+
     h4 { color: var(--sidebar-info-heading-color); }
+    .system-badge { margin-block-start: var(--dnd5e-spacer-8); }
+
+    .notification-pip {
+      color: var(--color-text-accent);
+      font-size: var(--font-size-12);
+      inset-block-start: 4px;
+      inset-inline-end: -14px;
+    }
 
     ul.links {
       color: var(--sidebar-info-link-color);
       display: flex;
       flex: 1;
       font-size: var(--font-size-11);
-      gap: var(--dnd5e-spacer-8);
+      gap: 0;
       justify-content: center;
       list-style: none;
       margin: 0;
+      margin-block-start: var(--dnd5e-spacer-6);
       padding: 0;
       text-transform: uppercase;
       a { color: inherit; }
+
+      li:not(:last-child)::after {
+        content: " • ";
+        font-weight: bold;
+        margin-inline: 3px;
+      }
     }
   }
 
@@ -909,33 +926,9 @@
     }
   }
 
-  &.sidebar-info {
-    margin-block-end: calc(var(--dnd5e-spacer-8) * -1);
-
-    .system-badge { margin-block-start: var(--dnd5e-spacer-8); }
-
-    .notification-pip {
-      color: var(--color-text-accent);
-      font-size: var(--font-size-12);
-      inset-block-start: 4px;
-      inset-inline-end: -14px;
-    }
-
-    ul.links {
-      gap: 0;
-      margin-block-start: var(--dnd5e-spacer-6);
-
-      li:not(:last-child)::after {
-        content: " • ";
-        font-weight: bold;
-        margin-inline: 3px;
-      }
-    }
-  }
-
-  /* ---------------------------------- */
-  /*  ProseMirror                       */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  ProseMirror                                 */
+  /* -------------------------------------------- */
 
   .editor.prosemirror {
     &.slim {
@@ -974,9 +967,9 @@
 
   code-mirror:focus-within::after { content: unset; }
 
-  /* ---------------------------------- */
-  /*  Bastions                          */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Bastions                                    */
+  /* -------------------------------------------- */
 
   &#bastion-turn {
     background: rgb(0 0 0 / 80%);
@@ -994,9 +987,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Pause                             */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Pause                                       */
+  /* -------------------------------------------- */
 
   &#pause {
     &.paused { display: block; }
@@ -1040,9 +1033,9 @@
   }
 }
 
-/* ---------------------------------- */
-/*  Currency                          */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Currency                                    */
+/* -------------------------------------------- */
 
 :is(.dnd5e2, .dnd5e2-journal) :is(i, span).currency {
   background: transparent no-repeat center / contain;
@@ -1051,9 +1044,9 @@
   inline-size: 1em;
 }
 
-/* ---------------------------------- */
-/*  App V2                            */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  App V2                                      */
+/* -------------------------------------------- */
 
 .dnd5e2.application {
   --color-scrollbar: var(--dnd5e-color-scrollbar);
@@ -1255,14 +1248,17 @@
   }
 }
 
-/* ---------------------------------- */
-/*  Dialogs                           */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Dialogs                                     */
+/* -------------------------------------------- */
 
 dialog.dnd5e2 {
   &.application {
+    // height: fit-content (from dialog UA) + flex: 1 on children behaves badly in Safari.
+    block-size: auto;
     margin: 0;
     padding: 0;
+    &:modal { inset-block-end: auto; } // Unset UA modal styles. Required if we have height: true.
   }
 
   &.dialog > .window-header .window-title { visibility: hidden; }
@@ -1275,15 +1271,9 @@ dialog.dnd5e2 {
   }
 }
 
-// height: fit-content (from dialog UA) + flex: 1 on children behaves badly in Safari.
-dialog.dnd5e2.application {
-  block-size: auto;
-  &:modal { inset-block-end: auto; } // Unset UA modal styles. Required if we have height: true.
-}
-
-/* ---------------------------------- */
-/*  Skill Configuration Dialog        */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Skill Configuration Dialog                  */
+/* -------------------------------------------- */
 
 .dnd5e2.config-sheet.skills {
   [data-application-part=traits].card {
@@ -1324,9 +1314,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Roll Configuration Dialog         */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Roll Configuration Dialog                   */
+/* -------------------------------------------- */
 
 .dnd5e2.application.roll-configuration {
   .rolls {
@@ -1392,9 +1382,9 @@ dialog.dnd5e2.application {
   .dialog-buttons { gap: var(--dnd5e-spacer-6); }
 }
 
-/* ---------------------------------- */
-/*  Config Sheets                     */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Config Sheets                               */
+/* -------------------------------------------- */
 
 .dnd5e2.config-sheet {
   .window-content {
@@ -1404,7 +1394,7 @@ dialog.dnd5e2.application {
       text-align: center;
     }
     .form-group {
-      .plusSign, .minusSign {
+      .plus-sign, .minus-sign {
         flex: 0 0 1.5em;
         font-size: var(--font-size-16);
         text-align: center;
@@ -1420,9 +1410,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Armor Class Config Sheet          */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Armor Class Config Sheet                    */
+/* -------------------------------------------- */
 
 .dnd5e2.armor-class.config-sheet {
   .equipped {
@@ -1460,9 +1450,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Creature Type Config Sheet        */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Creature Type Config Sheet                  */
+/* -------------------------------------------- */
 
 .dnd5e2.creature-type.config-sheet {
   .card { padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-10); }
@@ -1506,9 +1496,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Hit Dice Config Sheet             */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Hit Dice Config Sheet                       */
+/* -------------------------------------------- */
 
 .dnd5e2.hit-dice.config-sheet {
   fieldset { padding-block: var(--dnd5e-spacer-8); }
@@ -1526,9 +1516,9 @@ dialog.dnd5e2.application {
   input:invalid { outline: 1px solid var(--dnd5e-color-failure); }
 }
 
-/* ---------------------------------- */
-/*  Hit Points Config Sheet           */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Hit Points Config Sheet                     */
+/* -------------------------------------------- */
 
 .dnd5e2.hit-points.config-sheet {
   .multiplier {
@@ -1542,9 +1532,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Habitat Config Sheet              */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Habitat Config Sheet                        */
+/* -------------------------------------------- */
 
 .dnd5e2.habitat-config {
   .form-grid {
@@ -1596,9 +1586,9 @@ dialog.dnd5e2.application {
   fieldset > input { flex-shrink: 0; }
 }
 
-/* ---------------------------------- */
-/*  Transform Dialog                  */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Transform Dialog                            */
+/* -------------------------------------------- */
 
 .dnd5e2.transformation {
   --section-gap: 8px;
@@ -1658,9 +1648,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Treasure Config Sheet             */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Treasure Config Sheet                       */
+/* -------------------------------------------- */
 
 .dnd5e2.treasure-config {
   label.checkbox {
@@ -1678,9 +1668,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Traits Config Sheet               */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Traits Config Sheet                         */
+/* -------------------------------------------- */
 
 .dnd5e2.trait-selector {
   [data-application-part=traits] { gap: var(--dnd5e-spacer-12); }
@@ -1753,7 +1743,7 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
+/* -------------------------------------------- */
 
 .dnd5e2.tools.trait-selector {
   .traits {
@@ -1766,7 +1756,7 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
+/* -------------------------------------------- */
 
 .dnd5e2.weapons.trait-selector {
   .traits {
@@ -1781,7 +1771,7 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
+/* -------------------------------------------- */
 
 .dnd5e2.damages-config.trait-selector {
   .traits {
@@ -1808,9 +1798,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Request Dialog                    */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Request Dialog                              */
+/* -------------------------------------------- */
 
 .party-request {
   .recipients { gap: var(--dnd5e-spacer-4); }
@@ -1823,9 +1813,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Rest Dialogs                      */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Rest Dialogs                                */
+/* -------------------------------------------- */
 
 .rest.application {
   .window-content > section.flexcol { gap: var(--dnd5e-spacer-12); }
@@ -1846,9 +1836,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Create Document Dialog            */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Create Document Dialog                      */
+/* -------------------------------------------- */
 
 .dnd5e2.create-document {
   &:not(.minimized) .window-header {
@@ -1925,9 +1915,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Active Effects Pane               */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Active Effects Pane                         */
+/* -------------------------------------------- */
 
 .dnd5e2 .effects-element {
   display: flex;
@@ -1993,9 +1983,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Collapsible Content               */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Collapsible Content                         */
+/* -------------------------------------------- */
 
 .dnd5e2 .collapsible, .collapsible.dnd5e2-collapsible {
   .fa-caret-down { transition: transform 250ms ease; }
@@ -2022,9 +2012,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Combat Tracker                    */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Combat Tracker                              */
+/* -------------------------------------------- */
 
 .combat-sidebar {
   .combatant-group {
@@ -2052,9 +2042,9 @@ dialog.dnd5e2.application {
 
 .dnd5e2 .context { pointer-events: none; }
 
-/* ---------------------------------- */
-/*  ProseMirror                       */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  ProseMirror                                 */
+/* -------------------------------------------- */
 
 #prosemirror-dropdown {
   --dropdown-background: light-dark(var(--dnd5e-color-card), var(--dnd5e-color-blue-gray-2));
@@ -2102,15 +2092,15 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Keybindings                       */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Keybindings                                 */
+/* -------------------------------------------- */
 
 #keybindings [data-tab=system] .control.conflicts { display: none; }
 
-/* ---------------------------------- */
-/*  Token HUD                         */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Token HUD                                   */
+/* -------------------------------------------- */
 
 #token-hud .status-effects {
   grid-template-columns: repeat(5, 25px);

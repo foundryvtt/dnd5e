@@ -33,18 +33,18 @@
   }
 }
 
-/* ---------------------------------- */
-/*  Themes                            */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Themes                                      */
+/* -------------------------------------------- */
 
 :where(.dnd5e-flag-high-contrast) .dnd5e2.sheet.actor.character {
   .sheet-header { background: light-dark(var(--dnd5e-color-maroon), transparent); }
   .ability-scores .ability-score .label { color: light-dark(var(--dnd5e-color-dark), var(--color-text-light-1)); }
 }
 
-/* ---------------------------------- */
-/*  Light Mode                        */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Light Mode                                  */
+/* -------------------------------------------- */
 
 @scope (.dnd5e-flag-high-contrast.theme-light, .dnd5e-flag-high-contrast .theme-light) to (.themed) {
   .dnd5e2.sheet.actor.character, :where(:scope).dnd5e2.sheet.actor.character {
@@ -53,9 +53,9 @@
   }
 }
 
-/* ---------------------------------- */
-/*  Dark Mode                         */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Dark Mode                                   */
+/* -------------------------------------------- */
 
 @scope (.dnd5e-flag-high-contrast.theme-dark, .dnd5e-flag-high-contrast .theme-dark) to (.themed) {
   .dnd5e2.sheet.actor.character, :where(:scope).dnd5e2.sheet.actor.character {

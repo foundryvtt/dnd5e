@@ -1,6 +1,6 @@
-/* ----------------------------------------- */
-/*  Fonts                                    */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Fonts                                       */
+/* -------------------------------------------- */
 
 @font-face {
   font-family: Modesto Condensed;
@@ -16,9 +16,9 @@
   src: url("../../fonts/modesto-condensed/modesto-condensed-bold.woff2") format("woff2");
 }
 
-/* ----------------------------------------- */
-/*  Sheet Styles                             */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Sheet Styles                                */
+/* -------------------------------------------- */
 
 :root {
   --color-text-dark-primary: #191813;
@@ -160,9 +160,9 @@
   --dnd5e-sheet-section-gap: var(--dnd5e-spacer-12);
 }
 
-/* ----------------------------------------- */
-/*  Theme Variables                          */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Theme Variables                             */
+/* -------------------------------------------- */
 
 .dnd5e2 {
   /* Applications */
@@ -220,9 +220,18 @@
   --pill-transparent-color: light-dark(#4e4e4e, var(--color-text-primary));
   --pill-border: 1px solid light-dark(#666, var(--dnd5e-color-blue-gray-3));
   --pill-colored-border: 1px solid light-dark(#666, var(--dnd5e-color-blue-gray-1));
-  --pill-background-color: light-dark(color-mix(in oklab, var(--dnd5e-color-parchment), white), var(--dnd5e-color-blue-gray-2));
-  --pill-background-green: light-dark(var(--dnd5e-color-green), color-mix(in srgb, var(--dnd5e-color-green), transparent 25%));
-  --pill-background-maroon: light-dark(var(--dnd5e-color-maroon), color-mix(in srgb, var(--dnd5e-color-maroon), transparent 25%));
+  --pill-background-color: light-dark(
+    color-mix(in oklab, var(--dnd5e-color-parchment), white),
+    var(--dnd5e-color-blue-gray-2)
+  );
+  --pill-background-green: light-dark(
+    var(--dnd5e-color-green),
+    color-mix(in srgb, var(--dnd5e-color-green), transparent 25%)
+  );
+  --pill-background-maroon: light-dark(
+    var(--dnd5e-color-maroon),
+    color-mix(in srgb, var(--dnd5e-color-maroon), transparent 25%)
+  );
   --pill-colored-text-color: light-dark(var(--color-text-light-0), var(--dnd5e-color-blue-white));
   --pill-empty-border: 2px dashed light-dark(var(--dnd5e-color-black), white);
   --pill-empty-text-color: light-dark(var(--dnd5e-color-black), white);
@@ -246,12 +255,17 @@
 
   .items-section .item-name { --icon-fill: light-dark(var(--dnd5e-color-black), var(--dnd5e-color-gold)); }
   .items-section .item .tags { --icon-fill: light-dark(var(--dnd5e-color-black), var(--color-text-light-6)); }
-  .effects-element .conditions-list .condition { --border-style: 1px dashed light-dark(#ddd, var(--dnd5e-color-blue-gray-3)); }
+  .effects-element .conditions-list .condition {
+    --border-style: 1px dashed light-dark(#ddd, var(--dnd5e-color-blue-gray-3));
+  }
 
   &.starting-equipment {
     --background-depth-1: light-dark(var(--dnd5e-background-card), transparent);
     --background-depth-2: light-dark(var(--dnd5e-background-parchment), var(--dnd5e-background-10));
-    --background-depth-3: light-dark(color-mix(in oklab, var(--dnd5e-color-card), black 10%), var(--dnd5e-background-25));
+    --background-depth-3: light-dark(
+      color-mix(in oklab, var(--dnd5e-color-card), black 10%),
+      var(--dnd5e-background-25)
+    );
   }
 
   .currency .distribution slide-toggle {
@@ -329,8 +343,14 @@
   /* Journals */
   --dnd5e-journal-header-background: light-dark(var(--dnd5e-background-10), var(--dnd5e-highlight-10));
   --dnd5e-color-table-row-odd: light-dark(var(--dnd5e-color-card), var(--dnd5e-color-blue-gray-2));
-  --dnd5e-color-table-row-even: light-dark(var(--dnd5e-color-parchment), color-mix(in oklab, var(--dnd5e-color-table-row-odd), black 10%));
-  --dnd5e-color-table-border: light-dark(var(--dnd5e-color-gold), color-mix(in oklab, var(--dnd5e-color-table-row-even), black 10%));
+  --dnd5e-color-table-row-even: light-dark(
+    var(--dnd5e-color-parchment),
+    color-mix(in oklab, var(--dnd5e-color-table-row-odd), black 10%)
+  );
+  --dnd5e-color-table-border: light-dark(
+    var(--dnd5e-color-gold),
+    color-mix(in oklab, var(--dnd5e-color-table-row-even), black 10%)
+  );
   --dnd5e-color-table-header-1: light-dark(var(--dnd5e-color-hd-1), #491d25);
   --dnd5e-color-table-header-2: light-dark(var(--dnd5e-color-hd-2), #311b1f);
   --dnd5e-block-background: light-dark(var(--dnd5e-color-card), var(--dnd5e-color-blue-gray-4));
@@ -357,7 +377,10 @@
   --dnd5e-statblock-separator: rgb(135 51 44);
   --dnd5e-statblock-text-header: light-dark(rgb(79 29 21), var(--color-text-primary));
   --dnd5e-statblock-text-primary: light-dark(rgb(31, 30, 30), var(--color-text-primary));
-  --dnd5e-statblock-text-secondary: light-dark(rgb(73 72 73 / .75), color-mix(in oklab, var(--color-text-primary), transparent 25%));
+  --dnd5e-statblock-text-secondary: light-dark(
+    rgb(73 72 73 / .75),
+    color-mix(in oklab, var(--color-text-primary), transparent 25%)
+  );
   --dnd5e-statblock-title-border: light-dark(currentcolor, var(--dnd5e-color-blue-gray-3));
 
   /* Chat Cards */

@@ -1,6 +1,6 @@
-/* ----------------------------------------- */
-/*  Advancement Config Sheet                 */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Advancement Config Sheet                    */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement.sheet, .dnd5e2.advancement-migration {
   &.grid-columns {
@@ -16,7 +16,10 @@
         grid-template-columns: [left] var(--grid-column-left-size) [right] var(--grid-column-right-size);
       }
       &:has(> .column-container:nth-of-type(3)) {
-        grid-template-columns: [left] var(--grid-column-left-size) [center] var(--grid-column-center-size) [right] var(--grid-column-right-size);
+        grid-template-columns:
+          [left] var(--grid-column-left-size)
+          [center] var(--grid-column-center-size)
+          [right] var(--grid-column-right-size);
       }
 
       > .column-container[data-container-id=column-left] { grid-area: left; }
@@ -37,9 +40,9 @@
   }
 }
 
-/* ----------------------------------------- */
-/*  Ability Score Improvement                */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Ability Score Improvement                   */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement.ability-score-improvement, .advancement.flow[data-type=AbilityScoreImprovement] {
   .ability-scores {
@@ -133,9 +136,9 @@
   .feat-section { gap: var(--dnd5e-spacer-8); }
 }
 
-/* ----------------------------------------- */
-/*  Choose Items Advancement                 */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Choose Items Advancement                    */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement.item-choice.sheet {
   --grid-column-left-size: 1fr;
@@ -165,9 +168,9 @@
   }
 }
 
-/* ----------------------------------------- */
-/*  Grant Items Advancement                  */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Grant Items Advancement                     */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement.item-grant.sheet {
   .card.items {
@@ -180,9 +183,9 @@
   }
 }
 
-/* ----------------------------------------- */
-/*  Hit Points Advancement                   */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Hit Points Advancement                      */
+/* -------------------------------------------- */
 
 .advancement.flow[data-type=HitPoints] {
   [data-application-part=content] { gap: var(--dnd5e-spacer-8); }
@@ -206,9 +209,9 @@
   }
 }
 
-/* ----------------------------------------- */
-/*  Modify Items Advancement                 */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Modify Items Advancement                    */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement.modify-item.sheet {
   .separated-list {
@@ -241,9 +244,9 @@
   }
 }
 
-/* ----------------------------------------- */
-/*  Scale Value Advancement                  */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Scale Value Advancement                     */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement.scale-value.sheet {
   --grid-column-right-size: .6fr;
@@ -298,9 +301,9 @@
   }
 }
 
-/* ----------------------------------------- */
-/*  Size Advancement                         */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Size Advancement                            */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement.size.sheet {
   .trait-list {
@@ -309,9 +312,9 @@
   }
 }
 
-/* ----------------------------------------- */
-/*  Trait Advancement                        */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Trait Advancement                           */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement.trait.sheet {
   .selected-trait {
@@ -340,9 +343,9 @@
   }
 }
 
-/* ----------------------------------------- */
-/*  Advancement Manager                      */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Advancement Manager                         */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement.manager.application {
   [data-application-part=manager] {
@@ -404,9 +407,9 @@
   }
 }
 
-/* ----------------------------------------- */
-/*  Advancement Flow                         */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Advancement Flow                            */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement.flow {
   [data-application-part=header] {
@@ -429,9 +432,9 @@
   input.error { outline: 1px solid var(--dnd5e-color-failure); }
 }
 
-/* ----------------------------------------- */
-/*  Visualizer                               */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Visualizer                                  */
+/* -------------------------------------------- */
 
 .advancement-visualizer {
   .step {
@@ -456,17 +459,17 @@
   }
 }
 
-/* ----------------------------------------- */
-/*  Advancement Deletion                     */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Advancement Deletion                        */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement-deletion {
   .window-content > section { gap: var(--dnd5e-spacer-8); }
 }
 
-/* ----------------------------------------- */
-/*  Advancement Migration                    */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Advancement Migration                       */
+/* -------------------------------------------- */
 
 .dnd5e2.advancement-migration {
   --icon-size: 32px;

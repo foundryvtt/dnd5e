@@ -1,6 +1,6 @@
-/* ---------------------------------- */
-/*  Basic Structure                   */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Basic Structure                             */
+/* -------------------------------------------- */
 
 .dnd5e2.sheet.actor.group {
   --dnd5e-sheet-banner-content: var(--dnd5e-group-header-content, none);
@@ -23,9 +23,9 @@
     padding: calc(var(--header-height) * 2 - var(--dnd5e-spacer-6)) 0 0;
   }
 
-  /* ---------------------------------- */
-  /*  Sheet Tabs                        */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Sheet Tabs                                  */
+  /* -------------------------------------------- */
 
   [data-application-part=tabs] { padding: var(--dnd5e-spacer-4) var(--dnd5e-spacer-12) 0; }
 
@@ -49,9 +49,9 @@
     > .tab:not([data-application-part=inventory]) { .sheet-scroll(); }
   }
 
-  /* ---------------------------------- */
-  /*  Sheet Header                      */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Sheet Header                                */
+  /* -------------------------------------------- */
 
   .sheet-header {
     display: flex;
@@ -172,9 +172,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Sheet Body                        */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Sheet Body                                  */
+  /* -------------------------------------------- */
 
   .sheet-body {
     display: flex;
@@ -188,9 +188,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Group Members                     */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Group Members                               */
+  /* -------------------------------------------- */
 
   .sheet-body .tab-body [data-application-part=members] {
     gap: 0;
@@ -334,9 +334,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Inventory                         */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Inventory                                   */
+  /* -------------------------------------------- */
 
   .tab[data-application-part=inventory] {
     gap: 0;
@@ -427,11 +427,13 @@
   /*  Child Creation                              */
   /* -------------------------------------------- */
 
-  &.tab-inventory.vehicle-inventory .sheet-footer:has(> .bottom) { inset-inline-start: var(--dnd5e-sheet-sidebar-width); }
+  &.tab-inventory.vehicle-inventory .sheet-footer:has(> .bottom) {
+    inset-inline-start: var(--dnd5e-sheet-sidebar-width);
+  }
 
-  /* ---------------------------------- */
-  /*  Effects                           */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Effects                                     */
+  /* -------------------------------------------- */
 
   :is([data-application-part=effects] > .effects-element, [data-application-part=renown] > .inventory-element) {
     padding: var(--dnd5e-sheet-gutter) 0 var(--dnd5e-spacer-create-child) var(--dnd5e-sheet-gutter);

@@ -1,6 +1,6 @@
-/* ---------------------------------- */
-/*  Basic Structure                   */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Basic Structure                             */
+/* -------------------------------------------- */
 
 .dnd5e2.sheet.actor.npc {
   --dnd5e-sheet-banner-content: var(--dnd5e-npc-header-content, none);
@@ -19,9 +19,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Sheet Header                      */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Sheet Header                                */
+  /* -------------------------------------------- */
 
   .sheet-header {
     align-items: stretch;
@@ -429,9 +429,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Sheet Body                        */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Sheet Body                                  */
+  /* -------------------------------------------- */
 
   .sheet-body {
     display: flex;
@@ -540,17 +540,19 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Child Creation                    */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Child Creation                              */
+  /* -------------------------------------------- */
 
   .sheet-footer { transition: inset-inline-start 450ms ease; }
-  &.tab-inventory .sheet-footer:has(> .bottom) { inset-inline-start: calc(var(--dnd5e-sheet-sidebar-width) + var(--dnd5e-sheet-gutter) * 2); }
+  &.tab-inventory .sheet-footer:has(> .bottom) {
+    inset-inline-start: calc(var(--dnd5e-sheet-sidebar-width) + var(--dnd5e-sheet-gutter) * 2);
+  }
   &.tab-inventory.sidebar-collapsed .sheet-footer:has(> .bottom) { inset-inline-start: var(--dnd5e-sheet-gutter); }
 
-  /* ---------------------------------- */
-  /*  Edit Mode                         */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Edit Mode                                   */
+  /* -------------------------------------------- */
 
   &.editable {
     .sheet-header {
@@ -603,18 +605,18 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Collapsed                         */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Collapsed                                   */
+  /* -------------------------------------------- */
 
   &.sidebar-collapsed {
     .sheet-body .main-content .sidebar-collapser { inset-inline-start: 0; }
     .sidebar { margin-inline-start: calc(var(--sidebar-size) * -1); }
   }
 
-  /* ---------------------------------- */
-  /*  Limited Sheets                    */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Limited Sheets                              */
+  /* -------------------------------------------- */
 
   &.limited {
     &:not(.minimized, .minimizing, .maximizing) {

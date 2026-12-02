@@ -1,6 +1,6 @@
-/* ---------------------------------- */
-/*  Document Sheets                   */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Document Sheets                             */
+/* -------------------------------------------- */
 
 .dnd5e2.sheet {
   &:where(:not(.minimized)) > header {
@@ -48,9 +48,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Warnings                          */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Warnings                                    */
+  /* -------------------------------------------- */
 
   dialog.warnings:is(#tooltip, .locked-tooltip) { /* :is used here to override specificity of base tooltip styles */
     font-family: var(--dnd5e-font-roboto-condensed);
@@ -85,28 +85,20 @@
   }
 }
 
-.dnd5e2.sheet:is(.item, .actor) {
-  &:where(:not(.minimized)) > header {
-    background: transparent;
-    position: relative;
-    z-index: 1;
-  }
-}
-
-/* ---------------------------------- */
-/*  Detached Sheets                   */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Detached Sheets                             */
+/* -------------------------------------------- */
 
 body.detached .dnd5e2.sheet .tab { max-block-size: unset; }
 
-/* ---------------------------------- */
-/*  Actors & Item Sheets              */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Actors & Item Sheets                        */
+/* -------------------------------------------- */
 .dnd5e2.sheet:is(.item, .actor) {
 
-  /* ---------------------------------- */
-  /*  Outer Window                      */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Outer Window                                */
+  /* -------------------------------------------- */
 
   &:not(.minimized)::before {
     background: var(--dnd5e-sheet-banner-image) no-repeat var(--dnd5e-sheet-banner-position, top center) / cover;
@@ -123,6 +115,10 @@ body.detached .dnd5e2.sheet .tab { max-block-size: unset; }
   }
 
   &:where(:not(.minimized)) > header {
+    background: transparent;
+    position: relative;
+    z-index: 1;
+
     > slide-toggle {
       flex: none;
       margin-inline-end: auto;
@@ -138,9 +134,9 @@ body.detached .dnd5e2.sheet .tab { max-block-size: unset; }
     padding-inline: 0;
   }
 
-  /* ---------------------------------- */
-  /*  Sheet Header                      */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Sheet Header                                */
+  /* -------------------------------------------- */
 
   .sheet-header {
     display: flex;
@@ -164,9 +160,9 @@ body.detached .dnd5e2.sheet .tab { max-block-size: unset; }
     input::placeholder { color: var(--input-placeholder-color); }
   }
 
-  /* ---------------------------------- */
-  /*  Sheet Body                        */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Sheet Body                                  */
+  /* -------------------------------------------- */
 
   /* Encumbrance */
   .encumbrance, .difficulty {
@@ -250,9 +246,9 @@ body.detached .dnd5e2.sheet .tab { max-block-size: unset; }
     }
   }
 
-  /* ---------------------------------- */
-  /*  Badges                            */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Badges                                      */
+  /* -------------------------------------------- */
 
   .badge {
     background: transparent no-repeat center / contain;
@@ -291,9 +287,9 @@ body.detached .dnd5e2.sheet .tab { max-block-size: unset; }
     inline-size: 78px;
   }
 
-  /* ---------------------------------- */
-  /*  Interactivity                     */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Interactivity                               */
+  /* -------------------------------------------- */
 
   &.locked {
     .rollable, .draggable { cursor: var(--cursor-default); }
@@ -303,9 +299,9 @@ body.detached .dnd5e2.sheet .tab { max-block-size: unset; }
   &:not(.locked) .rollable.draggable { cursor: var(--cursor-pointer); }
 }
 
-/* ---------------------------------- */
-/*  Child Creation                    */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Child Creation                              */
+/* -------------------------------------------- */
 
 .dnd5e2.sheet:is(.active-effect-config, .actor, .item) {
   --dnd5e-create-child-size: 28px;
@@ -353,20 +349,20 @@ body.detached .dnd5e2.sheet .tab { max-block-size: unset; }
   }
 
   form:is(
-    .tab-inventory, .tab-features, .tab-spells, .tab-effects, .tab-advancement, .tab-activities, .tab-crew, .tab-changes,
-    .tab-renown
+    .tab-inventory, .tab-features, .tab-spells, .tab-effects, .tab-advancement,
+    .tab-activities, .tab-crew, .tab-changes, .tab-renown
   ) .create-child,
   &:is(
-    .tab-inventory, .tab-features, .tab-spells, .tab-effects, .tab-advancement, .tab-activities, .tab-crew, .tab-changes,
-    .tab-renown
+    .tab-inventory, .tab-features, .tab-spells, .tab-effects, .tab-advancement,
+    .tab-activities, .tab-crew, .tab-changes, .tab-renown
   ) .create-child {
     display: block;
   }
 }
 
-/* ---------------------------------- */
-/*  Active Effect Sheets              */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Active Effect Sheets                        */
+/* -------------------------------------------- */
 
 .dnd5e2.active-effect-config {
   .sheet-header { --dnd5e-document-image-size: 96px; }
@@ -398,9 +394,9 @@ body.detached .dnd5e2.sheet .tab { max-block-size: unset; }
   }
 }
 
-/* ---------------------------------- */
-/*  Adventure Importer                */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Adventure Importer                          */
+/* -------------------------------------------- */
 
 .dnd5e2.adventure-importer {
   [data-application-part=body] { gap: var(--dnd5e-spacer-10); }
@@ -424,9 +420,9 @@ body.detached .dnd5e2.sheet .tab { max-block-size: unset; }
   .standard-form .form-group label { flex: 6; }
 }
 
-/* ---------------------------------- */
-/*  Roll Table Sheets                 */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Roll Table Sheets                           */
+/* -------------------------------------------- */
 
 .dnd5e2.roll-table-sheet {
   .sheet-header { --dnd5e-document-image-size: 4rem; }

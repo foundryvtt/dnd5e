@@ -1,8 +1,8 @@
 .dnd5e2.sheet.item {
 
-  /* ---------------------------------- */
-  /*  Outer Window                      */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Outer Window                                */
+  /* -------------------------------------------- */
 
   --dnd5e-sheet-banner-content: var(--dnd5e-item-header-content, none);
   --dnd5e-sheet-banner-height: 150px;
@@ -61,9 +61,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Sheet Header                      */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Sheet Header                                */
+  /* -------------------------------------------- */
 
   .sheet-header {
     align-items: stretch;
@@ -200,9 +200,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Tabs                              */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Tabs                                        */
+  /* -------------------------------------------- */
 
   nav.tabs {
     align-items: start;
@@ -230,18 +230,19 @@
 
   form > hr.ampersand { margin-block-end: calc(var(--dnd5e-spacer-4) * -1); }
 
-  /* ---------------------------------- */
-  /*  Sheet Body                        */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Sheet Body                                  */
+  /* -------------------------------------------- */
 
   .tab {
+    .sheet-scroll();
     display: flex;
     flex-direction: column;
     gap: var(--dnd5e-sheet-section-gap);
     margin-inline: calc(var(--dnd5e-sheet-gutter) * -1) calc(var(--dnd5e-scroll-margin) - var(--dnd5e-sheet-gutter));
     max-block-size: ~"calc(min(max(70vb, 1000px), 95vb) - var(--dnd5e-sheet-header-height))";
-    padding: calc(var(--dnd5e-sheet-gutter) - var(--dnd5e-spacer-8)) 0 var(--dnd5e-sheet-gutter) var(--dnd5e-sheet-gutter);
-    .sheet-scroll();
+    padding-block: calc(var(--dnd5e-sheet-gutter) - var(--dnd5e-spacer-8)) var(--dnd5e-sheet-gutter);
+    padding-inline-start: var(--dnd5e-sheet-gutter);
 
     &:not(.active) { display: none; }
     &.effects, &.activities, &.advancement { padding-block-end: var(--dnd5e-spacer-create-child); }
@@ -514,9 +515,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Editable                          */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Editable                                    */
+  /* -------------------------------------------- */
 
   form.editable {
     .sheet-header {
@@ -531,9 +532,9 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Locked                            */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Locked                                      */
+  /* -------------------------------------------- */
 
   form.locked {
     .item-descriptions .description:not(.collapsible) > .header { display: none; }
@@ -541,9 +542,9 @@
 
 }
 
-/* ----------------------------------------- */
-/*  Starting Equipment Configuration         */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Starting Equipment Configuration            */
+/* -------------------------------------------- */
 
 .dnd5e2.starting-equipment {
 
