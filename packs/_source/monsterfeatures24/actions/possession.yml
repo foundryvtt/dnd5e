@@ -17,7 +17,10 @@ system:
         scaling:
           allowed: false
         spellSlot: true
-        targets: []
+        targets:
+          - type: itemUses
+            value: '1'
+            target: ''
       description:
         chatFlavor: ''
       duration:
@@ -63,8 +66,11 @@ system:
         - EeZIaR3X4cI5glMX
   uses:
     spent: 0
-    recovery: []
-    max: ''
+    recovery:
+      - period: recharge
+        formula: '6'
+        type: recoverAll
+    max: '1'
   description:
     value: >-
       <p class="feature"><em>Charisma Saving Throw:</em> DC [[lookup
