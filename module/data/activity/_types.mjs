@@ -74,9 +74,10 @@
  * @property {object} spell
  * @property {string} spell.ability              Ability to override default spellcasting ability.
  * @property {object} spell.challenge
- * @property {number} spell.challenge.attack     Flat to hit bonus in place of the spell's normal attack bonus.
- * @property {number} spell.challenge.save       Flat DC to use in place of the spell's normal save DC.
- * @property {boolean} spell.challenge.override  Use custom attack bonus & DC rather than creature's.
+ * @property {string} spell.challenge.attack     Formula to use in place of the spell's normal attack bonus.
+ * @property {string} spell.challenge.save       Formula to use in place of the spell's normal save DC.
+ * @property {string} spell.challenge.modifier   Formula to use in place of the spell's normal modifier.
+ * @property {boolean} spell.challenge.override  Use custom attack bonus, save DC, and spellcasting modifier.
  * @property {number} spell.level                Base level at which to cast the spell.
  * @property {Set<string>} spell.properties      Spell components & tags to ignore while casting.
  * @property {boolean} spell.spellbook           Display spell in the Spells tab of the character sheet.
