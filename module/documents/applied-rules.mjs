@@ -199,6 +199,17 @@ class RulesIterator extends Iterator {
   /* -------------------------------------------- */
 
   /**
+   * Finds the first non-empty result, checking against a validation method if provided.
+   * @param {Function<any, boolean>} [validate]  Callback used to check the validity of a result.
+   * @returns {any}
+   */
+  toFirstMatch(validate) {
+    return this.values().find(v => validate ? validate(v) : v);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Convert each value of the iterator to a single formula.
    * @param {string[]} [parts]  Additional parts to combine.
    * @returns {string}

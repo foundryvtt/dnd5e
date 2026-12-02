@@ -55,7 +55,7 @@ export default class D20RollModificationField extends SchemaField {
    * @param {Partial<AdvantageModeData>} [options={}]  External sources of advantage or disadvantage.
    * @param {RulesDetails} [options.rules]             Data used to fetch rules.
    * @returns {{
-   *   advantage: boolean, disadvantage: boolean, bonus: string,
+   *   advantage: boolean, disadvantage: boolean, bonus: string, [evaluationMethod]: RollEvaluationMethod,
    *   maximum: number, minimum: number, [modifiers]: Set<string>
    * }}
    */
@@ -73,7 +73,7 @@ export default class D20RollModificationField extends SchemaField {
       model, keyPaths.map(kp => `${kp}.mode`), rules.actor
         ? D20RollModificationField.#makeRulesIterator("advantage", rules).toAdvantageCounts(options) : options
     );
-    return {
+    const result = {
       advantage, disadvantage,
       bonus: rules.actor
         ? D20RollModificationField.#makeRulesIterator("bonus", rules).toFormula(parts)
@@ -88,6 +88,12 @@ export default class D20RollModificationField extends SchemaField {
         ? D20RollModificationField.#makeRulesIterator("modifier", rules).toModifiers()
         : undefined
     };
+    const evaluationMethod = rules.actor
+      ? D20RollModificationField.#makeRulesIterator("evaluationMethod", rules)
+        .toFirstMatch(v => CONFIG.Dice.BasicRoll.VALID_EVALUATION_METHODS.has(v))
+      : undefined;
+    if ( evaluationMethod ) result.evaluationMethod = evaluationMethod;
+    return result;
   }
 
   /* -------------------------------------------- */

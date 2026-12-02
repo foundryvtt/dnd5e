@@ -4032,6 +4032,15 @@ DND5E.activeEffectChangeTypes = Object.freeze({
     keyOptions: ALL_ROLLS,
     skipConditions: true
   },
+  "dnd5e.evaluationMethod": {
+    label: "DND5E.EFFECT.Change.Type.EvaluationMethod.Label",
+    hint: "DND5E.EFFECT.Change.Type.EvaluationMethod.Hint",
+    defaultPriority: 100,
+    handler: ActiveEffect5e._applyChangeRule,
+    group: "DND5E.EFFECT.Change.Group.Rules",
+    keyOptions: ALL_ROLLS,
+    skipConditions: true
+  },
   "dnd5e.maximum": {
     label: "DND5E.EFFECT.Change.Type.Maximum.Label",
     hint: "DND5E.EFFECT.Change.Type.Maximum.Hint",

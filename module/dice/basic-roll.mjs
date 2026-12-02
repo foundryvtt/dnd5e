@@ -22,6 +22,14 @@ export default class BasicRoll extends Roll {
   static DefaultConfigurationDialog = RollConfigurationDialog;
 
   /* -------------------------------------------- */
+
+  /**
+   * Methods that can be used for changing roll evaluation.
+   * @type {Set<string>}
+   */
+  static VALID_EVALUATION_METHODS = Object.freeze(new Set(["maximize", "minimize"]));
+
+  /* -------------------------------------------- */
   /*  Static Construction                         */
   /* -------------------------------------------- */
 
@@ -34,6 +42,7 @@ export default class BasicRoll extends Roll {
   static fromConfig(config, process) {
     const formula = (config.parts ?? []).join(" + ");
     config.options ??= {};
+    config.options.evaluationMethod ??= process.evaluationMethod;
     config.options.target ??= process.target;
     return new this(formula, config.data, config.options);
   }
@@ -327,6 +336,10 @@ export default class BasicRoll extends Roll {
 
   /** @inheritDoc */
   async evaluate(options={}) {
+    if ( BasicRoll.VALID_EVALUATION_METHODS.has(this.options.evaluationMethod) ) {
+      options[this.options.evaluationMethod] ??= true;
+    }
+
     this.preCalculateDiceTerms(options);
     for ( const term of this.terms ) {
       if ( term instanceof BasicDie ) term.expandAdvantage();

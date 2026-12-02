@@ -63,7 +63,10 @@ export default class BaseHealActivityData extends BaseActivityData {
     if ( this.isSpell ) rollData.roll.properties.push("spell");
     const rules = {
       bonus: AppliedRules.collect(`${this.constructor.damageRuleCategory}:bonus`, this.actor, this.item).toArray(),
-      consumed: new Set()
+      consumed: new Set(),
+      evaluationMethod: AppliedRules.collect(
+        `${this.constructor.damageRuleCategory}:evaluationMethod`, this.actor, this.item
+      ).toArray()
     };
     rollConfig.rolls = [
       this._processDamagePart(this.healing, rollConfig, rollData, 0, { formulaOptions, rules })
