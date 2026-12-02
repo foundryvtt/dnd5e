@@ -74,7 +74,7 @@ export async function actorValues(actor, trait) {
     Object.entries(data).forEach(([k, d]) => setValue(k, d.value));
   } else if ( trait === "saves" ) {
     Object.entries(data).forEach(([k, d]) => setValue(k, d.proficient));
-  } else if ( trait === "dm" ) {
+  } else if ( (trait === "dm") || (trait === "hm") ) {
     Object.entries(data.amount).forEach(([k, d]) => setValue(k, d));
   } else {
     data.value?.forEach(v => setValue(v, 1));
@@ -231,7 +231,7 @@ export async function choices(trait, { chosen=new Set(), prefixed=false, any=fal
   Object.entries(categoryData).forEach(([k, v]) => prepareCategory(k, v, result, trait, true));
 
   const specialCategory = CONFIG.DND5E[traitConfig.special?.configKey];
-  if ( specialCategory ) {
+  if ( !foundry.utils.isEmpty(specialCategory) ) {
     const key = prefixed ? `${trait}:SPECIAL` : "SPECIAL";
     result[key] = {
       label: _loc(traitConfig.special.label),
