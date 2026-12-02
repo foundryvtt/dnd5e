@@ -574,12 +574,6 @@ export default class ChatMessage5e extends foundry.documents.ChatMessage {
    */
   static onRenderChatPopout(app, html) {
     if ( game.user.isGM ) html.dataset.gmUser = "";
-    const close = html.querySelector(".header-button.close");
-    if ( close ) {
-      close.innerHTML = '<i class="fas fa-times"></i>';
-      close.dataset.tooltip = _loc("Close");
-      close.setAttribute("aria-label", close.dataset.tooltip);
-    }
     html.querySelector(".message-metadata [data-context-menu]")?.remove();
   }
 
@@ -623,8 +617,8 @@ export default class ChatMessage5e extends foundry.documents.ChatMessage {
    * @param {boolean} [options.releaseAll=false]  Force all modifiers to be considered released.
    */
   static toggleModifiers({ releaseAll=false }={}) {
-    const MODIFIER_KEYS = (foundry.helpers?.interaction?.KeyboardManager ?? KeyboardManager).MODIFIER_KEYS;
-    document.querySelectorAll(".chat-sidebar > ol, #chat .chat-scroll > ol").forEach(chatlog => {
+    const { MODIFIER_KEYS } = foundry.helpers.interaction.KeyboardManager;
+    document.querySelectorAll("#chat .chat-scroll > ol").forEach(chatlog => {
       for ( const key of Object.values(MODIFIER_KEYS) ) {
         if ( game.keyboard.isModifierActive(key) && !releaseAll ) chatlog.dataset[`modifier${key}`] = "";
         else delete chatlog.dataset[`modifier${key}`];

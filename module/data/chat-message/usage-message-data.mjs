@@ -328,7 +328,6 @@ export default class UsageMessageData extends ItemMessageData {
     if ( this.parent.shouldDisplayChallenge ) element.dataset.displayChallenge = "";
     const activity = this.parent.getAssociatedActivity();
     activity?.onRenderChatCard(this.parent, element);
-    activity?._activateLegacyChatListeners(this.parent, element);
     element.addEventListener("pointerover", this.#onHoverInSummary.bind(this));
     element.addEventListener("pointerout", this.#onHoverOutSummary.bind(this));
   }
@@ -394,20 +393,5 @@ export default class UsageMessageData extends ItemMessageData {
       delete source.spellLevel;
     }
     return source;
-  }
-
-  /* -------------------------------------------- */
-  /*  Deprecations                                */
-  /* -------------------------------------------- */
-
-  /**
-   * @ignore
-   * @deprecated
-   * @since 6.0.0
-   */
-  get spellLevel() {
-    foundry.utils.logCompatibilityWarning("UsageMessageData#spellLevel is deprecated. "
-      + "Please use the 'level' property instead.", { since: "DnD5e 6.0", until: "DnD5e 6.2" });
-    return this.level;
   }
 }
