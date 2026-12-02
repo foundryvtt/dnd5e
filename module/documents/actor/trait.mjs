@@ -231,7 +231,7 @@ export async function choices(trait, { chosen=new Set(), prefixed=false, any=fal
   Object.entries(categoryData).forEach(([k, v]) => prepareCategory(k, v, result, trait, true));
 
   const specialCategory = CONFIG.DND5E[traitConfig.special?.configKey];
-  if ( specialCategory ) {
+  if ( !foundry.utils.isEmpty(specialCategory) ) {
     const key = prefixed ? `${trait}:SPECIAL` : "SPECIAL";
     result[key] = {
       label: _loc(traitConfig.special.label),

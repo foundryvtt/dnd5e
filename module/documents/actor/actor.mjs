@@ -905,26 +905,24 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
         "modification", changes, type === "ALL" ? "all" : isSpecial ? "special" : "type", isSpecial ? type : null
       );
     };
-    const applyModification = (d, type, modifications) => {
-      if ( this.#changeIsIgnored("modification", type, { isHealing, options }) ) return;
+    const applyModification = (d, type, modifications, o) => {
+      if ( this.#changeIsIgnored("modification", type, o) ) return;
       recordModification(d.active, type);
       const originalValue = d.value;
       if ( Math.sign(d.value) !== Math.sign(d.value + modifications[type]) ) d.value = 0;
       else d.value += modifications[type];
       modifications[type] += originalValue - d.value;
     };
-    const handleModifications = (d, handler) => {
+    const handleModifications = (d, handler, o) => {
       if ( CONFIG.DND5E.damageTypes[d.type]?.isPhysical && d.properties?.size
         && this.system.traits?.dm?.bypasses?.intersection(d.properties).size ) return;
-      const isHealingType = (d.type === "ALL") || (d.type === "maximum")
-        ? isHealing : d.type in CONFIG.DND5E.damageTypes;
-      const modifications = resolvedModifications[isHealingType ? "damage" : "healing"];
-      if ( modifications[d.type] ) handler(d, d.type, modifications);
-      const resistanceTypes = isHealingType ? CONFIG.DND5E.healingResistanceTypes : CONFIG.DND5E.damageResistanceTypes;
+      const modifications = resolvedModifications[o.isHealing ? "healing" : "damage"];
+      if ( modifications[d.type] ) handler(d, d.type, modifications, o);
+      const resistanceTypes = o.isHealing ? CONFIG.DND5E.healingResistanceTypes : CONFIG.DND5E.damageResistanceTypes;
       for ( const [key, { filter }] of Object.entries(resistanceTypes) ) {
-        if ( filter && filter.check(d) && modifications[key] ) handler(d, key, modifications);
+        if ( filter && filter.check(d) && modifications[key] ) handler(d, key, modifications, o);
       }
-      if ( modifications.ALL ) handler(d, "ALL", modifications);
+      if ( modifications.ALL ) handler(d, "ALL", modifications, o);
     };
     const recordDamage = (d, category, changes, o) => {
       const sources = this.#changeHasEffect(category, d, o);
@@ -941,7 +939,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       recordDamage(d, "immunity", d.potential, o);
       recordDamage(d, "resistance", d.potential, o);
       recordDamage(d, "vulnerability", d.potential, o);
-      handleModifications(d, (d, type) => recordModification(d.potential, type));
+      handleModifications(d, (d, type) => recordModification(d.potential, type), o);
       o.options = options;
 
       // Skip damage types with immunity
@@ -952,7 +950,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       }
 
       // Apply damage modification
-      handleModifications(d, applyModification);
+      handleModifications(d, applyModification, o);
 
       let damageMultiplier = multiplier;
       let appliedDamage = d.value * multiplier;
