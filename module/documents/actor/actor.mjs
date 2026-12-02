@@ -912,8 +912,10 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       if ( CONFIG.DND5E.damageTypes[d.type]?.isPhysical && d.properties?.size
         && dm.bypasses?.intersection(d.properties).size ) return;
       if ( modifications[d.type] ) handler(d, d.type);
-      for ( const [key, { filter }] of Object.entries(CONFIG.DND5E.damageResistanceTypes) ) {
-        if ( filter.check(d) && modifications[key] ) handler(d, key);
+      if ( !(d.type in CONFIG.DND5E.healingTypes) ) {
+        for ( const [key, { filter }] of Object.entries(CONFIG.DND5E.damageResistanceTypes) ) {
+          if ( filter.check(d) && modifications[key] ) handler(d, key);
+        }
       }
       if ( !(d.type in CONFIG.DND5E.healingTypes) && modifications.ALL ) handler(d, "ALL");
     };
@@ -1033,7 +1035,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
 
     // If category is resistance, check for downgraded immunities
     if ( category === "resistance" ) {
-      if ( downgrade(type) && this.#hasImmunity(type, options) ) return { type: "type" };
+      if ( downgrade(type) && this.#hasImmunity(type, options) ) return [{ type: "type" }, ...sources];
       for ( const [key, { filter }] of Object.entries(CONFIG.DND5E.damageResistanceTypes) ) {
         if ( !downgrade(key) || !this.system.traits?.di?.value.has(key) || !filter.check(damage) ) continue;
         if ( this.#hasImmunity(key, options) ) return [{ type: "special", subtype: key }, ...sources];
