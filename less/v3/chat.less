@@ -26,32 +26,32 @@
 
     .message-header {
       color: var(--color-text-secondary);
-      margin-bottom: var(--dnd5e-spacer-6);
+      margin-block-end: var(--dnd5e-spacer-6);
 
       .message-delete { display: none; }
 
       .message-sender {
-        display: flex;
         align-items: start;
+        display: flex;
         gap: var(--dnd5e-spacer-12);
         white-space: unset;
 
         .avatar {
-          height: 100%;
+          block-size: 100%;
           display: grid;
           place-content: center;
         }
 
         img, video {
-          width: 38px;
-          height: 38px;
+          block-size: 38px;
           border: none;
           flex: none;
+          inline-size: 38px;
         }
         .avatar:not(.token) img {
+          background: var(--dnd5e-background-alt-1);
           border-radius: 4px;
           box-shadow: 0 0 6px rgb(0 0 0 / 85%);
-          background: var(--dnd5e-background-alt-1);
           object-fit: cover;
           object-position: top;
         }
@@ -62,33 +62,33 @@
       }
 
       .name-stacked {
-        flex: 1;
         display: flex;
-        min-height: 32px;
+        flex: 1;
         flex-direction: column;
         justify-content: center;
         line-height: normal;
+        min-block-size: 32px;
       }
 
       .title {
+        color: var(--color-text-primary);
         font-family: var(--dnd5e-font-roboto-slab);
         font-size: var(--font-size-16);
         font-weight: bold;
-        color: var(--color-text-primary);
       }
 
       .subtitle { font-size: var(--font-size-11); }
 
       .message-metadata {
+        flex: none;
         font-size: var(--font-size-10);
         transform: translate(2px, -4px);
-        flex: none;
       }
 
       .flavor-text {
-        margin-block-start: var(--dnd5e-spacer-4);
-        margin-block-end: calc(var(--dnd5e-spacer-4) * -1);
         font-style: italic;
+        margin-block-end: calc(var(--dnd5e-spacer-4) * -1);
+        margin-block-start: var(--dnd5e-spacer-4);
       }
     }
   }
@@ -140,8 +140,8 @@
       flex: 1;
       font-family: var(--dnd5e-font-roboto-slab);
       font-size: var(--font-size-14);
-      font-weight: bold;
       font-variant: small-caps;
+      font-weight: bold;
 
       &:hover { text-shadow: 0 0 8px var(--color-shadow-primary); }
     }
@@ -173,7 +173,7 @@
         dnd5e-icon, img {
           --icon-fill: var(--activity-icon-color);
           --gold-icon-size: var(--size);
-          max-width: unset;
+          max-inline-size: unset;
         }
       }
 
@@ -315,9 +315,9 @@
 
       button {
         --input-height: 28px;
-        inline-size: 100%;
         font-family: var(--dnd5e-font-roboto-condensed);
         font-weight: normal;
+        inline-size: 100%;
       }
     }
 
@@ -400,10 +400,10 @@
     }
 
     .roll-breakdown {
+      inline-size: unset;
       inset: calc(anchor(end) + 4px) anchor(end) auto anchor(start);
       position-anchor: auto;
       position-try-fallbacks: flip-block;
-      width: unset;
     }
 
     /* Targets */
@@ -549,8 +549,8 @@
 
       > .gold-icon {
         block-size: 16px;
-        inline-size: 16px;
         flex-basis: 16px;
+        inline-size: 16px;
       }
 
       > .title {
@@ -641,8 +641,8 @@
     margin-block-start: var(--dnd5e-spacer-8);
 
     li {
-      gap: var(--dnd5e-spacer-8);
       align-items: center;
+      gap: var(--dnd5e-spacer-8);
     }
 
     .title {
@@ -657,16 +657,16 @@
       text-align: center;
 
       &.success, &.failure {
-        flex-basis: 60px;
-        display: flex;
         align-items: center;
+        display: flex;
+        flex-basis: 60px;
 
         .total, i {
           flex: 0 0 30px;
           text-align: center;
         }
 
-        i { height: 14px; }
+        i { block-size: 14px; }
       }
 
       &.success { color: var(--dnd5e-chat-status-success); }
@@ -674,8 +674,8 @@
     }
 
     .total {
-      font-weight: bold;
       font-family: var(--dnd5e-font-roboto-condensed);
+      font-weight: bold;
     }
   }
   .deltas ul {
@@ -720,7 +720,7 @@
     text-align: center;
     text-wrap: balance;
 
-    + .order-description { margin-top: -.5em; }
+    + .order-description { margin-block-start: -.5em; }
   }
 
   .bastion-card {
@@ -755,7 +755,7 @@
         block-size: 100%;
         border: none;
         inline-size: 100%;
-        max-width: unset;
+        max-inline-size: unset;
         object-fit: cover;
         pointer-events: none;
       }
@@ -815,7 +815,7 @@
 
 .dice-tooltip {
   .tooltip-part {
-    border-top: var(--dnd5e-border-dotted);
+    border-block-start: var(--dnd5e-border-dotted);
     padding: var(--dnd5e-spacer-2) 0;
 
     &:first-child { border: none; }
@@ -843,15 +843,15 @@
   }
 
   .dice {
-    display: flex;
     align-items: center;
+    display: flex;
 
     .dice-rolls {
-      flex: 1;
-      margin: 5px 0 5px var(--dnd5e-spacer-10);
       display: flex;
+      flex: 1;
       flex-wrap: wrap;
       gap: 1px;
+      margin: 5px 0 5px var(--dnd5e-spacer-10);
 
       .roll {
         float: unset;
@@ -860,53 +860,53 @@
 
       .constant {
         font-family: var(--font-primary);
-        font-weight: bold;
         font-size: var(--font-size-18);
-        margin-left: var(--dnd5e-spacer-4);
+        font-weight: bold;
+        margin-inline-start: var(--dnd5e-spacer-4);
 
         .sign {
-          font-weight: normal;
           color: var(--color-text-tertiary);
-          margin-right: var(--dnd5e-spacer-2);
+          font-weight: normal;
+          margin-inline-end: var(--dnd5e-spacer-2);
         }
       }
     }
 
     .total {
-      flex-basis: 25%;
-      display: flex;
-      flex-direction: column;
       align-items: center;
+      display: flex;
+      flex-basis: 25%;
+      flex-direction: column;
       position: relative;
 
       > img {
-        top: 6px;
-        position: absolute;
-        width: 32px;
         border: none;
-        opacity: .1;
         filter: var(--dnd5e-chat-damage-filter);
+        inline-size: 32px;
+        inset-block-start: 6px;
+        opacity: .1;
+        position: absolute;
       }
 
       .label {
+        color: var(--color-text-secondary);
         font-family: var(--dnd5e-font-roboto-condensed);
         font-size: var(--font-size-10);
-        color: var(--color-text-secondary);
-        text-transform: uppercase;
         text-align: center;
+        text-transform: uppercase;
         white-space: nowrap;
       }
 
       .value {
         font-family: var(--font-primary);
-        font-weight: bold;
         font-size: var(--font-size-20);
+        font-weight: bold;
       }
 
       .sign {
         color: var(--color-text-tertiary);
         font-weight: normal;
-        margin-right: var(--dnd5e-spacer-2);
+        margin-inline-end: var(--dnd5e-spacer-2);
       }
     }
   }
@@ -937,21 +937,21 @@
   .dice-formula { font-family: var(--dnd5e-font-roboto-condensed); }
 
   .dice-total {
-    font-weight: bold;
-    padding: var(--dnd5e-spacer-2);
-    margin-top: var(--dnd5e-spacer-4);
     font-family: var(--font-primary);
+    font-weight: bold;
+    margin-block-start: var(--dnd5e-spacer-4);
+    padding: var(--dnd5e-spacer-2);
     position: relative;
 
     &::before, &::after {
-      position: absolute;
       inset: 4px 0 4px auto;
+      position: absolute;
     }
 
     &::before {
-      content: "";
-      width: 32px;
       border-inline-start: var(--dnd5e-border-separator-heavy);
+      content: "";
+      inline-size: 32px;
     }
 
     &::after {
@@ -980,8 +980,8 @@
     }
 
     &.critical, &.fumble {
-      border-width: 3px;
       border-style: double;
+      border-width: 3px;
     }
   }
 
@@ -1004,9 +1004,7 @@
 
   &.secret-roll {
     cursor: initial;
-    .dice-total::before, .dice-total::after {
-      content: none;
-    }
+    .dice-total::before, .dice-total::after { content: none; }
     .dice-total > i { display: none; }
   }
 
@@ -1061,12 +1059,12 @@
 .roll-link-group, .roll-link, .reference-link {
   a {
     &:first-child {
-      border-top-left-radius: 3px;
-      border-bottom-left-radius: 3px;
+      border-end-start-radius: 3px;
+      border-start-start-radius: 3px;
     }
     &:last-child {
-      border-top-right-radius: 3px;
-      border-bottom-right-radius: 3px;
+      border-end-end-radius: 3px;
+      border-start-end-radius: 3px;
     }
 
     i {
@@ -1074,13 +1072,9 @@
       margin-inline-end: 0.25em;
     }
 
-    &.enricher-action {
-      padding-inline-end: 1px;
-    }
+    &.enricher-action { padding-inline-end: 1px; }
   }
-  a + a {
-    margin-inline-start: var(--dnd5e-spacer-2);
-  }
+  a + a { margin-inline-start: var(--dnd5e-spacer-2); }
 }
 
 /* -------------------------------------------- */
@@ -1109,8 +1103,8 @@ enchantment-application.dnd5e2 {
     }
 
     .preview {
-      display: flex;
       align-items: center;
+      display: flex;
       gap: var(--dnd5e-spacer-6);
 
       &:not(:last-child) {
@@ -1120,23 +1114,21 @@ enchantment-application.dnd5e2 {
 
       > img {
         block-size: 24px;
-        inline-size: 24px;
         flex: 0 0 24px;
+        inline-size: 24px;
       }
       > .name {
         flex: 1;
         font-family: var(--dnd5e-font-roboto-slab);
         font-weight: bold;
       }
-      > a {
-        flex: 0 0 20px;
-      }
+      > a { flex: 0 0 20px; }
     }
   }
 
   .count-area {
-    margin: var(--dnd5e-spacer-4) var(--dnd5e-spacer-4) 0;
     font-size: var(--font-size-10);
+    margin: var(--dnd5e-spacer-4) var(--dnd5e-spacer-4) 0;
     text-align: end;
     text-transform: uppercase;
   }
@@ -1153,30 +1145,30 @@ enchantment-application.dnd5e2 {
 /* -------------------------------------------- */
 
 .chat-popout {
-  margin: 0;
   background: none;
   box-shadow: none;
+  margin: 0;
 
   .window-header {
+    background: none;
     border: none;
     inset: 0 0 auto 0;
-    z-index: 1;
     padding: 7px var(--dnd5e-spacer-6) 0 var(--dnd5e-spacer-8);
-    background: none;
+    z-index: 1;
 
     .header-control {
-      flex: 0 0 15px;
-      width: 15px;
-      height: 15px;
-      min-height: unset;
-      margin: 0;
-      padding: 0;
-      display: inline-grid;
-      place-content: center;
-      border-radius: 100%;
       background: rgb(0 0 0 / 25%);
+      block-size: 15px;
+      border-radius: 100%;
       color: var(--color-text-light-highlight);
+      display: inline-grid;
+      flex: 0 0 15px;
       font-size: var(--font-size-10);
+      inline-size: 15px;
+      margin: 0;
+      min-block-size: unset;
+      padding: 0;
+      place-content: center;
 
       > i { margin: 0; }
       &:hover { text-shadow: 0 0 8px red; }
@@ -1188,19 +1180,19 @@ enchantment-application.dnd5e2 {
   }
 
   .window-content {
-    padding: 0;
     background: none;
     overflow: visible;
+    padding: 0;
 
     .message {
-      margin: 0;
       box-shadow: 0 0 20px var(--color-shadow-dark);
+      margin: 0;
     }
   }
 
   &.minimized {
     background: url("../../ui/denim075.png");
-    max-height: var(--header-height);
+    max-block-size: var(--header-height);
     .window-header { padding-block: 0; }
   }
 

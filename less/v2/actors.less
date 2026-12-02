@@ -34,41 +34,39 @@
   /*  Navigation                        */
   /* ---------------------------------- */
 
-  nav.tabs {
-    top: calc(var(--dnd5e-sheet-header-height) + 1rem);
-  }
+  nav.tabs { inset-block-start: calc(var(--dnd5e-sheet-header-height) + 1rem); }
 
   /* ---------------------------------- */
   /*  Window Header                     */
   /* ---------------------------------- */
 
   &:not(.minimized) .window-header .header-elements {
-    flex: none;
-    color: var(--color-text-primary);
-    font-family: var(--dnd5e-font-roboto-condensed);
-    display: flex;
     align-items: center;
-    line-height: 1;
+    color: var(--color-text-primary);
+    display: flex;
+    flex: none;
+    font-family: var(--dnd5e-font-roboto-condensed);
     gap: var(--dnd5e-spacer-4);
+    line-height: 1;
 
     > div:has(> span:not(:empty)) + div:not(:empty)::before { content: " • "; }
 
     .source-book {
-      display: flex;
       align-items: center;
+      display: flex;
       gap: var(--dnd5e-spacer-4);
     }
 
     a {
-      margin: 0;
       display: grid;
+      margin: 0;
       place-content: center;
       &[hidden] { display: none; }
     }
 
     i {
-      font-size: var(--font-size-11);
       color: var(--color-text-tertiary);
+      font-size: var(--font-size-11);
       margin: 0;
     }
   }
@@ -80,23 +78,23 @@
   .sheet-header {
     /* Resting & Special Traits */
     .sheet-header-buttons {
-      display: flex;
       align-items: center;
+      display: flex;
       gap: var(--dnd5e-spacer-8);
     }
   }
 
   .slide-toggle.header-interactable, button.header-interactable {
-    width: 100%;
-    height: 100%;
-    display: flex;
     align-items: center;
-    justify-content: space-between;
-    border-radius: 3px;
-    border: 1px solid transparent;
-    transition: all 250ms ease;
     background: var(--npc-header-input-background);
+    block-size: 100%;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    display: flex;
+    inline-size: 100%;
+    justify-content: space-between;
     padding: 0 var(--dnd5e-spacer-4);
+    transition: all 250ms ease;
 
     &:hover {
       border-color: var(--dnd5e-color-gold);
@@ -113,9 +111,9 @@
   }
 
   .slide-toggle.header-interactable {
+    block-size: var(--form-field-height);
     font-family: var(--dnd5e-font-roboto-condensed);
-    height: var(--form-field-height);
-    margin-bottom: var(--dnd5e-spacer-8);
+    margin-block-end: var(--dnd5e-spacer-8);
 
     .fa-toggle-on { color: var(--npc-portrait-toggle-on); }
   }
@@ -128,25 +126,25 @@
 
     /* Initiative */
     .initiative-wrapper {
-      position: absolute;
       inset: var(--dnd5e-spacer-4) var(--dnd5e-spacer-4) auto auto;
+      position: absolute;
     }
 
     .initiative {
-      width: 44px;
-      height: 44px;
       background: var(--dnd5e-color-gold) url("../../icons/svg/d20-black.svg") center / contain;
+      block-size: 44px;
+      border: 2px solid var(--dnd5e-color-gold);
+      border-radius: 100%;
+      clip-path: polygon(48.5% 0, 91% 25%, 92% 75%, 49% 100%, 6% 75%, 7% 25%);
+      color: var(--color-text-light-0);
+      cursor: var(--cursor-pointer);
       display: grid;
-      place-content: center;
-      font-weight: bold;
       font-family: var(--dnd5e-font-roboto);
       font-size: var(--font-size-18);
+      font-weight: bold;
+      inline-size: 44px;
+      place-content: center;
       text-shadow: 0 0 4px var(--dnd5e-color-gold);
-      cursor: var(--cursor-pointer);
-      border-radius: 100%;
-      color: var(--color-text-light-0);
-      border: 2px solid var(--dnd5e-color-gold);
-      clip-path: polygon(48.5% 0, 91% 25%, 92% 75%, 49% 100%, 6% 75%, 7% 25%);
 
       .config-button {
         color: inherit;
@@ -156,30 +154,30 @@
 
     .initiative-score {
       --size: 19px;
-      width: var(--size);
-      height: var(--size);
-      position: absolute;
-      inset: auto auto calc((var(--size) / 3) * -1) calc(50% - var(--size) / 2);
       background: var(--dnd5e-color-gold);
-      color: var(--dnd5e-color-black);
-      font-weight: bold;
-      display: grid;
-      place-content: center;
+      block-size: var(--size);
       border-radius: 100%;
+      color: var(--dnd5e-color-black);
+      display: grid;
       font-size: var(--font-size-11);
+      font-weight: bold;
+      inline-size: var(--size);
+      inset: auto auto calc((var(--size) / 3) * -1) calc(50% - var(--size) / 2);
+      place-content: center;
+      position: absolute;
     }
 
     /* Loyalty/Quality */
     .loyalty-badge, .quality-badge {
-      position: absolute;
-      inset: 55px var(--dnd5e-spacer-4) auto auto;
-      width: 45px;
-      height: 45px;
       background-image: url("ui/loyalty-badge.webp");
+      block-size: 45px;
       font-size: var(--font-size-16);
+      inline-size: 45px;
+      inset: 55px var(--dnd5e-spacer-4) auto auto;
+      position: absolute;
 
       > input {
-        width: 45px;
+        inline-size: 45px;
         text-align: center;
 
         &:hover, &:focus {
@@ -215,22 +213,22 @@
     .sign { color: var(--color-text-tertiary); }
 
     .label {
-      text-transform: uppercase;
-      font-size: var(--font-size-11);
       color: var(--dnd5e-color-gold);
+      font-size: var(--font-size-11);
       font-weight: bold;
+      text-transform: uppercase;
     }
 
     .mod {
-      font-weight: bold;
       color: var(--dnd5e-ability-mod-color);
       font-size: var(--font-size-16);
+      font-weight: bold;
       padding: 3px 0;
     }
 
     .score {
-      text-align: center;
       font-size: var(--font-size-13);
+      text-align: center;
       > input { text-align: center; }
     }
   }
@@ -242,7 +240,7 @@
   .meter {
     &.meter-lg {
       &.hit-points {
-        height: 32px;
+        block-size: 32px;
         font-size: var(--font-size-16);
 
         .progress::before {
@@ -254,7 +252,7 @@
       }
 
       &.hit-dice {
-        height: 25px;
+        block-size: 25px;
         font-size: var(--font-size-14);
 
         &.progress::before {
@@ -266,33 +264,33 @@
 
     &.sectioned {
       input {
-        width: 100%;
-        height: 100%;
-        text-align: center;
-        border: none;
-        font-weight: bold;
         background: none;
+        block-size: 100%;
+        border: none;
         color: var(--color-text-light-0);
+        font-weight: bold;
+        inline-size: 100%;
+        text-align: center;
 
         &:hover, &:focus { box-shadow: 0 0 8px var(--dnd5e-color-gold); }
       }
 
-      > div { height: 100%; }
+      > div { block-size: 100%; }
 
       > .hit-points {
-        flex: 1;
-        position: relative;
-        display: flex;
         align-items: center;
         cursor: var(--cursor-pointer);
+        display: flex;
+        flex: 1;
+        position: relative;
 
         > input { position: relative; }
       }
 
       > .tmp {
-        flex: none;
-        width: 50px;
         border-inline-start: 1px dashed var(--dnd5e-color-gold);
+        flex: none;
+        inline-size: 50px;
 
         > input { color: var(--dnd5e-color-blue); }
       }
@@ -306,54 +304,54 @@
   .classes.pills-lg {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: var(--dnd5e-spacer-8);
+    justify-content: center;
 
     .class {
-      width: 240px;
-      display: flex;
       align-items: center;
+      display: flex;
       gap: var(--dnd5e-spacer-8);
-      padding-right: var(--dnd5e-spacer-12);
+      inline-size: 240px;
+      padding-inline-end: var(--dnd5e-spacer-12);
 
       .icons, .name-stacked, .level { position: relative; }
 
       .icons {
         display: flex;
-        justify-content: center;
         gap: var(--dnd5e-spacer-6);
+        justify-content: center;
 
         img {
+          block-size: 32px;
           cursor: var(--cursor-pointer);
           flex: 0 0 32px;
-          width: 32px;
-          height: 32px;
+          inline-size: 32px;
           &:hover { box-shadow: 0 0 12px var(--dnd5e-color-gold); }
         }
 
         > .controls {
-          position: absolute;
-          inset: 0;
           display: flex;
           gap: var(--dnd5e-spacer-6);
+          inset: 0;
+          position: absolute;
 
           > .item-control {
-            color: var(--dnd5e-color-red);
             align-items: start;
-            width: 32px;
-            height: 32px;
+            block-size: 32px;
+            color: var(--dnd5e-color-red);
+            inline-size: 32px;
+            inset-block-end: 2px;
+            inset-inline-start: 2px;
             position: relative;
-            left: 2px;
-            bottom: 2px;
           }
         }
 
         .subclass-icon {
-          display: flex;
           align-items: center;
-          justify-content: center;
           color: var(--dnd5e-color-card);
+          display: flex;
           font-size: var(--font-size-20);
+          justify-content: center;
           position: relative;
           z-index: 1;
         }
@@ -369,17 +367,17 @@
         }
 
         > span {
-          text-shadow: 0 0 12px var(--dnd5e-shadow-15);
           color: var(--dnd5e-color-gold);
+          text-shadow: 0 0 12px var(--dnd5e-shadow-15);
         }
 
         > select {
-          width: 55px;
-          text-align: center;
-          padding: 0;
-          height: unset;
-          border: none;
           background: none;
+          block-size: unset;
+          border: none;
+          inline-size: 55px;
+          padding: 0;
+          text-align: center;
 
           option {
             font-family: var(--dnd5e-font-roboto);
@@ -389,8 +387,8 @@
       }
     }
 
-    &.editing { padding-right: var(--dnd5e-spacer-8); }
-    .pill-lg.empty { width: 240px; }
+    &.editing { padding-inline-end: var(--dnd5e-spacer-8); }
+    .pill-lg.empty { inline-size: 240px; }
   }
 
   /* ---------------------------------- */
@@ -399,8 +397,8 @@
 
   .pills-group .pill > i {
     font-family: var(--font-awesome);
-    font-weight: bold;
     font-style: normal;
+    font-weight: bold;
 
     &.ada::before { content: "\f132"; }
     &.mgc::before { content: "\f72b"; }
@@ -413,16 +411,16 @@
   /* ---------------------------------- */
 
   .sidebar-collapser {
-    position: absolute;
-    inset: 0 auto 0 var(--sidebar-size);
-    width: var(--dnd5e-sheet-gutter);
-    padding: 0;
     color: var(--dnd5e-color-gold);
+    inline-size: var(--dnd5e-sheet-gutter);
+    inset: 0 auto 0 var(--sidebar-size);
+    padding: 0;
+    position: absolute;
     transition: left 450ms ease;
 
     &:hover, &:focus-visible {
-      box-shadow: none;
       background: var(--dnd5e-background-5);
+      box-shadow: none;
     }
   }
 
@@ -431,10 +429,10 @@
   /* ---------------------------------- */
 
   .cr-badge {
-    width: 45px;
-    height: 45px;
     background-image: url("ui/cr-badge.webp");
+    block-size: 45px;
     font-size: var(--font-size-18);
+    inline-size: 45px;
   }
 
   /* ---------------------------------- */
@@ -442,11 +440,11 @@
   /* ---------------------------------- */
 
   .card.spellcasting .header {
+    align-items: center;
     background: linear-gradient(to right, var(--dnd5e-color-sc-1), var(--dnd5e-color-sc-2));
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding-right: var(--dnd5e-spacer-8);
+    padding-inline-end: var(--dnd5e-spacer-8);
   }
 
   /* ---------------------------------- */
@@ -456,27 +454,27 @@
   .tab[data-tab=inventory] {
 
     .top {
-      display: flex;
       align-items: start;
+      display: flex;
       gap: var(--dnd5e-spacer-16);
     }
 
     /* Containers */
     .containers {
-      flex: 1;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(39px, max-content));
+      flex: 1;
       gap: var(--dnd5e-spacer-8);
+      grid-template-columns: repeat(auto-fit, minmax(39px, max-content));
 
       .container {
-        position: relative;
-        max-width: 78px;
-        max-height: 78px;
         aspect-ratio: 1;
+        background-color: var(--dnd5e-background-alt-1);
         border: var(--dnd5e-border-gold);
         border-radius: 4px;
         box-shadow: 0 0 6px var(--dnd5e-shadow-45);
-        background-color: var(--dnd5e-background-alt-1);
+        max-block-size: 78px;
+        max-inline-size: 78px;
+        position: relative;
 
         .equipped {
           background: var(--dnd5e-color-black);
@@ -491,18 +489,16 @@
         }
 
         a {
+          block-size: 100%;
           display: flex;
           flex-direction: column;
-          height: 100%;
 
-          &:hover {
-            text-shadow: none;
-          }
+          &:hover { text-shadow: none; }
 
           .meter {
-            flex: 0 0 6px;
             border: none;
             border-radius: 3px 3px 0 0;
+            flex: 0 0 6px;
 
             &.progress::before {
               --border-width: 1px;
@@ -512,11 +508,11 @@
           }
 
           img {
-            flex: 1;
             border: none;
-            object-fit: cover;
             border-radius: 0 0 3px 3px;
-            min-height: 0;
+            flex: 1;
+            min-block-size: 0;
+            object-fit: cover;
           }
         }
       }
@@ -528,37 +524,37 @@
   /* ---------------------------------- */
 
   .textbox textarea {
+    background: var(--dnd5e-background-5);
+    block-size: 60px;
     font-family: var(--dnd5e-font-roboto);
     font-size: var(--font-size-12);
+    inline-size: 100%;
     padding: var(--dnd5e-spacer-6);
-    width: 100%;
-    height: 60px;
-    background: var(--dnd5e-background-5);
     .scrollbar();
   }
 
   .textbox p { white-space: pre-line; }
 
   .tab:is([data-tab=biography], [data-tab=description]) :is(.middle, .bottom) > h3 {
-    margin-right: var(--dnd5e-spacer-24);
+    margin-inline-end: var(--dnd5e-spacer-24);
     position: relative;
 
     > .editor-edit, > i.fa-feather {
-      position: absolute;
       font-size: var(--font-size-18);
+      position: absolute;
     }
 
     > .editor-edit {
-      inset: auto auto -3px 100%;
       color: var(--color-text-primary);
+      inset: auto auto -3px 100%;
     }
 
     > i.fa-feather { inset: auto auto -1px 100%; }
   }
 
   .tab[data-tab=biography] code-mirror .cm-scroller {
-    position: absolute;
     inset: 0;
+    position: absolute;
   }
 
   /* ---------------------------------- */
@@ -570,34 +566,34 @@
     justify-content: center;
 
     .vitals {
-      position: relative;
       display: flex;
-      padding: var(--dnd5e-spacer-8);
       gap: var(--dnd5e-spacer-8);
-      min-height: 77px;
+      min-block-size: 77px;
+      padding: var(--dnd5e-spacer-8);
+      position: relative;
 
       > * { position: relative; }
 
       &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
         background: var(--underlay, var(--underlay-npc-humanoid, var(--dnd5e-color-card))) top center / cover;
+        border-radius: 3px;
+        content: "";
+        filter: var(--group-underlay-filter);
+        inset: 0;
         mask-image: linear-gradient(155deg, transparent 35%, black);
         opacity: var(--group-underlay-opacity);
-        filter: var(--group-underlay-filter);
-        border-radius: 3px;
+        position: absolute;
       }
 
       .portrait {
         flex: 0 0 64px;
 
         img, video {
-          width: 64px;
-          height: 64px;
+          block-size: 64px;
+          inline-size: 64px;
+          margin-block-start: calc(var(--dnd5e-spacer-10) * -1);
           object-fit: contain;
           transform: scale(1.25);
-          margin-top: calc(var(--dnd5e-spacer-10) * -1);
         }
       }
     }
@@ -605,19 +601,19 @@
 
   .tab[data-tab=members] .member, .sheet-stations .station {
     .controls {
-      position: absolute;
-      inset: -8px 0 auto auto;
       display: flex;
       gap: var(--dnd5e-spacer-8);
+      inset: -8px 0 auto auto;
       padding-inline: var(--dnd5e-spacer-8);
+      position: absolute;
 
       [data-action=removeMember] {
         background: var(--dnd5e-background-card);
+        block-size: 15px;
         color: var(--dnd5e-color-red);
-        width: 16px;
-        height: 15px;
-        font-size: 19px;
         display: inline-grid;
+        font-size: 19px;
+        inline-size: 16px;
         place-content: center;
       }
     }
@@ -639,9 +635,9 @@
   /* ---------------------------------- */
 
   &.minimized {
-    box-shadow: 0 0 20px var(--color-shadow-dark);
     background: url("../../ui/denim075.png");
     border: unset;
+    box-shadow: 0 0 20px var(--color-shadow-dark);
 
     &::after { content: unset; }
     .window-header .header-elements { display: none; }
@@ -671,6 +667,6 @@
 /* -------------------------------------------- */
 
 .actors-sidebar .primary-party .entry-name::after {
-  content: " ✦";
   color: var(--dnd5e-color-blue);
+  content: " ✦";
 }

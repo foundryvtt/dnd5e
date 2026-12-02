@@ -10,11 +10,11 @@
         line-height: 12px;
 
         &::before {
+          color: var(--dnd5e-background-alt-1);
           content: "\f0ad";
           font-family: var(--font-awesome);
-          color: var(--dnd5e-background-alt-1);
-          font-weight: bold;
           font-size: var(--font-size-9);
+          font-weight: bold;
         }
       }
 
@@ -31,20 +31,20 @@
   .sheet-header {
     /* Icon */
     .document-image {
-      display: block;
-      flex: 0 0 var(--dnd5e-document-image-size);
-      width: var(--dnd5e-document-image-size);
-      height: var(--dnd5e-document-image-size);
-      border-radius: 8px;
-      border: 2px solid var(--dnd5e-color-gold);
-      box-shadow: 0 0 4px var(--dnd5e-shadow-45);
-      object-fit: cover;
+      align-content: center;
       background: var(--dnd5e-background-alt-1);
-      margin: 0;
+      block-size: var(--dnd5e-document-image-size);
+      border: 2px solid var(--dnd5e-color-gold);
+      border-radius: 8px;
+      box-shadow: 0 0 4px var(--dnd5e-shadow-45);
 
       color: var(--color-light-1);
+      display: block;
+      flex: 0 0 var(--dnd5e-document-image-size);
+      inline-size: var(--dnd5e-document-image-size);
+      margin: 0;
+      object-fit: cover;
       text-align: center;
-      align-content: center;
     }
   }
 
@@ -53,30 +53,30 @@
   /* ---------------------------------- */
 
   dialog.warnings:is(#tooltip, .locked-tooltip) { /* :is used here to override specificity of base tooltip styles */
-    position: fixed;
-    width: 300px;
-    max-width: unset;
-    max-height: unset;
+    font-family: var(--dnd5e-font-roboto-condensed);
+    inline-size: 300px;
     margin: 0;
+    max-block-size: unset;
+    max-inline-size: unset;
     outline: none;
     padding: var(--dnd5e-spacer-4) var(--dnd5e-spacer-8);
-    font-family: var(--dnd5e-font-roboto-condensed);
+    position: fixed;
 
     li {
+      border-block-end: var(--dnd5e-border-separator-warning);
       padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-8);
-      border-bottom: var(--dnd5e-border-separator-warning);
       &:last-child { border: none; }
 
       a:hover {
-        text-shadow: none;
         text-decoration: underline dotted;
+        text-shadow: none;
       }
 
       &.warning::before, &.error::before {
+        color: var(--color-text-secondary);
         font-family: var(--font-awesome);
         font-weight: bold;
-        color: var(--color-text-secondary);
-        margin-right: var(--dnd5e-spacer-2);
+        margin-inline-end: var(--dnd5e-spacer-2);
       }
 
       &.warning::before { content: "\f071"; }
@@ -97,7 +97,7 @@
 /*  Detached Sheets                   */
 /* ---------------------------------- */
 
-body.detached .dnd5e2.sheet .tab { max-height: unset; }
+body.detached .dnd5e2.sheet .tab { max-block-size: unset; }
 
 /* ---------------------------------- */
 /*  Actors & Item Sheets              */
@@ -134,7 +134,7 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
   }
 
   .window-content {
-    margin-top: calc(var(--header-height, 30px) * -1);
+    margin-block-start: calc(var(--header-height, 30px) * -1);
     padding-inline: 0;
   }
 
@@ -150,10 +150,10 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
       --input-height: var(--form-field-height, 26px);
       --input-background-color: rgb(0 0 0 / 45%);
       border: 1px solid transparent;
-      transition: all 250ms ease;
+      border-radius: 3px;
       line-height: unset;
       padding: 1px var(--dnd5e-spacer-4);
-      border-radius: 3px;
+      transition: all 250ms ease;
 
       &:hover, &:focus {
         border: 1px solid var(--dnd5e-color-gold);
@@ -172,45 +172,45 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
   .encumbrance, .difficulty {
     display: flex;
     flex-direction: column;
-    width: 230px;
+    inline-size: 230px;
 
     .meter {
       --breakpoint-low: 33%;
       --breakpoint-high: 66%;
-      border-radius: 3px 3px 0 0;
-      height: 25px;
+      block-size: 25px;
       border: none;
-      border-bottom: var(--dnd5e-border-gold);
+      border-block-end: var(--dnd5e-border-gold);
+      border-radius: 3px 3px 0 0;
 
       .label {
-        display: flex;
         align-items: center;
+        display: flex;
         gap: .1875rem;
 
         i {
           font-size: var(--font-size-9);
-          margin-right: .1875rem;
+          margin-inline-end: .1875rem;
         }
       }
 
       .breakpoint {
-        display: block;
-        position: absolute;
         block-size: 0;
-        inline-size: 0;
         border-inline: 3px solid transparent;
+        display: block;
+        inline-size: 0;
+        position: absolute;
+        transform: translateX(-50%);
+        z-index: 1;
         &.breakpoint-low { inset-inline-start: var(--breakpoint-low); }
         &.breakpoint-high { inset-inline-start: var(--breakpoint-high); }
         &.arrow-up {
-          inset-block-end: 0;
           border-block-end: 3px solid var(--dnd5e-color-gold);
+          inset-block-end: 0;
         }
         &.arrow-down {
+          border-block-start: 3px solid var(--dnd5e-color-gold);
           inset-block-start: 0;
-          border-top: 3px solid var(--dnd5e-color-gold);
         }
-        transform: translateX(-50%);
-        z-index: 1;
       }
     }
   }
@@ -223,22 +223,22 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
     menu { border-radius: 0; }
 
     .editor-container {
-      overflow: hidden auto;
       margin: 0 0 0 var(--dnd5e-spacer-16);
+      overflow: hidden auto;
       .scroll-gutter(16px);
     }
 
     .editor-content {
-      position: unset;
+      min-block-size: 300px;
       overflow: visible;
-      min-height: 300px;
       padding: 0;
+      position: unset;
     }
 
     code-mirror {
-      min-height: 300px;
       display: flex;
       flex-direction: column;
+      min-block-size: 300px;
 
       .cm-editor { overflow: auto; }
       .cm-scroller { position: relative; }
@@ -246,7 +246,7 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
 
     > textarea {
       flex: none;
-      min-height: 300px;
+      min-block-size: 300px;
     }
   }
 
@@ -256,12 +256,12 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
 
   .badge {
     background: transparent no-repeat center / contain;
-    font-family: var(--dnd5e-font-roboto);
-    font-weight: bold;
     color: var(--color-text-light-0);
     display: grid;
-    place-content: center;
+    font-family: var(--dnd5e-font-roboto);
     font-size: var(--font-size-30);
+    font-weight: bold;
+    place-content: center;
 
     .config-button {
       color: inherit;
@@ -271,24 +271,24 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
 
   /* AC */
   .ac-badge {
-    width: 68px;
-    height: 68px;
-    min-width: 68px;
-    text-align: center;
-    line-height: 62px;
     background-image: url("ui/ac-badge.webp");
+    block-size: 68px;
     display: block;
-    place-content: unset;
-    font-size: var(--font-size-23);
-    margin-top: -21px;
     filter: drop-shadow(0 0 6px var(--color-shadow-dark));
+    font-size: var(--font-size-23);
+    inline-size: 68px;
+    line-height: 62px;
+    margin-block-start: -21px;
+    min-inline-size: 68px;
+    place-content: unset;
+    text-align: center;
   }
 
   /* Level */
   .level-badge {
-    width: 78px;
-    height: 78px;
     background-image: url("ui/level-badge.webp");
+    block-size: 78px;
+    inline-size: 78px;
   }
 
   /* ---------------------------------- */
@@ -312,11 +312,11 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
   --dnd5e-spacer-create-child: calc(var(--dnd5e-sheet-gutter) * 2 + var(--dnd5e-create-child-size));
 
   .sheet-footer {
-    position: absolute;
-    inset: auto var(--dnd5e-sheet-gutter) var(--dnd5e-sheet-gutter) auto;
     display: flex;
     gap: var(--dnd5e-spacer-6);
+    inset: auto var(--dnd5e-sheet-gutter) var(--dnd5e-sheet-gutter) auto;
     pointer-events: none;
+    position: absolute;
 
     > * { pointer-events: auto; }
 
@@ -334,9 +334,9 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
       }
 
       .meter {
-        border-radius: unset;
-        height: 100%;
+        block-size: 100%;
         border: none;
+        border-radius: unset;
       }
     }
   }
@@ -380,7 +380,7 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
   }
   .scrollable > .note { margin-inline: var(--dnd5e-spacer-8); }
   .tab.changes {
-    overflow-y: auto;
+    overflow-block: auto;
     padding-block-end: 45px;
     padding-inline-end: var(--dnd5e-spacer-2);
   }
@@ -403,13 +403,13 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
 /* ---------------------------------- */
 
 .dnd5e2.adventure-importer {
-  [data-application-part="body"] { gap: var(--dnd5e-spacer-10); }
+  [data-application-part=body] { gap: var(--dnd5e-spacer-10); }
   .adventure-contents {
     display: grid;
+    gap: var(--dnd5e-spacer-16) 2rem;
     grid-template-areas:
       "overview controls"
       "overview options";
-    gap: var(--dnd5e-spacer-16) 2rem;
 
     .adventure-overview { grid-area: overview; }
     .import-controls { grid-area: controls; }
@@ -438,15 +438,13 @@ body.detached .dnd5e2.sheet .tab { max-height: unset; }
       border: none;
       border-radius: 4px 4px 0 0;
     }
-    tbody {
-      scrollbar-gutter: auto;
-    }
+    tbody { scrollbar-gutter: auto; }
 
     td.image > dnd5e-icon {
-      display: block;
-      --icon-size: 32px;
       block-size: 32px;
+      display: block;
       inline-size: 32px;
+      --icon-size: 32px;
     }
   }
 

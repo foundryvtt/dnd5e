@@ -19,9 +19,9 @@
         grid-template-columns: [left] var(--grid-column-left-size) [center] var(--grid-column-center-size) [right] var(--grid-column-right-size);
       }
 
-      > .column-container[data-container-id="column-left"] { grid-area: left; }
-      > .column-container[data-container-id="column-center"] { grid-area: center; }
-      > .column-container[data-container-id="column-right"] { grid-area: right; }
+      > .column-container[data-container-id=column-left] { grid-area: left; }
+      > .column-container[data-container-id=column-center] { grid-area: center; }
+      > .column-container[data-container-id=column-right] { grid-area: right; }
     }
   }
 
@@ -41,14 +41,14 @@
 /*  Ability Score Improvement                */
 /* ----------------------------------------- */
 
-.dnd5e2.advancement.ability-score-improvement, .advancement.flow[data-type="AbilityScoreImprovement"] {
+.dnd5e2.advancement.ability-score-improvement, .advancement.flow[data-type=AbilityScoreImprovement] {
   .ability-scores {
     contain: layout;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
     gap: var(--dnd5e-spacer-20);
+    grid-template-columns: repeat(3, 1fr);
+    padding-block-start: var(--dnd5e-spacer-4);
     text-align: center;
-    padding-top: var(--dnd5e-spacer-4);
 
     li {
       display: grid;
@@ -56,82 +56,78 @@
         "label label label label"
         "minus value value plus"
         "minus delta delta plus";
-      row-gap: var(--dnd5e-spacer-4);
       margin: 0;
+      row-gap: var(--dnd5e-spacer-4);
       &.hint {
+        align-self: center;
         display: block;
         grid-column: 2 / 4;
-        align-self: center;
         text-align: start;
       }
       > label:first-child {
-        grid-area: label;
         font-size: var(--font-size-16);
+        grid-area: label;
       }
       > button {
-        padding: 0.5em;
         font-size: var(--font-size-16);
+        padding: 0.5em;
         &:not([data-action]) {
-          opacity: 33%;
           cursor: var(--cursor-default);
+          opacity: 33%;
           &:hover { text-shadow: none; }
         }
         &.minus { grid-area: minus; }
         &.plus { grid-area: plus; }
       }
       > input {
-        grid-area: value;
-        height: 1.5em;
+        block-size: 1.5em;
         font-size: var(--font-size-24);
+        grid-area: value;
       }
       > .locked {
-        grid-column: 1 / -1;
-        display: flex;
         align-items: center;
-        justify-content: center;
-        gap: var(--dnd5e-spacer-4);
+        display: flex;
         font-size: var(--font-size-12);
+        gap: var(--dnd5e-spacer-4);
+        grid-column: 1 / -1;
+        justify-content: center;
         > dnd5e-checkbox {
-          width: 14px;
-          height: 14px;
+          block-size: 14px;
+          inline-size: 14px;
         }
       }
     }
-    &.disabled li {
-      opacity: 60%;
-    }
+    &.disabled li { opacity: 60%; }
   }
 }
-.advancement.flow[data-type="AbilityScoreImprovement"] {
+.advancement.flow[data-type=AbilityScoreImprovement] {
   .ability-scores {
     margin-block-end: 0;
 
     & > label {
+      font-size: var(--font-size-18);
       grid-area: auto / span 3;
       margin-block: 0.5em 0;
       padding: 0;
-      font-size: var(--font-size-18);
 
       > .cap {
-        margin-block: 0;
         font-size: var(--font-size-13);
+        margin-block: 0;
       }
     }
 
     li {
       .delta {
-        grid-area: delta;
+        align-items: center;
+        display: flex;
         font-size: var(--font-size-16);
         font-weight: bold;
-        display: flex;
-        justify-content: center;
-        align-items: center;
         gap: var(--dnd5e-spacer-4);
+        grid-area: delta;
+        justify-content: center;
         i { font-size: var(--font-size-12); }
       }
-      .locked {
-        margin: 0;
-      }
+      .locked { margin: 0; }
     }
   }
   .feat-section { gap: var(--dnd5e-spacer-8); }
@@ -150,24 +146,22 @@
     grid-template-columns: [level] max-content [count] 1fr [replacement] max-content;
     .replacement-header, .level-replacement { grid-column: replacement; }
     .level-replacement {
-      display: grid;
       align-items: center;
+      display: grid;
     }
   }
 }
-.advancement.flow[data-type="ItemChoice"] {
-  [data-application-part="content"] { gap: var(--dnd5e-spacer-12); }
+.advancement.flow[data-type=ItemChoice] {
+  [data-application-part=content] { gap: var(--dnd5e-spacer-12); }
   .item-list {
     .item-controls {
-      flex: 0 0 50px;
       align-items: center;
+      flex: 0 0 50px;
       padding: 0;
 
       .item-control { font-size: var(--font-size-12); }
     }
-    .replaced .title {
-      text-decoration: rgb(200 0 0) line-through 2px;
-    }
+    .replaced .title { text-decoration: rgb(200 0 0) line-through 2px; }
   }
 }
 
@@ -190,21 +184,21 @@
 /*  Hit Points Advancement                   */
 /* ----------------------------------------- */
 
-.advancement.flow[data-type="HitPoints"] {
-  [data-application-part="content"] { gap: var(--dnd5e-spacer-8); }
+.advancement.flow[data-type=HitPoints] {
+  [data-application-part=content] { gap: var(--dnd5e-spacer-8); }
   .breakdown > .form-fields {
-    justify-content: center;
     font-size: var(--font-size-18);
+    justify-content: center;
 
     .form-group, .separator {
       align-items: center;
       flex: 0 0 max-content;
     }
     .separator {
-      padding-top: var(--dnd5e-spacer-10);
       color: var(--color-text-secondary);
+      padding-block-start: var(--dnd5e-spacer-10);
     }
-    input { width: 4em; }
+    input { inline-size: 4em; }
   }
   button {
     --icon-fill: var(--color-text-secondary);
@@ -224,26 +218,24 @@
       color: var(--color-text-secondary);
       font-style: italic;
     }
-    .gold-icon {
-      --icon-fill: var(--activity-icon-color);
-    }
+    .gold-icon { --icon-fill: var(--activity-icon-color); }
   }
 }
-.advancement.flow[data-type="ModifyItem"] {
+.advancement.flow[data-type=ModifyItem] {
   .item-list .item {
     > .item-row, > .linked-items { flex: 1 0 100%; }
     .linked-items .item-row {
-      position: relative;
       border-block-start: var(--activity-row-border);
-      padding-left: var(--dnd5e-spacer-20);
+      padding-inline-start: var(--dnd5e-spacer-20);
+      position: relative;
 
       &::before {
+        color: var(--activity-row-indent-color);
         content: "┗";
-        position: absolute;
-        inset: 9px auto auto 5px;
         font-size: var(--font-size-12);
         font-weight: bold;
-        color: var(--activity-row-indent-color);
+        inset: 9px auto auto 5px;
+        position: absolute;
       }
     }
   }
@@ -257,32 +249,32 @@
   --grid-column-right-size: .6fr;
   .identifier-hint {
     code {
-      display: inline;
-      margin: 0;
-      padding: 0;
       background: none;
       border: none;
       color: inherit;
+      display: inline;
       font-size: inherit;
+      margin: 0;
+      padding: 0;
     }
     copyable-text { font-weight: bold; }
   }
-  [data-application-part="levels"] {
+  [data-application-part=levels] {
     grid-template-columns: [level] max-content [value] 1fr;
     .value-header, .level-value { grid-column: value; }
 
-    &[data-type="dice"] {
+    &[data-type=dice] {
       grid-template-columns: [level] max-content [number] 1fr [faces] 1fr;
       .number-header, .level-number { grid-column: number; }
       .faces-header, .level-faces { grid-column: faces; }
     }
-    &[data-type="usage"] {
+    &[data-type=usage] {
       grid-template-columns: [level] max-content [value] 1fr [period] 2fr;
       .period-header, .level-period { grid-column: period; }
     }
     input, select {
-      font-weight: bold;
       color: var(--color-text-primary);
+      font-weight: bold;
     }
     div.placeholder {
       input, select {
@@ -293,12 +285,12 @@
   }
 }
 
-.advancement.flow[data-type="ScaleValue"] {
-  [data-application-part="content"] {
+.advancement.flow[data-type=ScaleValue] {
+  [data-application-part=content] {
     display: grid;
-    grid-template-columns: 1fr min-content 1fr;
-    gap: var(--dnd5e-spacer-8);
     font-size: var(--font-size-18);
+    gap: var(--dnd5e-spacer-8);
+    grid-template-columns: 1fr min-content 1fr;
   }
   .initial-scale-value {
     text-align: end;
@@ -329,19 +321,19 @@
       &:not(:first-of-type) { padding-block-start: var(--dnd5e-spacer-6); }
     }
     label {
-      flex-grow: 1;
-      display: flex;
-      gap: var(--dnd5e-spacer-12);
       align-items: baseline;
+      display: flex;
+      flex-grow: 1;
+      gap: var(--dnd5e-spacer-12);
       &.selected { font-weight: bold; }
       &:not(.selected) {
         cursor: var(--cursor-pointer);
         &:hover { text-shadow: 0 0 8px var(--color-shadow-primary); }
       }
     }
-    input[type="radio"] { display: none; }
+    input[type=radio] { display: none; }
   }
-  [data-application-part="traits"] {
+  [data-application-part=traits] {
     display: grid;
     > .form-group { grid-column: 1 / -1; }
     .traits li.category { gap: 0; }
@@ -353,22 +345,22 @@
 /* ----------------------------------------- */
 
 .dnd5e2.advancement.manager.application {
-  [data-application-part="manager"] {
+  [data-application-part=manager] {
     gap: var(--dnd5e-spacer-8);
 
     > .step {
       h3 {
-        padding-block-end: 0;
         color: var(--color-text-primary);
         font-family: var(--dnd5e-font-roboto-condensed);
         font-size: var(--font-size-20);
+        margin-block-end: var(--dnd5e-spacer-8);
+        padding-block-end: 0;
         text-shadow: none;
-        margin-bottom: var(--dnd5e-spacer-8);
       }
-      [data-application-part="content"].standard-form { gap: var(--dnd5e-spacer-12); }
+      [data-application-part=content].standard-form { gap: var(--dnd5e-spacer-12); }
       .item-list .item-controls {
-        flex: 0 0 50px;
         align-items: center;
+        flex: 0 0 50px;
         padding: 0;
         .item-control { font-size: var(--font-size-12); }
       }
@@ -377,23 +369,23 @@
     nav { gap: var(--dnd5e-spacer-6); }
 
     /* V1 Compatibility */
-    button { height: var(--input-height); }
+    button { block-size: var(--input-height); }
 
     label > span {
       font-family: var(--dnd5e-font-roboto-slab);
-      font-weight: bold;
       font-size: var(--font-size-12);
+      font-weight: bold;
     }
 
     input[type=checkbox] {
       &:hover, &:focus {
-        box-shadow: none;
         border: none;
+        box-shadow: none;
       }
     }
 
     .pill-lg {
-      max-width: unset;
+      max-inline-size: unset;
       &.locked { opacity: .7; }
       .name-stacked { flex: 1; }
       .control-button { padding-inline: var(--dnd5e-spacer-4); }
@@ -424,9 +416,9 @@
 
   .items-section {
     .header .item-name {
-      font-weight: normal;
       font-family: var(--dnd5e-font-roboto);
       font-variant: all-small-caps;
+      font-weight: normal;
       padding: var(--dnd5e-spacer-4) var(--dnd5e-spacer-4) var(--dnd5e-spacer-6) var(--dnd5e-spacer-6);
     }
 
@@ -443,19 +435,19 @@
 
 .advancement-visualizer {
   .step {
-    position: relative;
     padding: var(--dnd5e-spacer-4);
+    position: relative;
 
     &.current {
       border-color: rebeccapurple;
       &::before {
-        content: "➧";
-        position: absolute;
-        inset-inline-start: -12px;
-        inset-block: 0;
         align-content: center;
         color: rebeccapurple;
+        content: "➧";
         font-size: 18px;
+        inset-block: 0;
+        inset-inline-start: -12px;
+        position: absolute;
       }
     }
     .icons {
@@ -483,7 +475,5 @@
     grid-template-columns: [name] 1fr [controls] 30px;
     .item, .item-name { gap: var(--dnd5e-spacer-8); }
   }
-  .form-group.hint {
-    padding: 0 var(--dnd5e-spacer-8) var(--dnd5e-spacer-8);
-  }
+  .form-group.hint { padding: 0 var(--dnd5e-spacer-8) var(--dnd5e-spacer-8); }
 }

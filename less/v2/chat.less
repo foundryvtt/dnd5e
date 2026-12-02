@@ -8,44 +8,44 @@
     flex-direction: column;
     gap: var(--dnd5e-spacer-6);
 
-    + .dice-roll { margin-top: var(--dnd5e-spacer-6); }
+    + .dice-roll { margin-block-start: var(--dnd5e-spacer-6); }
 
     .description {
-      padding: var(--dnd5e-spacer-8);
+      background: var(--dnd5e-background-card);
       border: var(--dnd5e-border-gold);
       border-radius: 3px;
-      background: var(--dnd5e-background-card);
       overflow: hidden;
+      padding: var(--dnd5e-spacer-8);
 
       .summary {
-        display: flex;
         align-items: center;
+        display: flex;
         gap: var(--dnd5e-spacer-8);
 
         > img {
-          width: 32px;
-          height: 32px;
+          block-size: 32px;
+          inline-size: 32px;
         }
 
         .name-stacked {
           flex: 1;
-          padding-right: var(--dnd5e-spacer-8);
+          padding-inline-end: var(--dnd5e-spacer-8);
         }
 
         > i {
-          font-size: var(--font-size-14);
           color: var(--color-text-secondary);
-          margin-right: var(--dnd5e-spacer-8);
+          font-size: var(--font-size-14);
+          margin-inline-end: var(--dnd5e-spacer-8);
           transition: all 250ms ease;
         }
       }
 
       .details {
+        display: grid;
         font-family: var(--dnd5e-font-roboto);
         font-size: var(--font-size-11);
-        padding: 0;
-        display: grid;
         grid-template-rows: 1fr;
+        padding: 0;
         transition: all 250ms ease;
 
         > .wrapper {
@@ -61,13 +61,13 @@
 
         p {
           margin: 0;
-          &:first-child { padding-top: var(--dnd5e-spacer-8); }
+          &:first-child { padding-block-start: var(--dnd5e-spacer-8); }
         }
       }
 
       &.critical {
-        border-width: 3px;
         border-style: double;
+        border-width: 3px;
 
         .summary .subtitle {
           color: var(--dnd5e-color-success);
@@ -101,16 +101,16 @@
   .dice-roll + .chat-card { margin-block-start: var(--dnd5e-spacer-6); }
 
   p.supplement {
-    margin: 0;
-    font-size: var(--font-size-11);
     color: var(--color-text-secondary);
+    font-size: var(--font-size-11);
+    margin: 0;
     padding: 0 var(--dnd5e-spacer-4);
 
     > strong {
       color: var(--color-text-primary);
-      text-transform: uppercase;
       font-size: var(--font-size-10);
-      margin-right: var(--dnd5e-spacer-4);
+      margin-inline-end: var(--dnd5e-spacer-4);
+      text-transform: uppercase;
     }
   }
 

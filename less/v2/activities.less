@@ -1,7 +1,7 @@
 .activity.sheet {
-  max-block-size: 85vh;
+  max-block-size: 85vb;
   body.detached & { max-block-size: unset; }
-  .window-content { overflow-y: auto; }
+  .window-content { overflow-block: auto; }
 
   .additional-tray {
     margin-block-start: var(--dnd5e-spacer-4);
@@ -18,32 +18,32 @@
     > label {
       cursor: var(--cursor-pointer);
       display: flex;
-      justify-content: center;
-      gap: var(--dnd5e-spacer-4);
       font-size: var(--font-size-10);
+      gap: var(--dnd5e-spacer-4);
+      justify-content: center;
 
       > span { flex: none; }
       .fa-gears { color: var(--color-text-tertiary); }
 
       &::before, &::after {
+        align-self: center;
+        border-block-start: 1px dotted var(--dnd5e-color-gold);
         content: "";
         flex-basis: 50%;
-        border-top: 1px dotted var(--dnd5e-color-gold);
-        align-self: center;
       }
     }
   }
   .separated-list {
-    margin-top: var(--dnd5e-spacer-4);
+    margin-block-start: var(--dnd5e-spacer-4);
     > li {
-      padding: var(--dnd5e-spacer-6);
       box-shadow: 0 0 6px var(--dnd5e-shadow-15);
+      padding: var(--dnd5e-spacer-6);
 
       &.empty {
         border: none;
         box-shadow: none;
-        font-style: italic;
         color: var(--color-text-secondary);
+        font-style: italic;
         padding-block: 0;
       }
 
@@ -51,34 +51,34 @@
     }
     .details { align-items: stretch; }
     .content-link {
-      display: block;
       align-content: center;
+      display: block;
+      line-height: normal;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: normal;
     }
     .name { flex: 1 0 175px; }
     .gold-icon {
       --icon-size: 24px;
       --icon-fill: var(--activity-icon-color);
-      flex: 0 0 24px;
-      height: 24px;
+      block-size: 24px;
       border-width: 1px;
+      flex: 0 0 24px;
     }
 
-    &.enchantments > li { padding-top: 9px; }
+    &.enchantments > li { padding-block-start: 9px; }
 
     .split-group.full-width {
-      padding: 0;
       box-shadow: none;
+      padding: 0;
 
       > .form-fields { align-items: end; }
 
       .sep {
-        height: var(--form-field-height);
+        block-size: var(--form-field-height);
         display: grid;
-        place-content: center;
         padding: 0 1px;
+        place-content: center;
       }
     }
   }
@@ -107,19 +107,19 @@
 
 :is(.summon-activity, .transform-activity).sheet .separated-list:not(.effects-list) {
   .content-link, .name {
-    display: flex;
-    align-items: center;
     align-content: center;
+    align-items: center;
+    display: flex;
   }
 
-  .drop-area { height: var(--form-field-height); }
+  .drop-area { block-size: var(--form-field-height); }
 
   .content-link {
-    height: var(--form-field-height);
-    text-align: center;
+    block-size: var(--form-field-height);
     border: var(--dnd5e-border-dashed);
     border-radius: 4px;
     font-size: var(--font-size-11);
+    text-align: center;
   }
 
   .form-fields > .sep { flex: none; }
@@ -133,8 +133,8 @@
   .scaling-fields {
     .separator, .max {
       flex: 0;
-      padding-inline: 3px;
       font-weight: bold;
+      padding-inline: 3px;
     }
     .separator { color: var(--dnd5e-color-gold); }
   }
@@ -146,19 +146,19 @@
     font-size: inherit;
     padding: 0;
   }
-  [data-application-part="consumption"] .form-group:not(.label-top) > label { flex: 4; }
+  [data-application-part=consumption] .form-group:not(.label-top) > label { flex: 4; }
   [data-application-part=order] {
     display: flex;
     flex-direction: column;
     gap: var(--dnd5e-spacer-8);
   }
   .description {
-    padding: var(--dnd5e-spacer-16);
     display: flex;
-    justify-content: center;
-    gap: var(--dnd5e-spacer-8);
     font-family: var(--dnd5e-font-roboto-condensed);
     font-size: var(--font-size-16);
+    gap: var(--dnd5e-spacer-8);
+    justify-content: center;
+    padding: var(--dnd5e-spacer-16);
   }
   fieldset.harvesting {
     display: flex;
@@ -168,9 +168,9 @@
     > ul, > document-tags { flex: 1 }
 
     .quantity {
-      flex: 0 0 60px;
-      display: flex;
       align-items: center;
+      display: flex;
+      flex: 0 0 60px;
       gap: var(--dnd5e-spacer-8);
 
       .separator { color: var(--color-text-secondary); }
@@ -178,8 +178,8 @@
   }
 
   .animals .animal {
-    display: flex;
     align-items: center;
+    display: flex;
     justify-content: space-between;
   }
 }
@@ -204,10 +204,10 @@
 
     > .name {
       flex: 1;
-      text-transform: none;
       font-family: var(--dnd5e-font-roboto-slab);
-      line-height: normal;
       font-size: var(--font-size-14);
+      line-height: normal;
+      text-transform: none;
     }
 
     > .uses {
@@ -225,16 +225,16 @@
     }
 
     > .icon {
+      block-size: 24px;
       flex: 0 0 50px;
-      height: 24px;
-      text-align: left;
+      text-align: start;
     }
 
     .gold-icon {
       --icon-size: 24px;
+      block-size: 24px;
       border-width: 1px;
-      width: 24px;
-      height: 24px;
+      inline-size: 24px;
     }
   }
 }

@@ -13,9 +13,9 @@
   .tab[data-tab=members] {
     .cr-badge {
       align-self: center;
-      width: 36px;
-      height: 36px;
+      block-size: 36px;
       font-size: var(--font-size-14);
+      inline-size: 36px;
     }
 
     .formula {
@@ -25,8 +25,8 @@
 
       > div {
         --input-text-color: var(--dnd5e-color-gold);
-        border-radius: 4px;
         background: var(--dnd5e-color-black);
+        border-radius: 4px;
         color: var(--dnd5e-color-gold);
         padding: var(--dnd5e-spacer-8);
         transition: all 250ms ease;
@@ -38,7 +38,7 @@
 
         input {
           --input-background-color: transparent;
-          width: 45px;
+          inline-size: 45px;
           padding: 0;
           text-align: center;
 
@@ -46,16 +46,16 @@
         }
 
         .value {
-          min-width: 45px;
-          text-align: center;
           display: inline-block;
+          min-inline-size: 45px;
+          text-align: center;
         }
       }
     }
 
     .quantity {
-      display: flex;
       align-items: center;
+      display: flex;
       gap: var(--dnd5e-spacer-8);
 
       .adjustment-button { color: var(--item-control-active-color); }
@@ -63,43 +63,43 @@
 
     .slot {
       --slot-size: 36px;
-      flex: 0 0 var(--slot-size);
-      height: var(--slot-size);
-      width: var(--slot-size);
+      background: var(--dnd5e-background-card);
+      block-size: var(--slot-size);
       border: var(--dnd5e-slot-border);
       border-radius: 3px;
-      overflow: hidden;
-      background: var(--dnd5e-background-card);
       box-shadow: inset 0 0 3px var(--dnd5e-shadow-45);
-      text-align: center;
-      line-height: 34px;
+      flex: 0 0 var(--slot-size);
       font-family: var(--dnd5e-font-roboto-condensed);
-      font-weight: bold;
       font-size: var(--font-size-20);
+      font-weight: bold;
+      inline-size: var(--slot-size);
+      line-height: 34px;
+      overflow: hidden;
+      text-align: center;
 
       &.empty::before {
-        content: "—";
         color: var(--color-text-tertiary);
+        content: "—";
       }
     }
 
     .controls [data-action=rollQuantity] {
       --button-border-color: var(--group-control-border);
       --button-hover-border-color: var(--group-control-hover-border);
-      width: 20px;
-      height: 20px;
-      font-size: var(--font-size-10);
-      margin-top: calc(var(--dnd5e-spacer-2) * -1);
+      block-size: 20px;
       color: var(--item-control-active-color);
+      font-size: var(--font-size-10);
+      inline-size: 20px;
+      margin-block-start: calc(var(--dnd5e-spacer-2) * -1);
     }
 
     .bottom {
-      width: 100%;
-      position: sticky;
-      bottom: 0;
-      margin-top: auto;
       display: flex;
       gap: var(--dnd5e-spacer-6);
+      inline-size: 100%;
+      inset-block-end: 0;
+      margin-block-start: auto;
+      position: sticky;
 
       .difficulty {
         border: var(--dnd5e-border-gold);

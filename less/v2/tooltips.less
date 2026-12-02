@@ -1,39 +1,39 @@
 :is(#tooltip, .locked-tooltip) {
   &.dnd5e-tooltip {
+    background: var(--dnd5e-application-background);
+    border: var(--dnd5e-border-gold);
+    border-radius: 5px;
+    border-width: 2px;
+    box-shadow: 0 0 16px var(--dnd5e-shadow-45);
+    color: var(--color-text-primary);
     font-family: var(--dnd5e-font-roboto);
     font-size: var(--font-size-13);
-    text-align: start;
-    color: var(--color-text-primary);
-    border-radius: 5px;
     padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-8);
-    background: var(--dnd5e-application-background);
-    box-shadow: 0 0 16px var(--dnd5e-shadow-45);
-    border: var(--dnd5e-border-gold);
-    border-width: 2px;
+    text-align: start;
 
     .content { padding: 0 var(--dnd5e-spacer-8) var(--dnd5e-spacer-4); }
 
     h1, h2, h3, h4 {
+      color: var(--color-text-primary);
       line-height: normal;
       text-shadow: none;
-      color: var(--color-text-primary);
     }
 
     .header {
       h2 {
-        margin: 0;
         border: none;
         font-family: var(--dnd5e-font-roboto-slab);
         font-size: 1.5em;
         font-weight: bold;
+        margin: 0;
       }
     }
 
     h3 {
+      border: none;
       font-size: 1.25em;
       margin: 0;
       padding: 0;
-      border: none;
     }
   }
 
@@ -41,12 +41,12 @@
     z-index: calc(var(--z-index-tooltip) - 1);
 
     &.dnd5e-tooltip::after {
-      content: "";
-      position: absolute;
-      inset: 1px;
       border: var(--dnd5e-border-gold);
       border-radius: 4px;
+      content: "";
+      inset: 1px;
       pointer-events: none;
+      position: absolute;
     }
 
     .lock-hint { display: none; }
@@ -57,14 +57,14 @@
   /* ---------------------------------- */
 
   &.document-tooltip {
-    width: 300px;
+    inline-size: 300px;
 
     .loading {
       display: flex;
-      justify-content: center;
-      padding: var(--dnd5e-spacer-12);
       font-size: var(--font-size-24);
+      justify-content: center;
       opacity: .25;
+      padding: var(--dnd5e-spacer-12);
     }
 
     .header {
@@ -72,26 +72,26 @@
       flex-direction: column;
       gap: var(--dnd5e-spacer-8);
       --header-image-size: 64px;
-      padding-top: var(--dnd5e-spacer-12);
+      padding-block-start: var(--dnd5e-spacer-12);
 
       .top {
+        align-items: center;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        text-align: center;
         gap: var(--dnd5e-spacer-12);
+        text-align: center;
 
         .subtitle { font-size: var(--font-size-11); }
       }
 
       img {
-        width: var(--header-image-size);
-        height: var(--header-image-size);
-        border: 2px solid var(--dnd5e-color-gold);
-        box-shadow: 0 0 4px var(--dnd5e-shadow-45);
-        border-radius: 8px;
-        object-fit: cover;
         background: var(--dnd5e-background-alt-1);
+        block-size: var(--header-image-size);
+        border: 2px solid var(--dnd5e-color-gold);
+        border-radius: 8px;
+        box-shadow: 0 0 4px var(--dnd5e-shadow-45);
+        inline-size: var(--header-image-size);
+        object-fit: cover;
       }
 
       .images {
@@ -106,18 +106,18 @@
       }
 
       .bottom {
+        color: var(--color-text-secondary);
         display: flex;
         font-size: var(--font-size-11);
-        color: var(--color-text-secondary);
       }
 
       .weight, .price {
-        width: 70px;
-        display: flex;
         align-items: center;
+        display: flex;
         gap: var(--dnd5e-spacer-4);
+        inline-size: 70px;
 
-        span { height: 14px; }
+        span { block-size: 14px; }
       }
 
       .weight {
@@ -126,36 +126,36 @@
       }
 
       .charges {
-        flex: 1;
-        display: flex;
         align-items: center;
-        justify-content: center;
+        display: flex;
+        flex: 1;
         gap: var(--dnd5e-spacer-4);
+        justify-content: center;
       }
 
       .school {
+        inset-block-start: .75rem;
+        inset-inline-end: .75rem;
         position: absolute;
-        top: .75rem;
-        right: .75rem;
         --icon-fill: var(--dnd5e-color-gold);
         --icon-size: 32px;
       }
     }
 
     .description {
-      text-align: left;
       font-size: var(--font-size-12);
       line-height: normal;
-      max-height: 450px;
+      margin-inline-end: calc(var(--dnd5e-spacer-8) * -1);
+      max-block-size: 450px;
       overflow: hidden;
-      padding-right: var(--dnd5e-spacer-8);
-      margin-right: calc(var(--dnd5e-spacer-8) * -1);
+      padding-inline-end: var(--dnd5e-spacer-8);
+      text-align: start;
       .scrollbar(var(--dnd5e-color-gold));
 
       table { display: none; }
 
       &.overflowing { mask-image: linear-gradient(to bottom, black 90%, transparent); }
-      &:empty { margin-bottom: var(--dnd5e-spacer-8); }
+      &:empty { margin-block-end: var(--dnd5e-spacer-8); }
     }
 
     .extras {
@@ -170,18 +170,18 @@
         padding-inline-start: var(--dnd5e-spacer-4);
       }
       .prerequisite.valid::after {
-        content: "\f00c";
         color: var(--dnd5e-color-success);
+        content: "\f00c";
       }
       .prerequisite.invalid::after {
-        content: "\f00d";
         color: var(--dnd5e-color-failure);
+        content: "\f00d";
       }
     }
 
     &.locked-tooltip {
       .description {
-        overflow-y: scroll;
+        overflow-block: scroll;
         &.overflowing { mask-image: unset; }
       }
     }
@@ -192,38 +192,36 @@
   /* ---------------------------------- */
 
   &.passive-tooltip {
-    max-width: unset;
+    max-inline-size: unset;
 
-    .header {
-      margin-block: var(--dnd5e-spacer-6) var(--dnd5e-spacer-10);
-    }
+    .header { margin-block: var(--dnd5e-spacer-6) var(--dnd5e-spacer-10); }
 
     .party {
       display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: var(--dnd5e-spacer-12) var(--dnd5e-spacer-20);
+      grid-template-columns: 1fr 1fr;
 
       .member {
-        display: grid;
-        grid-template-columns: max-content 140px 20px max-content;
         align-items: center;
+        display: grid;
         gap: var(--dnd5e-spacer-4);
+        grid-template-columns: max-content 140px 20px max-content;
       }
       img {
-        width: 38px;
-        height: 38px;
+        background: var(--dnd5e-background-alt-1);
+        block-size: 38px;
         border: 2px solid var(--dnd5e-color-gold);
-        box-shadow: 0 0 4px var(--dnd5e-shadow-45);
         border-radius: 100%;
+        box-shadow: 0 0 4px var(--dnd5e-shadow-45);
+        inline-size: 38px;
         object-fit: cover;
         object-position: top;
-        background: var(--dnd5e-background-alt-1);
       }
       .name {
-        padding-inline-start: var(--dnd5e-spacer-4);
-        font-size: var(--font-size-14);
         font-family: var(--dnd5e-font-roboto-slab);
+        font-size: var(--font-size-14);
         font-weight: bold;
+        padding-inline-start: var(--dnd5e-spacer-4);
       }
       .passive {
         font-weight: bold;
@@ -234,12 +232,12 @@
         font-weight: 900;
 
         &.success::after {
-          content: "\f058";
           color: var(--dnd5e-color-success);
+          content: "\f058";
         }
         &.failure::after {
-          content: "\f057";
           color: var(--dnd5e-color-failure);
+          content: "\f057";
         }
       }
     }
@@ -250,11 +248,11 @@
   /* ---------------------------------- */
 
   &.rule-tooltip {
-    max-width: 450px;
+    max-inline-size: 450px;
 
     .header {
-      display: flex;
       align-items: center;
+      display: flex;
       justify-content: space-between;
       margin-block: var(--dnd5e-spacer-6) var(--dnd5e-spacer-10);
     }
@@ -265,49 +263,45 @@
 /*  Property Attribution                */
 /* ------------------------------------ */
 :is(#tooltip, .locked-tooltip).property-attribution {
-  min-width: 150px;
-  padding: 3px;
-  background-color: rgba(0, 0, 0, .8);
   backdrop-filter: blur(4px);
-  text-align: left;
+  background-color: rgba(0, 0, 0, .8);
+  min-inline-size: 150px;
+  padding: 3px;
+  text-align: start;
 
   table {
-    margin: 0;
     border: 0;
     font-size: var(--font-size-14);
+    margin: 0;
 
     caption {
-      padding-block: 0.25em 0.5em;
       font-size: var(--font-size-16);
+      padding-block: 0.25em 0.5em;
     }
-    tr {
-      background-color: inherit;
-    }
-    td {
-      padding: 3px;
-    }
+    tr { background-color: inherit; }
+    td { padding: 3px; }
     tr.total > td {
+      border-block-start: 1px solid var(--dnd5e-color-tan);
       font-weight: 600;
-      padding-top: 5px;
-      border-top: 1px solid var(--dnd5e-color-tan);
+      padding-block-start: 5px;
     }
     td.attribution-value {
-      inline-size: 5ch;
-      padding-right: 5px;
-      text-align: right;
       font-weight: 600;
+      inline-size: 5ch;
+      padding-inline-end: 5px;
+      text-align: end;
     }
 
     // Arithmetic Operators
     td::before { opacity: 0.6; }
-    td[data-type="multiply"]::before { content: "×"; }
-    td[data-type="add"]::before { content: "+"; }
-    td[data-type="subtract"]::before {
+    td[data-type=multiply]::before { content: "×"; }
+    td[data-type=add]::before { content: "+"; }
+    td[data-type=subtract]::before {
       content: "−";
-      margin-right: -1px;
+      margin-inline-end: -1px;
     }
-    td[data-type="downgrade"]::before { content: "↓"; }
-    td[data-type="upgrade"]::before { content: "↑"; }
+    td[data-type=downgrade]::before { content: "↓"; }
+    td[data-type=upgrade]::before { content: "↑"; }
   }
 
   .row {
@@ -316,16 +310,16 @@
     font-size: var(--font-size-14);
     gap: var(--dnd5e-spacer-8);
 
-    + .row { margin-top: var(--dnd5e-spacer-4); }
+    + .row { margin-block-start: var(--dnd5e-spacer-4); }
     .value { font-weight: bold; }
     .label { flex: 1; }
     .units, .unit {
-      opacity: .6;
       font-weight: normal;
+      opacity: .6;
     }
     > i.fas {
-      height: 16px;
-      width: 16px;
+      block-size: 16px;
+      inline-size: 16px;
       text-align: center;
 
       &.burrow::before { content: "\f85e"; }

@@ -7,23 +7,23 @@
     outline: none;
 
     &:hover, &:focus {
-      box-shadow: none;
       border: var(--border);
+      box-shadow: none;
       outline: none;
     }
   }
 
   input.uninput {
+    block-size: unset;
     color: inherit;
     font-weight: inherit;
-    height: unset;
   }
 
   button.unbutton {
     background: none;
-    margin: 0;
     border-radius: 0;
     line-height: normal;
+    margin: 0;
 
     > i { margin: 0; }
     &:hover, &:focus { background: none; }
@@ -35,13 +35,11 @@
 
   fieldset.unfieldset {
     display: contents;
-    + fieldset.unfieldset > .form-group.full-width { margin-top: var(--dnd5e-spacer-2); }
+    + fieldset.unfieldset > .form-group.full-width { margin-block-start: var(--dnd5e-spacer-2); }
   }
 
   /* Inputs & Buttons */
-  input, button {
-    transition: all 250ms ease;
-  }
+  input, button { transition: all 250ms ease; }
 
   button {
     --button-focus-outline-color: none;
@@ -49,15 +47,15 @@
     --button-hover-text-color: var(--color-text-primary);
     --button-background-color: var(--dnd5e-background-card);
     --button-hover-background-color: var(--button-background-color);
-    font-size: var(--font-size-13);
-    text-transform: uppercase;
-    padding: 3px;
+    align-items: center;
     box-shadow: 0 0 8px var(--dnd5e-shadow-15);
     display: flex;
-    align-items: center;
-    justify-content: center;
+    font-size: var(--font-size-13);
     gap: var(--dnd5e-spacer-4);
-    min-height: unset;
+    justify-content: center;
+    min-block-size: unset;
+    padding: 3px;
+    text-transform: uppercase;
 
     &:not(.icon) {
       font-family: var(--dnd5e-font-roboto);
@@ -68,31 +66,29 @@
       --button-hover-text-color: var(--color-text-inactive);
       cursor: var(--cursor-default);
     }
-    &:hover:not(:disabled), &:focus {
-      box-shadow: 0 0 5px var(--color-shadow-primary);
-    }
+    &:hover:not(:disabled), &:focus { box-shadow: 0 0 5px var(--color-shadow-primary); }
   }
 
   button.radio-button {
-    width: 13px;
-    height: 13px;
-    border-radius: 100%;
     background: none;
-    box-shadow: inset 0 0 6px var(--dnd5e-shadow-45);
-    padding: 3px;
-    display: grid;
+    block-size: 13px;
     border: none;
+    border-radius: 100%;
+    box-shadow: inset 0 0 6px var(--dnd5e-shadow-45);
+    display: grid;
+    inline-size: 13px;
     justify-content: unset;
+    padding: 3px;
 
     &:hover { filter: drop-shadow(0 0 6px var(--dnd5e-color-gold)); }
 
-    &[aria-pressed="true"]::before {
-      content: "";
-      width: 100%;
-      height: 100%;
-      display: inline-block;
-      border-radius: 100%;
+    &[aria-pressed=true]::before {
       background: var(--color-border-dark-5);
+      block-size: 100%;
+      border-radius: 100%;
+      content: "";
+      display: inline-block;
+      inline-size: 100%;
     }
   }
 
@@ -104,20 +100,20 @@
       --button-border-color: var(--control-border-color);
       --button-background-color: var(--control-background-color, transparent);
       --button-background-hover-color: var(--control-background-color, transparent);
-      border-radius: 0;
       border-inline-end-width: 0;
-      padding: 0 var(--dnd5e-spacer-8);
+      border-radius: 0;
       box-shadow: none;
+      padding: 0 var(--dnd5e-spacer-8);
 
       &:first-child {
-        border-start-start-radius: 4px;
         border-end-start-radius: 4px;
+        border-start-start-radius: 4px;
       }
 
       &:last-child {
-        border-start-end-radius: 4px;
         border-end-end-radius: 4px;
         border-inline-end-width: 1px;
+        border-start-end-radius: 4px;
       }
 
       &:hover {
@@ -143,10 +139,10 @@
     color: inherit;
 
     &.unselect {
+      background: transparent;
+      block-size: unset;
       border: none;
       padding: 0;
-      background: transparent;
-      height: unset;
     }
   }
 
@@ -171,21 +167,19 @@
       grid-template-columns: 1fr 1fr;
     }
 
-    input[type="text"], input[type="number"], input[type="search"], input[type="file"] {
+    input[type=text], input[type=number], input[type=search], input[type=file] {
       --input-background-color: var(--dnd5e-background-parchment);
+      block-size: unset;
       border: 2px solid var(--dnd5e-color-gold);
       border-radius: 8px;
-      padding: var(--dnd5e-spacer-8);
       font-size: var(--font-size-14);
-      height: unset;
-      width: 100%;
+      inline-size: 100%;
+      padding: var(--dnd5e-spacer-8);
 
       &:focus { box-shadow: 0 0 6px var(--dnd5e-color-gold); }
     }
 
-    input[type="number"] {
-      font-weight: bold;
-    }
+    input[type=number] { font-weight: bold; }
   }
 
   label.input-stack {
@@ -193,18 +187,18 @@
     flex-direction: column;
 
     span {
-      text-align: center;
-      font-size: var(--font-size-10);
       color: var(--color-text-secondary);
+      font-size: var(--font-size-10);
+      text-align: center;
     }
 
     input { text-align: center; }
   }
 
   label.checkbox {
+    align-items: center;
     cursor: var(--cursor-pointer);
     display: flex;
-    align-items: center;
     gap: var(--dnd5e-spacer-4);
 
     &:has(input[type=checkbox]:disabled, dnd5e-checkbox[disabled]) { cursor: var(--cursor-default); }
@@ -214,35 +208,35 @@
   /* Fieldset */
 
   fieldset {
+    border: 1px solid var(--color-fieldset-border);
+    border-radius: 4px;
     display: flex;
     flex-direction: column;
     gap: var(--dnd5e-spacer-4);
-    border-radius: 4px;
-    border: 1px solid var(--color-fieldset-border);
     margin: 0;
 
     > legend {
-      text-transform: uppercase;
-      font-weight: bold;
-      font-size: var(--font-size-11);
       color: var(--fieldset-legend-color);
+      font-size: var(--font-size-11);
+      font-weight: bold;
       inline-size: max-content;
       padding: 0 var(--dnd5e-spacer-6);
+      text-transform: uppercase;
 
       > label.checkbox {
         --checkbox-size: 14px;
+        block-size: 13px;
         font-weight: bold;
-        height: 13px;
 
-        dnd5e-checkbox { margin-bottom: 1px; }
+        dnd5e-checkbox { margin-block-end: 1px; }
       }
     }
 
     > .empty {
-      padding: var(--dnd5e-spacer-6);
-      font-style: italic;
-      text-align: center;
       color: var(--color-text-secondary);
+      font-style: italic;
+      padding: var(--dnd5e-spacer-6);
+      text-align: center;
     }
 
     &.card {
@@ -250,24 +244,24 @@
 
       > legend {
         background: var(--dnd5e-background-card);
-        position: relative;
         border-radius: 2px;
         padding: var(--dnd5e-spacer-2) var(--dnd5e-spacer-6) 0;
+        position: relative;
 
         &::before {
-          content: "";
-          position: absolute;
-          inset: 0;
           border-radius: 2px;
           box-shadow: 0 0 6px var(--dnd5e-shadow-45);
+          content: "";
+          inset: 0;
           outline: var(--dnd5e-border-gold);
+          position: absolute;
           z-index: -1;
         }
       }
 
       > .header {
-        font-variant: all-small-caps;
         font-size: var(--font-size-12);
+        font-variant: all-small-caps;
       }
     }
 
@@ -285,42 +279,42 @@
 
     > label {
       font-family: var(--dnd5e-font-roboto-slab);
-      font-weight: bold;
       font-size: var(--font-size-12);
+      font-weight: bold;
     }
 
     &.label-top {
       --label-height: 10px;
-      flex-direction: column;
       align-items: stretch;
+      flex-direction: column;
       gap: var(--dnd5e-spacer-2);
 
       > * { flex: unset; }
 
       > label {
+        block-size: var(--label-height);
         font-family: var(--dnd5e-font-roboto);
-        text-transform: uppercase;
         font-size: var(--font-size-10);
         font-weight: bold;
         line-height: var(--label-height);
-        height: var(--label-height);
+        text-transform: uppercase;
 
         > p.hint {
+          block-size: var(--label-height);
           cursor: help;
-          font-size: var(--font-size-10);
           display: inline-block;
-          margin: 0 0 0 3px;
+          font-size: var(--font-size-10);
           line-height: var(--label-height);
-          height: var(--label-height);
+          margin: 0 0 0 3px;
 
-          &:empty { min-height: unset; }
+          &:empty { min-block-size: unset; }
           &:hover { text-shadow: 0 0 6px var(--color-shadow-primary); }
 
           &::before {
+            color: var(--hint-icon-color);
             content: "\f059";
             font-family: var(--font-awesome);
             font-weight: normal;
-            color: var(--hint-icon-color);
           }
         }
       }
@@ -328,9 +322,9 @@
       + .form-group { align-self: end; }
 
       &.checkbox-top {
-        flex: 0;
-        min-width: max-content;
         align-items: center;
+        flex: 0;
+        min-inline-size: max-content;
       }
 
       &.multi-select {
@@ -339,15 +333,15 @@
         :is(multi-select, string-tags) {
           &:has(.input-element-tags:empty) { margin-block-start: var(--dnd5e-spacer-8); }
           .tags.input-element-tags {
-            min-height: 16px;
-            padding-left: 40%;
+            min-block-size: 16px;
+            padding-inline-start: 40%;
             &:empty { display: flex; }
           }
         }
 
         > label {
-          position: absolute;
           inset: auto auto calc(var(--form-field-height) + 2px) 0;
+          position: absolute;
         }
       }
     }
@@ -356,12 +350,12 @@
       position: relative;
 
       &::after {
+        background: transparent no-repeat center / contain;
+        block-size: 1em;
         content: "";
         display: inline-block;
-        width: 1em;
-        height: 1em;
-        background: transparent no-repeat center / contain;
-        margin-left: 3px;
+        inline-size: 1em;
+        margin-inline-start: 3px;
         position: absolute;
       }
     }
@@ -370,8 +364,8 @@
     &.split-group > .form-fields {
 
       &.field-groups {
-        flex-direction: column;
         align-items: stretch;
+        flex-direction: column;
         flex-wrap: nowrap;
       }
 
@@ -388,8 +382,8 @@
       }
 
       > .control-button, .field-group > .control-button {
-        position: absolute;
         inset: auto 0 0 auto;
+        position: absolute;
       }
 
       .singleton {
@@ -403,18 +397,18 @@
     }
 
     &.split-group.full-width > .form-fields {
+      padding-inline-end: var(--dnd5e-spacer-20);
       position: relative;
-      padding-right: var(--dnd5e-spacer-20);
     }
 
     &.split-group .form-group.formula-input { flex: 1 1 min-content; }
 
     /* Full-Width Groups */
     &.full-width {
-      padding: var(--dnd5e-spacer-6);
       box-shadow: 0 0 6px var(--dnd5e-shadow-15);
+      padding: var(--dnd5e-spacer-6);
 
-      & + .full-width { margin-top: var(--dnd5e-spacer-2); }
+      & + .full-width { margin-block-start: var(--dnd5e-spacer-2); }
     }
 
     &.card {
@@ -434,13 +428,13 @@
   }
 
   /* Form Fields */
-  textarea, select, input[type="text"], input[type="number"], input[type="search"],
-  input[type="file"], color-picker, file-picker, formula-input {
+  textarea, select, input[type=text], input[type=number], input[type=search],
+  input[type=file], color-picker, file-picker, formula-input {
     --input-box-shadow: none;
     --input-text-color: var(--color-text-primary);
-    transition: all 250ms ease, block-size, inline-size;
     line-height: normal;
     outline: none;
+    transition: all 250ms ease, block-size, inline-size;
 
     &:focus { outline: none; }
     &:enabled {
@@ -450,23 +444,21 @@
       }
     }
 
-    &:disabled {
-      background: var(--input-disabled-background-color);
-    }
+    &:disabled { background: var(--input-disabled-background-color); }
   }
   file-picker {
     /* Temp fix for V13 */
     background: var(--input-background-color);
   }
-  select, input[type="text"], input[type="number"], input[type="search"], input[type="file"] {
+  select, input[type=text], input[type=number], input[type=search], input[type=file] {
     --input-height: var(--form-field-height);
     padding: 0 var(--dnd5e-spacer-6);
   }
   textarea {
-    border: 1px solid var(--input-border-color);
-    padding: var(--dnd5e-spacer-6);
     background: rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--input-border-color);
     font-size: var(--font-size-11);
+    padding: var(--dnd5e-spacer-6);
   }
 
   :is(color-picker, formula-input, file-picker) {
@@ -477,7 +469,7 @@
         border-color: var(--input-hover-border-color);
         box-shadow: 0 0 6px var(--dnd5e-color-gold);
       }
-      > input[type="text"] {
+      > input[type=text] {
         &:focus-visible, &:hover { box-shadow: none; }
       }
       > button {
@@ -527,22 +519,20 @@
     }
   }
 
-  :is(.form-group, fieldset) :is(select, input):not([type="range"]) {
-    font-size: var(--font-size-11);
-  }
+  :is(.form-group, fieldset) :is(select, input):not([type=range]) { font-size: var(--font-size-11); }
 
   input::placeholder, textarea::placeholder { opacity: unset; }
 
   input.full-width {
     flex: 0 0 100%;
-    margin-top: var(--dnd5e-spacer-4);
+    margin-block-start: var(--dnd5e-spacer-4);
   }
 
   option, optgroup { --color-select-option-bg: var(--dnd5e-background-parchment); }
   input[type=number] { text-align: center; }
 
   select {
-    height: var(--form-field-height);
+    block-size: var(--form-field-height);
     &:not(:disabled) { cursor: var(--cursor-pointer); }
   }
 
@@ -550,12 +540,12 @@
     input { --input-background-color: transparent; }
 
     .tags.input-element-tags .tag {
-      cursor: var(--cursor-pointer);
-      font-size: var(--font-size-10);
+      background: var(--multi-select-tag-background);
       border: var(--dnd5e-border-gold);
       border: 1px solid var(--multi-select-tag-border);
-      background: var(--multi-select-tag-background);
       border-radius: 3px;
+      cursor: var(--cursor-pointer);
+      font-size: var(--font-size-10);
       &:hover a { text-shadow: 0 0 6px var(--color-shadow-primary); }
     }
 
@@ -573,7 +563,7 @@
   }
 
   :is(file-picker, document-tags, string-tags) > button {
-    height: var(--form-field-height);
+    block-size: var(--form-field-height);
     border: var(--dnd5e-border-gold);
   }
 
@@ -594,7 +584,7 @@
   }
 
   range-picker, double-range-picker {
-    input[type="range"] {
+    input[type=range] {
       --range-thumb-background-color: var(--dnd5e-color-card);
       --range-thumb-border-color: var(--dnd5e-color-gold);
       --range-track-border-color: transparent;
@@ -640,26 +630,26 @@
 
   /* Radio Buttons */
   input[type=radio] {
-    appearance: revert;
     -webkit-appearance: revert;
     -moz-appearance: revert;
-    position: unset;
+    appearance: revert;
     margin: revert;
+    position: unset;
     &::before, &::after { content: unset; }
   }
 
   .form-fields > dnd5e-checkbox { flex: none; }
 
   .form-group.checkbox > label, label.checkbox {
-    font-weight: normal;
     font-family: var(--dnd5e-font-roboto);
     font-size: var(--font-size-11);
+    font-weight: normal;
   }
 
   .form-group.checkbox {
-    justify-content: space-evenly;
     flex: none;
     gap: var(--dnd5e-spacer-8);
+    justify-content: space-evenly;
   }
 
   /* Checkbox Grid */
@@ -689,20 +679,18 @@
 
   /* Control buttons */
   button.control-button, button.config-button {
-    padding: 0;
-    flex: none;
-    width: unset;
-    display: inline-block;
     color: var(--color-text-secondary);
+    display: inline-block;
+    flex: none;
+    inline-size: unset;
+    padding: 0;
 
     &:focus-visible, &:hover {
+      background: none;
       box-shadow: none;
       text-shadow: 0 0 5px var(--color-shadow-primary);
-      background: none;
     }
-    &.icon {
-      height: unset;
-    }
+    &.icon { block-size: unset; }
   }
 
   button.config-button { color: var(--color-text-secondary); }
@@ -722,22 +710,22 @@
     .pip {
       --pip-size: 16px;
       background: var(--dnd5e-background-alt-1);
+      block-size: var(--pip-size);
       border: 2px solid var(--dnd5e-color-gold);
       border-radius: 100%;
-      width: var(--pip-size);
-      height: var(--pip-size);
-      display: grid;
-      place-content: center;
-      font-weight: bold;
-      font-size: var(--font-size-18);
       box-shadow: 0 0 6px var(--dnd5e-shadow-45);
+      display: grid;
+      font-size: var(--font-size-18);
+      font-weight: bold;
+      inline-size: var(--pip-size);
       margin: 0;
+      place-content: center;
 
       &.filled { background: var(--dnd5e-color-gold); }
 
       &:not(:disabled):is(:hover, :focus) {
-        box-shadow: 0 0 6px var(--dnd5e-color-gold);
         background: var(--dnd5e-background-alt-1);
+        box-shadow: 0 0 6px var(--dnd5e-color-gold);
         &.filled { background: var(--dnd5e-color-gold); }
       }
     }
@@ -768,23 +756,23 @@
   .hint { line-height: 16px; }
 
   :where(button:not(.icon, .fa-solid, .fas)) {
-    height: unset;
+    block-size: unset;
     &:not(.copy-button, .unbutton, .reveal) { line-height: 28px; }
   }
 
   :is(document-tags, multi-select, string-tags) .tags.input-element-tags .tag {
-    padding: 1px var(--dnd5e-spacer-4);
+    block-size: unset;
     color: var(--color-text-primary);
-    height: unset;
     opacity: unset;
+    padding: 1px var(--dnd5e-spacer-4);
   }
 }
 
 .application .flexrow > dnd5e-checkbox { flex: 0; }
 
-.dialog label:has(input[type="checkbox"]) {
+.dialog label:has(input[type=checkbox]) {
   display: flex;
   margin-block-end: 0.5em;
 
-  > input[type="checkbox"] { flex-basis: auto; }
+  > input[type=checkbox] { flex-basis: auto; }
 }

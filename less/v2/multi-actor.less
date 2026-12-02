@@ -91,7 +91,7 @@
     .sheet-tabs { margin-block-start: var(--dnd5e-spacer-8); }
 
     .tab {
-      max-block-size: ~"calc(min(max(70vh, 1000px), 95vh) - var(--dnd5e-sheet-header-height))";
+      max-block-size: ~"calc(min(max(70vb, 1000px), 95vb) - var(--dnd5e-sheet-header-height))";
       padding: var(--dnd5e-sheet-gutter);
       .sheet-scroll();
     }
@@ -105,7 +105,7 @@
       flex-direction: column;
       gap: var(--dnd5e-spacer-12);
 
-      .pill-lg.empty { max-width: unset; }
+      .pill-lg.empty { max-inline-size: unset; }
 
       .card {
         flex: 1;
@@ -132,8 +132,8 @@
 .dnd5e2.sheet.actor {
   &.group, &.encounter, &.faction {
     .tab[data-tab=biography], .tab[data-tab=description] {
-      padding-block: var(--dnd5e-sheet-gutter);
       gap: var(--dnd5e-spacer-16);
+      padding-block: var(--dnd5e-sheet-gutter);
 
       > .editor {
         flex: 1;
@@ -146,8 +146,8 @@
       :is(.middle, .bottom) { padding-inline-start: var(--dnd5e-sheet-gutter); }
 
       > .editor .editor-content {
+        margin-inline-end: var(--dnd5e-spacer-4);
         padding: 0 var(--dnd5e-spacer-4) 0 var(--dnd5e-spacer-16);
-        margin-right: var(--dnd5e-spacer-4);
       }
     }
   }
@@ -160,8 +160,8 @@
 .dnd5e2.sheet.actor {
   &.encounter, &.faction {
     .tab[data-tab=description].editing {
-      padding: var(--dnd5e-spacer-8) 0;
       margin: 0;
+      padding: var(--dnd5e-spacer-8) 0;
       scrollbar-gutter: auto;
     }
   }
@@ -174,8 +174,8 @@
 .dnd5e2.sheet.actor {
   &.group.limited {
     &:not(.minimized, .minimizing, .maximizing) {
-      min-width: 600px;
-      min-height: 650px;
+      min-block-size: 650px;
+      min-inline-size: 600px;
     }
   }
 
@@ -184,8 +184,8 @@
       .window-content { padding: calc(var(--header-height) - var(--dnd5e-spacer-6)) 0 0; }
 
       .sheet-header {
-        flex-direction: column;
         align-items: center;
+        flex-direction: column;
       }
     }
   }

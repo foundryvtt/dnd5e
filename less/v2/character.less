@@ -12,15 +12,15 @@
   --dnd5e-sheet-sidebar-width: 230px;
 
   &:not(.minimized, .minimizing, .maximizing) {
-    min-width: 800px;
-    min-height: 700px;
     box-shadow: none;
+    min-block-size: 700px;
+    min-inline-size: 800px;
   }
 
   .window-content {
-    padding-block: 1px 0;
     gap: 0;
     overflow: visible;
+    padding-block: 1px 0;
   }
 
   /* ---------------------------------- */
@@ -28,37 +28,37 @@
   /* ---------------------------------- */
 
   .sheet-header {
-    flex: 0 0 var(--dnd5e-sheet-header-height);
+    align-items: center;
     background: var(--dnd5e-character-header-image) no-repeat center / cover;
     border: none;
     border-radius: 5px 5px 0 0;
     display: grid;
+    flex: 0 0 var(--dnd5e-sheet-header-height);
     grid-template-columns: 1fr var(--dnd5e-sheet-header-right-width);
     grid-template-rows: 1fr; // Fix positioning issue in Safari
-    align-items: center;
     position: relative;
 
     .document-name {
       color: var(--color-text-light-0);
       font-size: var(--font-size-46);
-      text-shadow: 2px 2px 2px var(--color-shadow-dark);
       letter-spacing: 2px;
+      text-shadow: 2px 2px 2px var(--color-shadow-dark);
     }
 
     /* Name & Class */
     > .left {
-      padding: 0 var(--dnd5e-spacer-24) 0 3rem;
       display: flex;
       flex-direction: column;
       gap: var(--dnd5e-spacer-4);
+      padding: 0 var(--dnd5e-spacer-24) 0 3rem;
 
       &.optional-ability-1 {
-        padding-right: 8.5rem;
+        padding-inline-end: 8.5rem;
         .document-name { font-size: var(--font-size-42); }
       }
 
       &.optional-ability-2 {
-        padding-right: 14rem;
+        padding-inline-end: 14rem;
         .document-name { font-size: var(--font-size-36); }
       }
 
@@ -73,45 +73,45 @@
     > .right {
       --level-size: 78px;
       --padding-right: 3rem;
-      padding-right: var(--padding-right);
       display: flex;
       flex-direction: column;
+      padding-inline-end: var(--padding-right);
       position: relative;
 
       /* Level */
       .level-badge {
-        width: var(--level-size);
-        height: var(--level-size);
-        margin-left: auto;
+        block-size: var(--level-size);
+        inline-size: var(--level-size);
+        margin-inline-start: auto;
       }
 
       /* Inspiration */
       .inspiration {
         --size: 36px;
-        padding: 0;
-        position: absolute;
-        right: calc(var(--level-size) + var(--padding-right) - var(--size) / 2);
-        top: calc(var(--level-size) / 2 - var(--size) / 2);
-        width: var(--size);
-        height: var(--size);
         background: transparent url("ui/inspiration.webp") no-repeat center / contain;
-        filter: drop-shadow(0 3px 4px var(--dnd5e-shadow-45));
+        block-size: var(--size);
         display: grid;
+        filter: drop-shadow(0 3px 4px var(--dnd5e-shadow-45));
+        inline-size: var(--size);
+        inset-block-start: calc(var(--level-size) / 2 - var(--size) / 2);
+        inset-inline-end: calc(var(--level-size) + var(--padding-right) - var(--size) / 2);
+        padding: 0;
         place-content: center;
+        position: absolute;
 
         &:hover {
           box-shadow: none;
           filter: drop-shadow(0 3px 4px rgb(255 255 255 / 50%));
         }
 
-        &[aria-pressed="true"]::after {
-          content: "";
-          width: calc(var(--size) / 4 - 1px);
-          height: calc(var(--size) / 4 - 1px);
-          background: white;
-          transform: rotate(45deg);
-          box-shadow: 0 0 8px 3px var(--color-shadow-highlight);
+        &[aria-pressed=true]::after {
           animation: pulsate-inspiration 3s infinite ease-in-out;
+          background: white;
+          block-size: calc(var(--size) / 4 - 1px);
+          box-shadow: 0 0 8px 3px var(--color-shadow-highlight);
+          content: "";
+          inline-size: calc(var(--size) / 4 - 1px);
+          transform: rotate(45deg);
 
           @keyframes pulsate-inspiration {
             0% { box-shadow: 0 0 8px 3px var(--color-shadow-highlight); }
@@ -121,24 +121,24 @@
         }
 
         @media (prefers-reduced-motion) {
-          &[aria-pressed="true"]::after { animation: none; }
+          &[aria-pressed=true]::after { animation: none; }
         }
       }
 
       /* Epic Boons */
       .boon-badge {
         --size: 36px;
-        position: absolute;
-        right: calc(var(--padding-right) + var(--level-size) / 6 - var(--size) / 2);
-        top: calc(var(--level-size) / 5 - var(--size) / 2);
-        width: var(--size);
-        height: var(--size);
         background: transparent url("ui/boon-badge.webp") no-repeat center / contain;
-        filter: drop-shadow(0 3px 4px var(--dnd5e-shadow-45));
-        font-size: var(--font-size-15);
-        font-family: var(--dnd5e-font-roboto-slab);
+        block-size: var(--size);
         display: flex;
-        padding-top: var(--dnd5e-spacer-4);
+        filter: drop-shadow(0 3px 4px var(--dnd5e-shadow-45));
+        font-family: var(--dnd5e-font-roboto-slab);
+        font-size: var(--font-size-15);
+        inline-size: var(--size);
+        inset-block-start: calc(var(--level-size) / 5 - var(--size) / 2);
+        inset-inline-end: calc(var(--padding-right) + var(--level-size) / 6 - var(--size) / 2);
+        padding-block-start: var(--dnd5e-spacer-4);
+        position: absolute;
         text-shadow: 0 0 2px black;
       }
 
@@ -147,46 +147,46 @@
         display: flex;
         flex-direction: column;
         gap: var(--dnd5e-spacer-4);
-        margin-top: calc(var(--dnd5e-spacer-8) * -1);
+        margin-block-start: calc(var(--dnd5e-spacer-8) * -1);
 
         /* Resting & Special Traits */
         .sheet-header-buttons {
+          inset-block-start: 1.5625rem;
           position: absolute;
-          top: 1.5625rem;
         }
 
         /* XP */
         .xp-label {
-          color: var(--dnd5e-color-gold);
-          font-size: var(--font-size-12);
-          display: flex;
-          gap: var(--dnd5e-spacer-4);
           align-items: center;
+          color: var(--dnd5e-color-gold);
+          display: flex;
+          font-size: var(--font-size-12);
+          gap: var(--dnd5e-spacer-4);
 
           > input {
-            width: 55px;
-            text-align: right;
+            inline-size: 55px;
             padding: var(--dnd5e-spacer-2) var(--dnd5e-spacer-4);
+            text-align: end;
           }
         }
 
         .xp-bar {
           --bar-percentage: 0%;
+          background: black;
+          block-size: 8px;
           border: 1px solid var(--dnd5e-color-gold);
           border-radius: 3px;
-          background: black;
-          width: 100%;
-          height: 8px;
+          inline-size: 100%;
           overflow: hidden;
 
           &::after {
-            content: "";
-            height: 100%;
-            width: var(--bar-percentage);
             background: var(--dnd5e-color-red);
-            display: block;
-            box-shadow: inset 0 1px 0 1px var(--dnd5e-highlight-40);
+            block-size: 100%;
             border-radius: 2px;
+            box-shadow: inset 0 1px 0 1px var(--dnd5e-highlight-40);
+            content: "";
+            display: block;
+            inline-size: var(--bar-percentage);
           }
         }
       }
@@ -197,36 +197,36 @@
   .document-name {
     font-family: var(--dnd5e-font-modesto);
     font-weight: bold;
-    padding: 0;
     margin: 0;
+    padding: 0;
     transition: all 250ms ease;
   }
 
   input.document-name {
-    padding: 5px var(--dnd5e-spacer-12);
     border-radius: 6px;
+    padding: 5px var(--dnd5e-spacer-12);
   }
 
   /* ---------------------------------- */
   /*  Sheet Body                        */
   /* ---------------------------------- */
 
-  &.tab-details .tab-body { padding-top: 56px; }
+  &.tab-details .tab-body { padding-block-start: 56px; }
 
   .sheet-body {
-    flex: 1;
-    border-radius: 5px;
-    position: relative;
     background: var(--dnd5e-character-body-image);
+    border-radius: 5px;
+    flex: 1;
+    position: relative;
 
     /* Main Content */
     .main-content {
       display: grid;
-      grid-template-columns: var(--dnd5e-sheet-sidebar-width) 1fr;
       gap: var(--dnd5e-sheet-gutter);
-      position: absolute;
+      grid-template-columns: var(--dnd5e-sheet-sidebar-width) 1fr;
       inset: 0;
       padding: var(--dnd5e-sheet-gutter) var(--dnd5e-sheet-gutter) var(--dnd5e-spacer-8);
+      position: absolute;
       transition: all 450ms ease;
       .sheet-scroll();
     }
@@ -240,37 +240,37 @@
 
       /* Character Card */
       .card {
-        box-shadow: 0 0 9px var(--color-shadow-dark);
-        border-radius: 3px;
-        border: none;
-        position: relative;
         background: var(--dnd5e-background-alt-2);
-        transform-style: preserve-3d;
+        border: none;
+        border-radius: 3px;
+        box-shadow: 0 0 9px var(--color-shadow-dark);
+        position: relative;
         transform: translateZ(1px);
+        transform-style: preserve-3d;
         z-index: 1;
 
         > .portrait, > .stats { transform: translateZ(2px); }
 
         /* Tabs */
         .card-tab {
+          background: var(--dnd5e-background-alt-2);
+          box-shadow: 0 0 6px var(--color-shadow-dark);
+          cursor: var(--cursor-pointer);
           display: grid;
           place-content: center;
-          background: var(--dnd5e-background-alt-2);
-          cursor: var(--cursor-pointer);
-          box-shadow: 0 0 6px var(--color-shadow-dark);
 
           &:hover, &:focus { box-shadow: 0 0 6px var(--color-shadow-dark); }
 
           &.horizontal {
-            width: 32px;
-            height: 20px;
+            block-size: 20px;
             border-radius: 0 0 3px 3px;
+            inline-size: 32px;
           }
 
           &.vertical {
-            width: 20px;
-            height: 32px;
+            block-size: 32px;
             border-radius: 0 3px 3px 0;
+            inline-size: 20px;
           }
 
           > i {
@@ -282,46 +282,46 @@
 
         /* Collapser */
         .card-tab.collapser {
-          position: absolute;
+          inline-size: var(--dnd5e-sheet-gutter);
           inset: var(--dnd5e-spacer-8) auto auto 100%;
+          position: absolute;
           transform: translateZ(-1px);
-          width: var(--dnd5e-sheet-gutter);
         }
 
         /* Portrait */
         .portrait {
-          position: relative;
-          width: 100%;
           cursor: var(--cursor-pointer);
+          inline-size: 100%;
+          position: relative;
 
           > img, > video {
+            border: none;
+            border-block-end: 2px solid var(--dnd5e-color-gold);
+            border-radius: 3px 3px 0 0;
             display: block;
+            inline-size: 100%;
+            max-block-size: 300px;
+            min-block-size: var(--dnd5e-sheet-sidebar-width);
             object-fit: cover;
             object-position: top center;
-            border: none;
-            width: 100%;
-            max-height: 300px;
-            min-height: var(--dnd5e-sheet-sidebar-width);
-            border-radius: 3px 3px 0 0;
-            border-bottom: 2px solid var(--dnd5e-color-gold);
           }
 
           &::after {
-            content: "";
-            position: absolute;
-            inset: 6px 6px 8px;
             border: 2px solid var(--dnd5e-color-gold);
+            content: "";
+            inset: 6px 6px 8px;
             pointer-events: none;
+            position: absolute;
           }
 
           > label.slide-toggle {
-            position: absolute;
-            z-index: 1;
-            padding: var(--dnd5e-spacer-16) 0;
-            width: 100%;
-            text-align: center;
-            color: var(--dnd5e-color-gold);
             background: linear-gradient(to bottom, rgb(0 0 0 / 65%) 75%, transparent);
+            color: var(--dnd5e-color-gold);
+            inline-size: 100%;
+            padding: var(--dnd5e-spacer-16) 0;
+            position: absolute;
+            text-align: center;
+            z-index: 1;
 
             &:has(input:not([disabled])):hover { text-shadow: 0 0 6px var(--dnd5e-color-gold); }
           }
@@ -330,24 +330,24 @@
             &::after { display: none; }
 
             > img, > video {
+              border: none;
+              border-radius: 0;
+              filter: drop-shadow(0 0 8px var(--dnd5e-color-black));
+              margin-block-end: calc(var(--dnd5e-spacer-16) * -1);
               object-fit: contain;
               object-position: center;
-              border-radius: 0;
-              margin-bottom: calc(var(--dnd5e-spacer-16) * -1);
-              border: none;
-              filter: drop-shadow(0 0 8px var(--dnd5e-color-black));
             }
           }
         }
 
         /* Stats */
         .stats {
-          padding-bottom: var(--dnd5e-spacer-8);
           border-radius: 0 0 3px 3px;
+          padding-block-end: var(--dnd5e-spacer-8);
 
           .top {
-            display: flex;
             align-items: start;
+            display: flex;
             justify-content: center;
             position: relative;
 
@@ -369,25 +369,25 @@
           .lozenges {
             display: flex;
             justify-content: space-evenly;
+            margin-block-start: -7px;
             padding: 0 var(--dnd5e-spacer-8);
-            margin-top: -7px;
 
             .lozenge {
-              width: 68px;
-              height: 45px;
-              background: transparent url("ui/lozenge.svg") no-repeat top center / contain;
-              display: flex;
-              flex-direction: column;
               align-items: center;
-              justify-content: space-between;
+              background: transparent url("ui/lozenge.svg") no-repeat top center / contain;
+              block-size: 45px;
+              display: flex;
               filter: drop-shadow(0 0 6px var(--dnd5e-shadow-45));
+              flex-direction: column;
+              inline-size: 68px;
+              justify-content: space-between;
 
               .value {
+                block-size: 100%;
+                color: var(--color-text-light-0);
                 font-family: var(--dnd5e-font-roboto);
                 font-size: 20px;
                 font-weight: bold;
-                color: var(--color-text-light-0);
-                height: 100%;
                 line-height: 30px;
                 text-shadow: 0 0 4px var(--dnd5e-highlight-45);
 
@@ -398,11 +398,11 @@
               }
 
               .label {
-                font-size: 10px;
                 color: var(--dnd5e-color-gold);
+                font-size: 10px;
               }
 
-              &:nth-child(2) { margin-top: var(--dnd5e-spacer-24); }
+              &:nth-child(2) { margin-block-start: var(--dnd5e-spacer-24); }
 
               &.rollable:hover .value {
                 cursor: var(--cursor-pointer);
@@ -424,15 +424,15 @@
         .meter-group {
           padding: 0 var(--dnd5e-spacer-8);
 
-          + .meter-group { margin-top: var(--dnd5e-spacer-8); }
+          + .meter-group { margin-block-start: var(--dnd5e-spacer-8); }
 
           > .label {
-            font-size: var(--font-size-11);
-            color: var(--dnd5e-color-gold);
-            text-shadow: 0 0 6px var(--dnd5e-shadow-45);
-            display: flex;
             align-items: center;
+            color: var(--dnd5e-color-gold);
+            display: flex;
+            font-size: var(--font-size-11);
             justify-content: space-between;
+            text-shadow: 0 0 6px var(--dnd5e-shadow-45);
 
             > .config-button {
               color: inherit;
@@ -445,41 +445,41 @@
         .death-tray {
           --lip: 6px;
           --tray-height: 72px;
+          align-items: center;
           display: flex;
           flex-direction: column;
-          align-items: center;
+          inline-size: 100%;
+          inset-block-start: calc(100% - var(--tray-height));
           padding: 0 var(--dnd5e-spacer-8);
           position: absolute;
-          width: 100%;
-          top: calc(100% - var(--tray-height));
           transform: translateZ(-1px);
           transition: top 450ms cubic-bezier(.36, 0, .66, -.56);
 
-          &.open { top: calc(100% - var(--lip)); }
+          &.open { inset-block-start: calc(100% - var(--lip)); }
 
           .death-saves {
             --padding: 6px;
+            align-items: center;
             background: black;
             border-radius: 0 0 5px 5px;
             box-shadow: 0 0 6px var(--color-shadow-dark);
+            display: flex;
+            justify-content: space-between;
             padding: calc(var(--padding) * 2 + var(--lip)) var(--padding) calc(var(--padding) * 2);
             position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
 
             &::after {
-              content: "";
               border: 1px solid var(--dnd5e-color-gold);
               border-radius: 4px;
-              position: absolute;
+              content: "";
               inset: calc(var(--padding) + var(--lip)) var(--padding) var(--padding);
               pointer-events: none;
+              position: absolute;
             }
 
             .death-save {
-              width: 40px;
-              height: 40px;
+              block-size: 40px;
+              inline-size: 40px;
               padding: 0;
 
               dnd5e-icon {
@@ -520,24 +520,24 @@
         flex: 1;
 
         > h3 {
-          border-bottom-color: currentcolor;
+          border-block-end-color: currentcolor;
           color: var(--dnd5e-color-gold);
-          margin-bottom: var(--dnd5e-spacer-8);
+          margin-block-end: var(--dnd5e-spacer-8);
         }
 
         > ul {
 
           li {
-            display: flex;
             align-items: center;
+            border-block-start: var(--dnd5e-border-separator-faint);
+            display: flex;
             gap: var(--dnd5e-spacer-8);
-            border-top: var(--dnd5e-border-separator-faint);
-            padding-top: var(--dnd5e-spacer-6);
-            margin-top: var(--dnd5e-spacer-6);
+            margin-block-start: var(--dnd5e-spacer-6);
+            padding-block-start: var(--dnd5e-spacer-6);
 
             &:first-child:not(.drop) {
-              margin: 0;
               border: none;
+              margin: 0;
             }
 
             &.effect {
@@ -557,27 +557,27 @@
             border: 2px dashed var(--drop-region-border-color);
             border-radius: 4px;
             color: var(--drop-region-text-color);
-            padding: var(--dnd5e-spacer-10) var(--dnd5e-spacer-8);
             font-size: var(--font-size-13);
-            opacity: .25;
             justify-content: center;
-            margin-top: var(--dnd5e-spacer-12);
+            margin-block-start: var(--dnd5e-spacer-12);
+            opacity: .25;
+            padding: var(--dnd5e-spacer-10) var(--dnd5e-spacer-8);
           }
 
           figure {
-            width: unset;
-            position: relative;
+            inline-size: unset;
             margin: 0;
+            position: relative;
           }
 
           img {
-            width: 32px;
-            height: 32px;
+            block-size: 32px;
+            inline-size: 32px;
           }
 
           .deletion-control {
-            position: absolute;
             inset: auto auto 2px 2px;
+            position: absolute;
           }
 
           .name-stacked {
@@ -592,25 +592,25 @@
           }
 
           .info {
-            flex: 0 0 60px;
             display: flex;
+            flex: 0 0 60px;
             flex-direction: column;
 
             .primary {
-              display: flex;
               align-items: center;
-              justify-content: center;
-              font-weight: bold;
+              display: flex;
               font-size: var(--font-size-16);
+              font-weight: bold;
+              justify-content: center;
 
               &.uses-sm { font-size: var(--font-size-13); }
 
               &.uses {
-                justify-content: space-between;
                 gap: unset;
+                justify-content: space-between;
 
                 .value, .max {
-                  width: 24px;
+                  inline-size: 24px;
                   text-align: center;
                 }
 
@@ -628,9 +628,9 @@
                 gap: unset;
 
                 .ability {
-                  text-transform: uppercase;
                   color: var(--dnd5e-color-gold);
                   font-size: var(--font-size-10);
+                  text-transform: uppercase;
                 }
               }
 
@@ -638,14 +638,14 @@
 
               .passive {
                 font-size: var(--font-size-13);
-                margin-left: var(--dnd5e-spacer-4);
+                margin-inline-start: var(--dnd5e-spacer-4);
               }
             }
 
             .secondary {
-              text-align: center;
               color: var(--color-text-secondary);
               font-size: var(--font-size-10);
+              text-align: center;
             }
           }
 
@@ -659,8 +659,8 @@
       .col-2 {
         --skills-col-width: 260px;
         display: grid;
-        grid-template-columns: var(--skills-col-width) 1fr;
         gap: var(--dnd5e-spacer-12);
+        grid-template-columns: var(--skills-col-width) 1fr;
 
         > .left, .right {
           display: flex;
@@ -669,14 +669,14 @@
         }
 
         .right .top {
-          gap: var(--dnd5e-spacer-8);
           align-items: start;
+          gap: var(--dnd5e-spacer-8);
         }
       }
 
-      .tab:not([data-tab="details"], [data-tab="biography"], [data-tab="bastion"], [data-tab="specialTraits"]) {
+      .tab:not([data-tab=details], [data-tab=biography], [data-tab=bastion], [data-tab=specialTraits]) {
         // enough room that the "create new" button doesn't overlap when scrolled all the way down
-        padding-bottom: var(--dnd5e-spacer-create-child);
+        padding-block-end: var(--dnd5e-spacer-create-child);
       }
     }
 
@@ -684,43 +684,43 @@
     .skills, .tools, .saves {
       > ul {
         list-style: none;
-        padding: 0 var(--dnd5e-spacer-16) var(--dnd5e-spacer-12);
         margin: 0;
+        padding: 0 var(--dnd5e-spacer-16) var(--dnd5e-spacer-12);
 
         > li {
+          align-items: center;
+          border-block-end: var(--dnd5e-border-dotted);
           display: flex;
           gap: var(--dnd5e-spacer-8);
-          align-items: center;
           padding: var(--dnd5e-spacer-6);
-          border-bottom: var(--dnd5e-border-dotted);
 
           &:last-child { border: none; }
 
           .config-button {
-            font-size: var(--font-size-11);
             color: var(--color-text-tertiary);
-            width: 20px;
+            font-size: var(--font-size-11);
+            inline-size: 20px;
             text-align: center;
           }
         }
       }
 
       .trait-selector {
-        position: absolute;
-        inset: .875rem 1.6875rem auto auto;
-        font-size: var(--font-size-11);
         color: var(--color-text-tertiary);
+        font-size: var(--font-size-11);
+        inset: .875rem 1.6875rem auto auto;
+        position: absolute;
       }
 
       .ability {
-        font-size: var(--font-size-12);
         color: var(--dnd5e-ability-color);
-        width: 30px;
+        font-size: var(--font-size-12);
+        inline-size: 30px;
       }
 
       select.ability {
-        height: 14px;
-        width: 48px;
+        block-size: 14px;
+        inline-size: 48px;
         padding: 0;
       }
 
@@ -731,26 +731,26 @@
       }
 
       .bonus {
-        width: 20px;
         font-size: var(--font-size-14);
         font-weight: bold;
+        inline-size: 20px;
         text-align: center;
 
         > .sign { color: var(--color-text-tertiary); }
       }
 
       .passive {
-        width: 20px;
-        height: 11px;
-        font-size: var(--font-size-11);
+        block-size: 11px;
         color: var(--color-text-secondary);
+        font-size: var(--font-size-11);
+        inline-size: 20px;
         text-align: center;
       }
     }
 
     .saves {
       container-type: inline-size;
-      min-width: var(--skills-col-width);
+      min-inline-size: var(--skills-col-width);
 
       > ul {
         display: grid;
@@ -758,26 +758,26 @@
 
         > li {
           --border-style: var(--dnd5e-border-dotted);
-          border-bottom: none;
-          border-top: var(--border-style);
+          border-block-end: none;
+          border-block-start: var(--border-style);
 
           &.concentration {
             --icon-fill: var(--dnd5e-color-gold);
-            padding-left: var(--dnd5e-spacer-8);
+            padding-inline-start: var(--dnd5e-spacer-8);
             .name { text-align: center; }
           }
 
           &.colspan { grid-column: auto / span 2; }
-          &:nth-child(1), &:nth-child(2) { border-top: none; }
-          &:last-child { border-top: var(--border-style); }
+          &:nth-child(1), &:nth-child(2) { border-block-start: none; }
+          &:last-child { border-block-start: var(--border-style); }
         }
       }
 
       .name {
         &.abbr {
           font-family: var(--dnd5e-font-roboto);
-          text-transform: uppercase;
           font-weight: bold;
+          text-transform: uppercase;
         }
 
         &.full {
@@ -793,12 +793,12 @@
     }
 
     /* Background Pills */
-    [data-tab="details"] .pills-lg {
+    [data-tab=details] .pills-lg {
       display: flex;
       flex-direction: column;
       gap: var(--dnd5e-spacer-8);
 
-      > div { width: 100%; }
+      > div { inline-size: 100%; }
     }
 
     .pill-lg {
@@ -823,13 +823,13 @@
         &::before {
           --gradient-start: var(--dnd5e-background-card);
           --gradient-end: transparent;
-          content: "";
-          position: absolute;
-          inset: 0;
           background: linear-gradient(to right, var(--gradient-start) 35%, var(--gradient-end));
           border-radius: 5px;
-          mix-blend-mode: unset;
+          content: "";
           filter: unset;
+          inset: 0;
+          mix-blend-mode: unset;
+          position: absolute;
         }
 
         > * { position: relative; }
@@ -840,17 +840,17 @@
       [data-action] { color: var(--color-text-secondary); }
 
       .actor-size {
-        width: fit-content;
-        height: unset;
+        block-size: unset;
         font-size: var(--font-size-11);
+        inline-size: fit-content;
       }
     }
 
     /* Senses & Traits */
     .pills-group {
-      margin-top: var(--dnd5e-spacer-8);
+      margin-block-start: var(--dnd5e-spacer-8);
 
-      h3 { margin-bottom: var(--dnd5e-spacer-2); }
+      h3 { margin-block-end: var(--dnd5e-spacer-2); }
 
       &.empty {
         opacity: .4;
@@ -869,26 +869,26 @@
   }
 
   /* Editors */
-  .tab[data-tab="biography"] > .bottom, .tab[data-tab="bastion"] .description {
-    flex: 1;
+  .tab[data-tab=biography] > .bottom, .tab[data-tab=bastion] .description {
     display: flex;
+    flex: 1;
     flex-direction: column;
 
     h3 {
-      margin-right: var(--dnd5e-spacer-24);
+      margin-inline-end: var(--dnd5e-spacer-24);
       position: relative;
 
       i.fa-feather {
-        position: absolute;
-        inset: auto auto -1px 100%;
         font-size: var(--font-size-18);
+        inset: auto auto -1px 100%;
+        position: absolute;
       }
     }
 
     .editor {
       flex: 1;
-      min-height: 500px;
-      overflow-y: visible;
+      min-block-size: 500px;
+      overflow-block: visible;
     }
   }
 
@@ -899,19 +899,19 @@
   /* ---------------------------------- */
 
   .ability-scores {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: calc(var(--dnd5e-sheet-sidebar-width) + 18px);
-    pointer-events: none;
     container-type: inline-size;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inset-inline-start: calc(var(--dnd5e-sheet-sidebar-width) + 18px);
+    pointer-events: none;
+    position: absolute;
 
     .rows {
-      padding: 76px 0 76px var(--dnd5e-spacer-24);
       display: flex;
       flex-wrap: wrap;
-      width: 546px;
-      margin-left: auto;
+      inline-size: 546px;
+      margin-inline-start: auto;
+      padding: 76px 0 76px var(--dnd5e-spacer-24);
 
       > div {
         display: flex;
@@ -920,44 +920,44 @@
     }
 
     &.optional-ability-0 .rows {
-      width: unset;
-      margin: 0;
+      inline-size: unset;
       justify-content: center;
+      margin: 0;
       padding-inline: var(--dnd5e-spacer-12);
     }
 
     .top {
-      padding-right: calc(var(--dnd5e-sheet-header-right-width) + 49px);
-      min-height: 72px;
-      margin-left: auto;
+      margin-inline-start: auto;
+      min-block-size: 72px;
+      padding-inline-end: calc(var(--dnd5e-sheet-header-right-width) + 49px);
     }
 
     .ability-score {
-      width: 64px;
-      height: 64px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       align-items: center;
-      font-family: var(--dnd5e-font-roboto);
-      padding-top: var(--dnd5e-spacer-12);
+      block-size: 64px;
+      display: flex;
       filter: drop-shadow(0 0 6px var(--dnd5e-shadow-45));
+      flex-direction: column;
+      font-family: var(--dnd5e-font-roboto);
+      inline-size: 64px;
+      justify-content: space-between;
+      padding-block-start: var(--dnd5e-spacer-12);
       pointer-events: all;
+      position: relative;
 
       &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
         background: transparent var(--dnd5e-ability-tab) no-repeat top center / contain;
+        content: "";
+        inset: 0;
+        position: absolute;
         z-index: -1;
       }
 
       &.flipped {
-        padding: 0 0 var(--dnd5e-spacer-8) 0;
-        height: 72px;
-        justify-content: start;
+        block-size: 72px;
         gap: var(--dnd5e-spacer-2);
+        justify-content: start;
+        padding: 0 0 var(--dnd5e-spacer-8) 0;
 
         &::before { transform: scaleY(-1); }
         .mod { padding: 0; }
@@ -975,22 +975,22 @@
       }
 
       .score {
-        width: 50px;
-        height: 23px;
-        padding: var(--dnd5e-spacer-4);
-        color: var(--dnd5e-color-gold);
         background: var(--dnd5e-color-black);
+        block-size: 23px;
         border-radius: 3px;
-        margin-top: calc(var(--dnd5e-spacer-2) * -1);
+        color: var(--dnd5e-color-gold);
+        inline-size: 50px;
+        margin-block-start: calc(var(--dnd5e-spacer-2) * -1);
+        padding: var(--dnd5e-spacer-4);
 
         > input {
           --input-background-color: transparent;
-          padding: var(--dnd5e-spacer-4);
-          color: var(--dnd5e-color-gold);
-          width: 50px;
-          height: 23px;
-          border-radius: 3px;
+          block-size: 23px;
           border: 1px solid transparent;
+          border-radius: 3px;
+          color: var(--dnd5e-color-gold);
+          inline-size: 50px;
+          padding: var(--dnd5e-spacer-4);
 
           &:hover, &:focus {
             border: 1px solid var(--dnd5e-color-gold);
@@ -1002,24 +1002,24 @@
 
     @container (min-width: 700px) {
       .rows {
-        justify-content: center;
         gap: 22px;
-        padding-top: 148px;
-        width: unset;
+        inline-size: unset;
+        justify-content: center;
         margin: 0;
+        padding-block-start: 148px;
 
         .top {
-          padding: 0;
           margin: 0;
-          min-height: unset;
+          min-block-size: unset;
           order: 2;
+          padding: 0;
         }
 
         .ability-score.flipped {
-          padding: var(--dnd5e-spacer-12) 0 0;
-          height: 64px;
-          justify-content: space-between;
+          block-size: 64px;
           gap: unset;
+          justify-content: space-between;
+          padding: var(--dnd5e-spacer-12) 0 0;
 
           &::before { transform: unset; }
           .mod { padding: 3px 0; }
@@ -1039,25 +1039,25 @@
   /*  Spells                            */
   /* ---------------------------------- */
 
-  .tab[data-tab="spells"].active {
+  .tab[data-tab=spells].active {
     display: flex;
     flex-direction: column;
     gap: var(--dnd5e-sheet-section-gap);
   }
 
-  .tab[data-tab="spells"] .top {
+  .tab[data-tab=spells] .top {
     display: flex;
-    gap: var(--dnd5e-spacer-16);
     flex-wrap: wrap;
+    gap: var(--dnd5e-spacer-16);
     justify-content: center;
 
     .card.spellcasting {
-      width: 230px;
+      inline-size: 230px;
 
       .prepared .value {
         &.max-preparations {
           font-size: var(--font-size-14);
-          min-width: 44px;
+          min-inline-size: 44px;
         }
         .separator, .max { color: var(--color-text-tertiary) }
       }
@@ -1070,18 +1070,18 @@
   /*  Biography                         */
   /* ---------------------------------- */
 
-  .tab[data-tab="biography"] {
+  .tab[data-tab=biography] {
     &.active {
+      block-size: 100%;
       display: flex;
       flex-direction: column;
       gap: var(--dnd5e-sheet-section-gap);
-      height: 100%;
     }
 
     > .top {
       display: flex;
-      padding-left: var(--dnd5e-spacer-4);
-      margin-bottom: var(--dnd5e-spacer-24);
+      margin-block-end: var(--dnd5e-spacer-24);
+      padding-inline-start: var(--dnd5e-spacer-4);
     }
 
     > .middle {
@@ -1089,26 +1089,26 @@
       gap: var(--dnd5e-sheet-section-gap);
 
       > * {
-        flex: 1;
         display: flex;
+        flex: 1;
         flex-direction: column;
         gap: var(--dnd5e-spacer-8);
       }
 
-      .right .textbox-half:last-child textarea { height: 156px; }
+      .right .textbox-half:last-child textarea { block-size: 156px; }
     }
 
     > .bottom h3 span { font-size: var(--font-size-14); }
 
     .characteristics {
-      width: 520px;
       display: grid;
-      grid-template-columns: 180px 160px 140px;
       gap: var(--dnd5e-spacer-16);
+      grid-template-columns: 180px 160px 140px;
+      inline-size: 520px;
 
       label {
-        display: flex;
         align-items: center;
+        display: flex;
         gap: var(--dnd5e-spacer-8);
 
         .label { font-size: var(--font-size-10); }
@@ -1119,15 +1119,15 @@
         }
 
         input {
-          height: unset;
-          padding: var(--dnd5e-spacer-4);
           background: transparent;
+          block-size: unset;
           border: 1px solid var(--color-border-light-tertiary);
+          padding: var(--dnd5e-spacer-4);
         }
 
         .value {
-          min-height: 1em;
-          border-bottom: 1px solid var(--color-text-primary);
+          border-block-end: 1px solid var(--color-text-primary);
+          min-block-size: 1em;
         }
       }
     }
@@ -1138,9 +1138,9 @@
         padding: var(--dnd5e-spacer-6);
 
         &:empty {
-          padding: 0;
           margin: 0;
-          min-height: unset;
+          min-block-size: unset;
+          padding: 0;
         }
       }
     }
@@ -1150,7 +1150,7 @@
   /*  Bastion                           */
   /* ---------------------------------- */
 
-  .tab[data-tab="bastion"] {
+  .tab[data-tab=bastion] {
     flex-direction: column;
     gap: var(--dnd5e-sheet-section-gap);
 
@@ -1158,9 +1158,9 @@
 
     .name {
       flex: none;
-      padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-6) 0;
-      margin-bottom: calc(var(--dnd5e-spacer-8) * -1);
       font-size: var(--font-size-42);
+      margin-block-end: calc(var(--dnd5e-spacer-8) * -1);
+      padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-6) 0;
       text-align: center;
 
       input.document-name {
@@ -1170,10 +1170,10 @@
     }
 
     .contents {
-      flex: none;
       display: grid;
-      grid-template: "a a" auto "b c" 1fr / minmax(0, 1fr) minmax(0, 1fr);
+      flex: none;
       gap: var(--dnd5e-sheet-section-gap);
+      grid-template: "a a" auto "b c" 1fr / minmax(0, 1fr) minmax(0, 1fr);
 
       .roster { grid-area: a; }
       .facilities.basic { grid-area: b; }
@@ -1185,8 +1185,8 @@
     }
 
     .contents > section ul {
-      flex-wrap: wrap;
       display: flex;
+      flex-wrap: wrap;
       gap: var(--dnd5e-spacer-8);
 
       li {
@@ -1203,27 +1203,27 @@
 
     /* Roster */
     .roster ul li {
-      width: 48px;
-      height: 48px;
+      block-size: 48px;
       cursor: var(--cursor-pointer);
+      inline-size: 48px;
 
       &.empty {
-        width: 100%;
         border: none;
         box-shadow: none;
-        font-style: italic;
         color: var(--color-text-secondary);
+        font-style: italic;
+        inline-size: 100%;
       }
     }
 
     .roster img {
+      background: var(--dnd5e-background-alt-2);
+      block-size: 100%;
       border: none;
       border-radius: 3px;
-      width: 100%;
-      height: 100%;
-      max-width: unset;
+      inline-size: 100%;
+      max-inline-size: unset;
       object-fit: cover;
-      background: var(--dnd5e-background-alt-2);
     }
 
     /* Facilities */
@@ -1231,19 +1231,19 @@
 
     .facility {
       --bar-height: 20px;
-      position: relative;
       display: flex;
       flex-direction: column;
       gap: var(--dnd5e-spacer-4);
       overflow: hidden;
+      position: relative;
 
       > * { position: relative; }
 
       &.empty {
-        min-height: 50px;
+        border-style: dashed;
         color: var(--dnd5e-color-gold);
         cursor: var(--cursor-pointer);
-        border-style: dashed;
+        min-block-size: 50px;
         opacity: .5;
         transition: all 250ms ease;
 
@@ -1253,13 +1253,13 @@
       &.damaged, &.building { filter: grayscale(1); }
 
       &:not(.empty) {
-        border: var(--dnd5e-border-gold);
         background: var(--dnd5e-background-card);
+        border: var(--dnd5e-border-gold);
 
         > .underlay {
           block-size: 100%;
-          border-radius: 5px;
           border: none;
+          border-radius: 5px;
           inline-size: 100%;
           inset: 0;
           mask-image: linear-gradient(135deg, transparent 35%, black);
@@ -1277,8 +1277,8 @@
       }
 
       .facility-header {
-        display: flex;
         align-items: center;
+        display: flex;
         gap: var(--dnd5e-spacer-8);
         padding: var(--dnd5e-spacer-8) var(--dnd5e-spacer-8) 0;
 
@@ -1292,7 +1292,7 @@
       }
 
       .facility-progress {
-        height: var(--bar-height);
+        block-size: var(--bar-height);
         border: none;
         border-radius: 0;
         font-size: var(--font-size-11);
@@ -1303,7 +1303,7 @@
           border-radius: 0;
         }
 
-        & + .facility-header { margin-top: calc(var(--dnd5e-spacer-4) * -1); }
+        & + .facility-header { margin-block-start: calc(var(--dnd5e-spacer-4) * -1); }
       }
 
       .facility-occupants { padding-inline: var(--dnd5e-spacer-8); }
@@ -1311,34 +1311,34 @@
       .order-slot {
         --icon-size: 22px;
         --icon-fill: var(--dnd5e-color-gold);
-        padding: var(--dnd5e-spacer-4);
         box-shadow: inset 0 0 3px var(--dnd5e-shadow-45);
+        padding: var(--dnd5e-spacer-4);
 
         &.empty::before {
-          content: "";
-          width: 100%;
-          height: 100%;
-          display: block;
           background: url("icons/svg/facilities/maintain.svg") no-repeat center / cover;
+          block-size: 100%;
+          content: "";
+          display: block;
           filter: var(--dnd5e-slot-filter);
+          inline-size: 100%;
           opacity: .15;
         }
       }
 
       .occupant-slot { --slot-size: 26px; }
 
-      > :last-child { padding-bottom: var(--dnd5e-spacer-8); }
+      > :last-child { padding-block-end: var(--dnd5e-spacer-8); }
     }
 
     .defender {
       position: relative;
 
       .deletion-control {
-        width: unset;
-        height: unset;
+        block-size: unset;
         cursor: var(--cursor-pointer);
-        position: absolute;
+        inline-size: unset;
         inset: -3px -3px 0 0;
+        position: absolute;
       }
     }
   }
@@ -1350,16 +1350,16 @@
   &.sidebar-collapsed {
     .main-content {
       grid-template-columns: 0 1fr;
-      padding-left: 0;
-      > .sidebar { margin-left: calc(var(--dnd5e-sheet-sidebar-width) * -1); }
+      padding-inline-start: 0;
+      > .sidebar { margin-inline-start: calc(var(--dnd5e-sheet-sidebar-width) * -1); }
     }
 
     .sheet-header > .left:is(.optional-ability-1, .optional-ability-2) {
-      padding-right: var(--dnd5e-spacer-24);
+      padding-inline-end: var(--dnd5e-spacer-24);
       .document-name { font-size: var(--font-size-46); }
     }
 
-    .ability-scores { left: 0; }
+    .ability-scores { inset-inline-start: 0; }
   }
 
   /* ---------------------------------- */
@@ -1368,8 +1368,8 @@
 
   &.limited {
     &:not(.minimized, .minimizing, .maximizing) {
-      min-width: 600px;
-      min-height: 600px;
+      min-block-size: 600px;
+      min-inline-size: 600px;
     }
 
     .sheet-header {
@@ -1380,33 +1380,33 @@
       > * { flex: unset; }
 
       .portrait {
-        width: 128px;
-        height: 128px;
-        border-radius: 100%;
+        block-size: 128px;
         border: 4px solid var(--dnd5e-color-gold);
+        border-radius: 100%;
         box-shadow: 0 0 6px var(--dnd5e-color-black);
+        inline-size: 128px;
         overflow: hidden;
 
         > img, > video {
+          background-color: var(--dnd5e-background-alt-1);
+          block-size: 100%;
           border: none;
-          width: 100%;
-          height: 100%;
+          inline-size: 100%;
+          margin: 0;
           object-fit: cover;
           object-position: top;
-          background-color: var(--dnd5e-background-alt-1);
-          margin: 0;
         }
       }
     }
 
-    .tab-body { padding-top: 0; }
-    .tab[data-tab="biography"] > .bottom {
+    .tab-body { padding-block-start: 0; }
+    .tab[data-tab=biography] > .bottom {
       padding: var(--dnd5e-spacer-8);
-      .editor { min-height: unset; }
+      .editor { min-block-size: unset; }
     }
 
     .main-content { display: unset; }
-    .sheet-body .tab-body .tab:not([data-tab="details"]) { padding: 0; }
+    .sheet-body .tab-body .tab:not([data-tab=details]) { padding: 0; }
   }
 
   /* ---------------------------------- */

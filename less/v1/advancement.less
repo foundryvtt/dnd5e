@@ -1,43 +1,35 @@
 .dnd5e.advancement {
-  input[type="text"], input[type="number"], select {
-    height: var(--form-field-height);
+  input[type=text], input[type=number], select {
+    block-size: var(--form-field-height);
     color: var(--color-text-dark-primary);
     &[readonly] {
-      color: var(--color-text-dark-6);
       box-shadow: none;
+      color: var(--color-text-dark-6);
     }
   }
   .form-group .form-fields {
     :not(file-picker) > button { flex: 0; }
   }
-  .form-group .form-field-readonly {
-    color: #999;
-  }
+  .form-group .form-field-readonly { color: #999; }
 
   /* ----------------------------------------- */
   /*  Advancement Selection                    */
   /* ----------------------------------------- */
   .items-list {
-    margin-bottom: 1em;
+    margin-block-end: 1em;
 
-    li.item {
-      padding-top: 0.25em;
-    }
+    li.item { padding-block-start: 0.25em; }
     .item-hint {
       flex: 0 1 100%;
-      margin-left: 35px;
-      margin-bottom: 0.5em;
+      margin-block-end: 0.5em;
+      margin-inline-start: 35px;
     }
 
     /* Solves the borders being cut off */
-    .content-link {
-      display: inline-block;
-    }
+    .content-link { display: inline-block; }
   }
 
-  .centered {
-    text-align: center;
-  }
+  .centered { text-align: center; }
   .hint.warning {
     color: var(--dnd5e-color-maroon);
     font-weight: bold;
@@ -52,25 +44,21 @@
       gap: 0.4em;
 
       > .left-column {
-        grid-area: left;
         display: flex;
         flex-direction: column;
+        grid-area: left;
 
         > .form-group { flex: none; }
         > .drop-target { flex: 1; }
       }
-      > .right-column {
-        grid-area: right;
-      }
+      > .right-column { grid-area: right; }
       > .level-list {
         label {
           flex: 0.5;
-          padding-right: 0.5rem;
+          padding-inline-end: 0.5rem;
           text-align: end;
         }
-        :is(input[type="text"], input[type="number"])::placeholder {
-          opacity: 0.5;
-        }
+        :is(input[type=text], input[type=number])::placeholder { opacity: 0.5; }
       }
     }
   }
@@ -80,12 +68,10 @@
     --grid-two-column-right-size: 1fr;
 
     form {
-      grid-template-columns: var(--grid-two-column-left-size) var(--grid-two-column-right-size);
       grid-template-areas: "left right";
+      grid-template-columns: var(--grid-two-column-left-size) var(--grid-two-column-right-size);
 
-      button[type="submit"] {
-        grid-column-end: span 2;
-      }
+      button[type=submit] { grid-column-end: span 2; }
     }
   }
 
@@ -95,16 +81,12 @@
     --grid-three-column-right-size: 1fr;
 
     form {
+      grid-template-areas: "left center right";
       grid-template-columns:
         var(--grid-two-column-left-size) var(--grid-two-column-center-size) var(--grid-two-column-right-size);
-      grid-template-areas: "left center right";
 
-      > .center-column {
-        grid-area: center;
-      }
-      button[type="submit"] {
-        grid-column-end: span 3;
-      }
+      > .center-column { grid-area: center; }
+      button[type=submit] { grid-column-end: span 3; }
     }
   }
 
@@ -113,12 +95,8 @@
   /* ----------------------------------------- */
   &.item-grant {
     .items-list {
-      h3 {
-        margin: 0;
-      }
-      .item-optional {
-        flex: 0 0 65px;
-      }
+      h3 { margin: 0; }
+      .item-optional { flex: 0 0 65px; }
     }
   }
 }
@@ -134,63 +112,57 @@
 
     h1 { flex-grow: 1; }
     h2 {
-      text-align: right;
+      border-block-end: 2px solid var(--color-underline-header);
       line-height: 1.8em;
-      border-bottom: 2px solid var(--color-underline-header);
+      text-align: end;
     }
     form { flex-basis: 100%; }
   }
 
-  h3 {
-    font-size: var(--font-size-20);
-  }
+  h3 { font-size: var(--font-size-20); }
 
   .item-name {
     .item-image {
-      flex: 0 0 30px;
-      height: 30px;
-      background-size: cover;
       background-position: 50% 0;
-      margin-inline-end: 5px;
-      border-radius: 4px;
+      background-size: cover;
+      block-size: 30px;
       border: var(--dnd5e-border-gold);
+      border-radius: 4px;
       box-shadow: 0 0 4px var(--dnd5e-shadow-45);
+      flex: 0 0 30px;
+      margin-inline-end: 5px;
     }
     label {
       align-items: center;
       h4 {
-        margin: 0;
         font-size: var(--font-size-14);
+        margin: 0;
       }
     }
 
-    + .item-name { margin-top: 6px; }
+    + .item-name { margin-block-start: 6px; }
   }
 
   form:not(:last-of-type) {
-    margin-block-end: 0.5em;
     border-block-end: 2px groove var(--color-border-light-1);
+    margin-block-end: 0.5em;
     padding-block-end: 1em;
   }
 
-  input.error {
-    outline: 2px solid red;
-  }
+  input.error { outline: 2px solid red; }
 
   nav {
     display: flex;
     justify-content: flex-end;
     margin-block-start: 1em;
-    button {
-      max-width: 50%;
-    }
+    button { max-inline-size: 50%; }
   }
 }
 
 /* ----------------------------------------- */
 /*  Advancement Manager                      */
 /* ----------------------------------------- */
-.dnd5e2.advancement.manager.application [data-application-part="manager"] > .step.dnd5e h4 {
+.dnd5e2.advancement.manager.application [data-application-part=manager] > .step.dnd5e h4 {
   color: var(--color-text-primary);
   font-family: var(--dnd5e-font-roboto);
   text-shadow: none;

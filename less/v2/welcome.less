@@ -1,26 +1,22 @@
 .welcome.application {
-  [data-application-part="main"] {
-    .hero {
-      box-shadow: 0 3px 6px var(--dnd5e-shadow-45);
-    }
-    .message {
-      font-size: var(--font-size-14);
-    }
+  [data-application-part=main] {
+    .hero { box-shadow: 0 3px 6px var(--dnd5e-shadow-45); }
+    .message { font-size: var(--font-size-14); }
   }
 
-  [data-application-part="modules"] {
+  [data-application-part=modules] {
     h3 {
-      margin-block-start: var(--dnd5e-spacer-12);
-      margin-block-end: var(--dnd5e-spacer-6);
       border: none;
       font-family: var(--dnd5e-font-roboto-slab);
+      margin-block-end: var(--dnd5e-spacer-6);
+      margin-block-start: var(--dnd5e-spacer-12);
     }
     h4 {
-      margin: 0;
       font-family: var(--dnd5e-font-roboto-condensed);
       font-size: var(--font-size-20);
       font-variant: small-caps;
       line-height: 1;
+      margin: 0;
     }
     .key-art {
       align-content: center;
@@ -30,10 +26,10 @@
       text-align: center;
     }
     .status {
-      display: flex;
       align-items: center;
-      justify-content: flex-end;
+      display: flex;
       font-weight: bold;
+      justify-content: flex-end;
     }
     .module-list {
       gap: var(--dnd5e-spacer-10);

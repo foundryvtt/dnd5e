@@ -1,12 +1,12 @@
 @property --calendar-day-progress {
-  syntax: "<number>";
   inherits: true;
   initial-value: 0;
+  syntax: "<number>";
 }
 @property --calendar-night-progress {
-  syntax: "<number>";
   inherits: true;
   initial-value: 1;
+  syntax: "<number>";
 }
 
 #calendar-hud {
@@ -15,15 +15,15 @@
   --calendar-gap: .5rem;
   --calendar-sun-size: 6px;
 
-  display: flex;
-  gap: var(--calendar-gap);
+  align-content: center;
   block-size: var(--control-size);
+  color: var(--control-icon-color);
+
+  display: flex;
+  font-size: var(--font-size-12);
+  gap: var(--calendar-gap);
   margin-block-start: var(--dnd5e-spacer-16);
   margin-inline: var(--dnd5e-spacer-16);
-
-  align-content: center;
-  color: var(--control-icon-color);
-  font-size: var(--font-size-12);
   pointer-events: all;
 
   .calendar-core, .calendar-button {
@@ -33,21 +33,21 @@
   }
 
   .calendar-buttons {
+    align-items: center;
     display: flex;
     gap: var(--calendar-gap);
-    align-items: center;
 
     .dropdown {
-      position: absolute;
+      gap: var(--calendar-gap);
       inline-size: min-content;
       padding: var(--calendar-gap);
-      gap: var(--calendar-gap);
+      position: absolute;
       transition-behavior: allow-discrete;
       transition-duration: var(--ui-fade-duration);
       transition-property: opacity, display;
     }
-    &[data-application-part="startButtons"] .dropdown { inset-inline-end: calc(var(--calendar-gap) * -1); }
-    &[data-application-part="endButtons"] .dropdown { inset-inline-start: calc(var(--calendar-gap) * -1); }
+    &[data-application-part=startButtons] .dropdown { inset-inline-end: calc(var(--calendar-gap) * -1); }
+    &[data-application-part=endButtons] .dropdown { inset-inline-start: calc(var(--calendar-gap) * -1); }
     .calendar-button { position: relative; }
     .calendar-button:not(:hover, :focus-visible) .dropdown {
       opacity: 0;
@@ -65,22 +65,22 @@
     }
 
     button {
-      block-size: 100%;
-      inline-size: 100%;
-      padding: var(--dnd5e-spacer-6);
       background: none;
+      block-size: 100%;
       border: none;
       color: inherit;
+      inline-size: 100%;
+      padding: var(--dnd5e-spacer-6);
       text-transform: none;
     }
   }
 
   .calendar-core {
-    display: grid;
-    grid-template-columns: minmax(110px, 1fr) 80px minmax(110px, 1fr);
     // TODO: Allow width to be customized
     align-items: center;
+    display: grid;
     gap: var(--dnd5e-spacer-6);
+    grid-template-columns: minmax(110px, 1fr) 80px minmax(110px, 1fr);
   }
   .calendar-date, .calendar-time {
     padding: var(--dnd5e-spacer-6);
@@ -89,32 +89,32 @@
   .calendar-widget {
     --sky-top-color: rgb(0 115 188);
     --sky-bottom-color: rgb(161 176 209);
-
-    position: relative;
-    margin-block: var(--dnd5e-spacer-2);
     align-self: stretch;
     border: 1px solid var(--dnd5e-color-gold);
     border-radius: 3px;
-    overflow: hidden;
     isolation: isolate;
+    margin-block: var(--dnd5e-spacer-2);
+    overflow: hidden;
+
+    position: relative;
 
     &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
       background: linear-gradient(to bottom, var(--sky-top-color), var(--sky-bottom-color));
-      z-index: -1;
+      content: "";
+      inset: 0;
       opacity: ~"calc(.75 + sin((var(--calendar-day-progress) * pi)))";
+      position: absolute;
       transition: opacity var(--calendar-animation);
+      z-index: -1;
     }
   }
   .calendar-stars, .calendar-sun {
-    position: absolute;
     block-size: 100px;
-    inline-size: 100px;
-    top: 6px;
-    left: -10px;
     border-radius: 100%;
+    inline-size: 100px;
+    inset-block-start: 6px;
+    inset-inline-start: -10px;
+    position: absolute;
     transition: rotate var(--calendar-animation);
   }
   .calendar-stars {
@@ -122,11 +122,11 @@
     z-index: -2;
 
     &::before {
-      content: "";
-      position: absolute;
-      inset: -20px;
-      border-radius: 100%;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='filter'%3E%3CfeTurbulence baseFrequency='0.3'/%3E%3CfeColorMatrix values='0 0 0 9 -4 0 0 0 9 -4 0 0 0 9 -4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23filter)'/%3E%3C/svg%3E%0A");
+      border-radius: 100%;
+      content: "";
+      inset: -20px;
+      position: absolute;
     }
   }
   .calendar-sun {
@@ -134,9 +134,9 @@
     --_offset: ~"mod(calc(var(--calendar-day-progress) + 0.5), 2)";
     --_adjusted-distance: calc(var(--calendar-sun-adjustment-factor) * (1 - var(--_offset)));
     --_sun-progress: calc(var(--calendar-day-progress) + var(--_adjusted-distance));
+    opacity: ~"calc(1 + sin((var(--calendar-day-progress) * pi)))";
 
     rotate: calc(var(--_sun-progress) * -.5turn);
-    opacity: ~"calc(1 + sin((var(--calendar-day-progress) * pi)))";
     transition: opacity var(--calendar-animation), rotate var(--calendar-animation);
 
     &::before, &::after {
@@ -144,25 +144,25 @@
       position: absolute;
     }
     &::before {
-      block-size: 100%;
-      inline-size: 100%;
-      inset-inline-start: 50%;
       background:
         radial-gradient(20px 10px, rgb(252 249 214 / .7), transparent),
         radial-gradient(30px 20px, rgb(248 243 161 / .5), transparent),
         radial-gradient(35px 25px, rgb(250 188 90 / .3), transparent),
         radial-gradient(40px 30px, rgb(234 158 111 / .2), transparent);
-      rotate: calc(var(--_sun-progress) * .5turn);
+      block-size: 100%;
+      inline-size: 100%;
+      inset-inline-start: 50%;
       opacity: ~"calc(1 - sin((var(--calendar-day-progress) * pi)))";
+      rotate: calc(var(--_sun-progress) * .5turn);
       transition: opacity var(--calendar-animation), rotate var(--calendar-animation);
     }
     &::after {
+      background: yellow;
       block-size: var(--calendar-sun-size);
+      border-radius: 100%;
       inline-size: var(--calendar-sun-size);
       inset-block-end: calc(var(--calendar-sun-size) * -0.5 + 50%);
       inset-inline-end: calc(var(--calendar-sun-size) * -0.5);
-      background: yellow;
-      border-radius: 100%;
       outline-offset: 5px;
     }
   }

@@ -3,37 +3,33 @@
 /* ----------------------------------------- */
 
 .dnd5e {
-  .window-content {
-    font-size: var(--font-size-13);
-  }
+  .window-content { font-size: var(--font-size-13); }
 
   /* ----------------------------------------- */
   /*  Element Styles                           */
   /* ----------------------------------------- */
 
-  h3 {
-    border-bottom: none;
-  }
+  h3 { border-block-end: none; }
 
   // Item Sheet form fields
-  input[type="text"],
-  input[type="number"],
+  input[type=text],
+  input[type=number],
   select {
-    height: calc(100% - 2px);
-    border: 1px solid var(--dnd5e-color-tan);
     background: rgba(0, 0, 0, 0.05);
+    block-size: calc(100% - 2px);
+    border: 1px solid var(--dnd5e-color-tan);
     color: var(--dnd5e-color-dark);
   }
 
-  input[type="number"].number-lg {
+  input[type=number].number-lg {
     font-size: 3em;
     text-align: center;
   }
 
   // Hovered Fields
-  input[type="text"],
-  input[type="number"],
-  input[type="checkbox"] {
+  input[type=text],
+  input[type=number],
+  input[type=checkbox] {
     &:hover,
     &:focus {
       border: 1px solid #111;
@@ -45,13 +41,13 @@
   input:disabled,
   select:disabled,
   textarea:disabled {
-    color: var(--dnd5e-color-olive);
     border: 1px solid transparent !important;
+    color: var(--dnd5e-color-olive);
     outline: none !important;
     &:hover,
     &:focus {
-      box-shadow: none !important;
       border: 1px solid transparent !important;
+      box-shadow: none !important;
       outline: none !important;
     }
   }
@@ -64,21 +60,21 @@
 
   // Secrets
   .secret .reveal {
-    border: 1px dashed var(--color-border-light-primary);
     background: rgb(255 255 240 / 80%);
+    border: 1px dashed var(--color-border-light-primary);
   }
 
   /* Form Groups */
   .form-group {
     label {
-      flex: 2;
       color: var(--dnd5e-color-olive);
+      flex: 2;
       font-weight: bold;
     }
     .form-fields {
       > * {
         margin: 0 3px 0 0;
-        &:last-child { margin-right: 0; }
+        &:last-child { margin-inline-end: 0; }
       }
     }
   }
@@ -92,31 +88,31 @@
     label.checkbox,
     label.radio {
       flex: auto;
-      text-align: left;
+      text-align: start;
     }
   }
 
   // Form Headers
   .form-header {
-    margin: 0 0 0.25em 0;
-    padding: 2px 0;
-    border-top: var(--dnd5e-border-groove);
-    border-bottom: var(--dnd5e-border-groove);
+    border-block-end: var(--dnd5e-border-groove);
+    border-block-start: var(--dnd5e-border-groove);
     font-family: var(--dnd5e-font-modesto);
     font-size: var(--font-size-20);
     font-weight: 700;
+    margin: 0 0 0.25em 0;
+    padding: 2px 0;
   }
 
   /* Tags */
   .tag {
-    display: inline-block;
-    margin: 0 2px 0 0;
-    padding: 0 3px;
-    font-size: var(--font-size-10);
-    line-height: 16px;
+    background: rgba(0, 0, 0, 0.05);
     border: 1px solid #999;
     border-radius: 3px;
-    background: rgba(0, 0, 0, 0.05);
+    display: inline-block;
+    font-size: var(--font-size-10);
+    line-height: 16px;
+    margin: 0 2px 0 0;
+    padding: 0 3px;
   }
 }
 
@@ -126,12 +122,12 @@
 
 .dnd5e {
   .items-list {
+    color: var(--dnd5e-color-tan);
     list-style: none;
     margin: 0;
+    overflow-block: auto;
     padding: 0;
-    overflow-y: auto;
     scrollbar-width: thin;
-    color: var(--dnd5e-color-tan);
 
     // Child lists
     .item-list {
@@ -142,16 +138,16 @@
 
     // Item Name
     .item-name {
+      align-items: center;
       flex: 2;
+      font-size: var(--font-size-13);
       margin: 0;
       overflow: hidden;
-      font-size: var(--font-size-13);
-      text-align: left;
-      align-items: center;
+      text-align: start;
       h3, h4 {
         margin: 0;
+        overflow-inline: hidden;
         white-space: nowrap;
-        overflow-x: hidden;
       }
     }
 
@@ -168,41 +164,41 @@
     // Individual Item
     .item {
       align-items: center;
+      border-block-end: 1px solid var(--dnd5e-color-faint);
       padding: 0 2px; // to align with the header border
-      border-bottom: 1px solid var(--dnd5e-color-faint);
-      &:last-child { border-bottom: none; }
+      &:last-child { border-block-end: none; }
       .item-name {
         color: var(--dnd5e-color-dark);
         .item-image {
-          flex: 0 0 30px;
-          height: 30px;
-          background-size: cover;
           background-position: 50% 0;
+          background-size: cover;
+          block-size: 30px;
           border: none;
-          margin-right: 5px;
+          flex: 0 0 30px;
+          margin-inline-end: 5px;
         }
       }
     }
 
     // Section Header
     .items-header {
-      height: 28px;
-      margin: 2px 0;
-      padding: 0;
       align-items: center;
       background: rgba(0, 0, 0, 0.05);
+      block-size: 28px;
       border: var(--dnd5e-border-groove);
       font-weight: bold;
+      margin: 2px 0;
+      padding: 0;
       > * {
         font-size: var(--font-size-12);
         text-align: center;
       }
       h3 {
-        padding-left: 5px;
         font-family: var(--dnd5e-font-modesto);
         font-size: var(--font-size-16);
         font-weight: 700;
-        text-align: left;
+        padding-inline-start: 5px;
+        text-align: start;
       }
     }
   }

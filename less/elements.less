@@ -3,26 +3,26 @@
 /* ---------------------------------- */
 
 copyable-text {
+  cursor: var(--cursor-pointer);
   text-decoration: underline;
   text-decoration-style: dashed;
-  cursor: var(--cursor-pointer);
   &:hover, &:has(:focus-visible) {
     text-decoration-color: var(--color-shadow-primary);
     button { text-shadow: 0 0 4px var(--color-shadow-primary); }
   }
   button.copy-button {
-    display: inline;
-    block-size: unset;
-    inline-size: unset;
-    margin: 0;
-    margin-inline-start: 3px;
-    border: none;
-    padding: 0;
     background: none;
+    block-size: unset;
+    border: none;
     box-shadow: none;
     color: currentcolor;
+    display: inline;
     font-size: inherit;
+    inline-size: unset;
     line-height: normal;
+    margin: 0;
+    margin-inline-start: 3px;
+    padding: 0;
 
     &:hover, &:focus { box-shadow: none; }
   }
@@ -33,15 +33,15 @@ copyable-text {
 /* ---------------------------------- */
 
 double-range-picker {
-  display: flex;
   align-items: center;
+  display: flex;
   gap: var(--dnd5e-spacer-8);
-  > input[type="range"] { flex: 1; }
-  > input[type="number"] {
+  > input[type=range] { flex: 1; }
+  > input[type=number] {
     flex: 0 0 40px;
-    text-align: center;
-    padding: 0;
     font-size: 0.8em;
+    padding: 0;
+    text-align: center;
   }
 }
 
@@ -55,44 +55,40 @@ filter-state {
   --filter-state-positive-color: rgb(0 128 0);
   --filter-state-negative-color: rgb(185 46 36);
   --filter-state-size: 1em;
+  block-size: var(--filter-state-size);
 
   display: inline-block;
   flex: 0 0 var(--filter-state-size);
-  width: var(--filter-state-size);
-  height: var(--filter-state-size);
+  inline-size: var(--filter-state-size);
 
   &:focus, &:focus-visible { outline: none; }
 
   .indicator {
-    transition: all 250ms ease, outline-color .5s;
     border-radius: 3px;
     outline: 2px solid transparent;
+    transition: all 250ms ease, outline-color .5s;
 
     &::before {
-      content: "\f0c8";
-      width: var(--filter-state-size);
-      height: var(--filter-state-size);
+      block-size: var(--filter-state-size);
       color: var(--filter-state-background-color);
+      content: "\f0c8";
       font-family: var(--font-awesome);
       font-size: var(--filter-state-size);
+      inline-size: var(--filter-state-size);
       line-height: var(--filter-state-size);
     }
     &[data-value="1"]::before {
-      content: "\f151";
       color: var(--filter-state-positive-color);
+      content: "\f151";
     }
     &[data-value="-1"]::before {
-      content: "\f150";
       color: var(--filter-state-negative-color);
+      content: "\f150";
     }
   }
 
-  &:not(:disabled) .indicator {
-    cursor: var(--cursor-pointer);
-  }
-  &:focus-visible .indicator {
-    outline: 2px solid var(--filter-state-focus-color);
-  }
+  &:not(:disabled) .indicator { cursor: var(--cursor-pointer); }
+  &:focus-visible .indicator { outline: 2px solid var(--filter-state-focus-color); }
 }
 
 /* ---------------------------------- */
@@ -101,13 +97,13 @@ filter-state {
 
 filters-input {
   &, filter-comparison, filter-operator {
-    display: flex;
     align-items: center;
+    display: flex;
     gap: var(--dnd5e-spacer-4);
   }
   filters-breakdown {
-    flex: 1;
     display: flex;
+    flex: 1;
     flex-wrap: wrap;
     font-family: var(--dnd5e-font-roboto);
     font-size: var(--font-size-11);
@@ -118,24 +114,24 @@ filters-input {
     padding: 0.1875rem var(--dnd5e-spacer-6);
 
     filter-key { display: contents; }
-    &[operator="exact"] > filter-key::after { content: "="; }
-    &[operator="gt"] > filter-key::after { content: ">"; }
-    &[operator="gte"] > filter-key::after { content: "≥"; }
-    &[operator="lt"] > filter-key::after { content: "<"; }
-    &[operator="lte"] > filter-key::after { content: "≤"; }
-    &[operator$="startswith"] > filter-key::after { content: "⋞"; }
-    &[operator$="endswith"] > filter-key::after { content: "⋟"; }
-    &[operator$="contains"] > filter-key::after { content: "⊇"; }
-    &[operator^="has"] > filter-key::after { content: "∋"; }
-    &[operator="in"] > filter-key::after { content: "∈"; }
-    &[operator="empty"] > filter-key::after { content: "∅"; }
-    &[operator="subsetof"] > filter-key::after { content: "⊆"; }
+    &[operator=exact] > filter-key::after { content: "="; }
+    &[operator=gt] > filter-key::after { content: ">"; }
+    &[operator=gte] > filter-key::after { content: "≥"; }
+    &[operator=lt] > filter-key::after { content: "<"; }
+    &[operator=lte] > filter-key::after { content: "≤"; }
+    &[operator$=startswith] > filter-key::after { content: "⋞"; }
+    &[operator$=endswith] > filter-key::after { content: "⋟"; }
+    &[operator$=contains] > filter-key::after { content: "⊇"; }
+    &[operator^=has] > filter-key::after { content: "∋"; }
+    &[operator=in] > filter-key::after { content: "∈"; }
+    &[operator=empty] > filter-key::after { content: "∅"; }
+    &[operator=subsetof] > filter-key::after { content: "⊆"; }
   }
   filter-operator {
     flex-wrap: wrap;
 
     &::before, &::after { font-size: var(--font-size-18); }
-    &:not([operator="NOT"]) {
+    &:not([operator=NOT]) {
       &::before { content: "⟨"; }
       &::after { content: "⟩"; }
     }
@@ -147,7 +143,7 @@ filters-input {
 /* ---------------------------------- */
 
 identifier-input {
-  > * { width: 100%; }
+  > * { inline-size: 100%; }
 }
 
 /* ---------------------------------- */
@@ -161,37 +157,37 @@ slide-toggle {
   --slide-toggle-thumb-width: calc(var(--slide-toggle-height) - var(--slide-toggle-padding) * 2);
   --slide-toggle-thumb-height: var(--slide-toggle-thumb-width);
   --slide-toggle-transition-time: 250ms;
-
-  display: inline-block;
-  width: var(--slide-toggle-width);
-  height: var(--slide-toggle-height);
+  block-size: var(--slide-toggle-height);
   cursor: var(--cursor-pointer);
 
+  display: inline-block;
+  inline-size: var(--slide-toggle-width);
+
   .slide-toggle-track {
-    width: 100%;
-    height: 100%;
     background: var(--slide-toggle-track-color-unchecked, black);
+    block-size: 100%;
     border-radius: calc((var(--slide-toggle-height) * 2) / 3);
     box-shadow: 0 0 8px rgb(0 0 0 / 45%);
     display: flex;
     flex-direction: row;
+    inline-size: 100%;
     justify-content: start;
     padding: var(--slide-toggle-padding);
   }
 
   .slide-toggle-thumb {
-    width: var(--slide-toggle-thumb-width);
-    height: var(--slide-toggle-thumb-height);
-    border-radius: 100%;
     background: var(--slide-toggle-thumb-color, white);
+    block-size: var(--slide-toggle-thumb-height);
+    border-radius: 100%;
     box-shadow: 0 0 8px rgb(0 0 0 / 45%);
+    inline-size: var(--slide-toggle-thumb-width);
     text-align: center;
     transition: margin-left var(--slide-toggle-transition-time) ease;
   }
 
   /* Checked state */
   &[checked] .slide-toggle-track { background: var(--slide-toggle-track-color-checked, #3ba55d); }
-  &[checked] .slide-toggle-thumb { margin-left: calc(100% - var(--slide-toggle-thumb-width)); }
+  &[checked] .slide-toggle-thumb { margin-inline-start: calc(100% - var(--slide-toggle-thumb-width)); }
 }
 
 /* ---------------------------------- */
@@ -208,50 +204,50 @@ dnd5e-icon {
 /* ---------------------------------- */
 
 .dnd5e2 item-list-controls search, .dnd5e2 .filter-element search {
-  display: flex;
   align-items: center;
-  border-radius: 4px;
   background: var(--dnd5e-background-card);
-  box-shadow: 0 0 6px var(--dnd5e-shadow-45);
   border: var(--dnd5e-border-gold);
-  padding-right: var(--dnd5e-spacer-4);
+  border-radius: 4px;
+  box-shadow: 0 0 6px var(--dnd5e-shadow-45);
+  display: flex;
+  padding-inline-end: var(--dnd5e-spacer-4);
   position: relative;
 
-  > input[type="text"] {
-    flex: 1;
+  > input[type=text] {
     background: none;
+    block-size: unset;
     border: none;
-    padding: var(--dnd5e-spacer-12) var(--dnd5e-spacer-8) var(--dnd5e-spacer-12) 2.25rem;
-    font-size: var(--font-size-13);
-    height: unset;
-    line-height: 1;
+    flex: 1;
     font-family: var(--dnd5e-font-roboto);
+    font-size: var(--font-size-13);
+    line-height: 1;
     outline: none;
+    padding: var(--dnd5e-spacer-12) var(--dnd5e-spacer-8) var(--dnd5e-spacer-12) 2.25rem;
 
     &:hover, &:focus-visible {
-      outline: none;
       box-shadow: 0 0 12px var(--dnd5e-color-gold);
+      outline: none;
     }
   }
 
   &::before {
+    color: var(--color-text-tertiary);
     content: "\f002";
     font-family: var(--font-awesome);
     font-weight: bold;
-    color: var(--color-text-tertiary);
+    inset-inline-start: .75rem;
     position: absolute;
-    left: .75rem;
   }
 
   .controls {
+    align-items: stretch;
+    align-self: stretch;
     display: flex;
     padding: var(--dnd5e-spacer-8) 0;
-    align-self: stretch;
-    align-items: stretch;
   }
 
   .filter-control {
-    height: 100%;
+    block-size: 100%;
     color: var(--filter-control-color);
     font-size: var(--font-size-16);
     padding: 0 var(--dnd5e-spacer-6);
@@ -270,12 +266,12 @@ dnd5e-icon {
   }
 
   .filter-control.filter {
-    border-right: var(--dnd5e-border-separator-faint);
-    padding-right: var(--dnd5e-spacer-10);
-    &:hover { border-right: var(--dnd5e-border-separator-faint); }
+    border-inline-end: var(--dnd5e-border-separator-faint);
+    padding-inline-end: var(--dnd5e-spacer-10);
+    &:hover { border-inline-end: var(--dnd5e-border-separator-faint); }
   }
 
-  .filter-control[data-action="sort"] { padding-left: var(--dnd5e-spacer-10); }
+  .filter-control[data-action=sort] { padding-inline-start: var(--dnd5e-spacer-10); }
 }
 
 /* ---------------------------------- */
@@ -292,15 +288,15 @@ document-tags:has(> .content-link) {
 /* ---------------------------------- */
 
 section.secret > button.reveal {
-  width: unset;
-  height: unset;
-  padding: 3px var(--dnd5e-spacer-6);
-  margin: calc(var(--dnd5e-spacer-10) * -1) auto calc(var(--dnd5e-spacer-8) * -1);
-  font-size: var(--font-size-10);
+  block-size: unset;
   border-style: solid;
-  text-transform: uppercase;
-  font-weight: bold;
   font-family: var(--dnd5e-font-roboto);
+  font-size: var(--font-size-10);
+  font-weight: bold;
+  inline-size: unset;
+  margin: calc(var(--dnd5e-spacer-10) * -1) auto calc(var(--dnd5e-spacer-8) * -1);
+  padding: 3px var(--dnd5e-spacer-6);
+  text-transform: uppercase;
 }
 
 /* -------------------------------------------- */
@@ -390,8 +386,8 @@ prose-mirror {
     color: var(--pill-colored-text-color);
 
     &::before {
-      content: "\f00d";
       color: var(--color-level-error);
+      content: "\f00d";
     }
   }
 
@@ -429,8 +425,8 @@ prose-mirror {
         block-size: unset;
         color: var(--dnd5e-color-gold);
         font-size: var(--font-size-10);
-        padding: 1px var(--dnd5e-spacer-4);
         margin-inline-start: calc(var(--dnd5e-spacer-4) * -1);
+        padding: 1px var(--dnd5e-spacer-4);
 
         &[hidden] { display: none; }
 
