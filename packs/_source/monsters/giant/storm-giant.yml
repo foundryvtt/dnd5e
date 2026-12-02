@@ -1871,7 +1871,11 @@ items:
             condition: ''
             override: false
           consumption:
-            targets: []
+            targets:
+              - type: itemUses
+                value: '1'
+                target: ''
+                scaling: {}
             scaling:
               allowed: false
               max: ''
@@ -1948,8 +1952,11 @@ items:
           _id: Y2GMAvtp4yB0QcvH
       uses:
         spent: 0
-        recovery: []
-        max: ''
+        recovery:
+          - period: recharge
+            formula: '5'
+            type: recoverAll
+        max: '1'
       advancement: {}
       description:
         value: >-
