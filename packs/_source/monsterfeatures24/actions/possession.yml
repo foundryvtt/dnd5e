@@ -56,7 +56,7 @@ system:
         onSave: none
       save:
         ability:
-          - con
+          - cha
         dc:
           calculation: cha
           formula: 8 + @mod + @prof
