@@ -1,7 +1,7 @@
 import aggregateDamageRolls from "../../dice/aggregate-damage-rolls.mjs";
 import simplifyRollFormula from "../../dice/simplify-roll-formula.mjs";
 import AppliedRules from "../../documents/applied-rules.mjs";
-import { safePropertyExists, staticID } from "../../utils.mjs";
+import { safePropertyExists, simplifyBonus, staticID } from "../../utils.mjs";
 import FormulaField from "../fields/formula-field.mjs";
 import IdentifierField from "../fields/identifier-field.mjs";
 import ActivationField from "../shared/activation-field.mjs";
@@ -272,6 +272,17 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
     let ability;
     if ( this.isSpell ) ability = this.item.system.availableAbilities?.first();
     return ability ?? this.actor?.spellcastingAbility ?? null;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Whether this activity uses the spellcasting modifier for `@mod`.
+   * @type {boolean}
+   * @protected
+   */
+  get _usesSpellcastingModifier() {
+    return this.isSpell;
   }
 
   /* -------------------------------------------- */
@@ -888,7 +899,21 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
     const rollData = this.item.getRollData(options);
     rollData.activity = { ...this };
     rollData.consumed = this.item.flags.dnd5e?.consumed;
-    rollData.mod = this.actor?.system.abilities?.[options.roll?.ability ?? this.ability]?.mod ?? 0;
+    const { abilityModifier } = this.item.system;
+    const selected = options.roll?.ability;
+    const override = abilityModifier && this._usesSpellcastingModifier
+      && (!selected || (selected === this.spellcastingAbility));
+    const ability = override ? this.spellcastingAbility : (selected ?? this.ability);
+    rollData.mod = this.actor?.system.abilities?.[ability]?.mod ?? 0;
+    if ( override ) {
+      // Use flat proficiency for the modifier formula without changing the roll's proficiency die.
+      let data = rollData;
+      if ( rollData.prof && !Number.isNumeric(rollData.prof.term) ) {
+        data = { ...rollData, prof: rollData.prof.clone() };
+        data.prof.deterministic = true;
+      }
+      rollData.mod = simplifyBonus(abilityModifier, data);
+    }
     return rollData;
   }
 

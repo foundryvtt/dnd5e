@@ -151,6 +151,14 @@ export default class BaseAttackActivityData extends BaseActivityData {
   }
 
   /* -------------------------------------------- */
+
+  /** @override */
+  get _usesSpellcastingModifier() {
+    if ( this.attack.ability ) return this.attack.ability === "spellcasting";
+    return this.attack.type.classification === "spell";
+  }
+
+  /* -------------------------------------------- */
   /*  Data Migration                              */
   /* -------------------------------------------- */
 
@@ -283,7 +291,7 @@ export default class BaseAttackActivityData extends BaseActivityData {
       "rolls.attack", `rolls.attack.${this.getActionType(attackMode)}`
     ], { rules: { category: "attack", actor: this.actor, item: this.item, rollData } }) : {};
     const { parts, data } = CONFIG.Dice.BasicRoll.constructParts({
-      mod: rollData.roll.ability ? rollData.mod : null,
+      mod: (rollData.roll.ability || rollData.mod) ? rollData.mod : null,
       prof: weapon.prof?.term,
       bonus: this.attack.bonus,
       weaponMagic: weapon.magicAvailable ? weapon.magicalBonus : null,

@@ -43,6 +43,13 @@ export default class BaseCheckActivityData extends BaseActivityData {
   }
 
   /* -------------------------------------------- */
+
+  /** @override */
+  get _usesSpellcastingModifier() {
+    return !this.check.dc.calculation || (this.check.dc.calculation === "spellcasting");
+  }
+
+  /* -------------------------------------------- */
   /*  Data Migration                              */
   /* -------------------------------------------- */
 
@@ -67,7 +74,10 @@ export default class BaseCheckActivityData extends BaseActivityData {
     let ability;
     if ( this.check.dc.calculation ) ability = this.ability;
     else this.check.dc.value = simplifyBonus(this.check.dc.formula, rollData);
-    if ( ability ) this.check.dc.value = this.actor?.system.abilities?.[ability]?.dc
+    if ( (this.check.dc.calculation === "spellcasting") && this.item.system.abilityModifier ) {
+      this.check.dc.value = this.actor?.system.calculateAbilityDC?.(ability, { mod: rollData.mod });
+    }
+    else if ( ability ) this.check.dc.value = this.actor?.system.abilities?.[ability]?.dc
       ?? 8 + (this.actor?.system.attributes?.prof ?? 0);
 
     if ( !this.check.dc.value ) this.check.dc.value = null;

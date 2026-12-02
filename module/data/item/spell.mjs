@@ -1,6 +1,7 @@
 import { getRulesVersion } from "../../enrichers.mjs";
 import { filteredKeys, formatNumber } from "../../utils.mjs";
 import ItemDataModel from "../abstract/item-data-model.mjs";
+import FormulaField from "../fields/formula-field.mjs";
 import IdentifierField from "../fields/identifier-field.mjs";
 import ActivationField from "../shared/activation-field.mjs";
 import DurationField from "../shared/duration-field.mjs";
@@ -40,6 +41,7 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
   static defineSchema() {
     return this.mergeSchema(super.defineSchema(), {
       ability: new StringField({ label: "DND5E.SpellAbility" }),
+      abilityModifier: new FormulaField({ deterministic: true, persisted: false }),
       activation: new ActivationField(),
       duration: new DurationField(),
       level: new NumberField({ required: true, integer: true, initial: 1, min: 0, label: "DND5E.SpellLevel" }),
