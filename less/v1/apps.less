@@ -2,17 +2,6 @@
 /*  All DnD5e Apps                           */
 /* ----------------------------------------- */
 
-.dialog {
-  label:has(input[type="checkbox"]) {
-    display: flex;
-    margin-block-end: 0.5em;
-
-    > input[type="checkbox"] {
-      flex-basis: auto;
-    }
-  }
-}
-
 .dnd5e {
   .window-content {
     font-size: var(--font-size-13);
@@ -217,4 +206,13 @@
       }
     }
   }
+}
+
+/* ----------------------------------------- */
+/*  Multi Select                             */
+/* ----------------------------------------- */
+
+.dnd5e multi-select .tags {
+  flex-wrap: wrap;
+  .tag { cursor: var(--cursor-pointer); }
 }

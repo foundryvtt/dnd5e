@@ -499,17 +499,14 @@
   }
 }
 
-.table-of-contents:is(.app, .application) {
+.table-of-contents.application {
   .window-header { background: var(--color-header-background); }
 
   .window-content {
     background: var(--dnd5e-sheet-background);
     color: var(--color-text-dark-primary);
+    overflow: auto;
   }
-}
-
-.table-of-contents.application {
-  .window-content { overflow: auto; }
 
   h2 {
     font-family: var(--font-sans);
@@ -586,7 +583,7 @@
 /* ----------------------------------------- */
 
 /* Tracker CSS */
-.app.sheet .srd-tracker {
+.sheet.dnd5e2-journal .srd-tracker {
 
   --entry-border-color: rgb(211, 203, 209);
 
@@ -689,33 +686,5 @@
   .col {
     flex-grow: 1;
     margin: 5px;
-  }
-}
-
-/* -------------------------------------------- */
-/*  Legacy                                      */
-/* -------------------------------------------- */
-
-.dnd5e2-journal.app .journal-entry-content { background: var(--dnd5e-background-texture-paper-red); }
-
-.dnd5e2-journal.app .editable {
-  .journal-header {
-    flex: 0;
-    flex-wrap: nowrap;
-    .title {
-      height: 50px;
-      background: rgb(0 0 0 / .1);
-      border-radius: 4px;
-      font-size: var(--font-size-32);
-      line-height: 50px;
-    }
-    .page-level {
-      flex: 0 0 110px;
-      align-items: flex-end;
-    }
-    .heading-level {
-      width: 100%;
-      align-items: center;
-    }
   }
 }

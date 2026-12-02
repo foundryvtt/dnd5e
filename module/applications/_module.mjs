@@ -22,7 +22,6 @@ export { default as CompendiumBrowser } from "./compendium-browser.mjs";
 export { default as ContextMenu5e } from "./context-menu.mjs";
 export { default as CreateDocumentDialog } from "./create-document-dialog.mjs";
 export { default as CurrencyManager } from "./currency-manager.mjs";
-export { default as DialogMixin } from "./dialog-mixin.mjs";
 export { default as FiltersEditor } from "./filters-editor.mjs";
 export { default as PropertyAttribution } from "./property-attribution.mjs";
 export { default as RollTableSheet5e } from "./roll-table-sheet.mjs";
@@ -31,4 +30,5 @@ export { PrototypeTokenConfig5e, TokenConfig5e } from "./token-config.mjs";
 export { default as WelcomeScreen } from "./welcome-screen.mjs";
 
 // Deprecated
+export { default as DialogMixin } from "./dialog-mixin.mjs";
 export { default as SheetConfig } from "./sheet-config.mjs";
