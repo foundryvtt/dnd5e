@@ -62,10 +62,13 @@ export default class ApplyActiveEffect5eRegionBehaviorType extends foundry.data.
     const actor = token.actor;
     if ( !actor || !this._evaluateConditions(token) ) return;
     const resumeMovement = movement ? token.pauseMovement() : undefined;
-    const effects = this.effects ? await Promise.all(this.effects.map(fromUuid)) : [];
-    const toCreate = await this._getEffectsToCreate(actor, effects);
-    if ( toCreate.length ) await actor.createEmbeddedDocuments("ActiveEffect", toCreate);
-    await resumeMovement?.();
+    try {
+      const effects = this.effects ? await Promise.all(this.effects.map(fromUuid)) : [];
+      const toCreate = await this._getEffectsToCreate(actor, effects);
+      if ( toCreate.length ) await actor.createEmbeddedDocuments("ActiveEffect", toCreate);
+    } finally {
+      await resumeMovement?.();
+    }
   }
 
   /* -------------------------------------------- */
@@ -83,8 +86,11 @@ export default class ApplyActiveEffect5eRegionBehaviorType extends foundry.data.
     const toDelete = this.#getEffectsToDelete(actor);
     if ( !toDelete.length ) return;
     const resumeMovement = movement ? token.pauseMovement() : undefined;
-    await actor.deleteEmbeddedDocuments("ActiveEffect", toDelete);
-    await resumeMovement?.();
+    try {
+      await actor.deleteEmbeddedDocuments("ActiveEffect", toDelete);
+    } finally {
+      await resumeMovement?.();
+    }
   }
 
   /* -------------------------------------------- */
