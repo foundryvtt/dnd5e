@@ -3,7 +3,13 @@ import ActiveEffectDataModel from "../abstract/active-effect-data-model.mjs";
 const { NumberField, StringField } = foundry.data.fields;
 
 /**
+ * @import { EnchantmentActiveEffectSystemData } from "./_types.mjs";
+ */
+
+/**
  * System data model for condition active effects.
+ * @extends {ActiveEffectDataModel<ConditionActiveEffectSystemData>}
+ * @mixes ConditionActiveEffectSystemData
  */
 export default class ConditionData extends ActiveEffectDataModel {
   /** @inheritDoc */

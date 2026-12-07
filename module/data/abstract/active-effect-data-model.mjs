@@ -4,7 +4,13 @@ import FiltersField from "../fields/filters-field.mjs";
 const { DocumentIdField, DocumentUUIDField, SchemaField, StringField } = foundry.data.fields;
 
 /**
+ * @import { SharedActiveEffectSystemData } from "./_types.mjs";
+ */
+
+/**
  * Abstract base class to add some shared functionality to all of the system's custom active effect types.
+ * @extends {ActiveEffectTypeDataModel<SharedActiveEffectSystemData>}
+ * @mixes SharedActiveEffectSystemData
  * @abstract
  */
 export default class ActiveEffectDataModel extends foundry.data.ActiveEffectTypeDataModel {
