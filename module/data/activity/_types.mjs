@@ -116,6 +116,7 @@
  * @property {object} restrictions
  * @property {boolean} restrictions.allowMagical    Allow enchantments to be applied to items that are already magical.
  * @property {Set<string>} restrictions.categories  Item categories to restrict to.
+ * @property {Filter} restrictions.filter           Arbitrary filter used to validate items.
  * @property {Set<string>} restrictions.properties  Item properties to restrict to.
  * @property {string} restrictions.type             Item type to which this enchantment can be applied.
  */

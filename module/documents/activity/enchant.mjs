@@ -277,6 +277,12 @@ export default class EnchantActivity extends ActivityMixin(BaseEnchantActivityDa
       })));
     }
 
+    if ( !this.restrictions.filter.check(item.getRollData()) ) {
+      errors.push(new EnchantmentError(_loc("DND5E.ENCHANT.Warning.InvalidFilter", {
+        requirements: this.restrictions.filter.makeLabel({ item, prefixItemName: false })
+      })));
+    }
+
     /**
      * A hook event that fires while validating whether an enchantment can be applied to a specific item.
      * @function dnd5e.canEnchant

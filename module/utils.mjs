@@ -2,7 +2,7 @@ import TargetsField from "./data/chat-message/fields/targets-field.mjs";
 
 /**
  * @import {
- *   FilterTargetUnitsCallback, TargetDescriptor5e, UnitConfiguration, UnitConversionOptions
+ *   AttributeLabelOptions, FilterTargetUnitsCallback, TargetDescriptor5e, UnitConfiguration, UnitConversionOptions
  * } from "./_types.mjs";
  * @import { RollData } from "./documents/_types.mjs";
  */
@@ -1495,11 +1495,8 @@ const _attributeLabelCache = {
 /**
  * Convert an attribute path to a human-readable label. Assumes paths are on an actor unless an reference item
  * is provided.
- * @param {string} attr                       The attribute path.
- * @param {object} [options]
- * @param {Actor5e} [options.actor]           An optional reference actor.
- * @param {Item5e|true} [options.item]        An optional reference item, or `true` to treat it as a generic item.
- * @param {boolean} [options.prefixItemName]  Prefix label with item name when applied to item or activity.
+ * @param {string} attr                      The attribute path.
+ * @param {AttributeLabelOptions} [options]  Options to configure label creation.
  * @returns {string|void}
  */
 export function getHumanReadableAttributeLabel(attr, { actor, item, prefixItemName=true }={}) {

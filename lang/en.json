@@ -2917,6 +2917,10 @@
         "label": "Valid Categories",
         "hint": "Specific item categories to which this enchantment can be applied."
       },
+      "filter": {
+        "label": "Filter",
+        "hint": "Arbitrary restrictions on item checked against an item's roll data."
+      },
       "properties": {
         "label": "Valid Properties",
         "hint": "Specific item properties which must be present for this enchantment to be applied."
@@ -2948,6 +2952,7 @@
   "Title": "Enchant",
   "Warning": {
     "ConcentrationEnded": "Cannot apply this enchantment because concentration has ended.",
+    "InvalidFilter": "Item did not meet requirements: {requirements}.",
     "MissingProperty": "Item must have one of these properties to be enchanted: {validProperties}.",
     "NoMagicalItems": "Items that are already magical cannot be enchanted.",
     "NoTargetActor": "Enchanting from a compendium requires an assigned character or selected token.",
@@ -3538,6 +3543,35 @@
 "DND5E.FILTER": {
   "Action": {
     "Edit": "Edit Filters"
+  },
+  "Description": {
+    "Comparison": {
+      "contains": "{label} contains {value}",
+      "endswith": "{label} ends with {value}",
+      "empty": "{label} is empty",
+      "exact": "{label} equals {value}",
+      "gt": "{label} greater than {value}",
+      "gte": "{label} greater than or equal to {value}",
+      "has": "{label} has {value}",
+      "hasany": "{label} has any of {value}",
+      "hasall": "{label has all of {value}",
+      "icontains": "{label} contains {value} (ignoring case)",
+      "iendswith": "{label} ends with {value} (ignoring case)",
+      "in": "{label} is in {value}",
+      "istartswith": "{label} starts with {value} (ignoring case)",
+      "lt": "{label} less than {value}",
+      "lte": "{label} less than or equal to {value}",
+      "startswith": "{label} starts with {value}",
+      "subset": "{label} is a subset of {value}"
+    },
+    "Operator": {
+      "AND": "{conjunction}",
+      "NAND": "not all of {conjunction}",
+      "NOR": "neither {disjunction}",
+      "NOT": "not {value}",
+      "OR": "any of {disjunction}",
+      "XOR": "one of {disjunction}"
+    }
   },
   "Empty": "No Filters",
   "Invalid": "Invalid Filter",
