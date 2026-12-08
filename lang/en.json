@@ -4255,6 +4255,11 @@
   "Header": "Feature Prerequisites",
   "FIELDS": {
     "prerequisites": {
+      "filter": {
+        "display": "{requirements}",
+        "hint": "Arbitrary prerequisites to take item checked against an actor's roll data.",
+        "label": "Other Requirements"
+      },
       "items": {
         "display": "{items}",
         "hint": "Identifiers for items that the character must have before selecting this item.",
@@ -4280,6 +4285,7 @@
     "Valid": "Prerequisite Validation Succeeded"
   },
   "Warning": {
+    "InvalidFilter": "must have {requirements}",
     "InvalidLevel": "must be at least level {level}",
     "Message": "{actor} {requirements} in order to take this {type}.",
     "MissingItem": "must have previously taken {items}",

@@ -1,5 +1,6 @@
 import { formatNumber } from "../../utils.mjs";
 import ItemDataModel from "../abstract/item-data-model.mjs";
+import FiltersField from "../fields/filters-field.mjs";
 import FormulaField from "../fields/formula-field.mjs";
 import IdentifierField from "../fields/identifier-field.mjs";
 import ActivitiesTemplate from "./templates/activities.mjs";
@@ -51,6 +52,7 @@ export default class FeatData extends ItemDataModel.mixin(
         period: new StringField()
       }),
       prerequisites: new SchemaField({
+        filter: new FiltersField(),
         items: new SetField(new IdentifierField({ allowType: true })),
         level: new NumberField({ integer: true, min: 0 }),
         repeatable: new BooleanField()
@@ -346,6 +348,10 @@ export default class FeatData extends ItemDataModel.mixin(
     const results = this.validatePrerequisites({ actor, added, level });
     const messages = [];
 
+    if ( results.get("level")?.valid === false ) {
+      messages.push(_loc("DND5E.Prerequisites.Warning.InvalidLevel", { level: this.prerequisites.level }));
+    }
+
     if ( results.get("items")?.valid === false ) {
       messages.push(_loc("DND5E.Prerequisites.Warning.MissingItem", {
         items: game.i18n.getListFormatter({ type: "disjunction" }).format(
@@ -354,12 +360,14 @@ export default class FeatData extends ItemDataModel.mixin(
       }));
     }
 
-    if ( results.get("repeatable")?.valid === false ) {
-      messages.push(_loc("DND5E.Prerequisites.Warning.NotRepeatable", { name: this.parent.name }));
+    if ( results.get("filter")?.valid === false ) {
+      messages.push(_loc("DND5E.Prerequisites.Warning.InvalidFilter", {
+        requirements: this.prerequisites.filter.makeLabel({ actor })
+      }));
     }
 
-    if ( results.get("level")?.valid === false ) {
-      messages.push(_loc("DND5E.Prerequisites.Warning.InvalidLevel", { level: this.prerequisites.level }));
+    if ( results.get("repeatable")?.valid === false ) {
+      messages.push(_loc("DND5E.Prerequisites.Warning.NotRepeatable", { name: this.parent.name }));
     }
 
     if ( !messages.length ) return true;
@@ -410,7 +418,7 @@ export default class FeatData extends ItemDataModel.mixin(
     const prerequisites = new Map();
     const legacy = (this.source.rules === "2014") || (dnd5e.settings.rulesVersion === "legacy") ? "Legacy" : "";
 
-    // If a feature has a level pre-requisite, make sure it is less than or equal to current level
+    // If a feature has a level prerequisite, make sure it is less than or equal to current level
     if ( Number.isFinite(this.prerequisites.level) ) prerequisites.set("level", {
       label: _loc(`DND5E.Prerequisites.FIELDS.prerequisites.level.display${legacy}`, {
         level: formatNumber(this.prerequisites.level),
@@ -420,7 +428,7 @@ export default class FeatData extends ItemDataModel.mixin(
       valid: Number.isFinite(level) ? level >= this.prerequisites.level : null
     });
 
-    // If a feature has item pre-requisites, make sure the other items exist on the actor
+    // If a feature has item prerequisites, make sure the other items exist on the actor
     if ( this.prerequisites.items.size ) prerequisites.set("items", {
       label: _loc("DND5E.Prerequisites.FIELDS.prerequisites.items.display", {
         items: game.i18n.getListFormatter({ type: "disjunction" }).format(
@@ -429,6 +437,15 @@ export default class FeatData extends ItemDataModel.mixin(
       }),
       valid: actor ? Array.from(this.prerequisites.items).some(i => actor.identifiedItems.get(i)?.size) : null
     });
+
+    // Check against arbitrary Filter
+    if ( !this.prerequisites.filter.isEmpty ) {
+      const data = actor.getRollData();
+      prerequisites.set("filter", {
+        label: this.prerequisites.filter.makeLabel({ data, actor }),
+        valid: this.prerequisites.filter.check(data)
+      });
+    }
 
     // Check to ensure the item doesn't already exist on actor if it is not repeatable
     if ( actor && !this.prerequisites.repeatable && actor.sourcedItems?.get(this.parent.uuid)?.size
