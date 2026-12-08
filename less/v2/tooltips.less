@@ -164,18 +164,24 @@
       margin: 0;
       text-align: center;
 
-      .prerequisite::after {
-        font-family: var(--font-awesome);
-        font-weight: 900;
-        padding-inline-start: var(--dnd5e-spacer-4);
-      }
-      .prerequisite.valid::after {
-        color: var(--dnd5e-color-success);
-        content: "\f00c";
-      }
-      .prerequisite.invalid::after {
-        color: var(--dnd5e-color-failure);
-        content: "\f00d";
+      :is(.prerequisite, .filter-part) {
+        &::after {
+          font-family: var(--font-awesome);
+          font-weight: 900;
+          padding-inline-start: var(--dnd5e-spacer-4);
+        }
+        &.valid::after {
+          color: var(--dnd5e-color-success);
+          content: "\f00c";
+        }
+        &.invalid:not(:has(.invalid))::after {
+          color: var(--dnd5e-color-failure);
+          content: "\f00d";
+        }
+        &.valid .filter-part::after {
+          content: "";
+          padding: 0;
+        }
       }
     }
 

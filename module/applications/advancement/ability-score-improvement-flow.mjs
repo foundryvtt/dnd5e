@@ -172,18 +172,19 @@ export default class AbilityScoreImprovementFlow extends AdvancementFlow {
         types: new Set(["feat"])
       }
     };
-    const result = await CompendiumBrowser.selectOne({ filters, tab: "feats" }, this.manager?._detachOptions());
+    const result = await CompendiumBrowser.selectOne({
+      filters,
+      prerequisites: {
+        validate: item => item.system.validatePrerequisites({ actor: this.advancement.actor, level: this.featureLevel })
+      },
+      tab: "feats"
+    }, this.manager?._detachOptions());
     if ( !result ) return;
 
-    // TODO: Remove this unnecessary check when https://github.com/foundryvtt/dnd5e/issues/5139 is implemented
-    const item = await fromUuid(result);
-    const isValid = item.system.assertPrerequisites?.(this.advancement.actor, { showMessage: true });
-    if ( isValid === true ) {
-      await this.advancement.apply(this.level, {
-        retainedItems: this.retainedData?.retainedItems, type: "feat", uuid: result
-      });
-      this.render();
-    }
+    await this.advancement.apply(this.level, {
+      retainedItems: this.retainedData?.retainedItems, type: "feat", uuid: result
+    });
+    this.render();
   }
 
   /* -------------------------------------------- */

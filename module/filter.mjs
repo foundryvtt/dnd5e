@@ -23,6 +23,16 @@ export class Filter {
   #definition;
 
   /* -------------------------------------------- */
+
+  /**
+   * Determine if this filter has anything to check.
+   * @type {boolean}
+   */
+  get isEmpty() {
+    return foundry.utils.isEmpty(this.#definition);
+  }
+
+  /* -------------------------------------------- */
   /*  Methods                                     */
   /* -------------------------------------------- */
 
@@ -33,7 +43,7 @@ export class Filter {
    */
   check(data) {
     try {
-      if ( foundry.utils.isEmpty(this.#definition) ) return true;
+      if ( this.isEmpty ) return true;
       else return performCheck(data, this.#definition);
     } catch ( err ) {
       console.error(err);
@@ -46,6 +56,9 @@ export class Filter {
   /**
    * Create a human-readable label for this filter.
    * @param {AttributeLabelOptions} [options={}]  Options used to generate the appropriate labels.
+   * @param {object} [options.data]               Arbitrary data object to check. When provided the label will wrap
+   *                                              each filter part in a `<span>` with a class indicating whether or
+   *                                              not that part was valid.
    * @returns {string}
    */
   makeLabel(options={}) {
@@ -61,6 +74,16 @@ export class Filter {
    */
   some(cb) {
     return _some(cb, this.#definition);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Create a JSON string for this Filter's definition.
+   * @returns {string}
+   */
+  toJSONString() {
+    return JSON.stringify(this.#definition);
   }
 }
 
@@ -138,27 +161,36 @@ function _label(filter=[], options={}) {
     filter = filter[0];
   }
 
-  const { k, o="exact", v } = filter;
-  if ( o in OPERATOR_FUNCTIONS ) {
+  const { data: evaluationData, ...labelOptions } = options;
+  const { k, o="exact", v, label } = filter;
+  let result = "";
+
+  if ( label ) result = label;
+
+  else if ( o in OPERATOR_FUNCTIONS ) {
     let data;
     if ( Array.isArray(v) ) {
-      const values = v.map(value => _label(value));
+      const values = v.map(value => _label(value, options));
       data = {
         conjunction: game.i18n.getListFormatter({ type: "conjunction" }).format(values),
         disjunction: game.i18n.getListFormatter({ type: "disjunction" }).format(values)
       };
-    } else data = { value: _label(v) };
-    return _loc(`DND5E.FILTER.Description.Operator.${o}`, data);
+    } else data = { value: _label(v, options) };
+    result = _loc(`DND5E.FILTER.Description.Operator.${o}`, data);
   }
 
   else if ( o in COMPARISON_FUNCTIONS ) {
-    const data = { label: getHumanReadableAttributeLabel(k, options) || k };
-    if ( o.startsWith("has") && foundry.utils.isPlainObject(v) ) data.value = _label(v);
+    const data = { label: getHumanReadableAttributeLabel(k, labelOptions) || k };
+    if ( o.startsWith("has") && foundry.utils.isPlainObject(v) ) data.value = _label(v, labelOptions);
     else data.value = String(v);
-    return _loc(`DND5E.FILTER.Description.Comparison.${o}`, data);
+    result = _loc(`DND5E.FILTER.Description.Comparison.${o}`, data);
   }
 
-  return "";
+  if ( evaluationData && result ) {
+    result = `<span class="filter-part ${performCheck(evaluationData, filter) ? "valid" : "invalid"}">${result}</span>`;
+  }
+
+  return result;
 }
 
 /* -------------------------------------------- */
