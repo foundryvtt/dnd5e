@@ -186,7 +186,10 @@ export default class FiltersInputElement extends foundry.applications.elements.A
    */
   static create(config) {
     const input = new this();
-    if ( config.value ) input.setAttribute("value", config.value);
+    if ( config.value ) {
+      if ( config.value instanceof dnd5e.Filter.Filter ) config.value = config.value.toJSONString();
+      input.setAttribute("value", config.value);
+    }
     foundry.applications.fields.setInputAttributes(input, config);
     return input;
   }

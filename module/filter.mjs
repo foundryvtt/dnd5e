@@ -23,6 +23,16 @@ export class Filter {
   #definition;
 
   /* -------------------------------------------- */
+
+  /**
+   * Determine if this filter has anything to check.
+   * @type {boolean}
+   */
+  get isEmpty() {
+    return foundry.utils.isEmpty(this.#definition);
+  }
+
+  /* -------------------------------------------- */
   /*  Methods                                     */
   /* -------------------------------------------- */
 
@@ -33,7 +43,7 @@ export class Filter {
    */
   check(data) {
     try {
-      if ( foundry.utils.isEmpty(this.#definition) ) return true;
+      if ( this.isEmpty ) return true;
       else return performCheck(data, this.#definition);
     } catch ( err ) {
       console.error(err);
@@ -46,6 +56,9 @@ export class Filter {
   /**
    * Create a human-readable label for this filter.
    * @param {AttributeLabelOptions} [options={}]  Options used to generate the appropriate labels.
+   * @param {object} [options.data]               Arbitrary data object to check. When provided the label will wrap
+   *                                              each filter part in a `<span>` with a class indicating whether or
+   *                                              not that part was valid.
    * @returns {string}
    */
   makeLabel(options={}) {
@@ -154,8 +167,13 @@ function _label(filter=[], options={}) {
     filter = filter[0];
   }
 
-  const { k, o="exact", v } = filter;
-  if ( o in OPERATOR_FUNCTIONS ) {
+  const { data: evaluationData, ...labelOptions } = options;
+  const { k, o="exact", v, label } = filter;
+  let result = "";
+
+  if ( label ) result = label;
+
+  else if ( o in OPERATOR_FUNCTIONS ) {
     let data;
     if ( Array.isArray(v) ) {
       const values = v.map(value => _label(value, options));
@@ -164,23 +182,29 @@ function _label(filter=[], options={}) {
         disjunction: game.i18n.getListFormatter({ type: "disjunction" }).format(values)
       };
     } else data = { value: _label(v, options) };
-    return _loc(`DND5E.FILTER.Description.Operator.${o}`, data);
+    result = _loc(`DND5E.FILTER.Description.Operator.${o}`, data);
   }
 
   else if ( o in COMPARISON_FUNCTIONS ) {
     if ( !k ) throw new Error(_loc("DND5E.FILTER.Warning.MalformedComparison", { operator: o }));
-    const data = { label: getHumanReadableAttributeLabel(k, options) || k };
+    const data = { label: getHumanReadableAttributeLabel(k, labelOptions) || k };
     const type = (o === "hasall") || (o === "subsetof") ? "conjunction" : "disjunction";
     data.value = game.i18n.getListFormatter({ type }).format(
       (Array.isArray(v) ? v : [v])
-        .map(e => o.startsWith("has") && foundry.utils.isPlainObject(e) ? _label(e, options) : String(e))
+        .map(e => o.startsWith("has") && foundry.utils.isPlainObject(e) ? _label(e, labelOptions) : String(e))
     );
     const label = _loc(`DND5E.FILTER.Description.Comparison.${o}`, data);
     if ( (o === "empty") && (v === false) ) return _loc("DND5E.FILTER.Description.Operator.NOT", { value: label });
-    return label;
+    result = label;
   }
 
-  throw new Error(_loc("DND5E.FILTER.Warning.InvalidOperator", { operator: o }));
+  else throw new Error(_loc("DND5E.FILTER.Warning.InvalidOperator", { operator: o }));
+
+  if ( evaluationData && result ) {
+    result = `<span class="filter-part ${performCheck(evaluationData, filter) ? "valid" : "invalid"}">${result}</span>`;
+  }
+
+  return result;
 }
 
 /* -------------------------------------------- */
