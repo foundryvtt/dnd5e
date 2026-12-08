@@ -1307,7 +1307,8 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
   static async handleSavingThrowRequest(actor, request, config, { event }={}) {
     const data = {};
     foundry.utils.setProperty(data, "flags.dnd5e.requestResult", { actorUuid: actor.uuid, requestId: request.id });
-    const [roll] = (await actor.rollSavingThrow({ ...config, event }, {}, { data })) ?? [];
+    const rollConfig = await Actor5e.#resolveRollRequestConfig(config);
+    const [roll] = (await actor.rollSavingThrow({ ...rollConfig, event }, {}, { data })) ?? [];
     return roll?.parent ?? null;
   }
 
@@ -1324,8 +1325,26 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
   static async handleSkillCheckRequest(actor, request, config, { event }={}) {
     const data = {};
     foundry.utils.setProperty(data, "flags.dnd5e.requestResult", { actorUuid: actor.uuid, requestId: request.id });
-    const [roll] = (await actor.rollSkill({ ...config, event }, {}, { data })) ?? [];
+    const rollConfig = await Actor5e.#resolveRollRequestConfig(config);
+    const [roll] = (await actor.rollSkill({ ...rollConfig, event }, {}, { data })) ?? [];
     return roll?.parent ?? null;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Restore source documents from a stored group roll request.
+   * @param {object} config                 Stored roll configuration.
+   * @param {string} [config.activityUuid]  Source activity UUID.
+   * @param {string} [config.itemUuid]      Source item UUID.
+   * @returns {Promise<object>}             Roll configuration with resolved source documents.
+   */
+  static async #resolveRollRequestConfig({ activityUuid, itemUuid, ...config }) {
+    const [activity, item] = await Promise.all([fromUuid(activityUuid), fromUuid(itemUuid)]);
+    if ( activity?.item instanceof Item5e ) config.activity = activity;
+    if ( item instanceof Item5e ) config.item = item;
+    else if ( config.activity ) config.item = config.activity.item;
+    return config;
   }
 
   /* -------------------------------------------- */
@@ -1412,8 +1431,6 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
 
     const rollData = this.getRollData({ roll: true });
     const sourceData = config.activity?.getRollData() ?? config.item?.getRollData();
-    if ( sourceData?.activity ) rollData.activity = sourceData.activity;
-    if ( sourceData?.item ) rollData.item = sourceData.item;
     rollData.roll = {
       ability: abilityId,
       proficient: dnd5e.dataModels.actor.CommonTemplate
@@ -1421,6 +1438,8 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
       [type]: config[type],
       type
     };
+    if ( sourceData?.activity ) rollData.roll.activity = sourceData.activity;
+    if ( sourceData?.item ) rollData.roll.item = sourceData.item;
     const { advantage, disadvantage } = D20RollModificationField.combineFields(this.system, [
       `abilities.${abilityId}.check.roll`,
       "rolls.ability.check",
@@ -1510,8 +1529,8 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
     if ( originalProf?.multiplier > prof.multiplier ) prof = originalProf;
     const rollData = this.getRollData({ roll: true });
     const sourceData = process.activity?.getRollData() ?? process.item?.getRollData();
-    if ( sourceData?.activity ) rollData.activity = sourceData.activity;
-    if ( sourceData?.item ) rollData.item = sourceData.item;
+    if ( sourceData?.activity ) rollData.roll.activity = sourceData.activity;
+    if ( sourceData?.item ) rollData.roll.item = sourceData.item;
     Object.assign(rollData.roll, {
       ability: abilityId,
       proficient: prof.multiplier >= 1,
@@ -1641,8 +1660,8 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
 
     const rollData = this.getRollData({ roll: true });
     const sourceData = config.activity?.getRollData() ?? config.item?.getRollData();
-    if ( sourceData?.activity ) rollData.activity = sourceData.activity;
-    if ( sourceData?.item ) rollData.item = sourceData.item;
+    if ( sourceData?.activity ) rollData.roll.activity = sourceData.activity;
+    if ( sourceData?.item ) rollData.roll.item = sourceData.item;
     Object.assign(rollData.roll, {
       ability: config.ability,
       proficient: ability?.[type]?.prof?.multiplier >= 1,
