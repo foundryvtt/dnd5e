@@ -286,6 +286,7 @@ export default class GroupData extends GroupTemplate {
    */
   async rollSavingThrow(config={}, dialog={}, message={}) {
     if ( !config.ability ) return;
+    const { activity, item, ...data } = config;
     const abilityLabel = CONFIG.DND5E.enrichmentLookup.abilities[config.ability]?.label ?? "";
     await foundry.documents.ChatMessage.implementation.create({
       flavor: message.data?.flavor ?? _loc("DND5E.SavePromptTitle", { ability: abilityLabel }),
@@ -295,7 +296,7 @@ export default class GroupData extends GroupTemplate {
           icon: "fa-solid fa-shield-heart",
           label: _loc("DND5E.SavingThrowRoll", { ability: abilityLabel })
         },
-        data: { ...config },
+        data: { ...data, activityUuid: activity?.uuid, itemUuid: item?.uuid },
         handler: "save",
         targets: this.creatures.map(actor => ({ actor: actor.uuid }))
       },
@@ -315,6 +316,7 @@ export default class GroupData extends GroupTemplate {
    */
   async rollSkill(config={}, dialog={}, message={}) {
     if ( !config.skill ) return;
+    const { activity, item, ...data } = config;
     const skillConfig = CONFIG.DND5E.skills[config.skill];
     const ability = config.ability ?? skillConfig?.ability ?? "";
     const skillLabel = skillConfig?.label ?? "";
@@ -327,7 +329,7 @@ export default class GroupData extends GroupTemplate {
           icon: "fa-solid fa-dice-d20",
           label: _loc("DND5E.SkillRoll", { skill: skillLabel, ability: abilityLabel })
         },
-        data: { ...config },
+        data: { ...data, activityUuid: activity?.uuid, itemUuid: item?.uuid },
         handler: "skill",
         targets: this.members.flatMap(({ actor }) => {
           if ( actor.system.skills ) return { actor: actor.uuid };

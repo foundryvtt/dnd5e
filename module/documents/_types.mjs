@@ -228,6 +228,7 @@
 /**
  * @typedef RollDescription
  * @property {string} [ability]                Ability associated with a D20 roll.
+ * @property {object} [activity]               Activity associated with the roll.
  * @property {object} [attack]
  * @property {"spell"|"unarmed"|"weapon"} [attack.classification]  Source of the attack.
  * @property {WeaponAttackMode} [attack.mode]  Selected weapon attack mode.
