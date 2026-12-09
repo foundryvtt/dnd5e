@@ -662,14 +662,13 @@ items:
           lowercase]]{monster}'s turn. The [[lookup @name lowercase]]{monster}
           has 1 &amp;Reference[Exhaustion apply=false] level for each missing
           limb, and it grows replacement limbs the next time it regains Hit
-          Points.</p><section class="secret"
-          id="secret-01PBOuaZ8xS1KYt6"><p><strong>Foundry
-          Note</strong></p><p>This feature provides an <strong>Active
-          Effect</strong> condition in the character sheet's Effects tab to
-          enable each level of Exhaustion. Since the condition can be applied
-          multiple times, the GM must manually manage the level of Exhaustion.
-          There is an active effect available for each level of
-          exhaustion.</p></section>
+          Points.</p><section id="secret-01PBOuaZ8xS1KYt6"
+          class="secret"><p><strong>Foundry Note</strong></p><p>This feature
+          provides an <strong>Active Effect</strong> condition in the character
+          sheet's Effects tab to enable each level of Exhaustion. Since the
+          condition can be applied multiple times, the GM must manually manage
+          the level of Exhaustion. There is an active effect available for each
+          level of exhaustion.</p></section>
         chat: ''
       identifier: loathsome-limbs
       source:
@@ -952,12 +951,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmLoathsomeLimbs
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796066079028
+      modifiedTime: 1796066079028
     ownership:
       default: 0
     sort: 0

@@ -464,7 +464,8 @@ system:
       amount: {}
       bypasses: []
     ci:
-      value: []
+      value:
+        - frightened
       custom: ''
     languages:
       value: []
@@ -474,6 +475,62 @@ system:
           value: null
           units: ft
     important: false
+  rolls:
+    ability:
+      check:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      save:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      skill:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      tool:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+    attack:
+      bonus: ''
+      msak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      mwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rsak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      min: null
+      max: null
+      mode: 0
+    damage:
+      msak:
+        bonus: ''
+      mwak:
+        bonus: ''
+      rsak:
+        bonus: ''
+      rwak:
+        bonus: ''
 prototypeToken:
   name: Knight
   displayName: 20
@@ -1223,17 +1280,15 @@ items:
     _key: '!actors.items!mmKnight00000000.mmParry000000000'
 effects: []
 folder: oq65o5ZsauMtb1JY
-flags:
-  dnd5e:
-    showTokenPortrait: false
+flags: {}
 _stats:
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.364'
+  coreVersion: '14.371'
   systemId: dnd5e
-  systemVersion: 5.3.0
+  systemVersion: 6.1.2
   createdTime: 1771452707933
-  modifiedTime: 1771452707933
+  modifiedTime: 1796062294821
   lastModifiedBy: dnd5ebuilder0000
 sort: 0
 ownership:

@@ -905,7 +905,7 @@ items:
       range:
         value: null
         long: null
-        reach: null
+        reach: 10
         units: ft
       mastery: ''
       crew:
@@ -922,12 +922,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmRend0000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796055165271
+      modifiedTime: 1796055165271
     ownership:
       default: 0
     sort: 2
@@ -1376,7 +1376,7 @@ items:
             spellbook: true
             ability: ''
           _id: mgOj16go0Hn5DnYT
-          sort: 0
+          sort: 100000
           activation:
             type: action
             value: null
@@ -1429,7 +1429,7 @@ items:
             spellbook: true
             ability: ''
           _id: cy0Jz7lpWxMKEHSi
-          sort: 0
+          sort: 200000
           activation:
             type: action
             value: null
@@ -1483,7 +1483,7 @@ items:
             spellbook: true
             ability: ''
           _id: DHhlsyLH0tW6OdQq
-          sort: 0
+          sort: 400000
           activation:
             type: action
             value: null
@@ -1536,7 +1536,7 @@ items:
             spellbook: true
             ability: ''
           _id: MePRnufO2BdCC987
-          sort: 0
+          sort: 500000
           activation:
             type: action
             value: null
@@ -1589,7 +1589,7 @@ items:
             spellbook: true
             ability: ''
           _id: sVL4ZjY58fsRfoMm
-          sort: 0
+          sort: 600000
           activation:
             type: action
             value: null
@@ -1647,7 +1647,7 @@ items:
             spellbook: true
             ability: ''
           _id: FclPWRNXRRWJmE2P
-          sort: 0
+          sort: 700000
           activation:
             type: action
             value: null
@@ -1691,6 +1691,57 @@ items:
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+        gDEbCaiy3vusC8Yj:
+          type: cast
+          spell:
+            uuid: Compendium.dnd5e.spells24.Item.phbsplScorchingR
+            challenge:
+              override: false
+            properties:
+              - vocal
+              - somatic
+              - material
+            spellbook: true
+          _id: gDEbCaiy3vusC8Yj
+          img: null
+          sort: 300000
+          activation:
+            type: action
+            override: false
+          behaviors: []
+          consumption:
+            scaling:
+              allowed: false
+            spellSlot: true
+            targets: []
+          description:
+            value: ''
+          duration:
+            units: inst
+            expiry: null
+            concentration: false
+            override: false
+          flags: {}
+          range:
+            units: self
+            override: false
+          target:
+            template:
+              contiguous: false
+              stationary: false
+              units: ft
+            affects:
+              choice: false
+            override: false
+            prompt: true
+          uses:
+            spent: 0
+            recovery: []
+          visibility:
+            level: {}
+            requireAttunement: false
+            requireIdentification: false
+            requireMagic: false
       uses:
         spent: 0
         recovery: []
@@ -1700,24 +1751,16 @@ items:
           <p class="feature">The [[lookup @name lowercase]]{monster} casts one
           of the following spells, requiring no Material components and using
           Charisma as the spellcasting ability (spell save DC [[lookup
-          @attributes.spell.dc]]):</p><p class="feature-trait"><strong>At
-          Will:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplDetectMagi]{Detect
-          Magic}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplMinorIllus]{Minor
-          Illusion}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplScorchingR]{Scorching
-          Ray}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplShapechang]{Shapechange}</em>
-          (Beast or Humanoid form only, no Temporary Hit Points gained from the
-          spell, and no Concentration or Temporary Hit Points required to
-          maintain the spell),
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplSpeakwithA]{Speak with
-          Animals}</em></p><p class="feature-trait"><strong>1/Day Each:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplDetectThou]{Detect
-          Thoughts}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplControlWea]{Control
-          Weather}</em></p>
+          @attributes.spell.dc]]):</p><p><strong>At Will</strong>: <em>[[/item
+          .JmI3i6YXq2lRaw13]]{Detect Magic}</em>, <em>[[/item
+          .HbCZyPH7hYNiqQI3]]{Minor Illusion}</em>, <em>[[/item
+          .wYAx5ilXOwmYbKad]]{Scorching Ray}</em>, <em>[[/item
+          .po1oMMVa5As09ueX]]{Shapechange} </em>(Beast or Humanoid form only, no
+          Temporary Hit Points gained from the spell, and no Concentration or
+          Temporary Hit Points required to maintain the spell), <em>[[/item
+          .TUiTUlD8aaRsW2m2]]{Speak with Animals}</em></p><p><strong>1/Day
+          Each</strong>: <em>[[/item .nVRTlv14fzhoDhWf]]{Control Weather}</em>,
+          <em>[[/item .y7iGAk2LDr32QTmX]]{Detect Thoughts}</em></p>
         chat: ''
       identifier: spellcasting
       source:
@@ -1738,21 +1781,17 @@ items:
     folder: 4T18pEvubPMQLzvD
     img: icons/magic/symbols/circled-gem-pink.webp
     effects: []
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmSpellcasting00
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796055211624
+      modifiedTime: 1796055335076
     ownership:
       default: 0
     sort: 5
@@ -1914,12 +1953,20 @@ items:
         origin: null
         system:
           changes:
-            - key: system.properties
-              value: -material
-              priority: null
-              type: add
+            - key: system.method
+              type: override
+              value: spell
               phase: initial
-              _id: YTcbLC5uizVMEftC
+              _id: pZvc5B4y4cxJG5b9
+              conditions: '{}'
+              replacement: ''
+            - key: system.properties
+              type: add
+              value: -material
+              phase: initial
+              _id: jE75vpo8LVwLHyeX
+              conditions: '{}'
+              replacement: ''
         disabled: false
         duration:
           value: null
@@ -1938,12 +1985,12 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 6.0.0
+          systemVersion: 6.1.2
           lastModifiedBy: dnd5ebuilder0000
           createdTime: 1783544165214
-          modifiedTime: 1783544165214
+          modifiedTime: 1796055219842
         start:
           combat: null
           round: null
@@ -1960,20 +2007,17 @@ items:
       default: 0
     flags:
       dnd5e:
-        riders:
-          activity: []
-          effect: []
         cachedFor: .Item.mmSpellcasting00.Activity.mgOj16go0Hn5DnYT
     _stats:
       compendiumSource: Compendium.dnd5e.spells24.Item.phbsplDetectMagi
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 6.0.0
+      systemVersion: 6.1.2
       lastModifiedBy: dnd5ebuilder0000
       createdTime: 1783544165214
-      modifiedTime: 1783544165214
+      modifiedTime: 1796055219900
     _id: JmI3i6YXq2lRaw13
     _key: '!actors.items!mmAdultBrassDrag.JmI3i6YXq2lRaw13'
   - name: Minor Illusion
@@ -2135,12 +2179,20 @@ items:
         origin: null
         system:
           changes:
-            - key: system.properties
-              value: -material
-              priority: null
-              type: add
+            - key: system.method
+              type: override
+              value: spell
               phase: initial
-              _id: Kc4fDzkg8X2G7XaJ
+              _id: cFjyZ0JcjV7r3Mtx
+              conditions: '{}'
+              replacement: ''
+            - key: system.properties
+              type: add
+              value: -material
+              phase: initial
+              _id: Me1DYo2tQueI8O4L
+              conditions: '{}'
+              replacement: ''
         disabled: false
         duration:
           value: null
@@ -2159,12 +2211,12 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 6.0.0
+          systemVersion: 6.1.2
           lastModifiedBy: dnd5ebuilder0000
           createdTime: 1783544165214
-          modifiedTime: 1783544165214
+          modifiedTime: 1796055219909
         start:
           combat: null
           round: null
@@ -2319,18 +2371,27 @@ items:
         origin: null
         system:
           changes:
+            - key: system.method
+              type: override
+              value: spell
+              phase: initial
+              _id: ieInsaSXUILriP9P
+              conditions: '{}'
+              replacement: ''
             - key: system.properties
+              type: add
               value: -material
-              priority: null
-              type: add
               phase: initial
-              _id: NNizEFZyY4R6H7u8
+              _id: zOYr3XnR9b5nsAXH
+              conditions: '{}'
+              replacement: ''
             - key: system.properties
-              value: -concentration
-              priority: null
               type: add
+              value: -concentration
               phase: initial
-              _id: Kc5wAbTeZAJA2P2o
+              _id: z5DZEIYvR72heuax
+              conditions: '{}'
+              replacement: ''
         disabled: false
         duration:
           value: null
@@ -2349,12 +2410,12 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 6.0.0
+          systemVersion: 6.1.2
           lastModifiedBy: dnd5ebuilder0000
           createdTime: 1783544165215
-          modifiedTime: 1783544165215
+          modifiedTime: 1796055219986
         start:
           combat: null
           round: null
@@ -2539,12 +2600,20 @@ items:
         origin: null
         system:
           changes:
-            - key: system.properties
-              value: -material
-              priority: null
-              type: add
+            - key: system.method
+              type: override
+              value: spell
               phase: initial
-              _id: z3xEtRO5hnLPaIam
+              _id: KDwAatJRKWBeZEhH
+              conditions: '{}'
+              replacement: ''
+            - key: system.properties
+              type: add
+              value: -material
+              phase: initial
+              _id: ukw0bhtHx7IssG5p
+              conditions: '{}'
+              replacement: ''
         disabled: false
         duration:
           value: null
@@ -2563,12 +2632,12 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 6.0.0
+          systemVersion: 6.1.2
           lastModifiedBy: dnd5ebuilder0000
           createdTime: 1783544165216
-          modifiedTime: 1783544165216
+          modifiedTime: 1796055220032
         start:
           combat: null
           round: null
@@ -2791,12 +2860,20 @@ items:
         origin: null
         system:
           changes:
-            - key: system.properties
-              value: -material
-              priority: null
-              type: add
+            - key: system.method
+              type: override
+              value: spell
               phase: initial
-              _id: m5gPUJ98KVD4DH74
+              _id: VrSJij27qlBRXzIQ
+              conditions: '{}'
+              replacement: ''
+            - key: system.properties
+              type: add
+              value: -material
+              phase: initial
+              _id: wfVPHvwdBzAxbLnQ
+              conditions: '{}'
+              replacement: ''
         disabled: false
         duration:
           value: null
@@ -2815,12 +2892,12 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 6.0.0
+          systemVersion: 6.1.2
           lastModifiedBy: dnd5ebuilder0000
           createdTime: 1783544165216
-          modifiedTime: 1783544165216
+          modifiedTime: 1796055220057
         start:
           combat: null
           round: null
@@ -2837,20 +2914,17 @@ items:
       default: 0
     flags:
       dnd5e:
-        riders:
-          activity: []
-          effect: []
         cachedFor: .Item.mmSpellcasting00.Activity.sVL4ZjY58fsRfoMm
     _stats:
       compendiumSource: Compendium.dnd5e.spells24.Item.phbsplDetectThou
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 6.0.0
+      systemVersion: 6.1.2
       lastModifiedBy: dnd5ebuilder0000
       createdTime: 1783544165216
-      modifiedTime: 1783544165216
+      modifiedTime: 1796055220081
     _id: y7iGAk2LDr32QTmX
     _key: '!actors.items!mmAdultBrassDrag.y7iGAk2LDr32QTmX'
   - name: Control Weather
@@ -3031,12 +3105,20 @@ items:
         origin: null
         system:
           changes:
-            - key: system.properties
-              value: -material
-              priority: null
-              type: add
+            - key: system.method
+              type: override
+              value: spell
               phase: initial
-              _id: PP4s7mvDEc2CRYL1
+              _id: 2cUvmhd8glGPALnO
+              conditions: '{}'
+              replacement: ''
+            - key: system.properties
+              type: add
+              value: -material
+              phase: initial
+              _id: AQiwCSFkY6wMqF1e
+              conditions: '{}'
+              replacement: ''
         disabled: false
         duration:
           value: null
@@ -3055,12 +3137,12 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 6.0.0
+          systemVersion: 6.1.2
           lastModifiedBy: dnd5ebuilder0000
           createdTime: 1783544165216
-          modifiedTime: 1783544165216
+          modifiedTime: 1796055220088
         start:
           combat: null
           round: null
@@ -3513,6 +3595,228 @@ items:
       default: 0
     sort: 8
     _key: '!actors.items!mmAdultBrassDrag.mmScorchingSands'
+  - name: Scorching Ray
+    system:
+      description:
+        value: >-
+          <p>You hurl three fiery rays. You can hurl them at one target within
+          range or at several. Make a ranged spell attack for each ray. On a
+          hit, the target takes 2d6 Fire damage.</p><p><strong>Using a
+          Higher-Level Spell Slot.</strong> You create one additional ray for
+          each spell slot level above 2.</p><p>[[@item.level + 1]]{Total
+          Rays}</p>
+        chat: ''
+      source:
+        custom: ''
+        rules: '2024'
+        license: CC-BY-4.0
+        book: ''
+        revision: 1
+      activation:
+        type: action
+        condition: ''
+        value: null
+      duration:
+        value: ''
+        units: inst
+        expiry: null
+      target:
+        affects:
+          choice: false
+        template:
+          units: ft
+          contiguous: false
+          stationary: false
+      range:
+        value: '120'
+        units: ft
+      uses:
+        max: ''
+        recovery: []
+        spent: 0
+      level: 2
+      school: evo
+      properties:
+        - vocal
+        - somatic
+      materials:
+        value: ''
+        consumed: false
+        cost: 0
+        supply: 0
+      activities:
+        dnd5eactivity000:
+          _id: dnd5eactivity000
+          type: attack
+          activation:
+            type: action
+            value: null
+            override: false
+          consumption:
+            targets: []
+            scaling:
+              allowed: false
+              max: ''
+            spellSlot: true
+          description:
+            chatFlavor: ''
+            value: ''
+          duration:
+            units: inst
+            override: false
+            expiry: null
+            concentration: false
+          effects: []
+          range:
+            override: false
+            units: self
+          target:
+            prompt: true
+            template:
+              contiguous: false
+              units: ft
+              stationary: false
+            affects:
+              choice: false
+            override: false
+          attack:
+            ability: ''
+            bonus: ''
+            critical:
+              threshold: null
+            flat: false
+            type:
+              value: ranged
+              classification: spell
+          damage:
+            critical:
+              bonus: ''
+            includeBase: true
+            parts:
+              - number: 2
+                denomination: 6
+                bonus: ''
+                types:
+                  - fire
+                custom:
+                  enabled: false
+                  formula: ''
+                scaling:
+                  mode: ''
+                  number: null
+                  formula: ''
+                modifiers: []
+          uses:
+            spent: 0
+            recovery: []
+          sort: 0
+          img: null
+          behaviors: []
+          flags: {}
+          visibility:
+            level: {}
+            requireAttunement: false
+            requireIdentification: false
+            requireMagic: false
+      identifier: scorching-ray
+      method: spell
+      prepared: 0
+      sourceItem: feat:spellcasting
+    type: spell
+    img: icons/magic/fire/projectiles-salvo-trio-orange.webp
+    effects:
+      - _id: dnd5espellchange
+        type: enchantment
+        name: Spell Changes
+        img: systems/dnd5e/icons/svg/activity/cast.svg
+        system:
+          changes:
+            - key: system.method
+              type: override
+              value: spell
+              phase: initial
+              _id: PMRTyDWhzRqbDroO
+              conditions: '{}'
+              replacement: ''
+            - key: system.properties
+              type: add
+              value: -vocal
+              phase: initial
+              _id: SFloBiGRSBrtE3mn
+              conditions: '{}'
+              replacement: ''
+            - key: system.properties
+              type: add
+              value: -somatic
+              phase: initial
+              _id: f1OHZyeWTNfVFK0N
+              conditions: '{}'
+              replacement: ''
+            - key: system.properties
+              type: add
+              value: -material
+              phase: initial
+              _id: 8POxSDtKy5SmQu7J
+              conditions: '{}'
+              replacement: ''
+          origin:
+            activity: Compendium.dnd5e.actors24.Actor.mmAdultBrassDrag.Item.mmSpellcasting00.Activity.gDEbCaiy3vusC8Yj
+            actor: null
+            behavior: null
+            effect: null
+            item: null
+            message: null
+          magical: true
+          rider:
+            activities: []
+            effects: []
+            items: []
+        transfer: true
+        disabled: false
+        start: null
+        duration:
+          value: null
+          units: seconds
+          expiry: null
+          expired: false
+        description: ''
+        origin: null
+        tint: '#ffffff'
+        statuses: []
+        showIcon: 1
+        folder: null
+        sort: 0
+        flags: {}
+        _stats:
+          coreVersion: '14.371'
+          systemId: dnd5e
+          systemVersion: 6.1.2
+          createdTime: 1796055211660
+          modifiedTime: 1796055219952
+          lastModifiedBy: dnd5ebuilder0000
+          compendiumSource: null
+          duplicateSource: null
+          exportSource: null
+        _key: '!actors.items.effects!mmAdultBrassDrag.wYAx5ilXOwmYbKad.dnd5espellchange'
+    folder: 3SjcO2acsFnWegp4
+    sort: 900000
+    ownership:
+      default: 0
+    flags:
+      dnd5e:
+        cachedFor: .Item.mmSpellcasting00.Activity.gDEbCaiy3vusC8Yj
+    _stats:
+      duplicateSource: null
+      coreVersion: '14.371'
+      systemId: dnd5e
+      systemVersion: 6.1.2
+      createdTime: 1796055211660
+      modifiedTime: 1796055219978
+      lastModifiedBy: dnd5ebuilder0000
+      exportSource: null
+      compendiumSource: Compendium.dnd5e.spells24.Item.phbsplScorchingR
+    _id: wYAx5ilXOwmYbKad
+    _key: '!actors.items!mmAdultBrassDrag.wYAx5ilXOwmYbKad'
 effects: []
 folder: xmXOrBADA4LyJOGl
 flags:

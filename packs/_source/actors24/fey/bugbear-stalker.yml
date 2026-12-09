@@ -1175,8 +1175,11 @@ items:
             override: false
           effects:
             - _id: 5yLzwp2Gu803QgI9
+              uuid: null
               onSave: false
-              level: {}
+              level:
+                min: null
+                max: null
           range:
             override: false
             units: self
@@ -1207,16 +1210,20 @@ items:
             ability:
               - dex
             dc:
-              calculation: dex
-              formula: 8 + @mod + @prof
+              calculation: ''
+              formula: '13'
+            bonus: ''
           name: Save
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
         UHSu9DkjmhXJAoWD:
           type: check
           name: Escape Check
@@ -1345,21 +1352,17 @@ items:
         start: null
         folder: null
         _key: '!actors.items.effects!mmBugbearStalker.mmQuickGrapple00.5yLzwp2Gu803QgI9'
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmQuickGrapple00
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796058948077
+      modifiedTime: 1796058956196
     ownership:
       default: 0
     sort: 2

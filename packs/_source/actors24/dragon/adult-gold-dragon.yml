@@ -1415,21 +1415,15 @@ items:
           <p class="feature">The [[lookup @name lowercase]]{monster} casts one
           of the following spells, requiring no Material components and using
           Charisma as the spellcasting ability (spell save DC [[lookup
-          @attributes.spell.dc]]):</p><p class="feature-trait"><strong>At
-          Will:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplDetectMagi]{Detect
-          Magic}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplGuidingBol]{Guiding
-          Bolt}</em> (level 2 version),
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplShapechang]{Shapechange}</em>
-          (Beast or Humanoid form only, no Temporary Hit Points gained from the
-          spell, and no Concentration or Temporary Hit Points required to
-          maintain the spell)</p><p class="feature-trait"><strong>1/Day
-          Each:</strong>
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplFlameStrik]{Flame
-          Strike}</em>,
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplZoneofTrut]{Zone of
-          Truth}</em></p>
+          @attributes.spell.dc]]):</p><p><strong>At Will</strong>: <em>[[/item
+          .kPLdXUnQxMINrwVs]]{Detect Magic}</em>, <em>[[/item
+          .PsNpUR9S5sbuW1il]]{Guiding Bolt} </em>(level 2 version), <em>[[/item
+          .gl6bEE3QKzxsXUNL]]{Shapechange} </em>(Beast or Humanoid form only, no
+          Temporary Hit Points gained from the spell, and no Concentration or
+          Temporary Hit Points required to maintain the
+          spell)</p><p><strong>1/Day Each</strong>: <em>[[/item
+          .UHVf95GO7pUqRScP]]{Flame Strike}</em>, <em>[[/item
+          .eauhb52VgrhiI7g9]]{Zone of Truth}</em></p>
         chat: ''
       identifier: spellcasting
       source:
@@ -1459,12 +1453,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmSpellcasting00
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796056842989
+      modifiedTime: 1796056931325
     ownership:
       default: 0
     sort: 5
@@ -2540,183 +2534,6 @@ items:
       modifiedTime: 1783544166600
     _id: eauhb52VgrhiI7g9
     _key: '!actors.items!mmAdultGoldDrago.eauhb52VgrhiI7g9'
-  - _id: mmWeakeningBreat
-    name: Weakening Breath
-    type: feat
-    system:
-      type:
-        value: monster
-        subtype: ''
-      activities:
-        EGZ4bS4HpJkfNG9s:
-          type: save
-          _id: EGZ4bS4HpJkfNG9s
-          sort: 0
-          activation:
-            type: action
-            value: null
-            override: false
-            condition: ''
-          consumption:
-            scaling:
-              allowed: false
-            spellSlot: true
-            targets: []
-          description:
-            chatFlavor: ''
-          duration:
-            units: minute
-            concentration: false
-            override: false
-            value: '1'
-          effects:
-            - _id: wpkp78XzdLs9q2C3
-              onSave: false
-              level: {}
-          range:
-            override: false
-            units: self
-            special: ''
-          target:
-            template:
-              contiguous: false
-              units: ft
-              type: cone
-              size: '60'
-              count: ''
-            affects:
-              choice: false
-              type: creature
-              count: ''
-              special: ''
-            override: false
-            prompt: true
-          uses:
-            spent: 0
-            recovery: []
-            max: ''
-          damage:
-            parts: []
-            onSave: none
-          save:
-            ability:
-              - str
-            dc:
-              calculation: ''
-              formula: '13'
-          name: Save
-          img: null
-          flags: {}
-          visibility:
-            level: {}
-            requireAttunement: false
-            requireIdentification: false
-            requireMagic: false
-      uses:
-        spent: 0
-        recovery: []
-        max: ''
-      description:
-        value: >-
-          <p class="feature"><em>Strength Saving Throw:</em> DC [[lookup
-          @save.dc.value activity=EGZ4bS4HpJkfNG9s]], each creature that isn't
-          currently affected by this breath in a [[lookup @target.template.size
-          activity=EGZ4bS4HpJkfNG9s]]-foot Cone.</p><p
-          class="feature"><em>Failure:</em> The target has Disadvantage on
-          Strength-based D20 Tests and subtracts 3 ([[/r 1d6]]) from its damage
-          rolls. It repeats the save at the end of each of its turns, ending the
-          effect on itself on a success. After [[lookup @duration.value
-          activity=EGZ4bS4HpJkfNG9s]] minute, it succeeds automatically.</p>
-        chat: ''
-      identifier: weakening-breath
-      source:
-        revision: 1
-        rules: '2024'
-        book: ''
-        license: CC-BY-4.0
-      enchant: {}
-      prerequisites:
-        level: null
-        repeatable: false
-        items: []
-      properties: []
-      requirements: ''
-      advancement: {}
-      cover: null
-      crewed: false
-    folder: 4T18pEvubPMQLzvD
-    img: icons/magic/fire/beam-strike-whip-red.webp
-    effects:
-      - name: Weakened
-        img: icons/magic/fire/beam-strike-whip-red.webp
-        origin: Item.mmWeakeningBreat
-        _id: wpkp78XzdLs9q2C3
-        type: base
-        system:
-          changes:
-            - key: system.abilities.str.bonuses.check
-              value: -1d4
-              priority: null
-              type: add
-              phase: initial
-              _id: BO66rM41qsFK6jmX
-        disabled: false
-        duration:
-          value: 60
-          units: seconds
-          expiry: turnStart
-          expired: false
-        description: >-
-          <p>The target has Disadvantage on Strength-based D20 Tests and
-          subtracts 2 (1d4) from its damage rolls. It repeats the save at the
-          end of each of its turns, ending the effect on itself on a success.
-          After 1 minute, it succeeds automatically.</p>
-        tint: '#ffffff'
-        transfer: false
-        statuses: []
-        sort: 0
-        flags:
-          core:
-            overlay: false
-        _stats:
-          compendiumSource: null
-          duplicateSource: null
-          exportSource: null
-          coreVersion: '14.364'
-          systemId: dnd5e
-          systemVersion: 6.0.0
-          lastModifiedBy: dnd5ebuilder0000
-          createdTime: 1783544166601
-          modifiedTime: 1783544166601
-        start:
-          combat: null
-          round: null
-          time: 0
-          turn: null
-          combatant: null
-          initiative: null
-        showIcon: 1
-        folder: null
-        _key: '!actors.items.effects!mmAdultGoldDrago.mmWeakeningBreat.wpkp78XzdLs9q2C3'
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
-    _stats:
-      compendiumSource: Compendium.dnd-monster-manual.features.Item.mmWeakeningBreat
-      duplicateSource: null
-      exportSource: null
-      coreVersion: '14.364'
-      systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: dnd5ebuilder0000
-      createdTime: 1783544166601
-      modifiedTime: 1783544166601
-    ownership:
-      default: 0
-    sort: 6
-    _key: '!actors.items!mmAdultGoldDrago.mmWeakeningBreat'
   - _id: mmBanish00000000
     name: Banish
     type: feat
@@ -2965,8 +2782,7 @@ items:
       description:
         value: >-
           <p class="feature">The [[lookup @name lowercase]]{monster} uses
-          [[/item Spellcasting]] to cast
-          <em>@UUID[Compendium.dnd5e.spells24.Item.phbsplGuidingBol]{Guiding
+          [[/item Spellcasting]] to cast <em>[[/item .uqgvLolmdHxEAxzh]]{Guiding
           Bolt}</em> (level 2 version).</p>
         chat: ''
       identifier: guiding-light
@@ -2997,12 +2813,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmGuidingLight00
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796056873830
+      modifiedTime: 1796056873830
     ownership:
       default: 0
     sort: 8
@@ -3374,6 +3190,259 @@ items:
       default: 0
     sort: 9
     _key: '!actors.items!mmAdultGoldDrago.mmPounce00000000'
+  - _id: MDMWKvS5mIfAxl87
+    name: Weakening Breath
+    type: feat
+    system:
+      type:
+        value: monster
+        subtype: ''
+      activities:
+        EGZ4bS4HpJkfNG9s:
+          type: save
+          _id: EGZ4bS4HpJkfNG9s
+          sort: 0
+          activation:
+            type: action
+            value: null
+            override: false
+            condition: ''
+          consumption:
+            scaling:
+              allowed: false
+            spellSlot: true
+            targets: []
+          description:
+            chatFlavor: ''
+            value: ''
+          duration:
+            units: minute
+            concentration: false
+            override: false
+            value: '1'
+            expiry: null
+          effects:
+            - _id: K6An3XmnEUCiADs1
+              uuid: null
+              onSave: false
+              level:
+                min: null
+                max: null
+          range:
+            override: false
+            units: self
+            special: ''
+          target:
+            template:
+              contiguous: false
+              units: ft
+              type: cone
+              size: '60'
+              count: ''
+              stationary: false
+            affects:
+              choice: false
+              type: creature
+              count: ''
+              special: ''
+            override: false
+            prompt: true
+          uses:
+            spent: 0
+            recovery: []
+            max: ''
+          damage:
+            parts:
+              - custom:
+                  enabled: false
+                  formula: ''
+                number: null
+                denomination: null
+                bonus: ''
+                modifiers: []
+                types: []
+                scaling:
+                  number: 1
+            onSave: none
+          save:
+            ability:
+              - str
+            dc:
+              calculation: con
+              formula: ''
+            bonus: ''
+            visible: true
+          name: Save
+          img: ''
+          flags: {}
+          visibility:
+            level:
+              min: null
+              max: null
+            requireAttunement: false
+            requireIdentification: false
+            requireMagic: false
+            identifier: ''
+          behaviors: []
+      uses:
+        spent: 0
+        recovery: []
+        max: ''
+      description:
+        value: >-
+          <p class="feature"><em>Strength Saving Throw:</em> DC [[lookup
+          @save.dc.value activity=EGZ4bS4HpJkfNG9s]], each creature that isn't
+          currently affected by this breath in a [[lookup @target.template.size
+          activity=EGZ4bS4HpJkfNG9s]]-foot Cone.</p><p
+          class="feature"><em>Failure:</em> The target has Disadvantage on
+          Strength-based D20 Tests and subtracts 3 ([[/r 1d6]]) from its damage
+          rolls. It repeats the save at the end of each of its turns, ending the
+          effect on itself on a success. After [[lookup @duration.value
+          activity=EGZ4bS4HpJkfNG9s]] minute, it succeeds automatically.</p>
+        chat: ''
+      identifier: weakening-breath
+      source:
+        revision: 1
+        rules: '2024'
+      enchant: {}
+      prerequisites:
+        level: null
+        repeatable: false
+        items: []
+      properties: []
+      requirements: ''
+      advancement: {}
+      cover: null
+      crewed: false
+    folder: 4T18pEvubPMQLzvD
+    img: icons/magic/fire/beam-strike-whip-red.webp
+    effects:
+      - name: Weakened
+        img: icons/magic/fire/beam-strike-whip-red.webp
+        origin: null
+        _id: K6An3XmnEUCiADs1
+        type: base
+        system:
+          changes:
+            - key: system.abilities.str.check.roll.mode
+              type: add
+              value: -1
+              phase: initial
+              _id: C6NRJAhCxOPeB8qh
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.abilities.str.save.roll.mode
+              type: add
+              value: -1
+              phase: initial
+              _id: P7rQMtaQyg8fixFc
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.abilities.str.attack.roll.mode
+              type: add
+              value: -1
+              phase: initial
+              _id: u40PggG9TC2ez7gR
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.rolls.damage.mwak.bonus
+              type: add
+              value: -1d6
+              phase: initial
+              _id: ucD76f4UyVeKKuR9
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.rolls.damage.rwak.bonus
+              type: add
+              value: -1d6
+              phase: initial
+              _id: XYiYDLQzeBNMYicj
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.rolls.damage.msak.bonus
+              type: add
+              value: -1d6
+              phase: initial
+              _id: cotGwKQtUWUCt4J9
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.rolls.damage.rsak.bonus
+              type: add
+              value: -1d6
+              phase: initial
+              _id: 2SANEFqmAo8EYO6U
+              conditions: '{}'
+              replacement: ''
+              priority: null
+          origin:
+            behavior: null
+            item: Compendium.dnd5e.actors24.Actor.mmAdultGoldDrago.Item.MDMWKvS5mIfAxl87
+            message: null
+            actor: null
+            effect: null
+          conditions: '{}'
+          magical: false
+          rider:
+            statuses: []
+        disabled: false
+        duration:
+          value: 60
+          units: seconds
+          expiry: turnStart
+          expired: false
+        description: >-
+          <p>The target has Disadvantage on Strength-based D20 Tests and
+          subtracts 3 (1d6) from its damage rolls. It repeats the save at the
+          end of each of its turns, ending the effect on itself on a success.
+          After 1 minute, it succeeds automatically.</p>
+        tint: '#ffffff'
+        transfer: false
+        statuses: []
+        sort: 0
+        flags:
+          core:
+            overlay: false
+        _stats:
+          compendiumSource: Compendium.dnd-monster-manual.actors.Actor.mmGoldDragonWyrm.Item.mmWeakeningBreat.ActiveEffect.wpkp78XzdLs9q2C3
+          duplicateSource: null
+          exportSource: null
+          coreVersion: '14.371'
+          systemId: dnd5e
+          systemVersion: 6.1.2
+          lastModifiedBy: dnd5ebuilder0000
+          createdTime: 1796066655329
+          modifiedTime: 1796066655329
+        start:
+          combat: null
+          round: null
+          time: 0
+          turn: null
+          combatant: null
+          initiative: null
+        showIcon: 1
+        folder: null
+        _key: '!actors.items.effects!mmAdultGoldDrago.MDMWKvS5mIfAxl87.K6An3XmnEUCiADs1'
+    flags: {}
+    _stats:
+      compendiumSource: Compendium.dnd-monster-manual.features.Item.mmWeakeningBreat
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: dnd5e
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796066655329
+      modifiedTime: 1796066655329
+    ownership:
+      default: 0
+    sort: 6
+    _key: '!actors.items!mmAdultGoldDrago.MDMWKvS5mIfAxl87'
 effects: []
 folder: xmXOrBADA4LyJOGl
 flags:

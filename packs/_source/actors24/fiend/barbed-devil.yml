@@ -1066,12 +1066,13 @@ items:
           number: 2
           denomination: 6
           types:
-            - slashing
+            - piercing
           custom:
             enabled: false
           scaling:
             number: 1
           bonus: ''
+          modifiers: []
         versatile:
           number: null
           denomination: null
@@ -1142,12 +1143,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmClaws000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796058764145
+      modifiedTime: 1796058766229
     ownership:
       default: 0
     sort: 4
@@ -1251,12 +1252,13 @@ items:
           number: 2
           denomination: 10
           types:
-            - bludgeoning
+            - slashing
           custom:
             enabled: false
           scaling:
             number: 1
           bonus: ''
+          modifiers: []
         versatile:
           number: null
           denomination: null
@@ -1283,12 +1285,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmTail0000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796058789546
+      modifiedTime: 1796058791399
     ownership:
       default: 0
     sort: 5

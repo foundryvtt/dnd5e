@@ -1460,8 +1460,9 @@ items:
                   enabled: false
                   formula: ''
                 number: 12
-                denomination: 6
+                denomination: 10
                 bonus: ''
+                modifiers: []
                 types:
                   - lightning
                 scaling:
@@ -1473,14 +1474,18 @@ items:
             dc:
               calculation: con
               formula: ''
+            bonus: ''
           name: ''
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
       uses:
         spent: 0
         recovery:
@@ -1518,21 +1523,17 @@ items:
     folder: 4T18pEvubPMQLzvD
     img: icons/magic/lightning/bolt-strike-blue.webp
     effects: []
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmLightningBreat
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796058859115
+      modifiedTime: 1796058859115
     ownership:
       default: 0
     sort: 300000

@@ -471,6 +471,62 @@ system:
       custom: ''
       communication: {}
     important: false
+  rolls:
+    ability:
+      check:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      save:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      skill:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      tool:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+    attack:
+      bonus: ''
+      msak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      mwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rsak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      rwak:
+        bonus: ''
+        min: null
+        max: null
+        mode: 0
+      min: null
+      max: null
+      mode: 0
+    damage:
+      msak:
+        bonus: ''
+      mwak:
+        bonus: ''
+      rsak:
+        bonus: ''
+      rwak:
+        bonus: ''
 prototypeToken:
   name: Mimic
   displayName: 20
@@ -757,523 +813,6 @@ items:
       default: 0
     sort: 0
     _key: '!actors.items!mmMimic000000000.mmAdhesive000000'
-  - _id: mmBite0000000000
-    name: Bite
-    type: weapon
-    system:
-      type:
-        value: natural
-        baseItem: ''
-      activities:
-        xWlMeXFjELfSUWX9:
-          type: attack
-          _id: xWlMeXFjELfSUWX9
-          sort: 0
-          activation:
-            type: action
-            value: null
-            override: false
-            condition: ''
-          consumption:
-            scaling:
-              allowed: false
-            spellSlot: true
-            targets: []
-          description:
-            chatFlavor: ''
-          duration:
-            units: inst
-            concentration: false
-            override: false
-          effects: []
-          range:
-            override: true
-            units: ft
-            special: ''
-            value: '5'
-          target:
-            template:
-              contiguous: false
-              units: ft
-              type: ''
-            affects:
-              choice: false
-              type: ''
-            override: false
-            prompt: true
-          uses:
-            spent: 0
-            recovery: []
-            max: ''
-          attack:
-            critical:
-              threshold: null
-            flat: false
-            type:
-              value: ''
-              classification: ''
-            ability: ''
-            bonus: ''
-          damage:
-            critical:
-              bonus: ''
-            includeBase: true
-            parts: []
-          name: ''
-          img: null
-          flags: {}
-          visibility:
-            level: {}
-            requireAttunement: false
-            requireIdentification: false
-            requireMagic: false
-        Hx8Io6Uz1mJDm4Nf:
-          type: attack
-          sort: 0
-          activation:
-            type: action
-            value: null
-            override: false
-            condition: with Advantage if the target is Grappled by the mimic
-          consumption:
-            scaling:
-              allowed: false
-            spellSlot: true
-            targets: []
-          description:
-            chatFlavor: ''
-          duration:
-            units: inst
-            concentration: false
-            override: false
-          effects: []
-          range:
-            override: true
-            value: '5'
-            units: ft
-            special: ''
-          target:
-            template:
-              contiguous: false
-              units: ft
-              type: ''
-            affects:
-              choice: false
-              type: ''
-            override: false
-            prompt: true
-          uses:
-            spent: 0
-            recovery: []
-            max: ''
-          attack:
-            critical:
-              threshold: null
-            flat: false
-            type:
-              value: ''
-              classification: ''
-            ability: str
-            bonus: ''
-          damage:
-            critical:
-              bonus: ''
-            includeBase: false
-            parts:
-              - custom:
-                  enabled: false
-                  formula: ''
-                number: 2
-                denomination: 8
-                bonus: '@mod'
-                types:
-                  - piercing
-                scaling:
-                  number: 1
-              - custom:
-                  enabled: false
-                  formula: ''
-                number: 1
-                denomination: 4
-                bonus: ''
-                types:
-                  - acid
-                scaling:
-                  number: 1
-          name: Attacked if Grappling
-          _id: Hx8Io6Uz1mJDm4Nf
-          img: null
-          flags: {}
-          visibility:
-            level: {}
-            requireAttunement: false
-            requireIdentification: false
-            requireMagic: false
-      uses:
-        spent: 0
-        recovery: []
-        max: ''
-      description:
-        value: >-
-          <p class="feature"><em>Melee Attack Roll:</em> [[/attack]] ([[lookup
-          @activation.condition activity=Hx8Io6Uz1mJDm4Nf]]), reach [[lookup
-          @range.value activity=xWlMeXFjELfSUWX9]] [[lookup @range.units
-          activity=xWlMeXFjELfSUWX9]]. <em>Hit:</em> [[/damage average
-          activity=xWlMeXFjELfSUWX9]] damage—or [[/damage average
-          activity=Hx8Io6Uz1mJDm4Nf]] damage if the target is Grappled by the
-          mimic.</p>
-        chat: ''
-      identifier: bite
-      source:
-        revision: 1
-        rules: '2024'
-        book: ''
-        license: CC-BY-4.0
-      properties: []
-      identified: true
-      unidentified:
-        name: Unidentified Weapon
-        description: ''
-      mastery: ''
-      range:
-        units: ft
-        value: null
-        long: null
-        reach: null
-      damage:
-        base:
-          denomination: 8
-          bonus: ''
-          number: 1
-          types:
-            - piercing
-          custom:
-            enabled: false
-          scaling:
-            number: 1
-        versatile:
-          number: null
-          denomination: null
-          types: []
-          custom:
-            enabled: false
-          scaling:
-            number: 1
-      container: null
-      quantity: 1
-      weight:
-        value: 0
-        units: lb
-      price:
-        value: 0
-        denomination: gp
-      rarity: ''
-      attunement: ''
-      attuned: false
-      equipped: true
-      armor:
-        value: null
-      cover: null
-      hp:
-        value: null
-        max: null
-        dt: null
-        conditions: ''
-      ammunition: {}
-      proficient: null
-      crew:
-        value: []
-    folder: pSCWWdqMX9eUATRJ
-    img: icons/creatures/abilities/fangs-teeth-bite.webp
-    effects: []
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
-    _stats:
-      compendiumSource: Compendium.dnd-monster-manual.features.Item.mmBite0000000000
-      duplicateSource: null
-      exportSource: null
-      coreVersion: '14.364'
-      systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
-    ownership:
-      default: 0
-    sort: 1
-    _key: '!actors.items!mmMimic000000000.mmBite0000000000'
-  - _id: mmPseudopod00000
-    name: Pseudopod
-    type: weapon
-    system:
-      type:
-        value: natural
-        baseItem: ''
-      activities:
-        oPXdl3BBYsuoemkT:
-          _id: oPXdl3BBYsuoemkT
-          type: attack
-          sort: 0
-          activation:
-            type: action
-            value: null
-            override: false
-            condition: ''
-          consumption:
-            scaling:
-              allowed: false
-            spellSlot: true
-            targets: []
-          description:
-            chatFlavor: ''
-          duration:
-            units: inst
-            concentration: false
-            override: false
-          effects:
-            - _id: grTPAGPf3Hftz86s
-              level: {}
-          range:
-            override: false
-            units: self
-          target:
-            template:
-              contiguous: false
-              units: ft
-              type: ''
-            affects:
-              choice: false
-              type: ''
-            override: false
-            prompt: true
-          uses:
-            spent: 0
-            recovery: []
-            max: ''
-          attack:
-            critical:
-              threshold: null
-            flat: false
-            type:
-              value: ''
-              classification: ''
-            ability: ''
-            bonus: ''
-          damage:
-            critical:
-              bonus: ''
-            includeBase: true
-            parts:
-              - custom:
-                  enabled: false
-                  formula: ''
-                number: 1
-                denomination: 4
-                bonus: ''
-                types:
-                  - acid
-                scaling:
-                  number: 1
-          name: ''
-          img: null
-          flags: {}
-          visibility:
-            level: {}
-            requireAttunement: false
-            requireIdentification: false
-            requireMagic: false
-        tKl9pgRq1J5u0OxA:
-          type: check
-          name: Escape Check
-          sort: 0
-          activation:
-            type: special
-            value: null
-            override: false
-            condition: ''
-          consumption:
-            scaling:
-              allowed: false
-            spellSlot: true
-            targets: []
-          description:
-            chatFlavor: ''
-          duration:
-            units: inst
-            concentration: false
-            override: false
-          effects: []
-          range:
-            override: false
-            units: self
-            special: ''
-          target:
-            template:
-              contiguous: false
-              units: ft
-              type: ''
-            affects:
-              choice: false
-              type: ''
-            override: false
-            prompt: true
-          uses:
-            spent: 0
-            recovery: []
-            max: ''
-          check:
-            associated:
-              - acr
-              - ath
-            dc:
-              calculation: ''
-              formula: '@skills.ath.passive'
-            ability: ''
-          _id: tKl9pgRq1J5u0OxA
-          img: null
-          flags: {}
-          visibility:
-            level: {}
-            requireAttunement: false
-            requireIdentification: false
-            requireMagic: false
-      uses:
-        spent: 0
-        recovery: []
-        max: ''
-      description:
-        value: >-
-          <p class="feature">[[/attack extended]]. [[/damage average extended]].
-          If the target is a Large or smaller creature, it has the
-          &amp;Reference[Grappled apply=false] condition (escape DC [[lookup
-          @skills.ath.passive]]). Ability checks made to escape this grapple
-          have Disadvantage.</p>
-        chat: ''
-      identifier: pseudopod
-      source:
-        revision: 1
-        rules: '2024'
-        book: ''
-        license: CC-BY-4.0
-      identified: true
-      unidentified:
-        description: ''
-      container: null
-      quantity: 1
-      weight:
-        value: 0
-        units: lb
-      price:
-        value: 0
-        denomination: gp
-      rarity: ''
-      attunement: ''
-      attuned: false
-      equipped: true
-      armor:
-        value: null
-      cover: null
-      hp:
-        value: null
-        max: null
-        dt: null
-        conditions: ''
-      ammunition: {}
-      damage:
-        base:
-          number: 1
-          denomination: 8
-          types:
-            - bludgeoning
-          custom:
-            enabled: false
-          scaling:
-            number: 1
-          bonus: ''
-        versatile:
-          number: null
-          denomination: null
-          types: []
-          custom:
-            enabled: false
-          scaling:
-            number: 1
-      properties: []
-      proficient: null
-      range:
-        value: null
-        long: null
-        reach: 30
-        units: ft
-      mastery: ''
-      crew:
-        value: []
-    folder: pSCWWdqMX9eUATRJ
-    img: icons/creatures/slimes/slime-movement-pseudopods-blue.webp
-    effects:
-      - name: Grappled
-        img: systems/dnd5e/icons/svg/statuses/grappled.svg
-        origin: Compendium.dnd5e.actors24.Actor.mmMimic000000000.Item.mmPseudopod00000
-        _id: grTPAGPf3Hftz86s
-        type: base
-        system:
-          changes: []
-        disabled: false
-        duration:
-          value: null
-          units: seconds
-          expiry: null
-          expired: false
-        description: >-
-          <p>If the target is a Large or smaller creature, it has the
-          &amp;Reference[Grappled apply=false] condition (escape DC [[/check
-          ability=str skill=ath format=long]], see source item for
-          DC).</p><p>Ability checks made to escape this grapple have<strong>
-          Disadvantage.</strong></p><p><strong>Escape Tests (see origin item for
-          DC)</strong></p><p>[[/check skill=ath ability=str]]</p><p>[[/check
-          skill=acr ability=dex]]</p>
-        tint: '#ffffff'
-        transfer: false
-        statuses:
-          - grappled
-        sort: 0
-        flags: {}
-        _stats:
-          compendiumSource: null
-          duplicateSource: null
-          exportSource: null
-          coreVersion: '14.364'
-          systemId: dnd5e
-          systemVersion: 5.3.0
-          lastModifiedBy: null
-          createdTime: null
-          modifiedTime: null
-        showIcon: 2
-        start: null
-        folder: null
-        _key: '!actors.items.effects!mmMimic000000000.mmPseudopod00000.grTPAGPf3Hftz86s'
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
-    _stats:
-      compendiumSource: Compendium.dnd-monster-manual.features.Item.mmPseudopod00000
-      duplicateSource: null
-      exportSource: null
-      coreVersion: '14.364'
-      systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
-    ownership:
-      default: 0
-    sort: 2
-    _key: '!actors.items!mmMimic000000000.mmPseudopod00000'
   - _id: mmShapeshift0000
     name: Shape-Shift
     type: feat
@@ -1386,17 +925,569 @@ items:
       default: 0
     sort: 0
     _key: '!actors.items!mmMimic000000000.mmShapeshift0000'
+  - _id: uq16eTVM4HOE0l9t
+    name: Bite
+    type: weapon
+    system:
+      type:
+        value: natural
+        baseItem: ''
+      activities:
+        xWlMeXFjELfSUWX9:
+          type: attack
+          _id: xWlMeXFjELfSUWX9
+          sort: 0
+          activation:
+            type: action
+            value: null
+            override: false
+            condition: ''
+          consumption:
+            scaling:
+              allowed: false
+            spellSlot: true
+            targets: []
+          description:
+            chatFlavor: ''
+            value: ''
+          duration:
+            units: inst
+            concentration: false
+            override: false
+            expiry: null
+          effects: []
+          range:
+            override: true
+            units: ft
+            special: ''
+            value: '5'
+          target:
+            template:
+              contiguous: false
+              units: ft
+              type: ''
+              stationary: false
+            affects:
+              choice: false
+              type: ''
+            override: false
+            prompt: true
+          uses:
+            spent: 0
+            recovery: []
+            max: ''
+          attack:
+            critical:
+              threshold: null
+            flat: false
+            type:
+              value: ''
+              classification: ''
+            ability: ''
+            bonus: ''
+          damage:
+            critical:
+              bonus: ''
+            includeBase: true
+            parts: []
+          name: ''
+          img: ''
+          flags: {}
+          visibility:
+            level: {}
+            requireAttunement: false
+            requireIdentification: false
+            requireMagic: false
+          behaviors: []
+        Hx8Io6Uz1mJDm4Nf:
+          type: attack
+          sort: 0
+          activation:
+            type: action
+            value: null
+            override: false
+            condition: with Advantage if the target is Grappled by the mimic
+          consumption:
+            scaling:
+              allowed: false
+            spellSlot: true
+            targets: []
+          description:
+            chatFlavor: ''
+            value: ''
+          duration:
+            units: inst
+            concentration: false
+            override: false
+            expiry: null
+          effects: []
+          range:
+            override: true
+            value: '5'
+            units: ft
+            special: ''
+          target:
+            template:
+              contiguous: false
+              units: ft
+              type: ''
+              stationary: false
+            affects:
+              choice: false
+              type: ''
+            override: false
+            prompt: true
+          uses:
+            spent: 0
+            recovery: []
+            max: ''
+          attack:
+            critical:
+              threshold: null
+            flat: false
+            type:
+              value: ''
+              classification: ''
+            ability: str
+            bonus: ''
+          damage:
+            critical:
+              bonus: ''
+            includeBase: false
+            parts:
+              - custom:
+                  enabled: false
+                  formula: ''
+                number: 2
+                denomination: 8
+                bonus: '@mod'
+                modifiers: []
+                types:
+                  - piercing
+                scaling:
+                  number: 1
+              - custom:
+                  enabled: false
+                  formula: ''
+                number: 1
+                denomination: 8
+                bonus: ''
+                modifiers: []
+                types:
+                  - acid
+                scaling:
+                  number: 1
+          name: Grappled Attack
+          _id: Hx8Io6Uz1mJDm4Nf
+          img: ''
+          flags: {}
+          visibility:
+            level:
+              min: null
+              max: null
+            requireAttunement: false
+            requireIdentification: false
+            requireMagic: false
+            identifier: ''
+          behaviors: []
+      uses:
+        spent: 0
+        recovery: []
+        max: ''
+      description:
+        value: >-
+          <p class="feature"><em>Melee Attack Roll:</em> [[/attack]] ([[lookup
+          @activation.condition activity=Hx8Io6Uz1mJDm4Nf]]), reach [[lookup
+          @range.value activity=xWlMeXFjELfSUWX9]] [[lookup @range.units
+          activity=xWlMeXFjELfSUWX9]]. <em>Hit:</em> [[/damage average
+          activity=xWlMeXFjELfSUWX9]] damage—or [[/damage average
+          activity=Hx8Io6Uz1mJDm4Nf]] damage if the target is Grappled by the
+          mimic.</p>
+        chat: ''
+      identifier: bite
+      source:
+        revision: 1
+        rules: '2024'
+      properties: []
+      identified: true
+      unidentified:
+        name: Unidentified Weapon
+        description: ''
+      mastery: ''
+      range:
+        units: ft
+        value: null
+        long: null
+        reach: null
+      damage:
+        base:
+          denomination: 8
+          bonus: ''
+          number: 1
+          types:
+            - piercing
+          custom:
+            enabled: false
+          scaling:
+            number: 1
+          modifiers: []
+        versatile:
+          number: null
+          denomination: null
+          types: []
+          custom:
+            enabled: false
+          scaling:
+            number: 1
+          modifiers: []
+      container: null
+      quantity: 1
+      weight:
+        value: 0
+        units: lb
+      price:
+        value: 0
+        denomination: gp
+      attunement: ''
+      armor:
+        value: null
+      cover: null
+      hp:
+        value: null
+        max: null
+        dt: null
+        conditions: ''
+      ammunition: {}
+      proficient: null
+      crew:
+        value: []
+      rarities: []
+      attuned: false
+      equipped: true
+    folder: pSCWWdqMX9eUATRJ
+    img: icons/creatures/abilities/fangs-teeth-bite.webp
+    effects: []
+    flags: {}
+    _stats:
+      compendiumSource: Compendium.dnd-monster-manual.features.Item.mmBite0000000000
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: dnd5e
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796062610044
+      modifiedTime: 1796062610044
+    ownership:
+      default: 0
+    sort: 1
+    _key: '!actors.items!mmMimic000000000.uq16eTVM4HOE0l9t'
+  - _id: lS571z9pIYVeChl7
+    name: Pseudopod
+    type: weapon
+    system:
+      type:
+        value: natural
+        baseItem: ''
+      activities:
+        oPXdl3BBYsuoemkT:
+          _id: oPXdl3BBYsuoemkT
+          type: attack
+          sort: 0
+          activation:
+            type: action
+            value: null
+            override: false
+            condition: ''
+          consumption:
+            scaling:
+              allowed: false
+            spellSlot: true
+            targets: []
+          description:
+            chatFlavor: ''
+            value: ''
+          duration:
+            units: inst
+            concentration: false
+            override: false
+            expiry: null
+          effects:
+            - _id: grTPAGPf3Hftz86s
+              uuid: null
+              level:
+                min: null
+                max: null
+          range:
+            override: false
+            units: self
+          target:
+            template:
+              contiguous: false
+              units: ft
+              type: ''
+              stationary: false
+            affects:
+              choice: false
+              type: ''
+            override: false
+            prompt: true
+          uses:
+            spent: 0
+            recovery: []
+            max: ''
+          attack:
+            critical:
+              threshold: null
+            flat: false
+            type:
+              value: ''
+              classification: ''
+            ability: ''
+            bonus: ''
+          damage:
+            critical:
+              bonus: ''
+            includeBase: true
+            parts:
+              - custom:
+                  enabled: false
+                  formula: ''
+                number: 1
+                denomination: 8
+                bonus: ''
+                modifiers: []
+                types:
+                  - acid
+                scaling:
+                  number: 1
+          name: ''
+          img: ''
+          flags: {}
+          visibility:
+            level:
+              min: null
+              max: null
+            requireAttunement: false
+            requireIdentification: false
+            requireMagic: false
+            identifier: ''
+          behaviors: []
+        tKl9pgRq1J5u0OxA:
+          type: check
+          name: Escape Check
+          sort: 0
+          activation:
+            type: special
+            value: null
+            override: false
+            condition: ''
+          consumption:
+            scaling:
+              allowed: false
+            spellSlot: true
+            targets: []
+          description:
+            chatFlavor: ''
+            value: ''
+          duration:
+            units: inst
+            concentration: false
+            override: false
+            expiry: null
+          effects: []
+          range:
+            override: false
+            units: self
+            special: ''
+          target:
+            template:
+              contiguous: false
+              units: ft
+              type: ''
+              stationary: false
+            affects:
+              choice: false
+              type: ''
+            override: false
+            prompt: true
+          uses:
+            spent: 0
+            recovery: []
+            max: ''
+          check:
+            associated:
+              - acr
+              - ath
+            dc:
+              calculation: ''
+              formula: '@skills.ath.passive'
+            ability: ''
+            visible: true
+          _id: tKl9pgRq1J5u0OxA
+          img: null
+          flags: {}
+          visibility:
+            level: {}
+            requireAttunement: false
+            requireIdentification: false
+            requireMagic: false
+          behaviors: []
+      uses:
+        spent: 0
+        recovery: []
+        max: ''
+      description:
+        value: >-
+          <p class="feature">[[/attack extended]]. [[/damage average extended]].
+          If the target is a Large or smaller creature, it has the
+          &amp;Reference[Grappled apply=false] condition (escape DC [[lookup
+          @skills.ath.passive]]). Ability checks made to escape this grapple
+          have Disadvantage.</p>
+        chat: ''
+      identifier: pseudopod
+      source:
+        revision: 2
+        rules: '2024'
+        book: ''
+        page: ''
+        custom: ''
+        license: ''
+      identified: true
+      unidentified:
+        description: ''
+      container: null
+      quantity: 1
+      weight:
+        value: 0
+        units: lb
+      price:
+        value: 0
+        denomination: gp
+      attunement: ''
+      armor:
+        value: null
+      cover: null
+      hp:
+        value: null
+        max: null
+        dt: null
+        conditions: ''
+      ammunition: {}
+      damage:
+        base:
+          number: 1
+          denomination: 8
+          types:
+            - bludgeoning
+          custom:
+            enabled: false
+          scaling:
+            number: 1
+          bonus: ''
+          modifiers: []
+        versatile:
+          number: null
+          denomination: null
+          types: []
+          custom:
+            enabled: false
+          scaling:
+            number: 1
+          modifiers: []
+      properties: []
+      proficient: null
+      range:
+        value: null
+        long: null
+        reach: null
+        units: ft
+      mastery: ''
+      crew:
+        value: []
+      rarities: []
+      attuned: false
+      equipped: true
+    folder: pSCWWdqMX9eUATRJ
+    img: icons/creatures/slimes/slime-movement-pseudopods-blue.webp
+    effects:
+      - name: Grappled
+        img: systems/dnd5e/icons/svg/statuses/grappled.svg
+        origin: Compendium.dnd5e.actors24.Actor.mmMimic000000000.Item.lS571z9pIYVeChl7
+        _id: grTPAGPf3Hftz86s
+        type: base
+        system:
+          changes: []
+          origin:
+            actor: null
+            behavior: null
+            effect: null
+            item: null
+            message: null
+          conditions: '{}'
+          magical: false
+          rider:
+            statuses: []
+        disabled: false
+        duration:
+          value: null
+          units: seconds
+          expiry: null
+          expired: false
+        description: >-
+          <p>If the target is a Large or smaller creature, it has the
+          &amp;Reference[Grappled apply=false] condition (escape DC [[/check
+          ability=str skill=ath format=long]], see source item for
+          DC).</p><p>Ability checks made to escape this grapple have<strong>
+          Disadvantage.</strong></p><p><strong>Escape Tests (see origin item for
+          DC)</strong></p><p>[[/check skill=ath ability=str]]</p><p>[[/check
+          skill=acr ability=dex]]</p>
+        tint: '#ffffff'
+        transfer: false
+        statuses:
+          - grappled
+        sort: 0
+        flags: {}
+        _stats:
+          compendiumSource: null
+          duplicateSource: null
+          exportSource: null
+          coreVersion: '14.371'
+          systemId: dnd5e
+          systemVersion: 6.1.2
+          lastModifiedBy: dnd5ebuilder0000
+          createdTime: 1796062611970
+          modifiedTime: 1796062611970
+        showIcon: 2
+        start: null
+        folder: null
+        _key: '!actors.items.effects!mmMimic000000000.lS571z9pIYVeChl7.grTPAGPf3Hftz86s'
+    flags: {}
+    _stats:
+      compendiumSource: Compendium.dnd-monster-manual.features.Item.mmPseudopod00000
+      duplicateSource: null
+      exportSource: null
+      coreVersion: '14.371'
+      systemId: dnd5e
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      modifiedTime: 1796062611971
+      createdTime: 1796062611970
+    ownership:
+      default: 0
+    sort: 2
+    _key: '!actors.items!mmMimic000000000.lS571z9pIYVeChl7'
 effects: []
 folder: 36r8qm2aE4k6QTnW
 flags: {}
 _stats:
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.364'
+  coreVersion: '14.371'
   systemId: dnd5e
-  systemVersion: 5.3.0
+  systemVersion: 6.1.2
   createdTime: 1771452709381
-  modifiedTime: 1771452709381
+  modifiedTime: 1796062634607
   lastModifiedBy: dnd5ebuilder0000
 sort: 0
 ownership:

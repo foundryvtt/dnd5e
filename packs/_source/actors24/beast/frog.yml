@@ -652,7 +652,7 @@ items:
       default: 0
     sort: 1
     _key: '!actors.items!mmFrog0000000000.mmStandingLeap00'
-  - _id: mmBite0000000000
+  - _id: Mfgs32v6Yex3HKDl
     name: Bite
     type: weapon
     system:
@@ -676,10 +676,12 @@ items:
             targets: []
           description:
             chatFlavor: ''
+            value: ''
           duration:
             units: inst
             concentration: false
             override: false
+            expiry: null
           effects: []
           range:
             override: false
@@ -689,6 +691,7 @@ items:
               contiguous: false
               units: ft
               type: ''
+              stationary: false
             affects:
               choice: false
               type: ''
@@ -713,13 +716,14 @@ items:
             includeBase: true
             parts: []
           name: ''
-          img: null
+          img: ''
           flags: {}
           visibility:
             level: {}
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+          behaviors: []
       uses:
         spent: 0
         recovery: []
@@ -731,9 +735,8 @@ items:
       source:
         revision: 1
         rules: '2024'
-        book: ''
-        license: CC-BY-4.0
-      properties: []
+      properties:
+        - two
       identified: true
       unidentified:
         name: Unidentified Weapon
@@ -746,15 +749,16 @@ items:
         reach: null
       damage:
         base:
-          denomination: 4
-          bonus: ''
-          number: 1
+          denomination: null
+          bonus: '1'
+          number: null
           types:
             - piercing
           custom:
             enabled: false
           scaling:
             number: 1
+          modifiers: []
         versatile:
           number: null
           denomination: null
@@ -763,6 +767,7 @@ items:
             enabled: false
           scaling:
             number: 1
+          modifiers: []
       container: null
       quantity: 1
       weight:
@@ -771,10 +776,7 @@ items:
       price:
         value: 0
         denomination: gp
-      rarity: ''
       attunement: ''
-      attuned: false
-      equipped: true
       cover: null
       ammunition: {}
       armor:
@@ -782,6 +784,9 @@ items:
       proficient: null
       crew:
         value: []
+      rarities: []
+      attuned: false
+      equipped: true
     folder: pSCWWdqMX9eUATRJ
     img: icons/creatures/abilities/fangs-teeth-bite.webp
     effects: []
@@ -794,16 +799,16 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmBite0000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796060061347
+      modifiedTime: 1796060061347
     ownership:
       default: 0
     sort: 2
-    _key: '!actors.items!mmFrog0000000000.mmBite0000000000'
+    _key: '!actors.items!mmFrog0000000000.Mfgs32v6Yex3HKDl'
 effects: []
 folder: TMBlXc3bnF7vL2Oy
 sort: 1600000

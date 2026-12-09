@@ -984,7 +984,7 @@ items:
       default: 0
     sort: 3
     _key: '!actors.items!mmGoldDragonWyrm.mmFireBreath0000'
-  - _id: mmWeakeningBreat
+  - _id: KcCw0BD4zgqzBROG
     name: Weakening Breath
     type: feat
     system:
@@ -1008,15 +1008,18 @@ items:
             targets: []
           description:
             chatFlavor: ''
+            value: ''
           duration:
             units: minute
             concentration: false
             override: false
             value: '1'
+            expiry: null
           effects:
             - _id: wpkp78XzdLs9q2C3
               onSave: false
               level: {}
+              uuid: null
           range:
             override: false
             units: self
@@ -1028,6 +1031,7 @@ items:
               type: cone
               size: '15'
               count: ''
+              stationary: false
             affects:
               choice: false
               type: creature
@@ -1048,14 +1052,16 @@ items:
             dc:
               calculation: con
               formula: 8 + @mod + @prof
+            visible: true
           name: Save
-          img: null
+          img: ''
           flags: {}
           visibility:
             level: {}
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+          behaviors: []
       uses:
         spent: 0
         recovery: []
@@ -1076,8 +1082,6 @@ items:
       source:
         revision: 1
         rules: '2024'
-        book: ''
-        license: CC-BY-4.0
       enchant: {}
       prerequisites:
         level: null
@@ -1098,12 +1102,72 @@ items:
         type: base
         system:
           changes:
-            - key: system.abilities.str.bonuses.check
-              value: -1d4
-              priority: null
+            - key: system.abilities.str.check.roll.mode
               type: add
+              value: -1
               phase: initial
-              _id: xuOSWo4YEB9OYzR6
+              _id: C6NRJAhCxOPeB8qh
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.abilities.str.save.roll.mode
+              type: add
+              value: -1
+              phase: initial
+              _id: P7rQMtaQyg8fixFc
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.abilities.str.attack.roll.mode
+              type: add
+              value: -1
+              phase: initial
+              _id: u40PggG9TC2ez7gR
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.rolls.damage.mwak.bonus
+              type: add
+              value: -1d4
+              phase: initial
+              _id: ucD76f4UyVeKKuR9
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.rolls.damage.rwak.bonus
+              type: add
+              value: -1d4
+              phase: initial
+              _id: XYiYDLQzeBNMYicj
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.rolls.damage.msak.bonus
+              type: add
+              value: -1d4
+              phase: initial
+              _id: cotGwKQtUWUCt4J9
+              conditions: '{}'
+              replacement: ''
+              priority: null
+            - key: system.rolls.damage.rsak.bonus
+              type: add
+              value: -1d4
+              phase: initial
+              _id: 2SANEFqmAo8EYO6U
+              conditions: '{}'
+              replacement: ''
+              priority: null
+          origin:
+            actor: null
+            behavior: null
+            effect: null
+            item: null
+            message: null
+          conditions: '{}'
+          magical: false
+          rider:
+            statuses: []
         disabled: false
         duration:
           value: 60
@@ -1126,12 +1190,12 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-          coreVersion: '14.364'
+          coreVersion: '14.371'
           systemId: dnd5e
-          systemVersion: 6.0.0
+          systemVersion: 6.1.2
           lastModifiedBy: dnd5ebuilder0000
-          createdTime: 1783544179226
-          modifiedTime: 1783544179226
+          createdTime: 1796066714900
+          modifiedTime: 1796066714900
         start:
           combat: null
           round: null
@@ -1141,26 +1205,22 @@ items:
           initiative: null
         showIcon: 1
         folder: null
-        _key: '!actors.items.effects!mmGoldDragonWyrm.mmWeakeningBreat.wpkp78XzdLs9q2C3'
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+        _key: '!actors.items.effects!mmGoldDragonWyrm.KcCw0BD4zgqzBROG.wpkp78XzdLs9q2C3'
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmWeakeningBreat
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
+      systemVersion: 6.1.2
       lastModifiedBy: dnd5ebuilder0000
-      createdTime: 1783544179225
-      modifiedTime: 1783544179225
+      createdTime: 1796066714900
+      modifiedTime: 1796066714901
     ownership:
       default: 0
     sort: 4
-    _key: '!actors.items!mmGoldDragonWyrm.mmWeakeningBreat'
+    _key: '!actors.items!mmGoldDragonWyrm.KcCw0BD4zgqzBROG'
 effects: []
 folder: xmXOrBADA4LyJOGl
 flags:

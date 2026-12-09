@@ -797,18 +797,22 @@ items:
                 number: 1
                 denomination: 4
                 bonus: '@mod'
+                modifiers: []
                 types:
-                  - piercing
+                  - poison
                 scaling:
                   number: 1
           _id: 3Yo83eZUNwX51AcE
-          img: null
+          img: ''
           flags: {}
           visibility:
-            level: {}
+            level:
+              min: null
+              max: null
             requireAttunement: false
             requireIdentification: false
             requireMagic: false
+            identifier: ''
       uses:
         spent: 0
         recovery: []
@@ -854,12 +858,13 @@ items:
           number: 2
           denomination: 4
           types:
-            - piercing
+            - poison
           custom:
             enabled: false
           scaling:
             number: 1
           bonus: ''
+          modifiers: []
         versatile:
           number: null
           denomination: null
@@ -882,21 +887,17 @@ items:
     folder: pSCWWdqMX9eUATRJ
     img: icons/creatures/abilities/mouth-teeth-rows-white.webp
     effects: []
-    flags:
-      dnd5e:
-        riders:
-          activity: []
-          effect: []
+    flags: {}
     _stats:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmBites000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796064997938
+      modifiedTime: 1796065019008
     ownership:
       default: 0
     sort: 2

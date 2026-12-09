@@ -874,7 +874,7 @@ items:
         spent: 0
         recovery:
           - period: recharge
-            formula: '6'
+            formula: '5'
             type: recoverAll
         max: '1'
       description:
@@ -996,12 +996,12 @@ items:
       compendiumSource: Compendium.dnd-monster-manual.features.Item.mmGore0000000000
       duplicateSource: null
       exportSource: null
-      coreVersion: '14.364'
+      coreVersion: '14.371'
       systemId: dnd5e
-      systemVersion: 5.3.0
-      lastModifiedBy: null
-      createdTime: null
-      modifiedTime: null
+      systemVersion: 6.1.2
+      lastModifiedBy: dnd5ebuilder0000
+      createdTime: 1796062669539
+      modifiedTime: 1796062669539
     ownership:
       default: 0
     sort: 1
