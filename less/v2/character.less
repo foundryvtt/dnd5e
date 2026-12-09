@@ -1431,3 +1431,69 @@
     .sheet-body .sidebar .card .death-tray { transition: unset; }
   }
 }
+
+/* -------------------------------------------- */
+/*  Ability Assignment                          */
+/* -------------------------------------------- */
+
+.ability-assignment.application {
+  [data-application-part].flexcol { gap: var(--dnd5e-spacer-8); }
+  .rolls .dice-rolls {
+    display: flex;
+    justify-content: center;
+  }
+  .scores, .rolls > ul {
+    display: grid;
+    gap: var(--dnd5e-spacer-4);
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+
+  [data-application-part=methods] {
+    ul {
+      display: grid;
+      gap: var(--dnd5e-spacer-8);
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+      h3 {
+        font-size: var(--font-size-18);
+        text-align: center;
+      }
+      dnd5e-icon {
+        --icon-size: 100%;
+        --icon-fill: light-dark(var(--dnd5e-color-black), var(--dnd5e-color-gold));
+        display: block;
+        margin-inline: var(--dnd5e-spacer-12);
+      }
+      button { inline-size: 100%; }
+    }
+  }
+
+  [data-application-part=points] {
+    .scores fieldset {
+      display: grid;
+      gap: var(--dnd5e-spacer-4);
+      grid-template-areas:
+        "score increase"
+        "score decrease"
+        "cost cost";
+      grid-template-columns: auto 24px;
+
+      .score {
+        align-content: center;
+        font-size: var(--font-size-20);
+        grid-area: score;
+        text-align: center;
+      }
+      [data-action=increaseScore] { grid-area: increase; }
+      [data-action=decreaseScore] { grid-area: decrease; }
+      .cost {
+        grid-area: cost;
+        text-align: center;
+      }
+    }
+    .point-costs {
+      table-layout: fixed;
+      td { text-align: center; }
+    }
+  }
+}

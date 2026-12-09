@@ -18,6 +18,13 @@
  * @property {string} [icon]                              An SVG icon that represents the ability.
  */
 
+/**
+ * @typedef AbilityAssignmentConfig
+ * @property {string} label  Localized label.
+ * @property {hint} hint     Localizable hint that accepts `array`, `count`, `formula`, `points` data.
+ * @property {string} img    Image representing the method.
+ */
+
 /* -------------------------------------------- */
 
 /**

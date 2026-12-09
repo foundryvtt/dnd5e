@@ -42,11 +42,11 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /** @override */
   static PARTS = {
     header: {
-      template: "systems/dnd5e/templates/actors/character-header.hbs"
+      template: "systems/dnd5e/templates/actors/character/header.hbs"
     },
     sidebar: {
       container: { classes: ["main-content"], id: "main" },
-      template: "systems/dnd5e/templates/actors/character-sidebar.hbs"
+      template: "systems/dnd5e/templates/actors/character/sidebar.hbs"
     },
     details: {
       classes: ["col-2"],
@@ -103,7 +103,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
       scrollable: [""]
     },
     abilityScores: {
-      template: "systems/dnd5e/templates/actors/character-ability-scores.hbs"
+      template: "systems/dnd5e/templates/actors/character/ability-scores.hbs"
     },
     warnings: {
       template: "systems/dnd5e/templates/shared/sheet-warnings-dialog.hbs"
