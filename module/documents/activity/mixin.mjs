@@ -931,7 +931,10 @@ export default function ActivityMixin(Base) {
     _buildDamageConfig(process, config, formData, index) {
       if ( index === 0 ) process.rules = {
         bonus: AppliedRules.collect(`${this.constructor.damageRuleCategory}:bonus`, this.actor, this.item).toArray(),
-        consumed: new Set()
+        consumed: new Set(),
+        modifier: AppliedRules.collect(
+          `${this.constructor.damageRuleCategory}:modifier`, this.actor, this.item
+        ).toArray()
       };
 
       config.data.roll ??= {};
@@ -947,6 +950,10 @@ export default function ActivityMixin(Base) {
       } else if ( rulePartIndex >= 0 ) {
         config.parts.splice(rulePartIndex, 1);
       }
+
+      if ( config.options.modifiers ) config.options.modifiers = AppliedRules.createIterator(process.rules.modifier)
+        .filterWith(config.data)
+        .toModifiers(config.options.modifiers);
 
       return config;
     }

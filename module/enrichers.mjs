@@ -1024,7 +1024,7 @@ export async function enrichDamage(configs, label, options) {
     const damageConfig = activity.getDamageConfig({ attackMode: config.attackMode });
     for ( const { data, options, parts } of damageConfig.rolls ) {
       const type = options.types?.length === 1 ? options.types[0] : null;
-      const roll = new CONFIG.Dice.DamageRoll(parts.join(" + "), data, { ...options, type });
+      const roll = CONFIG.Dice.DamageRoll.fromConfig({ data, parts, options: { ...options, type } }, damageConfig);
       for ( const part of aggregateDamageRolls([roll]) ) {
         part.simplify();
         config.formulas.push(simplifyRollFormula(part.formula));

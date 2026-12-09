@@ -86,15 +86,18 @@ export class DamageData extends foundry.abstract.DataModel {
 
   /**
    * Produce the manual formula from the `custom.formula` and `modifiers` (if possible).
+   * @param {number} [increase=0]                Amount to increase the die count.
    * @param {DamageFormulaOptions} [options={}]  Options to configure the formula.
    * @returns {string}
    * @protected
    */
-  _manualFormula({ modifiers }={}) {
-    if ( !this.custom.formula ) return "";
-    if ( modifiers === false ) return this.custom.formula;
+  _manualFormula(increase=0, { modifiers }={}) {
+    let formula = this.custom.formula;
+    if ( !formula ) return "";
+    if ( increase ) formula = formula.replace(/^(\d+)d/, (match, number) => `${Number(number) + increase}d`);
+    if ( modifiers === false ) return formula;
     modifiers = Array.from(this.modifiers).concat(...(modifiers ?? [])).join("");
-    return this.custom.formula.replace(/(?:\d|\))?d(?:\d+\w*|\([^)]+\)\d*\w*)/, `$&${modifiers}`);
+    return formula.replace(/[\d)]?d(?:\d+\w*|\([^)]+\)\d*\w*)/, `$&${modifiers}`);
   }
 
   /* -------------------------------------------- */
@@ -113,18 +116,13 @@ export class DamageData extends foundry.abstract.DataModel {
       case "half": increase = Math.floor(increase * .5); break;
       default: increase = 0; break;
     }
-    if ( !increase ) return this.custom.enabled
-      ? this._manualFormula(options) : this._automaticFormula(0, options);
-    let formula;
+    if ( !increase ) return this.custom.enabled ? this._manualFormula(0, options) : this._automaticFormula(0, options);
 
     // If dice count scaling, increase the count on the first die rolled
     const dieIncrease = (this.scaling.number ?? 0) * increase;
-    if ( this.custom.enabled ) {
-      formula = this._manualFormula(options);
-      formula = formula.replace(/^(\d)+d/, (match, number) => `${Number(number) + dieIncrease}d`);
-    } else {
-      formula = this._automaticFormula(dieIncrease, options);
-    }
+    let formula = this.custom.enabled
+      ? this._manualFormula(dieIncrease, options)
+      : this._automaticFormula(dieIncrease, options);
 
     // If custom scaling included, modify to match increase and append for formula
     if ( this.scaling.formula ) {
