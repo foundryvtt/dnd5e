@@ -1,0 +1,14 @@
+<div class="scores">
+    {{#each scores}}
+    <fieldset class="card" data-key="{{ key }}">
+        <legend>{{ abbreviation }}</legend>
+        {{#each values}}
+        <label>
+            <input type="radio" name="system.progression.abilities.assignments.{{ ../key }}" value="{{ index }}"
+                   {{ checked checked }} required>
+            <span>{{ number }}</span>
+        </label>
+        {{/each}}
+    </fieldset>
+    {{/each}}
+</div>

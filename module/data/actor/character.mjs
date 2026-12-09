@@ -14,7 +14,8 @@ import DetailsFields from "./templates/details.mjs";
 import TraitsFields from "./templates/traits.mjs";
 
 const {
-  ArrayField, BooleanField, HTMLField, IntegerSortField, NumberField, SchemaField, SetField, StringField
+  ArrayField, BooleanField, HTMLField, IntegerSortField, JSONField, NumberField,
+  SchemaField, SetField, StringField, TypedObjectField
 } = foundry.data.fields;
 
 /**
@@ -114,6 +115,13 @@ export default class CharacterData extends CreatureTemplate {
         age: new StringField({ label: "DND5E.Age" }),
         weight: new StringField({ label: "DND5E.Weight" })
       }, { label: "DND5E.Details" }),
+      progression: new SchemaField({
+        abilities: new SchemaField({
+          assignments: new TypedObjectField(new NumberField({ min: 0, integer: true })),
+          method: new StringField(),
+          rolls: new ArrayField(new JSONField())
+        })
+      }),
       traits: new SchemaField({
         ...TraitsFields.common,
         ...TraitsFields.creature,

@@ -1,0 +1,17 @@
+<section>
+    {{~#unless method}}
+    <p>{{ localize "DND5E.ABILITY.Assignment.ScoringMethods.Hint" }}</p>
+    <ul class="unlist">
+        {{#each methods}}
+        <li data-method="{{ key }}">
+            <h3>{{ label }}</h3>
+            <dnd5e-icon class="method-icon" src="{{ icon }}" alt=""></dnd5e-icon>
+            <p>{{ hint }}</p>
+            <button type="button" data-action="selectMethod">
+                {{ localize "DND5E.ABILITY.Assignment.Action.SelectMethod" method=label }}
+            </button>
+        </li>
+        {{/each}}
+    </ul>
+    {{/unless~}}
+</section>
