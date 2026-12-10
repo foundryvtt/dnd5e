@@ -188,12 +188,12 @@ export default class DamageRoll extends BasicRoll {
    */
   #applyCriticalTerm(term, critical, index) {
     // If a dice term's count is itself a roll, flatten a deterministic one to a plain integer so it scales and clones
-    // cleanly. A random count is left as a roll: a plain die falls through to alter(), which multiplies the count roll
-    // in place (rolled once, then doubled), and a modified die is left untouched, since duplicating it would need the
-    // rolled count shared across the copies, which cannot be done synchronously.
+    // cleanly. A random count is left as a roll: most dice use alter, which multiplies the count roll in place (rolled
+    // once, then doubled). A dice term modified by an absolute selective term is left untouched, since duplicating it
+    // would need the rolled count shared across the copies, which cannot be done synchronously.
     if ( (term instanceof DiceTerm) && (term._number instanceof Roll) ) {
       if ( term._number.isDeterministic ) term.number = term._number.evaluateSync().total;
-      else if ( term.modifiers.length ) return [term];
+      else if ( DamageRoll.#hasSelectionModifier(term) ) return [term];
     }
 
     term.options.critical = true;
@@ -215,8 +215,8 @@ export default class DamageRoll extends BasicRoll {
       return this.#placeCritical(term, [new NumericTerm({ number: bonus, options: { flavor } })], index);
     }
 
-    // For RAW criticals without modifiers we can double the dice with alter.
-    if ( (term instanceof DiceTerm) && !term.modifiers.length ) {
+    // For RAW criticals without absolute selective modifiers we can double the dice with alter.
+    if ( (term instanceof DiceTerm) && !DamageRoll.#hasSelectionModifier(term) ) {
       term.alter(cm, cb);
       return [term];
     }
@@ -264,5 +264,24 @@ export default class DamageRoll extends BasicRoll {
     const placed = [term];
     for ( const extra of extras ) placed.push(new OperatorTerm({ operator: sign }), extra);
     return placed;
+  }
+
+  /* -------------------------------------------- */
+  /*  Helpers                                     */
+  /* -------------------------------------------- */
+
+  /**
+   * Whether the given term contains a modifier that selects an absolute number of dice. At the moment, this is just the
+   * keep/drop modifiers.
+   * @param {DiceTerm} term
+   * @returns {boolean}
+   */
+  static #hasSelectionModifier(term) {
+    const { MODIFIERS } = term.constructor;
+    const commands = new RegExp(Object.keys(MODIFIERS).sort((a, b) => b.length - a.length).join("|"), "gi");
+    return term.modifiers.some(m => m.match(commands)?.some(c => {
+      c = c.toLowerCase();
+      return (MODIFIERS[c] === "keep") || (MODIFIERS[c] === "drop");
+    }));
   }
 }
