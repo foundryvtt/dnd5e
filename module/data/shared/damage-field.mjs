@@ -116,7 +116,6 @@ export class DamageData extends foundry.abstract.DataModel {
       case "half": increase = Math.floor(increase * .5); break;
       default: increase = 0; break;
     }
-    if ( !increase ) return this.custom.enabled ? this._manualFormula(0, options) : this._automaticFormula(0, options);
 
     // If dice count scaling, increase the count on the first die rolled
     const dieIncrease = (this.scaling.number ?? 0) * increase;
@@ -125,7 +124,7 @@ export class DamageData extends foundry.abstract.DataModel {
       : this._automaticFormula(dieIncrease, options);
 
     // If custom scaling included, modify to match increase and append for formula
-    if ( this.scaling.formula ) {
+    if ( increase && this.scaling.formula ) {
       let roll = new Roll(this.scaling.formula);
       roll = roll.alter(increase, 0, { multiplyNumeric: true });
       formula = formula ? `${formula} + ${roll.formula}` : roll.formula;
