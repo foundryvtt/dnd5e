@@ -51,6 +51,15 @@ export default class DamageRoll extends BasicRoll {
         process.critical, config.options.critical ?? {}, { inplace: false }
       );
     }
+    if ( config.options?.modifiers?.size && config.parts?.length ) {
+      const [formula, ...parts] = config.parts;
+      config = { ...config, parts: [
+        Roll.replaceFormulaData(formula, config.data ?? {}).replace(
+          /[\d)]?d(?:\d+\w*|\([^)]+\)\d*\w*)/, `$&${Array.from(config.options.modifiers).join("")}`
+        ),
+        ...parts
+      ] };
+    }
     return super.fromConfig(config, process);
   }
 

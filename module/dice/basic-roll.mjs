@@ -40,6 +40,16 @@ export default class BasicRoll extends Roll {
 
   /* -------------------------------------------- */
 
+  /** @inheritDoc */
+  static fromData(data) {
+    if ( Array.isArray(data.options?.modifiers) ) {
+      data = { ...data, options: { ...data.options, modifiers: new Set(data.options.modifiers) } };
+    }
+    return super.fromData(data);
+  }
+
+  /* -------------------------------------------- */
+
   /**
    * Construct roll parts and populate its data object.
    * @param {object} parts   Information on the parts to be constructed.
@@ -510,6 +520,19 @@ export default class BasicRoll extends Roll {
 
     this.resetFormula();
     return this;
+  }
+
+  /* -------------------------------------------- */
+  /*  Serialization                               */
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  toJSON() {
+    const data = super.toJSON();
+    if ( data.options.modifiers instanceof Set ) {
+      data.options = { ...data.options, modifiers: Array.from(data.options.modifiers) };
+    }
+    return data;
   }
 
   /* -------------------------------------------- */
