@@ -312,8 +312,8 @@ export default class CalendarData5e extends foundry.data.CalendarData {
     const nowTime = game.time.components;
     const nowHour = CalendarData5e.hoursOfDay(nowTime);
     const passedHour = hour => {
-      if ( (previousHour < hour) && (nowHour > hour) ) return 1;
-      if ( (previousHour > hour) && (nowHour < hour) ) return -1;
+      if ( (previousHour < hour) && (nowHour >= hour) ) return 1;
+      if ( (previousHour >= hour) && (nowHour < hour) ) return -1;
       return 0;
     };
 
