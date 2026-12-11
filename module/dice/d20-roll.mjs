@@ -47,7 +47,11 @@ export default class D20Roll extends BasicRoll {
 
   /** @inheritDoc */
   static fromConfig(config, process) {
-    const formula = [new CONFIG.Dice.D20Die().formula].concat(config.parts ?? []).join(" + ");
+    const parts = (config.parts ?? []).map(part => {
+      const label = config.options?.attribution?.bonuses?.find(entry => entry.formula === part)?.label;
+      return typeof label === "string" ? `(${part})[${label}]` : part;
+    });
+    const formula = [new CONFIG.Dice.D20Die().formula].concat(parts).join(" + ");
     config.options.criticalSuccess ??= CONFIG.Dice.D20Die.CRITICAL_SUCCESS_TOTAL;
     config.options.criticalFailure ??= CONFIG.Dice.D20Die.CRITICAL_FAILURE_TOTAL;
     config.options.halflingLucky ??= process.halflingLucky;

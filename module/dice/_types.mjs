@@ -59,6 +59,8 @@
  * Options that describe a d20 roll.
  *
  * @typedef {BasicRollOptions} D20RollOptions
+ * @property {object} [attribution]      Labels for contributions to the roll.
+ * @property {{formula: string, label: string, kind: string}[]} [attribution.bonuses]  Labeled bonus formulas.
  * @property {boolean} [advantage]       Does this roll potentially have advantage?
  * @property {boolean} [disadvantage]    Does this roll potentially have disadvantage?
  * @property {D20Roll.ADV_MODE} [advantageMode]  Final advantage mode.

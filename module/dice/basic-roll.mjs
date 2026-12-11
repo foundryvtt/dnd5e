@@ -1,7 +1,7 @@
 import RollConfigurationDialog from "../applications/dice/roll-configuration-dialog.mjs";
 import BasicDie from "./basic-die.mjs";
 
-const { DiceTerm, NumericTerm, PoolTerm, RollTerm } = foundry.dice.terms;
+const { DiceTerm, NumericTerm, ParentheticalTerm, PoolTerm, RollTerm } = foundry.dice.terms;
 
 /**
  * @import {
@@ -301,9 +301,20 @@ export default class BasicRoll extends Roll {
   async getTooltip() {
     const ast = CONFIG.Dice.parser.toAST(this.clone().terms);
     const constants = this.constructor.collectConstants?.(ast).filter(({ flavor, total }) => flavor || total);
+    const groups = new Map();
+    for ( const term of this.terms ) {
+      if ( !(term instanceof ParentheticalTerm) || !term.flavor || !term.dice?.length ) continue;
+      const [first] = term.dice;
+      const dice = term.dice.map(die => die.getTooltipData());
+      for ( const die of term.dice ) groups.set(die, null);
+      groups.set(first, {
+        ...dice[0], flavor: term.flavor, total: term.total, rolls: dice.flatMap(die => die.rolls)
+      });
+    }
+    const parts = this.dice.map(die => groups.has(die) ? groups.get(die) : die.getTooltipData()).filter(Boolean);
     return foundry.applications.handlebars.renderTemplate(this.constructor.TOOLTIP_TEMPLATE, {
       constants,
-      parts: this.dice.map(d => d.getTooltipData())
+      parts
     });
   }
 

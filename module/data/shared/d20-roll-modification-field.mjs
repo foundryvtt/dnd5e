@@ -54,12 +54,13 @@ export default class D20RollModificationField extends SchemaField {
    * @param {string[]} keyPaths                        Paths to the individual fields to combine within the model.
    * @param {Partial<AdvantageModeData>} [options={}]  External sources of advantage or disadvantage.
    * @param {RulesDetails} [options.rules]             Data used to fetch rules.
+   * @param {boolean} [options.labelBonuses=false]     Include source labels in the bonus formula.
    * @returns {{
    *   advantage: boolean, disadvantage: boolean, bonus: string,
    *   maximum: number, minimum: number, [modifiers]: Set<string>
    * }}
    */
-  static combineFields(model, keyPaths, { rules={}, ...options }={}) {
+  static combineFields(model, keyPaths, { rules={}, labelBonuses=false, ...options }={}) {
     let maximum = Infinity;
     let minimum = -Infinity;
     const parts = [];
@@ -67,7 +68,7 @@ export default class D20RollModificationField extends SchemaField {
       const data = foundry.utils.getProperty(model, kp) ?? {};
       maximum = Math.min(maximum, data.max ?? Infinity);
       minimum = Math.max(minimum, data.min ?? -Infinity);
-      if ( data.bonus ) parts.push(data.bonus);
+      if ( data.bonus ) parts.push(labelBonuses ? `(${data.bonus})[${_loc("DND5E.ROLL.Bonus")}]` : data.bonus);
     }
     const { advantage, disadvantage } = AdvantageModeField.combineFields(
       model, keyPaths.map(kp => `${kp}.mode`), rules.actor
@@ -76,7 +77,7 @@ export default class D20RollModificationField extends SchemaField {
     return {
       advantage, disadvantage,
       bonus: rules.actor
-        ? D20RollModificationField.#makeRulesIterator("bonus", rules).toFormula(parts)
+        ? D20RollModificationField.#makeRulesIterator("bonus", rules).toFormula(parts, { label: labelBonuses })
         : parts.join(" + "),
       maximum: rules.actor
         ? D20RollModificationField.#makeRulesIterator("maximum", rules).resolve(rules.rollData).toSmallest(maximum)
