@@ -62,6 +62,9 @@
                      input=@root.inputs.createCheckboxInput rootId=@root.partId }}
         {{#if ../activity.consumption.scaling.allowed}}
         {{ formField fields.max value=../activity.consumption.scaling.max placeholder="∞" rootId=@root.partId }}
+        {{ formField fields.dialogLabel value=../activity.consumption.scaling.dialogLabel
+                     placeholder=(localize "DND5E.ScalingValue") rootId=@root.partId }}
+        {{ formField fields.dialogHint value=../activity.consumption.scaling.dialogHint rootId=@root.partId }}
         {{/if}}
     </fieldset>
     {{/with}}
