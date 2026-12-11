@@ -251,15 +251,18 @@ export default class RollConfigurationDialog extends Dialog5e {
    * @protected
    */
   async _prepareFormulasContext(context, options) {
+    const situationalLabel = _loc("DND5E.ROLL.SituationalBonus");
     context.rolls = this.rolls.map(roll => {
       const isDamage = roll instanceof CONFIG.Dice.DamageRoll;
       const formula = roll.formula.replace(/\[[^\]]*\]/g, "");
       const details = roll.terms.flatMap(term => {
+        if ( roll.data.situational && (term.options.attribution === situationalLabel) ) return [];
         const label = isDamage ? term.options.attribution : term.flavor || term.options.attribution;
         if ( !label ) return [];
         const expression = isDamage ? term.formula : term.expression;
         return [`${label} (${expression})`];
       });
+      if ( roll.data.situational ) details.push(`${situationalLabel} (${roll.data.situational})`);
       return { roll, formula, formulaTooltip: details.join("\n") };
     });
     context.dice = this._identifyDiceTerms() || [];
@@ -311,6 +314,12 @@ export default class RollConfigurationDialog extends Dialog5e {
 
     config = this._buildConfig(config, formData, index);
     this.options.buildConfig?.(this.config, config, formData, index);
+    if ( config.parts.includes("@situational") ) {
+      const attribution = (config.options.attribution ??= {});
+      (attribution.bonuses ??= []).push({
+        formula: "@situational", label: _loc("DND5E.ROLL.SituationalBonus")
+      });
+    }
 
     /**
      * A hook event that fires after a roll config has been built using the roll prompt. Multiple hooks may be called
@@ -349,12 +358,6 @@ export default class RollConfigurationDialog extends Dialog5e {
     if ( situational && (config.situational !== false) ) {
       config.parts.push("@situational");
       config.data.situational = situational;
-      if ( !/\[[^\]]+\]/.test(situational) ) {
-        const attribution = (config.options.attribution ??= {});
-        (attribution.bonuses ??= []).push({
-          formula: "@situational", label: _loc("DND5E.ROLL.SituationalBonus")
-        });
-      }
     } else {
       config.parts.findSplice(v => v === "@situational");
     }
