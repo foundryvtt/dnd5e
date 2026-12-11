@@ -252,12 +252,15 @@ export default class RollConfigurationDialog extends Dialog5e {
    */
   async _prepareFormulasContext(context, options) {
     context.rolls = this.rolls.map(roll => {
+      const isDamage = roll instanceof CONFIG.Dice.DamageRoll;
       const formula = roll.formula.replace(/\[[^\]]*\]/g, "");
       const details = roll.terms.flatMap(term => {
-        const label = term.flavor || term.options.attribution;
-        return label ? [`${label} (${term.expression})`] : [];
+        const label = isDamage ? term.options.attribution : term.flavor || term.options.attribution;
+        if ( !label ) return [];
+        const expression = isDamage ? term.formula : term.expression;
+        return [`${label} (${expression})`];
       });
-      return { roll, formula, formulaTooltip: details.join(" · ") };
+      return { roll, formula, formulaTooltip: details.join("\n") };
     });
     context.dice = this._identifyDiceTerms() || [];
     return context;
@@ -346,6 +349,12 @@ export default class RollConfigurationDialog extends Dialog5e {
     if ( situational && (config.situational !== false) ) {
       config.parts.push("@situational");
       config.data.situational = situational;
+      if ( !/\[[^\]]+\]/.test(situational) ) {
+        const attribution = (config.options.attribution ??= {});
+        (attribution.bonuses ??= []).push({
+          formula: "@situational", label: _loc("DND5E.ROLL.SituationalBonus")
+        });
+      }
     } else {
       config.parts.findSplice(v => v === "@situational");
     }

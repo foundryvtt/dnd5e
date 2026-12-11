@@ -24,15 +24,13 @@
                     <span class="value">{{ total }}</span>
                 </div>
             </div>
-        </section>
-        {{#each sources}}
-        <section class="tooltip-part constant-term">
-            <div class="dice">
+            {{#each sources}}
+            <div class="dice damage-source">
                 <span class="flavor">{{ label }}</span>
                 <div class="total"><span class="value">{{ total }}</span></div>
             </div>
+            {{/each}}
         </section>
-        {{/each}}
         {{/each}}
     </div>
 </div>
