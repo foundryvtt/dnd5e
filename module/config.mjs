@@ -19,9 +19,9 @@ import { preLocalize } from "./utils.mjs";
 
 /**
  * @import {
- *   AbilityConfiguration, ActiveEffectChangeTypeConfig5e, ActivityActivationTypeConfiguration,
- *   ActivityConsumptionTargetConfiguration, ActivityTypeConfiguration, ActorSizeConfiguration,
- *   AdvancementTypeConfiguration, AdventureConfiguration, AdventureImportAction,
+ *   AbilityAssignmentConfig, AbilityConfiguration, ActiveEffectChangeTypeConfig5e,
+ *   ActivityActivationTypeConfiguration, ActivityConsumptionTargetConfiguration, ActivityTypeConfiguration,
+ *   ActorSizeConfiguration, AdvancementTypeConfiguration, AdventureConfiguration, AdventureImportAction,
  *   AreaTargetDefinition, CalendarHUDConfiguration, CharacterFlagConfiguration, ConditionConfiguration,
  *   CraftingConfiguration, CreatureTypeConfiguration, CurrencyConfiguration, DamageTypeConfiguration,
  *   EncumbranceConfiguration, FacilityConfiguration, HabitatConfiguration5e,
@@ -155,6 +155,35 @@ DND5E.defaultAbilities = {
  * @type {number}
  */
 DND5E.maxAbilityScore = 20;
+
+/* -------------------------------------------- */
+
+/**
+ * Methods used to determine initial ability scores.
+ * @enum {AbilityAssignmentConfig}
+ */
+DND5E.abilityAssignment = {
+  array: {
+    label: "DND5E.ABILITY.Assignment.StandardArray.Label",
+    hint: "DND5E.ABILITY.Assignment.StandardArray.Hint",
+    icon: "systems/dnd5e/icons/svg/character-creation/ability-assignment-array.svg",
+    scores: [15, 14, 13, 12, 10, 8]
+  },
+  random: {
+    label: "DND5E.ABILITY.Assignment.RandomGeneration.Label",
+    hint: "DND5E.ABILITY.Assignment.RandomGeneration.Hint",
+    icon: "systems/dnd5e/icons/svg/character-creation/ability-assignment-random.svg",
+    formula: "4d6dl"
+  },
+  points: {
+    label: "DND5E.ABILITY.Assignment.PointCost.Label",
+    hint: "DND5E.ABILITY.Assignment.PointCost.Hint",
+    icon: "systems/dnd5e/icons/svg/character-creation/ability-assignment-points.svg",
+    points: 27,
+    costs: { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 }
+  }
+};
+preLocalize("abilityAssignment", { key: "label" });
 
 /* -------------------------------------------- */
 /*  Skills                                      */

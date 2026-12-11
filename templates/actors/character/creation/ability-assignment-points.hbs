@@ -1,0 +1,50 @@
+<section class="flexcol">
+    {{~#if (eq method.id "points")}}
+    <div class="scores">
+        {{#each scores}}
+        <fieldset class="card" data-key="{{ key }}">
+            <legend>{{ abbreviation }}</legend>
+            <span class="score">{{ value }}</span>
+            <button type="button" class="icon fa-solid fa-plus"
+                    data-action="increaseScore" {{ disabled (not canIncrease) }}
+                    aria-label="{{ localize 'DND5E.ABILITY.Assignment.Action.IncreaseScore' }}">
+            </button>
+            <button type="button" class="icon fa-solid fa-minus"
+                    data-action="decreaseScore" {{ disabled (not canDecrease) }}
+                    aria-label="{{ localize 'DND5E.ABILITY.Assignment.Action.DecreaseScore' }}">
+            </button>
+            <span class="cost">{{ cost }}</span>
+        </fieldset>
+        {{/each}}
+    </div>
+    {{#with points}}
+    <div class="points meter progress" role="meter" aria-valuemin="0" aria-valuenow="{{ pct }}"
+         aria-valuetext="{{ remaining }}" aria-valuemax="{{ max }}" style="--bar-percentage: {{ pct }}%;">
+        <div class="label">
+            <span class="value">{{ dnd5e-numberFormat remaining }}</span>
+            <span class="separator">&sol;</span>
+            <span class="max">{{ dnd5e-numberFormat max }}</span>
+        </div>
+    </div>
+    {{/with}}
+    <table class="point-costs">
+        <caption>
+            {{ localize "DND5E.ABILITY.Assignment.PointCost.Table.Caption" }}
+        </caption>
+        <tbody>
+            <tr>
+                <th scope="row">{{ localize "DND5E.ABILITY.Assignment.PointCost.Table.Score" }}</th>
+                {{#each CONFIG.abilityAssignment.points.costs}}
+                <td>{{ @key }}</td>
+                {{/each}}
+            </tr>
+            <tr>
+                <th scope="row">{{ localize "DND5E.ABILITY.Assignment.PointCost.Table.Cost" }}</th>
+                {{#each CONFIG.abilityAssignment.points.costs}}
+                <td>{{ this }}</td>
+                {{/each}}
+            </tr>
+        </tbody>
+    </table>
+    {{/if~}}
+</section>
