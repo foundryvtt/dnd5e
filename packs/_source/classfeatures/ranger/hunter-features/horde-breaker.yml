@@ -17,8 +17,10 @@ system:
     license: CC-BY-4.0
     rules: '2014'
   uses:
-    max: ''
-    recovery: []
+    max: '1'
+    recovery:
+      - period: turnStart
+        type: recoverAll
     spent: 0
   type:
     value: class
@@ -35,7 +37,13 @@ system:
         condition: ''
         override: false
       consumption:
-        targets: []
+        targets:
+          - type: itemUses
+            target: ''
+            value: '1'
+            scaling:
+              mode: ''
+              formula: ''
         scaling:
           allowed: false
           max: ''
