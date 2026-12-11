@@ -85,7 +85,7 @@ export default class D20RollModificationField extends SchemaField {
         ? D20RollModificationField.#makeRulesIterator("minimum", rules).resolve(rules.rollData).toLargest(minimum)
         : minimum,
       modifiers: rules.actor
-        ? D20RollModificationField.#makeRulesIterator("modifier", rules).toModifiers()
+        ? D20RollModificationField.#makeRulesIterator("modifier", rules).toSet()
         : undefined
     };
   }

@@ -2128,7 +2128,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const rulesVersion = dnd5e.settings.rulesVersion;
     const minimumValue = rulesVersion === "modern" ? 1 : 0;
     const bonus = AppliedRules.collect("hitDie:bonus", this).filterWith(rollData).toFormula(["@abilities.con.mod"]);
-    const modifiers = AppliedRules.collect("hitDie:modifier", this).filterWith(rollData).toModifiers();
+    const modifiers = AppliedRules.collect("hitDie:modifier", this).filterWith(rollData).toSet();
     const rollConfig = foundry.utils.deepClone(config);
     rollConfig.hookNames = [...(config.hookNames ?? []), "hitDie"];
     rollConfig.rolls = [{
@@ -2215,7 +2215,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
 
     const rollData = item.getRollData({ roll: true });
     Object.assign(rollData.roll, { hitDie: Number(item.system.hd.denomination.slice(1)), type: "classHitPoints" });
-    const modifiers = AppliedRules.collect("hitDie:modifier", this).filterWith(rollData).toModifiers();
+    const modifiers = AppliedRules.collect("hitDie:modifier", this).filterWith(rollData).toSet();
     const config = {
       formula: AppliedRules.collect("hitDie:bonus", this).filterWith(rollData).toFormula([
         `1${item.system.hd.denomination}${Array.from(modifiers).join("")}`

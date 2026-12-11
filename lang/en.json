@@ -2766,6 +2766,10 @@
     "Label": "Change",
     "Title": "{effect} Change #{number}",
     "Type": {
+      "Ability": {
+        "Hint": "Specify a different ability that can be used for a roll.",
+        "Label": "Roll Ability"
+      },
       "Advantage": {
         "Hint": "Add a source of advantage or disadvantage for a d20 roll.",
         "Label": "Advantage Mode"

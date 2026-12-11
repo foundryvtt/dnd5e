@@ -4014,6 +4014,15 @@ const ALL_ROLLS = Object.freeze([...D20_ROLLS, { rule: true }, ...DAMAGE_ROLLS, 
  * @enum {ActiveEffectChangeTypeConfig5e}
  */
 DND5E.activeEffectChangeTypes = Object.freeze({
+  "dnd5e.ability": {
+    label: "DND5E.EFFECT.Change.Type.Ability.Label",
+    hint: "DND5E.EFFECT.Change.Type.Ability.Hint",
+    defaultPriority: 100,
+    handler: ActiveEffect5e._applyChangeRule,
+    group: "DND5E.EFFECT.Change.Group.Rules",
+    keyOptions: Object.freeze([D20_ROLLS[1]]),
+    skipConditions: true
+  },
   "dnd5e.advantage": {
     label: "DND5E.EFFECT.Change.Type.Advantage.Label",
     hint: "DND5E.EFFECT.Change.Type.Advantage.Hint",
