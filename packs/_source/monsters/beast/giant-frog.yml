@@ -825,7 +825,7 @@ items:
       description:
         value: >-
           <p>The [[lookup @name lowercase]]{monster} makes one [[/item
-          .lYSWskOMRCVLyWLZ]]{Bite} attack against a Snall or smaller target it
+          .lYSWskOMRCVLyWLZ]]{Bite} attack against a Small or smaller target it
           is &amp;reference[grappling]. If the attack hits, the target is
           swallowed, and the grapple ends.</p><p>The swallowed target is
           &amp;reference[blinded] and &amp;reference[restrained], it has
@@ -1015,11 +1015,11 @@ items:
           expiry: null
           expired: false
         description: >-
-          <p>You have been swallowed by the giant toad. You are
+          <p>You have been swallowed by the giant frog. You are
           &amp;reference[blinded apply=false], &amp;reference[restrained
           apply=false], and have &amp;reference[total cover] against attacks and
-          other effects outsdie the giant toad.</p><p>You also take [[/damage
-          average 2d6 acid]] damage at the start of each of the giant toad's
+          other effects outside the giant frog.</p><p>You also take [[/damage
+          average 2d6 acid]] damage at the start of each of the giant frog's
           turns.</p>
         tint: '#ffffff'
         statuses:

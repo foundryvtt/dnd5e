@@ -853,7 +853,7 @@ items:
           <p>[[/attack extended]]. [[/damage extended]].</p><p>If the target is
           Medium or smaller, it is &amp;Reference[grappled apply=false] (escape
           DC 13) and &amp;Reference[restrained apply=false] until the grapple
-          ends. The [[lookup @name lowercse]]{monster} has two [[lookup
+          ends. The [[lookup @name lowercase]]{monster} has two [[lookup
           @item.name lowercase]]s, each of which can grapple one target.</p>
         chat: >-
           <p>The Otyugh attacks with its Tentacle. If the target is Medium or
@@ -1088,7 +1088,7 @@ items:
           &amp;reference[grappled apply=false] by it into each other or a solid
           surface. Each creature must succeed on a [[/save]] saving throw or
           take [[/damage average]] damage and be &amp;Reference[stunned
-          apply=false] until the end of the [[lookup @name lowercse]]{monster}'s
+          apply=false] until the end of the [[lookup @name lowercase]]{monster}'s
           next turn.</p><p>On a successful save, the target takes half the
           bludgeoning damage and isn't stunned.</p>
         chat: >-

@@ -780,7 +780,7 @@ items:
           is a Large or smaller creature, it has the &amp;Reference[Grappled
           apply=false] condition (escape DC [[lookup @skills.ath.passive]])).
           While Grappled, the target has the &amp;Reference[Restrained
-          apply=falsse] condition and can't be targeted by the [[lookup @name
+          apply=false] condition and can't be targeted by the [[lookup @name
           lowercase]]{monster}'s Tail.</p>
         chat: ''
       identifier: bite
@@ -858,7 +858,7 @@ items:
           <p>If the target is a Large or smaller creature, it has the
           &amp;Reference[Grappled apply=false] condition (escape DC [[/check
           ability=str skill=ath format=long]], see source item for DC). While
-          Grappled, the target has the &amp;Reference[Restrained apply=falsse]
+          Grappled, the target has the &amp;Reference[Restrained apply=false]
           condition.</p>
         tint: '#ffffff'
         transfer: false
