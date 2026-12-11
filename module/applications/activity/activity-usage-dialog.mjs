@@ -440,12 +440,14 @@ export default class ActivityUsageDialog extends Dialog5e {
     else if ( scale.allowed && (this.config.scaling !== false) ) {
       const max = scale.max ? simplifyBonus(scale.max, rollData) : Infinity;
       if ( max > 1 ) context.scaling = {
-        field: new NumberField({ min: 1, max, label: _loc("DND5E.ScalingValue") }),
-        name: "scalingValue",
-        // Config stores the scaling increase, but scaling value (increase + 1) is easier to understand in the UI
-        value: Math.clamp((this.config.scaling ?? 0) + 1, 1, max),
         max,
-        showRange: Number.isFinite(max)
+        field: new NumberField({ min: 1, max, label: _loc("DND5E.ScalingValue") }),
+        dialogHint: this.activity.consumption.scaling.dialogHint,
+        dialogLabel: this.activity.consumption.scaling.dialogLabel,
+        name: "scalingValue",
+        showRange: Number.isFinite(max),
+        // Config stores the scaling increase, but scaling value (increase + 1) is easier to understand in the UI
+        value: Math.clamp((this.config.scaling ?? 0) + 1, 1, max)
       };
       else context.hasScaling = false;
     }
