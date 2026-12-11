@@ -889,39 +889,44 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       return false;
     };
 
-    const dm = this.system.traits?.dm ?? {};
     const rollData = this.getRollData({ deterministic: true });
-    const modifications = Object.entries(dm.amount ?? {}).reduce((obj, [type, formula]) => {
-      obj[type] = simplifyBonus(formula, rollData);
-      return obj;
-    }, {});
+    const resolvedModifications = {
+      damage: Object.entries(this.system.traits?.dm?.amount ?? {}).reduce((obj, [type, formula]) => {
+        obj[type] = simplifyBonus(formula, rollData);
+        return obj;
+      }, {}),
+      healing: Object.entries(this.system.traits?.hm?.amount ?? {}).reduce((obj, [type, formula]) => {
+        obj[type] = simplifyBonus(formula, rollData);
+        return obj;
+      }, {})
+    };
     const recordModification = (changes, type) => {
       const isSpecial = !(type in CONFIG.DND5E.damageTypes) && !(type in CONFIG.DND5E.healingTypes) && (type !== "ALL");
       this.#setDamageActive(
         "modification", changes, type === "ALL" ? "all" : isSpecial ? "special" : "type", isSpecial ? type : null
       );
     };
-    const applyModification = (d, type) => {
-      if ( this.#changeIsIgnored("modification", type, { options }) ) return;
+    const applyModification = (d, type, modifications, o) => {
+      if ( this.#changeIsIgnored("modification", type, o) ) return;
       recordModification(d.active, type);
       const originalValue = d.value;
       if ( Math.sign(d.value) !== Math.sign(d.value + modifications[type]) ) d.value = 0;
       else d.value += modifications[type];
       modifications[type] += originalValue - d.value;
     };
-    const handleModifications = (d, handler) => {
+    const handleModifications = (d, handler, o) => {
       if ( CONFIG.DND5E.damageTypes[d.type]?.isPhysical && d.properties?.size
-        && dm.bypasses?.intersection(d.properties).size ) return;
-      if ( modifications[d.type] ) handler(d, d.type);
-      if ( !(d.type in CONFIG.DND5E.healingTypes) ) {
-        for ( const [key, { filter }] of Object.entries(CONFIG.DND5E.damageResistanceTypes) ) {
-          if ( filter.check(d) && modifications[key] ) handler(d, key);
-        }
+        && this.system.traits?.dm?.bypasses?.intersection(d.properties).size ) return;
+      const modifications = resolvedModifications[o.isHealing ? "healing" : "damage"];
+      if ( modifications[d.type] ) handler(d, d.type, modifications, o);
+      const resistanceTypes = o.isHealing ? CONFIG.DND5E.healingResistanceTypes : CONFIG.DND5E.damageResistanceTypes;
+      for ( const [key, { filter }] of Object.entries(resistanceTypes) ) {
+        if ( filter && filter.check(d) && modifications[key] ) handler(d, key, modifications, o);
       }
-      if ( !(d.type in CONFIG.DND5E.healingTypes) && modifications.ALL ) handler(d, "ALL");
+      if ( modifications.ALL ) handler(d, "ALL", modifications, o);
     };
-    const recordDamage = (d, category, changes, options) => {
-      const sources = this.#changeHasEffect(category, d, options);
+    const recordDamage = (d, category, changes, o) => {
+      const sources = this.#changeHasEffect(category, d, o);
       sources.forEach(s => this.#setDamageActive(category, changes, s.type, s.subtype));
       return sources.length > 0;
     };
@@ -931,32 +936,34 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       d.potential ??= {};
       d.potential.multiplier ??= 1;
 
-      recordDamage(d, "immunity", d.potential);
-      recordDamage(d, "resistance", d.potential);
-      recordDamage(d, "vulnerability", d.potential);
-      handleModifications(d, (d, type) => recordModification(d.potential, type));
+      const o = { isHealing: d.type === "maximum" ? isHealing : (d.type in CONFIG.DND5E.healingTypes) };
+      recordDamage(d, "immunity", d.potential, o);
+      recordDamage(d, "resistance", d.potential, o);
+      recordDamage(d, "vulnerability", d.potential, o);
+      handleModifications(d, (d, type) => recordModification(d.potential, type), o);
+      o.options = options;
 
       // Skip damage types with immunity
-      if ( skipped(d.type) || recordDamage(d, "immunity", d.active, { options }) ) {
+      if ( skipped(d.type) || recordDamage(d, "immunity", d.active, o) ) {
         d.value = 0;
         d.active.multiplier = 0;
         continue;
       }
 
       // Apply damage modification
-      handleModifications(d, applyModification);
+      handleModifications(d, applyModification, o);
 
       let damageMultiplier = multiplier;
       let appliedDamage = d.value * multiplier;
 
       // Apply damage resistance
-      if ( recordDamage(d, "resistance", d.active, { options }) ) {
+      if ( recordDamage(d, "resistance", d.active, o) ) {
         damageMultiplier /= 2;
         appliedDamage = Math.trunc(appliedDamage / 2);
       }
 
       // Apply damage vulnerability
-      if ( recordDamage(d, "vulnerability", d.active, { options }) ) {
+      if ( recordDamage(d, "vulnerability", d.active, o) ) {
         damageMultiplier *= 2;
         appliedDamage *= 2;
       }
@@ -1013,33 +1020,31 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
    * @param {DamageAffectCategory} category                  Type of change that should be considered.
    * @param {DamageDescription} damage                       Damage description to consider or a specific type.
    * @param {object} [options={}]
+   * @param {boolean} [options.isHealing]                    Is this damage being calculated from a healing roll?
    * @param {DamageApplicationOptions} [options.options={}]  Damage application options.
    * @returns {{ type: "type"|"special", [subtype]: string }[]}
    */
-  #changeHasEffect(category, damage, { options={} }={}) {
-    const config = this.system.traits?.[`d${category.slice(0, 1)}`];
+  #changeHasEffect(category, damage, { isHealing, options={} }={}) {
+    const type = damage.type;
+    const config = this.system.traits?.[`${isHealing ? "h" : "d"}${category.slice(0, 1)}`];
     const downgrade = type => (options.downgrade === true) || options.downgrade?.has?.(type)
       || options.downgrade?.has?.("ALL");
-    const type = damage.type;
-    const isHealingType = type in CONFIG.DND5E.healingTypes;
-
+    const o = { isHealing, options };
     const sources = [];
-    const o = { options };
 
     // Check filters against special resistance types
-    if ( !isHealingType ) {
-      for ( const [key, { filter }] of Object.entries(CONFIG.DND5E.damageResistanceTypes) ) {
-        if ( !config?.value.has(key) || this.#changeIsIgnored(category, key, o) ) continue;
-        if ( filter.check(damage) ) sources.push({ type: "special", subtype: key });
-      }
+    const resistanceTypes = isHealing ? CONFIG.DND5E.healingResistanceTypes : CONFIG.DND5E.damageResistanceTypes;
+    for ( const [key, { filter }] of Object.entries(resistanceTypes) ) {
+      if ( !config?.value.has(key) || this.#changeIsIgnored(category, key, o) ) continue;
+      if ( filter && filter.check(damage) ) sources.push({ type: "special", subtype: key });
     }
 
     // If category is resistance, check for downgraded immunities
     if ( category === "resistance" ) {
-      if ( downgrade(type) && this.#hasImmunity(type, options) ) return [{ type: "type" }, ...sources];
+      if ( downgrade(type) && this.#hasImmunity(type, o) ) return [{ type: "type" }, ...sources];
       for ( const [key, { filter }] of Object.entries(CONFIG.DND5E.damageResistanceTypes) ) {
-        if ( !downgrade(key) || !this.system.traits?.di?.value.has(key) || !filter.check(damage) ) continue;
-        if ( this.#hasImmunity(key, options) ) return [{ type: "special", subtype: key }, ...sources];
+        if ( !downgrade(key) || !this.system.traits?.di?.value.has(key) || !filter || !filter.check(damage) ) continue;
+        if ( this.#hasImmunity(key, o) ) return [{ type: "special", subtype: key }, ...sources];
       }
     }
 
@@ -1050,7 +1055,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     // If specific damage type isn't ignored and actor either has all damage in this category
     // (healing types are excluded from "All Damage") or has specific damage type in this category
     if ( !this.#changeIsIgnored(category, type, o)
-      && ((!isHealingType && config?.value.has("ALL")) || config?.value.has(type)) ) sources.unshift({ type: "type" });
+      && (config?.value.has("ALL") || config?.value.has(type)) ) sources.unshift({ type: "type" });
 
     return sources;
   }
@@ -1062,11 +1067,12 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
    * @param {DamageAffectCategory} category                  Type of change that should be considered.
    * @param {string} type                                    Specific damage type to consider.
    * @param {object} [options={}]
+   * @param {boolean} [options.isHealing]                    Is this damage being calculated from a healing roll?
    * @param {DamageApplicationOptions} [options.options={}]  Damage application options.
    * @param {boolean} [options.skipDowngrade=false]          Should downgrades not be taken into account?
    * @returns {boolean}
    */
-  #changeIsIgnored(category, type, { options={}, skipDowngrade=false }={}) {
+  #changeIsIgnored(category, type, { isHealing, options={}, skipDowngrade=false }={}) {
     const downgrade = type => (options.downgrade === true) || options.downgrade?.has?.(type)
       || options.downgrade?.has?.("ALL");
 
@@ -1081,7 +1087,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     if ( (category === "immunity") && downgrade(type) && !skipDowngrade ) return true;
 
     // When downgrading, resistances should be decided by whether immunity is applied
-    if ( (category === "resistance") && downgrade(type) && !this.#hasImmunity(type) ) return true;
+    if ( (category === "resistance") && downgrade(type) && !this.#hasImmunity(type, { isHealing }) ) return true;
 
     return false;
   }
@@ -1090,14 +1096,16 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
 
   /**
    * Whether this creature has immunity to the given damage type.
-   * @param {string} type                            The damage type.
-   * @param {DamageApplicationOptions} [options={}]  Options forwarded to #changeIsIgnored.
+   * @param {string} type                                    The damage type.
+   * @param {object} [options={}]
+   * @param {boolean} [options.isHealing]                    Is this damage being calculated from a healing roll?
+   * @param {DamageApplicationOptions} [options.options={}]  Options forwarded to #changeIsIgnored.
    * @returns {boolean}
    */
-  #hasImmunity(type, options={}) {
-    if ( this.#changeIsIgnored("immunity", type, { options, skipDowngrade: true }) ) return false;
-    const value = this.system.traits?.di?.value;
-    return (!(type in CONFIG.DND5E.healingTypes) && value?.has("ALL")) || value?.has(type);
+  #hasImmunity(type, { isHealing, options={} }={}) {
+    if ( this.#changeIsIgnored("immunity", type, { isHealing, options, skipDowngrade: true }) ) return false;
+    const value = this.system.traits?.[isHealing ? "hi" : "di"]?.value;
+    return value?.has("ALL") || value?.has(type);
   }
 
   /* -------------------------------------------- */
