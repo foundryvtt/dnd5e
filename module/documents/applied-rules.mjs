@@ -201,19 +201,22 @@ class RulesIterator extends Iterator {
   /**
    * Convert each value of the iterator to a single formula.
    * @param {string[]} [parts]  Additional parts to combine.
-   * @param {object} [options]  Options for the generated formula.
-   * @param {boolean} [options.label=false]  Label contributions with their effect names.
    * @returns {string}
    */
-  toFormula(parts, { label=false }={}) {
-    if ( label ) {
-      const formulas = this.filter(rule => (rule.value !== "") && (rule.value != null)).map(rule => {
-        const name = rule.effect?.name?.replace(/[[\]]/g, "").trim();
-        return name ? `(${rule.value})[${name}]` : String(rule.value);
-      });
-      return formulas.toArray().concat(parts ?? []).join(" + ");
-    }
+  toFormula(parts) {
     return this.values(String).toArray().concat(parts ?? []).join(" + ");
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Get bonus formulas together with the names of their source effects.
+   * @returns {{formula: string, label: string}[]}
+   */
+  toBonusSources() {
+    return this.filter(rule => (rule.value !== "") && (rule.value != null)).map(rule => ({
+      formula: String(rule.value), label: rule.effect?.name
+    })).toArray();
   }
 
   /* -------------------------------------------- */

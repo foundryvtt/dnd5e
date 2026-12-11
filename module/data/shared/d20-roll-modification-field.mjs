@@ -57,7 +57,8 @@ export default class D20RollModificationField extends SchemaField {
    * @param {boolean} [options.labelBonuses=false]     Include source labels in the bonus formula.
    * @returns {{
    *   advantage: boolean, disadvantage: boolean, bonus: string,
-   *   maximum: number, minimum: number, [modifiers]: Set<string>
+   *   maximum: number, minimum: number, [modifiers]: Set<string>,
+   *   [bonusSources]: {formula: string, label?: string}[]
    * }}
    */
   static combineFields(model, keyPaths, { rules={}, labelBonuses=false, ...options }={}) {
@@ -68,17 +69,20 @@ export default class D20RollModificationField extends SchemaField {
       const data = foundry.utils.getProperty(model, kp) ?? {};
       maximum = Math.min(maximum, data.max ?? Infinity);
       minimum = Math.max(minimum, data.min ?? -Infinity);
-      if ( data.bonus ) parts.push(labelBonuses ? `(${data.bonus})[${_loc("DND5E.ROLL.Bonus")}]` : data.bonus);
+      if ( data.bonus ) parts.push(data.bonus);
     }
     const { advantage, disadvantage } = AdvantageModeField.combineFields(
       model, keyPaths.map(kp => `${kp}.mode`), rules.actor
         ? D20RollModificationField.#makeRulesIterator("advantage", rules).toAdvantageCounts(options) : options
     );
+    const bonusRules = rules.actor ? D20RollModificationField.#makeRulesIterator("bonus", rules) : null;
+    const bonusSources = labelBonuses ? (bonusRules?.toBonusSources() ?? []).concat(
+      parts.map(formula => ({ formula, label: _loc("DND5E.ROLL.Bonus") }))
+    ) : undefined;
     return {
       advantage, disadvantage,
-      bonus: rules.actor
-        ? D20RollModificationField.#makeRulesIterator("bonus", rules).toFormula(parts, { label: labelBonuses })
-        : parts.join(" + "),
+      bonus: bonusSources?.map(source => source.formula).join(" + ") ?? bonusRules?.toFormula(parts) ?? parts.join(" + "),
+      ...(bonusSources ? { bonusSources } : {}),
       maximum: rules.actor
         ? D20RollModificationField.#makeRulesIterator("maximum", rules).resolve(rules.rollData).toSmallest(maximum)
         : maximum,

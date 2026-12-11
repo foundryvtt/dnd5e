@@ -942,10 +942,12 @@ export default function ActivityMixin(Base) {
       config.data.roll.damage.type = config.options.type;
       const ruleBonus = AppliedRules.createIterator(process.rules.bonus)
         .filterWith(config.data, { consumed: process.rules.consumed })
-        .toFormula();
+        .toBonusSources();
+      config.options.attribution ??= {};
+      config.options.attribution.ruleBonuses = ruleBonus;
       const rulePartIndex = config.parts.findIndex(p => p === "@ruleBonus");
-      if ( ruleBonus ) {
-        config.data.ruleBonus = ruleBonus;
+      if ( ruleBonus.length ) {
+        config.data.ruleBonus = ruleBonus.map(source => source.formula).join(" + ");
         if ( rulePartIndex < 0 ) config.parts.push("@ruleBonus");
       } else if ( rulePartIndex >= 0 ) {
         config.parts.splice(rulePartIndex, 1);

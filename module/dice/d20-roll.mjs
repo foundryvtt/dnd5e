@@ -17,9 +17,11 @@ export default class D20Roll extends BasicRoll {
    * @param {string} formula          The string formula to parse.
    * @param {object} data             The data object against which to parse attributes within the formula.
    * @param {D20RollOptions} options  Additional options that describe the d20 roll.
+   * @param {string[]} [parts]        Source formula parts.
    */
-  constructor(formula, data, options) {
+  constructor(formula, data, options, parts) {
     super(formula, data, options);
+    if ( parts && this.options.attribution ) this._attributeTerms(parts);
     this.#createD20Die();
     if ( !this.options.configured ) this.configureModifiers();
   }
@@ -47,11 +49,7 @@ export default class D20Roll extends BasicRoll {
 
   /** @inheritDoc */
   static fromConfig(config, process) {
-    const parts = (config.parts ?? []).map(part => {
-      const label = config.options?.attribution?.bonuses?.find(entry => entry.formula === part)?.label;
-      return typeof label === "string" ? `(${part})[${label}]` : part;
-    });
-    const formula = [new CONFIG.Dice.D20Die().formula].concat(parts).join(" + ");
+    const parts = [new CONFIG.Dice.D20Die().formula, ...(config.parts ?? [])];
     config.options.criticalSuccess ??= CONFIG.Dice.D20Die.CRITICAL_SUCCESS_TOTAL;
     config.options.criticalFailure ??= CONFIG.Dice.D20Die.CRITICAL_FAILURE_TOTAL;
     config.options.halflingLucky ??= process.halflingLucky;
@@ -59,7 +57,7 @@ export default class D20Roll extends BasicRoll {
     config.options.target ??= process.target;
     if ( process.modifiers ) config.options.modifiers = config.options.modifiers
       ? config.options.modifiers.union(process.modifiers) : process.modifiers;
-    return new this(formula, config.data, config.options);
+    return new this(parts.join(" + "), config.data, config.options, parts);
   }
 
   /* -------------------------------------------- */

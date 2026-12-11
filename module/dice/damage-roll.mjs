@@ -18,9 +18,11 @@ export default class DamageRoll extends BasicRoll {
    * @param {string} formula                  The string formula to parse.
    * @param {object} data                     The data object against which to parse attributes within the formula.
    * @param {DamageRollOptions} [options={}]  Extra optional arguments which describe or modify the DamageRoll.
+   * @param {string[]} [parts]                Source formula parts, when constructed from a roll configuration.
    */
-  constructor(formula, data, options) {
+  constructor(formula, data, options, parts) {
     super(formula, data, options);
+    if ( parts && this.options.attribution ) this._attributeTerms(parts);
     if ( !this.options.preprocessed ) this.preprocessFormula();
     if ( !this.options.configured ) this.configureDamage();
   }
@@ -53,6 +55,11 @@ export default class DamageRoll extends BasicRoll {
     }
     if ( config.options?.modifiers?.size && config.parts?.length ) {
       const [formula, ...parts] = config.parts;
+      if ( config.options.attribution ) {
+        config = { ...config, options: {
+          ...config.options, attribution: { ...config.options.attribution, baseFormula: formula }
+        } };
+      }
       config = { ...config, parts: [
         Roll.replaceFormulaData(formula, config.data ?? {}).replace(
           /[\d)]?d(?:\d+\w*|\([^)]+\)\d*\w*)/, `$&${Array.from(config.options.modifiers).join("")}`
@@ -60,7 +67,36 @@ export default class DamageRoll extends BasicRoll {
         ...parts
       ] };
     }
-    return super.fromConfig(config, process);
+    if ( !config.options?.attribution ) return super.fromConfig(config, process);
+    config.options.target ??= process.target;
+    const parts = config.parts ?? [];
+    return new this(parts.join(" + "), config.data, config.options, parts);
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  _getReferenceLabels(formula, terms) {
+    const proficiency = /\[[^\]]*\]|@(?:attributes\.prof|prof)(?![\w.])(?:\s*\[[^\]]*\])?/g;
+    const marker = "dnd5eProficiencySource";
+    const annotated = formula.replace(proficiency, match => match.startsWith("@")
+      ? `${match.split("[")[0].trim()}[${marker}]` : match);
+    if ( annotated === formula ) return [];
+
+    let parsed;
+    try {
+      parsed = this.constructor.parse(annotated, this.data);
+    } catch {
+      return [];
+    }
+    const labels = parsed.flatMap((term, index) => {
+      if ( term instanceof OperatorTerm ) return [];
+      const isAdditive = [parsed[index - 1], parsed[index + 1]]
+        .every(neighbor => !(neighbor instanceof OperatorTerm) || ["+", "-"].includes(neighbor.operator));
+      return [isAdditive && (term instanceof NumericTerm) && (term.flavor === marker)
+        ? _loc("DND5E.ProficiencyBonus") : undefined];
+    });
+    return labels.length === terms.length ? labels : [];
   }
 
   /* -------------------------------------------- */
@@ -221,7 +257,8 @@ export default class DamageRoll extends BasicRoll {
       const bonus = Roll.create(term.formula).evaluateSync({ maximize: true }).total * (Math.max(1, cm - 1) + cb);
       if ( bonus <= 0 ) return [term];
       const flavor = term.flavor?.toLowerCase().trim() ?? _loc("DND5E.PowerfulCritical");
-      return this.#placeCritical(term, [new NumericTerm({ number: bonus, options: { flavor } })], index);
+      const options = { flavor, attribution: term.options.attribution };
+      return this.#placeCritical(term, [new NumericTerm({ number: bonus, options })], index);
     }
 
     // For RAW criticals without modifiers we can double the dice with alter.

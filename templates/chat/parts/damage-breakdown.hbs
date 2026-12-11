@@ -25,6 +25,14 @@
                 </div>
             </div>
         </section>
+        {{#each sources}}
+        <section class="tooltip-part constant-term">
+            <div class="dice">
+                <span class="flavor">{{ label }}</span>
+                <div class="total"><span class="value">{{ total }}</span></div>
+            </div>
+        </section>
+        {{/each}}
         {{/each}}
     </div>
 </div>

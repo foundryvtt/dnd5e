@@ -251,7 +251,14 @@ export default class RollConfigurationDialog extends Dialog5e {
    * @protected
    */
   async _prepareFormulasContext(context, options) {
-    context.rolls = this.rolls.map(roll => ({ roll }));
+    context.rolls = this.rolls.map(roll => {
+      const formula = roll.formula.replace(/\[[^\]]*\]/g, "");
+      const details = roll.terms.flatMap(term => {
+        const label = term.flavor || term.options.attribution;
+        return label ? [`${label} (${term.expression})`] : [];
+      });
+      return { roll, formula, formulaTooltip: details.join(" · ") };
+    });
     context.dice = this._identifyDiceTerms() || [];
     return context;
   }
