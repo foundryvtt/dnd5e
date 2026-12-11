@@ -4343,6 +4343,10 @@
         "hint": "If set, only apply effects to Tokens with these dispositions.",
         "label": "Dispositions"
       },
+      "filter": {
+        "hint": "Arbitrary filter checked against an Actor's roll data to determine if effect should applied.",
+        "label": "Filter"
+      },
       "effects": {
         "hint": "The effects that are applied to Tokens within the Region.",
         "label": "Effects"

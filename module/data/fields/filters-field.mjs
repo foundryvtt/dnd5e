@@ -25,6 +25,14 @@ export default class FiltersField extends foundry.data.fields.JSONField {
   }
 
   /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  _cast(value) {
+    if ( value instanceof Filter ) value = value.toJSONString();
+    return super._cast(value);
+  }
+
+  /* -------------------------------------------- */
   /*  Form Field Integration                      */
   /* -------------------------------------------- */
 

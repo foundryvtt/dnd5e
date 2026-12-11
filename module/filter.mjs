@@ -49,6 +49,16 @@ export class Filter {
   some(cb) {
     return _some(cb, this.#definition);
   }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Create a JSON string for this Filter's definition.
+   * @returns {string}
+   */
+  toJSONString() {
+    return JSON.stringify(this.#definition, undefined, 2);
+  }
 }
 
 /* -------------------------------------------- */

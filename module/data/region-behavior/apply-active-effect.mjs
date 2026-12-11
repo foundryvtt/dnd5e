@@ -1,3 +1,4 @@
+import FiltersField from "../fields/filters-field.mjs";
 import BaseActivityBehavior from "./base-activity-behavior.mjs";
 
 const { DocumentUUIDField, NumberField, SetField, StringField } = foundry.data.fields;
@@ -26,8 +27,8 @@ export default class ApplyActiveEffect5eRegionBehaviorType extends foundry.data.
       effects: new SetField(new DocumentUUIDField({ type: "ActiveEffect", nullable: false })),
       dispositions: new SetField(new NumberField({ choices: dispositions })),
       sizes: new SetField(new StringField({ choices: () => CONFIG.DND5E.actorSizes })),
-      types: new SetField(new StringField({ choices: () => CONFIG.DND5E.creatureTypes }))
-      // TODO: Add FiltersField for arbitrary conditions once https://github.com/foundryvtt/dnd5e/issues/6672 is done
+      types: new SetField(new StringField({ choices: () => CONFIG.DND5E.creatureTypes })),
+      filter: new FiltersField()
     };
   }
 
@@ -46,6 +47,7 @@ export default class ApplyActiveEffect5eRegionBehaviorType extends foundry.data.
     if ( this.dispositions.size && !this.dispositions.has(token.disposition) ) return false;
     if ( this.sizes.size && !this.sizes.has(token.actor.system.traits?.size) ) return false;
     if ( this.types.size && !this.types.has(token.actor.system.details?.type?.value) ) return false;
+    if ( !this.filter.check(token.actor.getRollData()) ) return false;
     return true;
   }
 
@@ -212,7 +214,8 @@ export class ApplyActiveEffectActivityBehavior extends BaseActivityBehavior {
     return {
       effects: new SetField(new DocumentUUIDField({ type: "ActiveEffect", nullable: false })),
       sizes: new SetField(new StringField()),
-      types: new SetField(new StringField())
+      types: new SetField(new StringField()),
+      filter: new FiltersField()
     };
   }
 
@@ -227,6 +230,7 @@ export class ApplyActiveEffectActivityBehavior extends BaseActivityBehavior {
       system: {
         dispositions: this.getDispositions(activity.target, { relativeTo: disposition }),
         effects: this.effects,
+        filter: this.filter,
         sizes: this.sizes,
         types: this.types
       },
