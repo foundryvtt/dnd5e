@@ -213,6 +213,15 @@
 /* -------------------------------------------- */
 
 /**
+ * @typedef AttributeLabelOptions
+ * @property {Actor5e} [actor]           An optional reference actor.
+ * @property {Item5e|true} [item]        An optional reference item, or `true` to treat it as a generic item.
+ * @property {boolean} [prefixItemName]  Prefix label with item name when applied to item or activity.
+ */
+
+/* -------------------------------------------- */
+
+/**
  * @typedef CalendarHUDConfiguration
  * @property {typeof ApplicationV2|null} application  HUD application to display, or `null` to not display one.
  * @property {CalendarOption[]} calendars             Different calendars that can be selected to use.

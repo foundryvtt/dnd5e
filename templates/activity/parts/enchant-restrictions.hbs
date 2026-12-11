@@ -15,6 +15,7 @@
         {{ formField fields.allowMagical value=../source.restrictions.allowMagical
                      input=@root.inputs.createCheckboxInput rootId=@root.partId }}
         {{/if}}
+        {{ formField fields.filter value=../source.restrictions.filter rootId=@root.partId }}
         {{/with}}
     </fieldset>
 </section>
