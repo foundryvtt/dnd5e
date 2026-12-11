@@ -221,11 +221,11 @@ class RulesIterator extends Iterator {
   /* -------------------------------------------- */
 
   /**
-   * Convert the values in the iterator into a set of modifiers.
-   * @param {Set<string>} [initial]  Other modifiers to combine with ones from the iterator.
+   * Convert the values in the iterator into a set.
+   * @param {Set<string>} [initial]  Other values to combine with ones from the iterator.
    * @returns {Set<string>}
    */
-  toModifiers(initial=new Set()) {
+  toSet(initial=new Set()) {
     return new Set(this.values(String)).union(initial);
   }
 

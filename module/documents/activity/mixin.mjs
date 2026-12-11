@@ -953,7 +953,7 @@ export default function ActivityMixin(Base) {
 
       if ( config.options.modifiers ) config.options.modifiers = AppliedRules.createIterator(process.rules.modifier)
         .filterWith(config.data)
-        .toModifiers(config.options.modifiers);
+        .toSet(config.options.modifiers);
 
       return config;
     }
