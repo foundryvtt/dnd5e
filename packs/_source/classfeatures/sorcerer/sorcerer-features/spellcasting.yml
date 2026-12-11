@@ -77,7 +77,8 @@ system:
     value: class
     subtype: ''
   requirements: Sorcerer 1
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:

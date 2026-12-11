@@ -24,7 +24,8 @@ system:
     value: class
     subtype: defensiveTactic
   requirements: Hunter 7
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:

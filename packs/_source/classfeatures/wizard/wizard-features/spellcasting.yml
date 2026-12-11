@@ -95,7 +95,8 @@ system:
     value: class
     subtype: ''
   requirements: Wizard 1
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:

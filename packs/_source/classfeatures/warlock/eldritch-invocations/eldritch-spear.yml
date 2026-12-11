@@ -24,7 +24,8 @@ system:
     value: class
     subtype: eldritchInvocation
   requirements: Warlock 2, Eldritch Blast
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:

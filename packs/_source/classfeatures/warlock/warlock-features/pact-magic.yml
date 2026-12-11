@@ -75,7 +75,8 @@ system:
     value: class
     subtype: ''
   requirements: Warlock 1
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:
