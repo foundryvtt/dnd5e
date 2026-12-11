@@ -574,7 +574,7 @@ items:
           activation:
             type: special
             value: null
-            condition: When the [[lookup @name lowercse]]{monster} dies.
+            condition: When the [[lookup @name lowercase]]{monster} dies.
             override: false
           consumption:
             targets: []

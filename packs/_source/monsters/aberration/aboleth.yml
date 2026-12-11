@@ -1458,12 +1458,12 @@ items:
         description: >-
           <p>You are diseased. The disease has no effect for 1 minute, and can
           be removed by any magic that cures disease. After 1 minute, your skin
-          becomes transluscent and slimy, and you can't regain hit points unless
+          becomes translucent and slimy, and you can't regain hit points unless
           you are underwater.</p><p>The disease can only be removed by
           @UUID[Compendium.dnd5e.spells.Item.qcYitWoSMTnKkzM1]{Heal} or another
           disease-curing spell of 6th level or higher. When you are outside a
           body of water, you take [[/damage 1d12 acid average]] damage every
-          damage minutes unless moisture is applied to your skin before 10
+          10 minutes unless moisture is applied to your skin before 10
           minutes have passed.</p>
         tint: '#ffffff'
         statuses:
