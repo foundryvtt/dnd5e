@@ -28,7 +28,8 @@ system:
     value: class
     subtype: ''
   requirements: Ranger 8
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:

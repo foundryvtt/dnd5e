@@ -23,7 +23,8 @@ system:
     value: class
     subtype: eldritchInvocation
   requirements: Warlock 2
-  properties: []
+  properties:
+    - trait
   activities:
     dnd5eactivity000:
       _id: dnd5eactivity000

@@ -61,7 +61,8 @@ system:
     value: class
     subtype: ''
   requirements: Monk 1
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:

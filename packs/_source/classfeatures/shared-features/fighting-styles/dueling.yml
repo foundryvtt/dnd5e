@@ -22,7 +22,8 @@ system:
     value: class
     subtype: fightingStyle
   requirements: Fighter 1, Champion 10, Paladin 2, Ranger 2
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:

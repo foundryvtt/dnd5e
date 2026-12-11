@@ -82,7 +82,8 @@ system:
     value: class
     subtype: ''
   requirements: Cleric 5
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:
