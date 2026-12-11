@@ -24,7 +24,8 @@ system:
     value: class
     subtype: eldritchInvocation
   requirements: Warlock 15
-  properties: []
+  properties:
+    - trait
   prerequisites:
     level: 15
   activities: {}

@@ -23,7 +23,8 @@ system:
     value: class
     subtype: eldritchInvocation
   requirements: Warlock 5, Pact of the Blade
-  properties: []
+  properties:
+    - trait
   prerequisites:
     level: 5
   activities:

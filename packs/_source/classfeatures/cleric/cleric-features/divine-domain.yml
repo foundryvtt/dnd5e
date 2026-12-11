@@ -36,7 +36,8 @@ system:
     value: class
     subtype: ''
   requirements: Cleric 1
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:

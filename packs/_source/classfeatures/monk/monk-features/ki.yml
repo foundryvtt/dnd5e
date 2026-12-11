@@ -45,7 +45,8 @@ system:
     value: class
     subtype: ''
   requirements: Monk 2
-  properties: []
+  properties:
+    - trait
   activities:
     dnd5eactivity000:
       _id: dnd5eactivity000

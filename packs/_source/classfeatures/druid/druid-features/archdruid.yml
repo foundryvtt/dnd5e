@@ -28,7 +28,8 @@ system:
     value: class
     subtype: ''
   requirements: Druid 20
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:

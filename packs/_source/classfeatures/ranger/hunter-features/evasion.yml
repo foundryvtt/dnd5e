@@ -25,7 +25,8 @@ system:
     value: class
     subtype: superiorHuntersDefense
   requirements: Hunter 15
-  properties: []
+  properties:
+    - trait
   activities: {}
   enchant: {}
   prerequisites:
