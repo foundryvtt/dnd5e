@@ -75,7 +75,7 @@ system:
         override: false
       damage:
         critical:
-          allow: false
+          allow: true
           bonus: ''
         parts:
           - number: null
