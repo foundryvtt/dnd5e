@@ -2415,6 +2415,14 @@ DND5E.aggregateDamageDisplay = true;
 /* -------------------------------------------- */
 
 /**
+ * The damage type that is by default used by unarmed strikes.
+ * @type {string}
+ */
+DND5E.defaultUnarmedDamageType = "bludgeoning";
+
+/* -------------------------------------------- */
+
+/**
  * Different types of healing that can be applied using abilities.
  * @enum {DamageTypeConfiguration}
  */
