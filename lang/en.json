@@ -2778,6 +2778,10 @@
         "Hint": "When applying damage, treat the target's immunity as resistance and ignore the target's resistance to a damage type.",
         "Label": "Downgrade Immunity & Resistance"
       },
+      "EvaluationMethod": {
+        "Hint": "Force the result of a roll to be minimized or maximized.",
+        "Label": "Roll Evaluation Method"
+      },
       "IgnoreImmunity": {
         "Hint": "When applying damage, ignore the target's immunity to a damage type.",
         "Label": "Ignore Immunity"

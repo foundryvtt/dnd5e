@@ -1477,7 +1477,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     };
     if ( sourceData?.activity ) rollData.roll.activity = sourceData.activity;
     if ( sourceData?.item ) rollData.roll.item = sourceData.item;
-    const { advantage, disadvantage } = D20RollModificationField.combineFields(this.system, [
+    const { advantage, disadvantage, evaluationMethod } = D20RollModificationField.combineFields(this.system, [
       `abilities.${abilityId}.check.roll`,
       "rolls.ability.check",
       `rolls.ability.${type}`,
@@ -1489,7 +1489,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     });
 
     const rollConfig = foundry.utils.mergeObject({
-      advantage, disadvantage,
+      advantage, disadvantage, evaluationMethod,
       ability: relevant?.ability ?? (type === "skill" ? skillConfig.ability : toolConfig?.ability),
       halflingLucky: this.getFlag("dnd5e", "halflingLucky"),
       reliableTalent: (relevant?.value >= 1) && this.getFlag("dnd5e", "reliableTalent")
