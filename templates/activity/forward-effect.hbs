@@ -1,6 +1,10 @@
 <section class="tab activity-{{ tab.id }} {{ tab.cssClass }}" data-tab="{{ tab.id }}" data-group="{{ tab.group }}">
     <fieldset>
-        <legend>{{ localize "DND5E.FORWARD.FIELDS.activity.label" }}</legend>
-        {{ formInput fields.activity.fields.id value=source.activity.id options=activityOptions }}
+        <legend>{{ localize "DND5E.FORWARD.FIELDS.forward.label" }}</legend>
+        {{ formField fields.forward.fields.item value=source.forward.item options=items.options blank=false
+                     hint=showHint placeholder=items.placeholder localize=true rootId=partId }}
+        {{ formField fields.forward.fields.activity value=source.forward.activity options=activities.options
+                     hint=showHint placeholder=(localize "DND5E.FORWARD.Target.Activity.Placeholder")
+                     localize=true rootId=partId }}
     </fieldset>
 </section>

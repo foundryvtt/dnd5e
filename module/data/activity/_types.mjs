@@ -132,8 +132,9 @@
 
 /**
  * @typedef {Omit<ActivityData, "duration"|"effects"|"range"|"target">} ForwardActivityData
- * @property {object} activity
- * @property {string} activity.id  ID of the activity to forward to.
+ * @property {object} forward
+ * @property {string} forward.item      ID, UUID, or identifier of the item containing the target activity.
+ * @property {string} forward.activity  ID or UUID of the activity to forward to.
  */
 
 /* -------------------------------------------- */

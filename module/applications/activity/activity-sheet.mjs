@@ -194,8 +194,18 @@ export default class ActivitySheet extends PseudoDocumentSheet {
       const typeConfig = CONFIG.DND5E.activityConsumptionTypes[data.type] ?? {};
       const showTextTarget = typeConfig.targetRequiresEmbedded && !this.item.isEmbedded;
       const target = new ConsumptionTargetData(data, { parent: this.activity });
+      const validTargets = showTextTarget ? null : target.validTargets;
+      const itemTarget = (data.type === "itemUses") || (data.type === "material");
+      if ( validTargets && data.target && itemTarget ) {
+        const id = this.activity._remapConsumptionTarget(data.target);
+        const option = validTargets.find(o => o.value === id);
+        // Restore the raw value as the option value, otherwise saving the activity will rewrite the reference from its
+        // original form to an item ID and lose portability.
+        if ( option ) option.value = data.target;
+        else validTargets.push({ value: data.target, label: this.item.actor?.items.get(id)?.name ?? data.target });
+      }
       return {
-        data,
+        data, validTargets,
         fields: this.activity.schema.fields.consumption.fields.targets.element.fields,
         prefix: `consumption.targets.${index}.`,
         source: context.source.consumption.targets[index] ?? data,
@@ -207,11 +217,8 @@ export default class ActivitySheet extends PseudoDocumentSheet {
           ...(typeConfig.scalingModes ?? []).map(({ value, label }) => ({ value, label: _loc(label) }))
         ] : null,
         showTargets: "validTargets" in typeConfig,
-        selectedTarget: ("validTargets" in typeConfig) && ["itemUses", "material"].includes(data.type)
-          ? this.activity._remapConsumptionTarget(data.target)
-          : data.target,
-        targetPlaceholder: data.type === "itemUses" ? _loc("DND5E.CONSUMPTION.Target.ThisItem") : "",
-        validTargets: showTextTarget ? null : target.validTargets
+        selectedTarget: data.target,
+        targetPlaceholder: data.type === "itemUses" ? _loc("DND5E.CONSUMPTION.Target.ThisItem") : ""
       };
     });
     context.showConsumeSpellSlot = (this.activity.isSpell || this.activity.isRider) && (this.item.system.level !== 0);

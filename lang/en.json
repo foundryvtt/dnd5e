@@ -3514,13 +3514,28 @@
 
 "DND5E.FORWARD": {
   "FIELDS": {
-    "activity": {
-      "label": "Triggered Activity"
+    "forward": {
+      "label": "Forward Target",
+      "item": {
+        "label": "Target Item",
+        "hint": "Item identifier, type-prefixed identifier, or UUID of the item containing the activity, linked automatically to the matching item on the actor. Leave blank to use this item."
+      },
+      "activity": {
+        "label": "Target Activity",
+        "hint": "Activity ID on the target item. If left blank when targeting another item, the activity will be chosen when used."
+      }
     }
   },
-  "Hint": "Trigger another activity on this item with different consumption & scaling details.",
+  "Target": {
+    "Activity": {
+      "Placeholder": "Activity ID"
+    }
+  },
+  "Hint": "Trigger another activity from this item or another item you possess, with different consumption and scaling details.",
   "Title": "Forward",
   "Warning": {
+    "InvalidActivity": "{activity} on {item} targets an unavailable activity ({targetActivity}) on {targetItem}.",
+    "ItemNotFound": "Target item {target} was not found on this actor.",
     "NoActivity": "Linked activity must be configured before Forward activity can be used."
   }
 },

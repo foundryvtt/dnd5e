@@ -1,6 +1,6 @@
 import BaseActivityData from "./base-activity.mjs";
 
-const { DocumentIdField, SchemaField } = foundry.data.fields;
+const { SchemaField, StringField } = foundry.data.fields;
 
 /**
  * @import { ForwardActivityData } from "./_types.mjs";
@@ -21,10 +21,28 @@ export default class BaseForwardActivityData extends BaseActivityData {
     delete schema.target;
     return {
       ...schema,
-      activity: new SchemaField({
-        id: new DocumentIdField()
+      forward: new SchemaField({
+        item: new StringField(),
+        activity: new StringField({
+          validate: value => dnd5e.utils.validators.isValidIdentifier(value),
+          validationError: "must be an activity ID or identifier"
+        })
       })
     };
+  }
+
+  /* -------------------------------------------- */
+  /*  Data Migration                              */
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  static migrateData(source) {
+    super.migrateData(source);
+    if ( source.activity?.id && !foundry.utils.hasProperty(source, "forward.activity") ) {
+      foundry.utils.setProperty(source, "forward.activity", source.activity.id);
+      delete source.activity;
+    }
+    return source;
   }
 
   /* -------------------------------------------- */
@@ -33,15 +51,41 @@ export default class BaseForwardActivityData extends BaseActivityData {
 
   /** @inheritDoc */
   prepareFinalData(rollData) {
-    const activity = this.item.system.activities.get(this.activity.id);
-    if ( activity?.activation.override && !this.activation.override ) this.activation = activity.toObject().activation;
+    const { item: itemRef, activity: activityRef } = this._source.forward;
+    const item = itemRef ? this.actor?.items.get(this._remapConsumptionTarget(itemRef)) : this.item;
+    const activity = activityRef ? item?.system.activities?.get(activityRef) : null;
+    this.forward.item = item ?? null;
+    this.forward.activity = activity ?? null;
+
+    if ( this.actor && itemRef && !item ) {
+      const message = _loc("DND5E.FORWARD.Warning.ItemNotFound", { target: itemRef });
+      this.actor._preparationWarnings.push({ message, link: this.uuid, type: "warning" });
+    } else if ( this.actor && activityRef && !activity ) {
+      const message = _loc("DND5E.FORWARD.Warning.InvalidActivity", {
+        activity: this.name,
+        item: this.item.name,
+        targetActivity: activityRef,
+        targetItem: item.name
+      });
+      this.actor._preparationWarnings.push({ message, link: this.uuid, type: "warning" });
+    }
 
     super.prepareFinalData(rollData);
+    if ( this._source.activation.override || this.isRider ) return;
 
-    Object.defineProperty(this.activation, "canOverride", {
-      value: true,
+    const { activation } = this;
+    Object.defineProperty(this, "activation", {
+      get: () => this.forward.activity?.activation ?? activation,
       configurable: true,
-      enumerable: false
+      enumerable: true
     });
+    for ( const key of ["activation", "legacyActivation", "ritualActivation"] ) {
+      const label = this.labels[key];
+      Object.defineProperty(this.labels, key, {
+        get: () => this.forward.activity?.labels[key] ?? label,
+        configurable: true,
+        enumerable: true
+      });
+    }
   }
 }
