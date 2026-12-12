@@ -32,6 +32,14 @@ export default class BaseForwardActivityData extends BaseActivityData {
   }
 
   /* -------------------------------------------- */
+
+  /**
+   * Activation labels that are inherited from the forwarded activity if not overridden.
+   * @type {string[]}
+   */
+  static #ACTIVATION_LABELS = ["activation", "legacyActivation", "ritualActivation"];
+
+  /* -------------------------------------------- */
   /*  Data Migration                              */
   /* -------------------------------------------- */
 
@@ -79,7 +87,7 @@ export default class BaseForwardActivityData extends BaseActivityData {
       configurable: true,
       enumerable: true
     });
-    for ( const key of ["activation", "legacyActivation", "ritualActivation"] ) {
+    for ( const key of BaseForwardActivityData.#ACTIVATION_LABELS ) {
       const label = this.labels[key];
       Object.defineProperty(this.labels, key, {
         get: () => this.forward.activity?.labels[key] ?? label,
