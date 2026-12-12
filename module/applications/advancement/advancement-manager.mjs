@@ -748,7 +748,7 @@ export default class AdvancementManager extends Application5e {
       const item = this.clone.items.get(addedId);
       if ( !item.hasAdvancement ) continue;
 
-      let maximumLevel = 0;
+      let maximumLevel = this.constructor.currentLevel(item, this.clone);
       let handledLevel = -Infinity;
       for ( let idx = this.#stepIndex; idx < this.steps.length; idx++ ) {
         // Find spots where the level increases
