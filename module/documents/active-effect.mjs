@@ -564,7 +564,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
   /* -------------------------------------------- */
 
   /**
-   * Convert roll data properties in change data.
+   * Resolve roll data references and opted-in formulas before creating an applied effect.
    * @param {object[]} changes         Effect change data in json-serializable format.
    * @param {*} [origin]               The origin of the effect to be applied.
    * @param {Actor5e|Item5e} [target]  The target of the effect to be applied.
@@ -579,21 +579,20 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
       // TODO: Evaluate properties in objects, as this may be valid json.
       if ( typeof change.value !== "string" ) continue;
 
-      // TODO: Evaluate dice formulas.
-      switch ( change.replacement ) {
-        case "origin":
-          change.value = Roll.replaceFormulaData(change.value, oData);
-          break;
-        case "target":
-          change.value = Roll.replaceFormulaData(change.value, tData);
-          break;
-      }
+      const data = change.replacement === "origin" ? oData : change.replacement === "target" ? tData : null;
+      if ( data ) change.value = Roll.replaceFormulaData(change.value, data);
+
+      if ( !change.evaluateOnApplication ) continue;
+      const roll = await new Roll(change.value).evaluate();
+      if ( !Number.isFinite(roll.total) ) throw new Error("Expected a finite roll total.");
+      change.value = roll.total;
+      change.evaluateOnApplication = false;
     }
 
     return changes;
   }
 
-  /* --------------------------------------------- */
+  /* -------------------------------------------- */
 
   /**
    * Transform the data type of the change to match the type expected for flags.

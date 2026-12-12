@@ -2708,6 +2708,10 @@
             "hint": "Condition that must be met for this change to apply.",
             "label": "Change Conditions"
           },
+          "evaluateOnApplication": {
+            "hint": "When this effect is first applied to a target, evaluate the Value as a roll formula and store the result. Use Replacement to choose where roll data references come from.",
+            "label": "Evaluate Roll on Application"
+          },
           "key": {
             "label": "Attribute Key"
           },
