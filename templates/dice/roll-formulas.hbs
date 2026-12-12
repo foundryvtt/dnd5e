@@ -16,8 +16,12 @@
         <li>
             {{!-- Formula --}}
             <div class="formula-line">
-                <span class="formula">{{ roll.formula }}</span>
-                <span class="label">{{#if type}}{{ roll.type }}{{else}}{{ localize "DND5E.Formula" }}{{/if}}</span>
+                <span class="formula">{{ formula }}</span>
+                <span class="label" {{#if formulaTooltip}}
+                      data-tooltip-text="{{ formulaTooltip }}" data-tooltip-class="dnd5e-formula-tooltip" tabindex="0"
+                      {{/if}}>
+                    {{#if type}}{{ roll.type }}{{else}}{{ localize "DND5E.Formula" }}{{/if}}
+                </span>
             </div>
 
             {{!-- Situational Bonus --}}

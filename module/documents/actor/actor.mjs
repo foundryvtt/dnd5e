@@ -1704,15 +1704,23 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       proficient: ability?.[type]?.prof?.multiplier >= 1,
       type: config[`${type}Type`] ?? "ability"
     });
-    const { bonus, ...options } = D20RollModificationField.combineFields(this.system, [
+    const { bonus, bonusSources, ...options } = D20RollModificationField.combineFields(this.system, [
       `abilities.${config.ability}.${type}.roll`, `rolls.ability.${type}`
-    ], { rules: { category: type, actor: this, item: config.item, rollData } });
+    ], { rules: { category: type, actor: this, item: config.item, rollData }, labelBonuses: true });
     let { parts, data } = CONFIG.Dice.D20Roll.constructParts({
       mod: ability?.mod,
       prof: ability?.[type].prof.hasProficiency ? ability[type].prof.term : null,
       ruleBonus: bonus,
       cover: (config.ability === "dex") && (type === "save") ? this.system.attributes?.ac?.cover : null
     }, rollData);
+    options.attribution = {
+      ruleBonuses: bonusSources,
+      bonuses: [{
+        formula: "@mod",
+        label: abilityConfig ? _loc("DND5E.ROLL.AbilityModifier", { ability: _loc(abilityConfig.label) })
+          : _loc("DND5E.AbilityModifier")
+      }, { formula: "@prof", label: _loc("DND5E.ProficiencyBonus") }]
+    };
 
     const rollConfig = foundry.utils.mergeObject({
       halflingLucky: this.getFlag("dnd5e", "halflingLucky")

@@ -255,13 +255,13 @@ export default class AttackActivity extends ActivityMixin(BaseAttackActivityData
     const attackMode = formData?.get("attackMode") ?? process.attackMode;
     const mastery = formData?.get("mastery") ?? process.mastery;
 
-    let { parts, data } = this.getAttackData({ ability, ammunition, attackMode });
+    const { parts, data, attribution } = this.getAttackData({ ability, ammunition, attackMode, labelBonuses: true });
     const { maximum, minimum, modifiers } = this.actor ? D20RollModificationField.combineFields(this.actor.system, [
       `abilities.${ability}.attack.roll`,
       "rolls.attack", `rolls.attack.${this.getActionType(attackMode)}`
     ], { rules: { category: "attack", actor: this.actor, item: this.item, rollData: data } }) : {};
     const options = CONFIG.Dice.D20Roll.mergeOptions({
-      maximum, minimum, modifiers,
+      maximum, minimum, modifiers, attribution,
       elvenAccuracy: this.actor?.getFlag("dnd5e", "elvenAccuracy")
         && CONFIG.DND5E.characterFlags.elvenAccuracy.abilities.includes(ability)
     }, config.options);

@@ -1,7 +1,7 @@
 import RollConfigurationDialog from "../applications/dice/roll-configuration-dialog.mjs";
 import BasicDie from "./basic-die.mjs";
 
-const { DiceTerm, NumericTerm, PoolTerm, RollTerm } = foundry.dice.terms;
+const { DiceTerm, NumericTerm, OperatorTerm, ParentheticalTerm, PoolTerm, RollTerm } = foundry.dice.terms;
 
 /**
  * @import {
@@ -37,6 +37,45 @@ export default class BasicRoll extends Roll {
     config.options.target ??= process.target;
     return new this(formula, config.data, config.options);
   }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Attach source labels to parsed terms before critical processing copies or scales them.
+   * @param {string[]} parts  Source formula parts, each valid as a standalone formula.
+   * @protected
+   */
+  _attributeTerms(parts) {
+    const { base, baseFormula, bonuses, ruleBonuses } = this.options.attribution;
+    const sources = parts.flatMap((formula, part) => {
+      if ( (formula === "@ruleBonus") && ruleBonuses?.length
+        && (ruleBonuses.map(source => source.formula).join(" + ") === this.data.ruleBonus) ) return ruleBonuses;
+      const bonus = bonuses?.find(source => (source.formula === formula) && ((source.part ?? part) === part));
+      const label = part === 0 ? base ?? bonus?.label : bonus?.label;
+      return [{ formula, label, referenceFormula: part === 0 && base ? baseFormula ?? formula : null }];
+    });
+    const terms = this.terms.filter(term => !(term instanceof OperatorTerm));
+    const parsed = sources.flatMap(({ formula, label, referenceFormula }) => {
+      const terms = this.constructor.parse(formula, this.data).filter(term => !(term instanceof OperatorTerm));
+      const references = referenceFormula ? this._getReferenceLabels(referenceFormula, terms) : [];
+      return terms.map((term, i) => ({ term, label: references[i] ?? label }));
+    });
+    if ( (terms.length !== parsed.length) || terms.some((term, i) => term.formula !== parsed[i].term.formula) ) return;
+    terms.forEach((term, i) => {
+      if ( parsed[i].label ) term.options.attribution = parsed[i].label;
+    });
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Identify standalone source references within a formula.
+   * @param {string} formula    The source formula.
+   * @param {RollTerm[]} terms  Parsed non operator terms.
+   * @returns {string[]}
+   * @protected
+   */
+  _getReferenceLabels(formula, terms) { return []; }
 
   /* -------------------------------------------- */
 
@@ -299,11 +338,29 @@ export default class BasicRoll extends Roll {
 
   /** @inheritDoc */
   async getTooltip() {
-    const ast = CONFIG.Dice.parser.toAST(this.clone().terms);
+    const terms = this.terms.map(term => RollTerm.fromData(term.toJSON()));
+    const ast = CONFIG.Dice.parser.toAST(terms);
     const constants = this.constructor.collectConstants?.(ast).filter(({ flavor, total }) => flavor || total);
+    const groups = new Map();
+    for ( const term of this.terms ) {
+      const label = term.flavor || term.options.attribution;
+      if ( !(term instanceof ParentheticalTerm) || !label || !term.dice?.length ) continue;
+      const [first] = term.dice;
+      const dice = term.dice.map(die => die.getTooltipData());
+      for ( const die of term.dice ) groups.set(die, null);
+      groups.set(first, {
+        ...dice[0], flavor: label, total: term.total, rolls: dice.flatMap(die => die.rolls)
+      });
+    }
+    const parts = this.dice.map(die => {
+      if ( groups.has(die) ) return groups.get(die);
+      const part = die.getTooltipData();
+      part.flavor ||= die.options.attribution;
+      return part;
+    }).filter(Boolean);
     return foundry.applications.handlebars.renderTemplate(this.constructor.TOOLTIP_TEMPLATE, {
       constants,
-      parts: this.dice.map(d => d.getTooltipData())
+      parts
     });
   }
 
@@ -368,8 +425,8 @@ export default class BasicRoll extends Roll {
     });
     const roll = Roll.fromTerms(terms);
     if ( !roll.isDeterministic ) return [];
-    const flavor = terms.map(term => term.flavor).filterJoin(", ");
-    const total = roll.evaluateSync().total * multiplier;
+    const flavor = terms.map(term => term.flavor || term.options.attribution).filterJoin(", ");
+    const total = (roll.total ?? roll.evaluateSync().total) * multiplier;
     return [{ flavor, total }];
   }
 

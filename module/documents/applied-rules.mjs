@@ -210,6 +210,18 @@ class RulesIterator extends Iterator {
   /* -------------------------------------------- */
 
   /**
+   * Get bonus formulas together with the names of their source effects.
+   * @returns {{formula: string, label: string}[]}
+   */
+  toBonusSources() {
+    return this.filter(rule => (rule.value !== "") && (rule.value != null)).map(rule => ({
+      formula: String(rule.value), label: rule.effect?.name
+    })).toArray();
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Find the highest value among all of the provided rules, or `-Infinity` if no rules are available.
    * @param {number} [initial]  Starting value to compare against.
    * @returns {number}
