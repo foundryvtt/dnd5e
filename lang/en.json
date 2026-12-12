@@ -3514,25 +3514,21 @@
 
 "DND5E.FORWARD": {
   "FIELDS": {
-    "activity": {
-      "label": "Target Activity",
-      "hint": "Activity ID on the target item."
-    },
-    "targetItem": {
-      "label": "Target Item",
-      "hint": "Choose an item on this actor. For an unembedded item, enter an item identifier, type-prefixed identifier, or UUID that will be linked automatically."
-    },
-    "target": {
-      "label": "Forward Target"
+    "forward": {
+      "label": "Forward Target",
+      "item": {
+        "label": "Target Item",
+        "hint": "Item identifier, type-prefixed identifier, or UUID of the item containing the activity, linked automatically to the matching item on the actor. Leave blank to use this item."
+      },
+      "activity": {
+        "label": "Target Activity",
+        "hint": "Activity ID on the target item. If left blank when targeting another item, the activity will be chosen when used."
+      }
     }
   },
   "Target": {
     "Activity": {
       "Placeholder": "Activity ID"
-    },
-    "Item": {
-      "Current": "Current Item",
-      "Placeholder": "Item identifier, type:identifier, or UUID"
     }
   },
   "Hint": "Trigger another activity from this item or another item you possess, with different consumption and scaling details.",

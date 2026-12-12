@@ -32,15 +32,10 @@ export default class ForwardActivity extends ActivityMixin(BaseForwardActivityDa
 
   /** @override */
   async use(usage={}, dialog={}, message={}) {
-    const targetItem = this.targetItemDocument;
-    if ( !targetItem ) {
-      return ui.notifications.error("DND5E.FORWARD.Warning.ItemNotFound", {
-        format: { target: this.targetItem }
-      });
-    }
-
-    const targetActivity = this.targetActivity;
-    if ( !targetActivity ) {
+    const { activity, item } = this.forward;
+    const { activity: activityRef, item: itemRef } = this._source.forward;
+    if ( !item ) return ui.notifications.error("DND5E.FORWARD.Warning.ItemNotFound", { format: { target: itemRef } });
+    if ( (activityRef && !activity) || (!activityRef && (item === this.item)) ) {
       return ui.notifications.error("DND5E.FORWARD.Warning.NoActivity", { localize: true });
     }
 
@@ -54,6 +49,10 @@ export default class ForwardActivity extends ActivityMixin(BaseForwardActivityDa
       }
     }, usage);
 
-    return targetActivity.use(usageConfig, dialog, message);
+    if ( this._source.activation.override ) {
+      message = foundry.utils.mergeObject({ data: { system: { activation: this.toObject().activation } } }, message);
+    }
+
+    return (activity ?? item).use(usageConfig, dialog, message);
   }
 }

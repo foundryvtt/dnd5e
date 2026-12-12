@@ -1,6 +1,6 @@
 import BaseActivityData from "./base-activity.mjs";
 
-const { DocumentIdField, StringField } = foundry.data.fields;
+const { SchemaField, StringField } = foundry.data.fields;
 
 /**
  * @import { ForwardActivityData } from "./_types.mjs";
@@ -21,55 +21,14 @@ export default class BaseForwardActivityData extends BaseActivityData {
     delete schema.target;
     return {
       ...schema,
-      targetItem: new StringField({
-        nullable: true,
-        initial: null,
-        label: "DND5E.FORWARD.FIELDS.targetItem.label",
-        hint: "DND5E.FORWARD.FIELDS.targetItem.hint"
-      }),
-      activity: new DocumentIdField({
-        nullable: true,
-        initial: null,
-        label: "DND5E.FORWARD.FIELDS.activity.label",
-        hint: "DND5E.FORWARD.FIELDS.activity.hint"
+      forward: new SchemaField({
+        item: new StringField(),
+        activity: new StringField({
+          validate: value => dnd5e.utils.validators.isValidIdentifier(value),
+          validationError: "must be an activity ID or identifier"
+        })
       })
     };
-  }
-
-  /* -------------------------------------------- */
-  /*  Properties                                  */
-  /* -------------------------------------------- */
-
-  /**
-   * Item containing the activity to forward to.
-   * @type {Item5e|undefined}
-   */
-  get targetItemDocument() {
-    if ( !this.targetItem ) return this.item;
-    const target = this._remapConsumptionTarget(this.targetItem);
-    return this.actor?.items.get(target);
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Whether an activity is a valid forwarding target.
-   * @param {Activity|undefined} activity  Activity to test.
-   * @returns {boolean}
-   */
-  canForwardTo(activity) {
-    return !!activity && (activity.type !== "forward") && (CONFIG.DND5E.activityTypes[activity.type] !== false);
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Available activity to forward to.
-   * @type {Activity|undefined}
-   */
-  get targetActivity() {
-    const activity = this.targetItemDocument?.system.activities.get(this.activity);
-    return this.canForwardTo(activity) ? activity : undefined;
   }
 
   /* -------------------------------------------- */
@@ -79,7 +38,10 @@ export default class BaseForwardActivityData extends BaseActivityData {
   /** @inheritDoc */
   static migrateData(source) {
     super.migrateData(source);
-    if ( foundry.utils.getType(source.activity) === "Object" ) source.activity = source.activity.id ?? null;
+    if ( source.activity?.id && !foundry.utils.hasProperty(source, "forward.activity") ) {
+      foundry.utils.setProperty(source, "forward.activity", source.activity.id);
+      delete source.activity;
+    }
     return source;
   }
 
@@ -89,28 +51,41 @@ export default class BaseForwardActivityData extends BaseActivityData {
 
   /** @inheritDoc */
   prepareFinalData(rollData) {
-    const targetItem = this.targetItemDocument;
-    const activity = this.targetActivity;
-    if ( this.actor && !targetItem ) {
-      const message = _loc("DND5E.FORWARD.Warning.ItemNotFound", { target: this.targetItem });
+    const { item: itemRef, activity: activityRef } = this._source.forward;
+    const item = itemRef ? this.actor?.items.get(this._remapConsumptionTarget(itemRef)) : this.item;
+    const activity = activityRef ? item?.system.activities?.get(activityRef) : null;
+    this.forward.item = item ?? null;
+    this.forward.activity = activity ?? null;
+
+    if ( this.actor && itemRef && !item ) {
+      const message = _loc("DND5E.FORWARD.Warning.ItemNotFound", { target: itemRef });
       this.actor._preparationWarnings.push({ message, link: this.uuid, type: "warning" });
-    } else if ( this.actor && !activity ) {
+    } else if ( this.actor && activityRef && !activity ) {
       const message = _loc("DND5E.FORWARD.Warning.InvalidActivity", {
         activity: this.name,
         item: this.item.name,
-        targetActivity: this.activity || _loc("DND5E.None"),
-        targetItem: targetItem.name
+        targetActivity: activityRef,
+        targetItem: item.name
       });
       this.actor._preparationWarnings.push({ message, link: this.uuid, type: "warning" });
     }
-    if ( activity?.activation.override && !this.activation.override ) this.activation = activity.toObject().activation;
 
     super.prepareFinalData(rollData);
+    if ( this._source.activation.override || this.isRider ) return;
 
-    Object.defineProperty(this.activation, "canOverride", {
-      value: true,
+    const { activation } = this;
+    Object.defineProperty(this, "activation", {
+      get: () => this.forward.activity?.activation ?? activation,
       configurable: true,
-      enumerable: false
+      enumerable: true
     });
+    for ( const key of ["activation", "legacyActivation", "ritualActivation"] ) {
+      const label = this.labels[key];
+      Object.defineProperty(this.labels, key, {
+        get: () => this.forward.activity?.labels[key] ?? label,
+        configurable: true,
+        enumerable: true
+      });
+    }
   }
 }

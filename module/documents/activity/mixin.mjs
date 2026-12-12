@@ -453,9 +453,10 @@ export default function ActivityMixin(Base) {
 
       const ignoreLinkedConsumption = this.isSpell && !this.consumption.spellSlot;
       if ( config.consume !== false ) {
-        const activationConfig = CONFIG.DND5E.activityActivationTypes[this.activation.type] ?? {};
+        const activating = linked?.type === "forward" ? linked : this;
+        const activationConfig = CONFIG.DND5E.activityActivationTypes[activating.activation.type] ?? {};
         const hasActionConsumption = activationConfig.consume
-          && (activationConfig.consume.canConsume?.(this) !== false);
+          && (activationConfig.consume.canConsume?.(activating) !== false);
         const hasResourceConsumption = !!this.consumption.targets.find(c => !c.hasZeroCost(config));
         const hasLinkedConsumption = (linked?.consumption.targets.length > 0) && !ignoreLinkedConsumption;
         const hasSpellSlotConsumption = this.requiresSpellSlot && this.consumption.spellSlot;
@@ -562,14 +563,16 @@ export default function ActivityMixin(Base) {
       const errors = [];
 
       // Handle auto consumption.
-      const activationConfig = CONFIG.DND5E.activityActivationTypes[this.activation.type];
+      const linked = config.cause ? this.getLinkedActivity(config.cause.activity) : null;
+      const activating = linked?.type === "forward" ? linked : this;
+      const activationConfig = CONFIG.DND5E.activityActivationTypes[activating.activation.type];
       if ( ((config.consume === true) || config.consume.action) && activationConfig?.consume ) {
         const { property } = activationConfig.consume;
         const valueProperty = `${property}.value`;
-        const containsConsumption = this.consumption.targets.find(t => {
+        const containsConsumption = activating.consumption.targets.find(t => {
           return (t.type === "attribute") && (t.target === valueProperty);
         });
-        const count = this.activation.value ?? 1;
+        const count = activating.activation.value ?? 1;
         const current = foundry.utils.getProperty(this.actor.system, property);
         if ( current && !containsConsumption ) {
           let message;
@@ -623,7 +626,7 @@ export default function ActivityMixin(Base) {
             updates.rolls.push(...results.rolls);
             // Mark this item for deletion if it is linked to a cast activity that will be deleted
             const otherLinkedActivity = linkedActivity.type === "forward"
-              ? linkedActivity.item.system.activities.get(linkedActivity.activity.id) : linkedActivity;
+              ? linkedActivity.forward.activity : linkedActivity;
             if ( updates.delete.includes(linkedActivity.item.id)
               && (this.item.getFlag("dnd5e", "cachedFor") === otherLinkedActivity?.relativeUUID) ) {
               updates.delete.push(this.item.id);
