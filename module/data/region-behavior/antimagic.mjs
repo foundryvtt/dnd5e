@@ -16,6 +16,22 @@ export default class AntimagicRegionBehaviorType extends ApplyActiveEffect5eRegi
   /* -------------------------------------------- */
 
   /** @override */
+  static events = {
+    ...super.events,
+    [CONST.REGION_EVENTS.TOKEN_EXIT](event) {
+      const { token } = event.data;
+      if ( !token.actorLink && !token.parent.tokens.has(token.id) ) return;
+
+      // Ending a reciprocal overlap can suppress the former source without changing its effects.
+      const source = event.region.attachment.token;
+      if ( source && (source !== token) ) source._syncAntimagic();
+      return ApplyActiveEffect5eRegionBehaviorType.events[event.name].call(this, event);
+    }
+  };
+
+  /* -------------------------------------------- */
+
+  /** @override */
   _evaluateConditions(token) {
     return true;
   }
