@@ -708,7 +708,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(
         flags: this.item.flags,
         name: this.item.name
       },
-      sourceScaling: new Scaling(this.item.scalingIncrease)
+      sourceScaling: this.item.scaling
     };
   }
 

@@ -6,7 +6,7 @@ import SystemDataModel from "./system-data-model.mjs";
 const TextEditor = foundry.applications.ux.TextEditor.implementation;
 
 /**
- * @import { ItemRollData, RollDataOptions } from "../../documents/_types.mjs";
+ * @import { ItemRollData, RollDataOptions, ScalingData } from "../../documents/_types.mjs";
  * @import { FavoriteData5e, ItemDataModelMetadata } from "./_types.mjs";
  */
 
@@ -152,6 +152,16 @@ export default class ItemDataModel extends SystemDataModel {
     return (!("attuned" in this) || this.attuned || (this.attunement !== "required"))
       && (!("properties" in this) || !this.isPhysical || this.properties.has("mgc") || !this.validProperties.has("mgc"))
       && !this.parent.actor?.statuses.has("antimagic");
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Scaling configuration for this item type.
+   * @type {Omit<ScalingData, "increase">|null}
+   */
+  get scalingConfig() {
+    return null;
   }
 
   /* -------------------------------------------- */

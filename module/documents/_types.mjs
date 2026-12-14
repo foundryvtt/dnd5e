@@ -263,6 +263,15 @@
 /* -------------------------------------------- */
 
 /**
+ * @typedef ScalingData
+ * @property {number} base      Base scaling value.
+ * @property {number} increase  Number of steps away from base.
+ * @property {number} step      Amount scaling value increases per step.
+ */
+
+/* -------------------------------------------- */
+
+/**
  * Object representing a nested set of choices to be displayed in a grouped select list or a trait selector.
  *
  * @typedef SelectChoicesEntry

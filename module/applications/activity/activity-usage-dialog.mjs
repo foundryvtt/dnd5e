@@ -1,4 +1,4 @@
-import { filteredKeys, formatNumber, getPluralLocalizationKey, simplifyBonus } from "../../utils.mjs";
+import { filteredKeys, formatNumber, getPluralLocalizationKey } from "../../utils.mjs";
 import Dialog5e from "../api/dialog.mjs";
 
 const { BooleanField, NumberField, StringField } = foundry.data.fields;
@@ -376,13 +376,12 @@ export default class ActivityUsageDialog extends Dialog5e {
       return context;
     }
 
-    const scale = (context.linkedActivity ?? this.activity).consumption.scaling;
-    const rollData = (context.linkedActivity ?? this.activity).getRollData({ deterministic: true });
+    const scaleSource = (context.linkedActivity ?? this.activity)._source.consumption.scaling;
+    const { max, min, step, ...scale } = (context.linkedActivity ?? this.activity).consumption.scaling;
 
     if ( this.activity.requiresSpellSlot && context.linkedActivity && (this.config.scaling !== false) ) {
-      const max = simplifyBonus(scale.max, rollData);
       const minimumLevel = context.linkedActivity.spell?.level ?? this.item.system.level ?? 1;
-      const maximumLevel = scale.allowed ? scale.max ? minimumLevel + max - 1 : Infinity : minimumLevel;
+      const maximumLevel = scale.allowed ? scaleSource.max ? minimumLevel + max - 1 : Infinity : minimumLevel;
       const spellSlotOptions = Object.entries(CONFIG.DND5E.spellLevels).map(([level, label]) => {
         if ( (Number(level) < minimumLevel) || (Number(level) > maximumLevel) ) return null;
         return { value: `spell${level}`, label };
@@ -440,16 +439,15 @@ export default class ActivityUsageDialog extends Dialog5e {
     }
 
     else if ( scale.allowed && (this.config.scaling !== false) ) {
-      const max = scale.max ? simplifyBonus(scale.max, rollData) : Infinity;
-      if ( max > 1 ) context.scaling = {
+      if ( max > min ) context.scaling = {
         max,
-        field: new NumberField({ min: 1, max, label: _loc("DND5E.ScalingValue") }),
+        field: new NumberField({ max, min, step }),
         dialogHint: scale.dialogHint,
         dialogLabel: scale.dialogLabel,
         name: "scalingValue",
         showRange: Number.isFinite(max),
         // Config stores the scaling increase, but scaling value (increase + 1) is easier to understand in the UI
-        value: Math.clamp((this.config.scaling ?? 0) + 1, 1, max)
+        value: Math.clamp(((this.config.scaling ?? 0) * step) + min, min, max)
       };
       else context.hasScaling = false;
     }
@@ -523,7 +521,9 @@ export default class ActivityUsageDialog extends Dialog5e {
       const level = this.actor.system.spells?.[submitData.spell.slot]?.level ?? 0;
       submitData.scaling = Math.max(0, level - this.item.system.level);
     } else if ( "scalingValue" in submitData ) {
-      submitData.scaling = submitData.scalingValue - 1;
+      const activity = this.config.cause ? this.activity.getLinkedActivity(this.config.cause.activity) : this.activity;
+      const { max, min, step } = activity.consumption?.scaling ?? {};
+      submitData.scaling = Math.clamp(Math.floor((submitData.scalingValue - min) / step), 0, Math.floor(max / step));
       delete submitData.scalingValue;
     }
     for ( const key of ["consume", "cause"] ) {

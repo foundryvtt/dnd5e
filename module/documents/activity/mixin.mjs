@@ -537,8 +537,11 @@ export default function ActivityMixin(Base) {
       }
 
       if ( usageConfig.scaling ) {
-        foundry.utils.setProperty(messageConfig, "data.system.scaling", usageConfig.scaling);
-        if ( usageConfig.scaling !== item.flags.dnd5e?.scaling ) {
+        const { min: base, step } = this.consumption?.scaling ?? {};
+        foundry.utils.setProperty(messageConfig, "data.system.scaling", {
+          base, step, increase: usageConfig.scaling
+        });
+        if ( usageConfig.scaling !== item.scaling.increase ) {
           item.actor._embeddedPreparation = true;
           item.updateSource({ "flags.dnd5e.scaling": usageConfig.scaling });
           delete item.actor._embeddedPreparation;
@@ -1126,7 +1129,7 @@ export default function ActivityMixin(Base) {
      */
     _prepareConsumeResourceUsageConfig(event, message) {
       const scaling = message.system.scaling;
-      return { consume: true, event, scaling };
+      return { consume: true, event, scaling: scaling?.increase ?? scaling };
     }
 
     /* -------------------------------------------- */

@@ -22,6 +22,8 @@
  * @property {string} consumption.scaling.dialogLabel       Brief label that replaces "Scaling" on the activity dialog.
  * @property {string} consumption.scaling.dialogHint        Hint describing how scaling is used for this activity.
  * @property {string} consumption.scaling.max               Maximum number of scaling levels for this item.
+ * @property {string} consumption.scaling.min               Minimum scaling value for this item.
+ * @property {number} consumption.scaling.step              Step between scaling values.
  * @property {boolean} consumption.spellSlot                If this is on a spell, should it consume a spell slot?
  * @property {ConsumptionTargetData[]} consumption.targets  Collection of consumption targets.
  * @property {object} description
