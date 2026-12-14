@@ -198,6 +198,16 @@
         }
       }
     },
+    "mmAnkylosaurus00": {
+      "actor": "systems/dnd5e/tokens/thumbs/beast/Ankylosaurus.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/beast/Ankylosaurus.webp",
+          "scaleX": 1.66,
+          "scaleY": 1.66
+        }
+      }
+    },
     "mmApe00000000000": {
       "actor": "systems/dnd5e/tokens/beast/Ape.webp",
       "token": {
@@ -838,6 +848,10 @@
         }
       }
     },
+    "mmSwarmOfCrawlin": {
+      "actor": "systems/dnd5e/tokens/undead/ZombieSwarmOfLimbs.webp",
+      "token": "systems/dnd5e/tokens/undead/ZombieSwarmOfLimbs.webp"
+    },
     "mmSwarmOfVenomou": {
       "actor": "systems/dnd5e/tokens/beast/SwarmPoisonousSnakes.webp",
       "token": "systems/dnd5e/tokens/beast/SwarmPoisonousSnakes.webp"
@@ -1195,8 +1209,8 @@
       }
     },
     "mmAzerSentinel00": {
-      "actor": "systems/dnd5e/tokens/elemental/Azer.webp",
-      "token": "systems/dnd5e/tokens/elemental/Azer.webp"
+      "actor": "systems/dnd5e/tokens/elemental/AzerSentinel.webp",
+      "token": "systems/dnd5e/tokens/elemental/AzerSentinel.webp"
     },
     "mmDjinni00000000": {
       "actor": "systems/dnd5e/tokens/elemental/Djinni.webp",
@@ -1557,8 +1571,14 @@
       }
     },
     "mmGnollWarrior00": {
-      "actor": "systems/dnd5e/tokens/humanoid/Gnoll.webp",
-      "token": "systems/dnd5e/tokens/humanoid/Gnoll.webp"
+      "actor": "systems/dnd5e/tokens/thumbs/humanoid/GnollWarrior.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/humanoid/GnollWarrior.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
     },
     "mmGoblinBoss0000": {
       "actor": "systems/dnd5e/tokens/humanoid/GoblinFighterSwordShield.webp",
@@ -1611,6 +1631,14 @@
     "mmNoble000000000": {
       "actor": "systems/dnd5e/tokens/humanoid/Noble.webp",
       "token": "systems/dnd5e/tokens/humanoid/Noble.webp"
+    },
+    "mmPirate00000000": {
+      "actor": "systems/dnd5e/tokens/humanoid/PirateBrute.webp",
+      "token": "systems/dnd5e/tokens/humanoid/PirateBrute.webp"
+    },
+    "mmPirateCaptain0": {
+      "actor": "systems/dnd5e/tokens/humanoid/PirateCaptain.webp",
+      "token": "systems/dnd5e/tokens/humanoid/PirateCaptain.webp"
     },
     "mmPriest00000000": {
       "actor": "systems/dnd5e/tokens/humanoid/Priest.webp",
@@ -1685,14 +1713,8 @@
       }
     },
     "mmCentaurTrooper": {
-      "actor": "systems/dnd5e/tokens/thumbs/monstrosity/Centaur.webp",
-      "token": {
-        "texture": {
-          "src": "systems/dnd5e/tokens/monstrosity/Centaur.webp",
-          "scaleX": 1.5,
-          "scaleY": 1.5
-        }
-      }
+      "actor": "systems/dnd5e/tokens/monstrosity/CentaurTrooper.webp",
+      "token": "systems/dnd5e/tokens/monstrosity/CentaurTrooper.webp"
     },
     "mmChimera0000000": {
       "actor": "systems/dnd5e/tokens/thumbs/monstrosity/Chimera.webp",
@@ -2076,6 +2098,18 @@
         }
       }
     },
+    "mmAncientBlackDr": {
+      "actor": "systems/dnd5e/tokens/thumbs/dragon/BlackDragonAncient.webp",
+      "token": {
+        "width": 13,
+        "height": 13,
+        "texture": {
+          "src": "systems/dnd5e/tokens/dragon/BlackDragonAncient.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
+    },
     "mmAncientBlueDra": {
       "actor": "systems/dnd5e/tokens/thumbs/dragon/BlueDragonAncient.webp",
       "token": {
@@ -2157,6 +2191,16 @@
     "phbginGiantWasp0": {
       "actor": "systems/dnd5e/tokens/beast/GiantWasp.webp",
       "token": "systems/dnd5e/tokens/beast/GiantWasp.webp"
+    },
+    "dmgAvatarofDeath": {
+      "actor": "systems/dnd5e/tokens/thumbs/undead/Reaper.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/undead/Reaper.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
     },
     "AkraLv0100000000": {
       "actor": "systems/dnd5e/tokens/heroes/ClericDragonborn.webp",
@@ -4470,6 +4514,18 @@
         }
       }
     },
+    "qNdFhY3JOkCfhG3d": {
+      "actor": "systems/dnd5e/tokens/thumbs/dragon/BlackDragonAncient.webp",
+      "token": {
+        "width": 13,
+        "height": 13,
+        "texture": {
+          "src": "systems/dnd5e/tokens/dragon/BlackDragonAncient.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
+    },
     "SNT0JNVSngUTsj4m": {
       "actor": "systems/dnd5e/tokens/thumbs/dragon/BlueDragonAncient.webp",
       "token": {
@@ -4517,6 +4573,16 @@
     "oDspGxRQFBhE74L2": {
       "actor": "systems/dnd5e/tokens/elemental/InvisibleStalker.webp",
       "token": "systems/dnd5e/tokens/elemental/InvisibleStalker.webp"
+    },
+    "XiSWKZzAUxdmFOLL": {
+      "actor": "systems/dnd5e/tokens/thumbs/undead/Reaper.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/undead/Reaper.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
     },
     "VCuG0Z3MrO8kfDU0": {
       "actor": "systems/dnd5e/tokens/thumbs/dragon/BronzeDragonAdult.webp",
