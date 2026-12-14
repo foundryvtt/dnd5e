@@ -48,7 +48,7 @@ system:
               formula: ''
           - type: attribute
             target: spells.pact.value
-            value: -(@spells.pact.max - @spells.pact.value)
+            value: -(@spells.pact.max)
             scaling:
               mode: ''
               formula: ''
