@@ -67,10 +67,11 @@ effects:
     type: base
     system:
       changes:
-        - key: system.attributes.movement.walk
+        - key: system.attributes.movement.bonus
           value: '@scale.monk.unarmored-movement'
           priority: null
           type: add
+      conditions: '[{"k":"attributes.ac.equippedArmor","o":"empty"},{"k":"attributes.ac.equippedShield","o":"empty"}]'
     sort: 0
     start: null
     showIcon: 1

@@ -6232,12 +6232,13 @@ items:
         type: base
         system:
           changes:
-            - key: system.attributes.movement.walk
+            - key: system.attributes.movement.bonus
               value: '@scale.monk.unarmored-movement'
               priority: null
               type: add
               phase: initial
               _id: j1PTKjE1KVdnFzU7
+          conditions: '[{"k":"attributes.ac.equippedArmor","o":"empty"},{"k":"attributes.ac.equippedShield","o":"empty"}]'
         sort: 0
         start:
           combat: null
