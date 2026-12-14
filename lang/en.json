@@ -2190,6 +2190,18 @@
         "max": {
           "label": "Max Scaling",
           "hint": "Maximum number of scaling levels for this item, including the base level."
+        },
+        "min": {
+          "label": "Base Scaling",
+          "hint": "Base scaling allowed for this item."
+        },
+        "range": {
+          "label": "Scaling Range",
+          "hint": "Minimum and maximum range of scaling values."
+        },
+        "step": {
+          "label": "Scaling Step",
+          "hint": "Spacing between each scaling value (e.g. 2 to only allow every other number)."
         }
       },
       "spellSlot": {

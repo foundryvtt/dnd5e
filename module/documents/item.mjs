@@ -414,10 +414,27 @@ export default class Item5e extends SystemDocumentMixin(foundry.documents.Item) 
 
   /**
    * Scaling increase for this item based on flag or item-type specific details.
+   * @type {Scaling}
+   */
+  get scaling() {
+    const flag = this.getFlag("dnd5e", "scaling");
+    const increase = this.system?.scalingIncrease ?? (Number.isNumeric(flag) ? flag : flag?.increase) ?? 0;
+    const data = foundry.utils.isPlainObject(flag) ? { ...flag, increase } : { increase };
+    return new Scaling(data);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Scaling increase for this item based on flag or item-type specific details.
    * @type {number}
    */
   get scalingIncrease() {
-    return this.system?.scalingIncrease ?? this.getFlag("dnd5e", "scaling") ?? 0;
+    foundry.utils.logCompatibilityWarning(
+      "`Item5e#scalingIncrease` has been replaced by `Item5e#scaling.increase`.",
+      { since: "DnD5e 6.2", until: "DnD5e 6.4" }
+    );
+    return this.scaling.increase;
   }
 
   /* -------------------------------------------- */
@@ -894,7 +911,7 @@ export default class Item5e extends SystemDocumentMixin(foundry.documents.Item) 
       data.item.name = this.name;
     }
     data.labels = this.labels;
-    data.scaling = new Scaling(this.scalingIncrease);
+    data.scaling = this.scaling;
     if ( options.roll && data?.item ) {
       data.roll ??= {};
       data.roll.item = data.item;
