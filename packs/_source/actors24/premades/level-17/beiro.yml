@@ -1367,15 +1367,6 @@ items:
                   - CiLsaHBi9F6eIXUS
                 effect: []
                 item: []
-            - _id: Zsx8UvC9DmdrA1E1
-              level:
-                min: null
-                max: null
-              riders:
-                activity:
-                  - cGNXKjpoRima6wjQ
-                effect: []
-                item: []
           range:
             override: false
             units: self
@@ -1447,7 +1438,7 @@ items:
               threshold: null
             flat: false
             type:
-              value: melee
+              value: ''
               classification: weapon
             ability: spellcasting
             bonus: ''
@@ -1457,67 +1448,6 @@ items:
             includeBase: true
             parts: []
           img: systems/dnd5e/icons/svg/damage/bludgeoning.svg
-          flags: {}
-          visibility:
-            level: {}
-            requireAttunement: false
-            requireIdentification: false
-            requireMagic: false
-        cGNXKjpoRima6wjQ:
-          type: attack
-          name: Spellcasting Attack
-          sort: 0
-          activation:
-            type: action
-            value: null
-            override: false
-            condition: ''
-          consumption:
-            scaling:
-              allowed: false
-            spellSlot: true
-            targets: []
-          description:
-            chatFlavor: ''
-          duration:
-            units: inst
-            concentration: false
-            override: false
-          effects: []
-          range:
-            override: false
-            units: self
-          target:
-            template:
-              contiguous: false
-              units: ft
-              type: ''
-            affects:
-              choice: false
-              count: ''
-              type: ''
-            override: false
-            prompt: true
-          uses:
-            spent: 0
-            recovery: []
-            max: ''
-          attack:
-            critical:
-              threshold: null
-            flat: false
-            type:
-              value: ranged
-              classification: weapon
-            ability: spellcasting
-            bonus: ''
-          damage:
-            critical:
-              bonus: ''
-            includeBase: true
-            parts: []
-          _id: cGNXKjpoRima6wjQ
-          img: systems/dnd5e/icons/svg/damage/piercing.svg
           flags: {}
           visibility:
             level: {}
@@ -1592,57 +1522,6 @@ items:
         showIcon: 1
         folder: null
         _key: '!actors.items.effects!BeiroLv170000000.ou3bVW7bormyESmZ.SouQfUgwb9LlUraq'
-      - type: enchantment
-        name: Ranged Weapon
-        img: icons/skills/ranged/arrow-strike-glowing-teal.webp
-        disabled: false
-        system:
-          changes:
-            - key: system.damage.base.types
-              value: radiant
-              priority: null
-              type: add
-              phase: initial
-              _id: g8Dazm9YnsSWrnUl
-            - key: name
-              value: '{} (True Strike)'
-              priority: null
-              type: override
-              phase: initial
-              _id: KOnfj8gIRRh0jqdb
-            - key: system.damage.base.bonus
-              value: (floor((@details.level + 1) / 6))d6[radiant]
-              priority: null
-              type: add
-              phase: initial
-              _id: D1mtStAr9VsvFyTi
-        duration:
-          value: 1
-          units: turns
-          expiry: turnStart
-          expired: false
-        description: ''
-        origin: null
-        tint: '#ffffff'
-        transfer: false
-        statuses: []
-        sort: 0
-        flags: {}
-        _stats:
-          compendiumSource: null
-          duplicateSource: null
-          exportSource: null
-          coreVersion: '14.364'
-          systemId: dnd5e
-          systemVersion: 6.0.0
-          lastModifiedBy: dnd5ebuilder0000
-          createdTime: 1783544129451
-          modifiedTime: 1783544129451
-        _id: Zsx8UvC9DmdrA1E1
-        start: null
-        showIcon: 1
-        folder: null
-        _key: '!actors.items.effects!BeiroLv170000000.ou3bVW7bormyESmZ.Zsx8UvC9DmdrA1E1'
     folder: 4FhsY9FJQd7h7MZb
     sort: 100025
     flags:
@@ -1650,7 +1529,6 @@ items:
         riders:
           activity:
             - CiLsaHBi9F6eIXUS
-            - cGNXKjpoRima6wjQ
         sourceId: Compendium.dnd5e.spells24.Item.phbsplTrueStrike
         advancementOrigin: ebSw9GWh040F8AVy.ElkyDafWSUXOkPdJ
         advancementRoot: TyS87aI7Mx3OHs8Q.bWWDnIBdVmwOwqHc
@@ -3613,7 +3491,7 @@ items:
               threshold: null
             flat: false
             type:
-              value: melee
+              value: ''
               classification: weapon
           damage:
             critical:
@@ -3675,7 +3553,7 @@ items:
               threshold: null
             flat: false
             type:
-              value: melee
+              value: ''
               classification: weapon
             ability: spellcasting
             bonus: ''
