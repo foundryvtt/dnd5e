@@ -43,11 +43,15 @@ export default class UsageMessageData extends ItemMessageData {
         }),
         visibility: new StringField({ choices: ["all", "creator", "gm"], initial: "creator", required: true })
       })),
-      cause: new StringField(), // TODO: Replace with DocumentUUIDField with `relative: true` in DnD5e 6.0
+      cause: new StringField(),
       concentration: new DocumentIdField({ required: false }),
       deltas: new ActorDeltasField({}, { initial: null, nullable: true }),
       effects: new ArrayField(new StringField({ blank: false })),
-      scaling: new NumberField({ integer: true, min: 0, initial: 0 })
+      scaling: new SchemaField({
+        base: new NumberField({ integer: true, initial: 1 }),
+        increase: new NumberField({ integer: true, min: 0, initial: 0 }),
+        step: new NumberField({ integer: true, positive: true, initial: 1 })
+      })
     };
   }
 
@@ -137,6 +141,23 @@ export default class UsageMessageData extends ItemMessageData {
    * @type {Token5e|null}
    */
   #highlighted = null;
+
+  /* -------------------------------------------- */
+  /*  Data Migration                              */
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  static migrateData(source, options) {
+    source = super.migrateData(source, options);
+
+    if ( "spellLevel" in source ) {
+      source.level = source.spellLevel;
+      delete source.spellLevel;
+    }
+    if ( Number.isNumeric(source.scaling) ) source.scaling = { increase: source.scaling };
+
+    return source;
+  }
 
   /* -------------------------------------------- */
   /*  Methods                                     */
@@ -379,19 +400,5 @@ export default class UsageMessageData extends ItemMessageData {
    */
   getButton(target) {
     return this.buttons[Number(target.dataset.index)];
-  }
-
-  /* -------------------------------------------- */
-  /*  Data Migration                              */
-  /* -------------------------------------------- */
-
-  /** @inheritDoc */
-  static migrateData(source) {
-    super.migrateData(source);
-    if ( "spellLevel" in source ) {
-      source.level = source.spellLevel;
-      delete source.spellLevel;
-    }
-    return source;
   }
 }

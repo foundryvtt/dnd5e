@@ -9,12 +9,8 @@
         <div class="form-group scaling-fields">
             <label>{{ ifThen scaling.dialogLabel scaling.dialogLabel (localize "DND5E.ScalingValue") }}</label>
             <div class="form-fields">
-                {{#if scaling.showRange}}
-                <range-picker name="{{ scaling.name }}" value="{{ scaling.value }}" min="1" max="{{ scaling.max }}"
-                              step="1"></range-picker>
-                {{else}}
-                {{ formInput scaling.field name=scaling.name value=scaling.value }}
-                {{/if}}
+                {{ formInput scaling.field name=scaling.name value=scaling.value
+                             type=(ifThen scaling.showRange "range" "number") }}
                 <span class="separator">/</span>
                 <span class="max">{{ dnd5e-numberFormat scaling.max }}</span>
             </div>

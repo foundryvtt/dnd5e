@@ -699,7 +699,7 @@ export default class ChatMessage5e extends foundry.documents.ChatMessage {
     const uuid = this.system.activity?.uuid ?? this.getFlag("dnd5e", "activity.uuid");
     const activity = fromUuidSync(uuid, { strict: false });
     if ( activity ) {
-      const scaling = scaled ? this.system.scaling : null;
+      const scaling = scaled ? this.system.scaling.increase : null;
       return scaling ? activity.item.scaledClone(scaling).system.activities.get(activity.id) : activity;
     }
     const id = this.system.activity?.id ?? this.getFlag("dnd5e", "activity.id");
@@ -727,7 +727,7 @@ export default class ChatMessage5e extends foundry.documents.ChatMessage {
   getAssociatedItem({ scaled=false }={}) {
     const uuid = this.system.item?.uuid ?? this.getFlag("dnd5e", "item.uuid");
     const item = fromUuidSync(uuid, { strict: false });
-    const scaling = scaled ? this.system.scaling : null;
+    const scaling = scaled ? this.system.scaling.increase : null;
     if ( item ) return scaling ? item.scaledClone(scaling) : item;
     const actor = this.getAssociatedActor();
     if ( !actor ) return;

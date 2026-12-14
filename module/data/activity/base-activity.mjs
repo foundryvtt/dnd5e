@@ -1,7 +1,7 @@
 import aggregateDamageRolls from "../../dice/aggregate-damage-rolls.mjs";
 import simplifyRollFormula from "../../dice/simplify-roll-formula.mjs";
 import AppliedRules from "../../documents/applied-rules.mjs";
-import { safePropertyExists, staticID } from "../../utils.mjs";
+import { prepareFormulaValue, safePropertyExists, staticID } from "../../utils.mjs";
 import FormulaField from "../fields/formula-field.mjs";
 import IdentifierField from "../fields/identifier-field.mjs";
 import ActivationField from "../shared/activation-field.mjs";
@@ -65,7 +65,9 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
           allowed: new BooleanField(),
           dialogLabel: new StringField(),
           dialogHint: new StringField(),
-          max: new FormulaField({ deterministic: true })
+          max: new FormulaField({ deterministic: true }),
+          min: new FormulaField({ deterministic: true }),
+          step: new NumberField({ initial: 1 })
         }),
         spellSlot: new BooleanField({ initial: true }),
         targets: new ConsumptionTargetsField()
@@ -642,6 +644,17 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
     if ( this.range ) RangeField.prepareData.call(this, rollData, this.labels);
     if ( this.target ) TargetField.prepareData.call(this, rollData, this.labels);
     if ( this.uses ) UsesField.prepareData.call(this, rollData, this.labels);
+
+    if ( this.consumption?.scaling ) {
+      if ( this.consumption.scaling.max ) prepareFormulaValue(
+        this, "consumption.scaling.max", "DND5E.CONSUMPTION.FIELDS.consumption.scaling.max.label", rollData
+      );
+      else this.consumption.scaling.max = Infinity;
+      if ( this.consumption.scaling.min ) prepareFormulaValue(
+        this, "consumption.scaling.min", "DND5E.CONSUMPTION.FIELDS.consumption.scaling.min.label", rollData
+      );
+      else this.consumption.scaling.min = 1;
+    }
 
     const actor = this.item.actor;
     if ( !actor || !("consumption" in this) ) return;
