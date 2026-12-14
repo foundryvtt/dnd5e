@@ -178,7 +178,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
   get spellcastingAbility() {
     if ( this._lazy.spellcastingAbility !== undefined ) return this._lazy.spellcastingAbility;
     return this._lazy.spellcastingAbility = Object.values(this.spellcastingClasses).reduce((o, c) => {
-      const ability = c.system.spellcasting.ability;
+      const ability = c.spellcasting.ability;
       if ( this.system.abilities[ability]?.mod > o.mod ) return { ability, mod: this.system.abilities[ability].mod };
       return o;
     }, { ability: null, mod: -Infinity })?.ability ?? this.system.attributes?.spellcasting ?? "int";
