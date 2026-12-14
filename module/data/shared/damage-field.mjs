@@ -148,3 +148,40 @@ export class DamageData extends foundry.abstract.DataModel {
     )] ?? null;
   }
 }
+
+/* -------------------------------------------- */
+
+/**
+ * A specialized damage part of unarmed strike damage.
+ */
+export class UnarmedStrikeDamageData extends DamageData {
+
+  /* -------------------------------------------- */
+  /*  Model Configuration                         */
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  static defineSchema() {
+    return Object.assign(super.defineSchema(), {
+      types: new SetField(new StringField(), { initial: [CONFIG.DND5E.defaultUnarmedDamageType] })
+    });
+  }
+
+  /* -------------------------------------------- */
+  /*  Helpers                                     */
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  _automaticFormula(increase=0, options={}) {
+    const formula = super._automaticFormula(increase, options);
+    if ( ((this.number ?? 0) + increase) && this.denomination ) return formula;
+    return formula ? `1 + ${formula}` : "1";
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  toString() {
+    return this.formula;
+  }
+}

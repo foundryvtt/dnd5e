@@ -6,12 +6,12 @@ import FormulaField from "../../fields/formula-field.mjs";
 import MappingField from "../../fields/mapping-field.mjs";
 import D20RollModificationField from "../../shared/d20-roll-modification-field.mjs";
 import DamageRollModificationField from "../../shared/damage-roll-modification-field.mjs";
-import { DamageData } from "../../shared/damage-field.mjs";
+import { UnarmedStrikeDamageData } from "../../shared/damage-field.mjs";
 import RollConfigField from "../../shared/roll-config-field.mjs";
 import SensesField from "../../shared/senses-field.mjs";
 import CommonTemplate from "./common.mjs";
 
-const { EmbeddedDataField, NumberField, SchemaField, SetField, StringField } = foundry.data.fields;
+const { EmbeddedDataField, NumberField, SchemaField } = foundry.data.fields;
 
 /**
  * @import { ActorRollData } from "../../../documents/_types.mjs";
@@ -394,23 +394,5 @@ export default class CreatureTemplate extends CommonTemplate {
       }
     }
     return data;
-  }
-}
-
-/* -------------------------------------------- */
-
-class UnarmedStrikeDamageData extends DamageData {
-  /** @inheritDoc */
-  static defineSchema() {
-    return Object.assign(super.defineSchema(), {
-      types: new SetField(new StringField(), { initial: [CONFIG.DND5E.defaultUnarmedDamageType] })
-    });
-  }
-
-  /* -------------------------------------------- */
-
-  /** @inheritDoc */
-  toString() {
-    return this.formula;
   }
 }
