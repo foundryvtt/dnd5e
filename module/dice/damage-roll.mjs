@@ -160,6 +160,10 @@ export default class DamageRoll extends BasicRoll {
     // double-application.
     if ( this.options.configured ) return;
     critical = foundry.utils.mergeObject(critical, this.options.critical ?? {}, { inplace: false });
+    if ( critical.allow === false ) {
+      this.options.critical ??= {};
+      this.options.critical.allow = this.options.isCritical = false;
+    }
 
     if ( this.isCritical ) {
       const newTerms = [];
