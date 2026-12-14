@@ -110,11 +110,11 @@ export default class DamageRoll extends BasicRoll {
   /* -------------------------------------------- */
 
   /**
-   * Is this damage roll critical and eligible for critical damage scaling?
+   * Is this damage critical.
    * @type {boolean}
    */
   get isCritical() {
-    return (this.options.isCritical === true) && (this.options.critical?.allow !== false);
+    return this.options.isCritical === true;
   }
 
   /* -------------------------------------------- */
@@ -162,7 +162,7 @@ export default class DamageRoll extends BasicRoll {
     critical = foundry.utils.mergeObject(critical, this.options.critical ?? {}, { inplace: false });
     if ( critical.allow === false ) {
       this.options.critical ??= {};
-      this.options.critical.allow = false;
+      this.options.critical.allow = this.options.isCritical = false;
     }
 
     if ( this.isCritical ) {
