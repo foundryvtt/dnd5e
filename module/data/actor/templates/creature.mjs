@@ -79,11 +79,11 @@ export default class CreatureTemplate extends CommonTemplate {
       }),
       combat: new SchemaField({
         attacks: new SchemaField({
-          // Attacks per turn
           amount: new NumberField({ initial: 1, integer: true, nullable: false, min: 0 })
         }),
-        // Unarmed strikes
-        unarmed: new EmbeddedDataField(UnarmedStrikeDamageData)
+        unarmed: new SchemaField({
+          damage: new EmbeddedDataField(UnarmedStrikeDamageData)
+        })
       }, { persisted: false }),
       skills: new MappingField(new RollConfigField({
         ability: "dex",

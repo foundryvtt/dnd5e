@@ -1,6 +1,6 @@
 /**
  * @import {
- *   D20RollModificationData, DamageRollModificationData, MovementData, RollConfigData, SensesData
+ *   DamageData, D20RollModificationData, MovementData, RollConfigData, SensesData
  * } from "../../shared/_types.mjs";
  * @import { ACFormulaData, DamageTraitData, SimpleTraitData } from "../fields/_types.mjs";
  */
@@ -52,6 +52,11 @@
  */
 
 /**
+ * @typedef UnarmedCreatureData
+ * @property {DamageData} damage
+ */
+
+/**
  * @typedef CommonTemplateData
  * @property {Object<string, AbilityData>} abilities  Actor's abilities.
  */
@@ -74,6 +79,10 @@
  * @property {object} bonuses
  * @property {object} bonuses.spell                  Bonuses to spells.
  * @property {string} bonuses.spell.dc               Numeric bonus to spellcasting DC.
+ * @property {object} combat
+ * @property {object} combat.attacks
+ * @property {number} combat.attacks.amount   The number of attacks the creature can make as part of an Action.
+ * @property {UnarmedCreatureData} combat.unarmed
  * @property {object} rolls
  * @property {object} rolls.ability
  * @property {ProficientRollModificationData} rolls.ability.check  Modifications to ability checks.
