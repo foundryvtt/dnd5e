@@ -735,25 +735,24 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       else if ( values instanceof Set ) values = Array.from(values);
       else if ( !Array.isArray(values) ) values = [values];
       const isDamageTrait = ["dr", "dv", "di", "hr", "hv", "hi"].includes(trait);
+      const color = isDamageTrait ? ["dr", "di", "hv"].includes(trait) ? "green" : "maroon"
+        : trait === "ci" ? "green" : undefined;
       values = values.map(key => {
-        const value = {
-          key, label: Trait.keyLabel(key, { trait }) ?? key,
-          color: isDamageTrait ? ["dr", "di", "hv"].includes(trait) ? "green" : "maroon" : undefined
-        };
+        const value = { color, key, label: Trait.keyLabel(key, { trait }) ?? key };
         const icons = value.icons = [];
         if ( data.bypasses?.size && CONFIG.DND5E.damageTypes[key]?.isPhysical ) icons.push(...data.bypasses.map(p => {
           const type = CONFIG.DND5E.itemProperties[p]?.label;
-          return { icon: p, label: _loc("DND5E.DAMAGE.PhysicalBypass.DescriptionShort", { type }) };
+          return { color, icon: p, label: _loc("DND5E.DAMAGE.PhysicalBypass.DescriptionShort", { type }) };
         }));
         return value;
       });
-      if ( data.custom ) splitSemicolons(data.custom).forEach(label => values.push({ label }));
+      if ( data.custom ) splitSemicolons(data.custom).forEach(label => values.push({ color, label }));
       if ( values.length ) traits[trait] = values;
     }
 
     // If petrified, display "All Damage" instead of all damage types separately
     if ( this.document.hasConditionEffect("petrification") ) {
-      traits.dr = [{ label: _loc("DND5E.DAMAGE.All") }];
+      traits.dr = [{ color: "green", label: _loc("DND5E.DAMAGE.All") }];
     }
 
     // Combine damage & condition immunities in play mode.
@@ -776,7 +775,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
             color: ((total > 0) && (trait === "dm")) || ((total < 0) && (trait === "hm")) ? "maroon" : "green"
           };
           const icons = value.icons = [];
-          if ( data.bypasses?.size && CONFIG.DND5E.damageTypes[k]?.isPhysical ) icons.push(...dm.bypasses.map(p => {
+          if ( data.bypasses?.size && CONFIG.DND5E.damageTypes[k]?.isPhysical ) icons.push(...data.bypasses.map(p => {
             const type = CONFIG.DND5E.itemProperties[p]?.label;
             return { icon: p, label: _loc("DND5E.DAMAGE.PhysicalBypass.DescriptionShort", { type }) };
           }));

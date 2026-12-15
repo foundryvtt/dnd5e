@@ -52,6 +52,7 @@ export default class DamagesConfig extends TraitsConfig {
       damage: {
         category: true,
         children: damageChoices,
+        keyPath: Trait.actorKeyPath(this.options.trait),
         label: _loc("DND5E.DAMAGE.Types"),
         selectable: false
       },

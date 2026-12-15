@@ -935,7 +935,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       d.potential ??= {};
       d.potential.multiplier ??= 1;
 
-      const o = { isHealing: d.type === "maximum" ? isHealing : (d.type in CONFIG.DND5E.healingTypes) };
+      const o = { isHealing: d.type === "maximum" ? treatAs === "healing" : (d.type in CONFIG.DND5E.healingTypes) };
       recordDamage(d, "immunity", d.potential, o);
       recordDamage(d, "resistance", d.potential, o);
       recordDamage(d, "vulnerability", d.potential, o);
