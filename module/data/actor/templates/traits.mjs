@@ -147,6 +147,7 @@ export default class TraitsField {
     }
 
     // Clear other damage resistances/immunities/vulnerabilities if All is set
+    const healingTypes = Object.keys(CONFIG.DND5E.healingTypes).filter(t => t !== "maximum");
     for ( const key of ["dr", "di", "dv", "hr", "hi", "hv"] ) {
       const entry = this.traits[key];
       if ( entry.value.has("ALL") ) {
@@ -157,6 +158,13 @@ export default class TraitsField {
       }
       else if ( key === "di" ) entry.value.forEach(k => this.traits.dr.value.delete(k));
       else if ( key === "hi" ) entry.value.forEach(k => this.traits.hr.value.delete(k));
+
+      if ( !key.startsWith("d") ) continue;
+      for ( const type of healingTypes ) {
+        if ( !entry.value.has(type) ) continue;
+        this.traits[key.replace("d", "h")].value.add(type);
+        entry.value.delete(type);
+      }
     }
   }
 
