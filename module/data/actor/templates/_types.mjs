@@ -1,6 +1,6 @@
 /**
  * @import {
- *   DamageData, D20RollModificationData, MovementData, RollConfigData, SensesData
+ *   D20RollModificationData, DamageData, DamageRollModificationData, MovementData, RollConfigData, SensesData
  * } from "../../shared/_types.mjs";
  * @import { ACFormulaData, DamageTraitData, SimpleTraitData } from "../fields/_types.mjs";
  */
