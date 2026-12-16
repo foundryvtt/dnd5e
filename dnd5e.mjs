@@ -12,7 +12,7 @@
 // Import Configuration
 import DND5E from "./module/config.mjs";
 import {
-  applyLegacyRules, disableExhaustionAutomation, registerDeferredSettings, registerSystemKeybindings,
+  applyLegacyRules, disableConditionAutomation, registerDeferredSettings, registerSystemKeybindings,
   registerSystemSettings
 } from "./module/settings.mjs";
 
@@ -139,8 +139,8 @@ Hooks.once("init", function() {
   // Legacy rules.
   if ( dnd5e.settings.rulesVersion === "legacy" ) applyLegacyRules();
 
-  // Remove exhaustion automation if disabled. Must run after legacy rules are applied.
-  if ( dnd5e.settings.disableExhaustion ) disableExhaustionAutomation();
+  // Remove condition automation if disabled. Must run after legacy rules are applied.
+  if ( dnd5e.settings.disableConditions ) disableConditionAutomation();
 
   // Register system
   DND5E.SPELL_LISTS.forEach(uuid => dnd5e.registry.spellLists.register(uuid));
@@ -656,7 +656,9 @@ async function _handleMigration() {
   const cv = dnd5e.settings.systemMigrationVersion || game.world.flags.dnd5e?.version;
   const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
   if ( !cv && totalDocuments === 0 ) return game.settings.set("dnd5e", "systemMigrationVersion", game.system.version);
-  if ( cv && !foundry.utils.isNewerVersion(game.system.flags.needsMigrationVersion, cv) ) return;
+  if ( cv && !foundry.utils.isNewerVersion(game.system.flags.needsMigrationVersion, cv) ) {
+    return migrations.migrateSettings();
+  }
 
   // Compendium pack folder migration.
   if ( foundry.utils.isNewerVersion("3.0.0", cv) ) {

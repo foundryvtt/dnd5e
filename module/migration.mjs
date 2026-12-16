@@ -491,6 +491,13 @@ export async function migrateSettings() {
   if ( (disableMovementAutomation !== undefined) && (movementAutomation === undefined) ) {
     await game.settings.set("dnd5e", "movementAutomation", disableMovementAutomation ? "none" : "full");
   }
+  // Migrate Disable Exhaustion Automation to Disable Condition Automation
+  const disableExhaustion = game.settings.storage.get("world")
+    ?.find(s => s.key === "dnd5e.disableExhaustion")?.value;
+  const disableConditions = game.settings.storage.get("world")?.find(s => s.key === "dnd5e.disableConditions")?.value;
+  if ( (disableExhaustion !== undefined) && (disableConditions === undefined) ) {
+    await game.settings.set("dnd5e", "disableConditions", disableExhaustion);
+  }
 }
 
 /* -------------------------------------------- */
