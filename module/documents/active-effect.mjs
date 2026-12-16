@@ -545,8 +545,9 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
     }
     if ( !shim ) {
       const [, category, key, type] = change.key.match(BONUS_SHIM_REGEX) ?? [];
-      if ( !category ) return change;
-      shim = { key: `system.${category}.${key}.${category === "abilities" ? `${type}.` : ""}roll.bonus` };
+      if ( category ) {
+        shim = { key: `system.${category}.${key}.${category === "abilities" ? `${type}.` : ""}roll.bonus` };
+      }
     }
     if ( !shim ) {
       const [, type] = change.key.match(DAMAGE_MODIFICATION_SHIM_REGEX) ?? [];
@@ -554,6 +555,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
         shim = { key: `system.traits.hm.amount.${type}` };
       }
     }
+    if ( !shim ) return change;
     if ( shim.warning ) foundry.utils.logCompatibilityWarning(
       `The active effect key "${change.key}" has been deprecated and should be changed to "${shim.key}".`,
       shim.warning
