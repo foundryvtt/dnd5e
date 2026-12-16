@@ -321,7 +321,7 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
     const rollReduction = this.parent.conditionRollReduction;
 
     // Adjust attack rolling mode
-    if ( this.parent.hasConditionEffect("attackDisadvantage") ) {
+    if ( this.parent.hasConditionEffect("attackDisadvantage") && this.rolls?.attack ) {
       AdvantageModeField.setMode(this, "rolls.attack.mode", -1);
     }
 
