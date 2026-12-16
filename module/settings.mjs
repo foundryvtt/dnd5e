@@ -904,7 +904,11 @@ export function disableConditionAutomation() {
     delete condition.conditions;
   }
 
-  for ( const effects of Object.values(DND5E.conditionEffects) ) effects.clear();
+  for ( const effects of Object.values(DND5E.conditionEffects) ) {
+    for ( const key of effects ) {
+      if ( !(key in DND5E.encumbrance.effects) ) effects.delete(key);
+    }
+  }
 
   // Exhaustion recovered on a long rest.
   delete DND5E.restTypes.long.exhaustionDelta;
