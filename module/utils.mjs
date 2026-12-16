@@ -1714,9 +1714,9 @@ export function getHumanReadableAttributeLabel(attr, { actor, item, prefixItemNa
   }
 
   // Traits
-  else if ( attr.startsWith("traits.dm.amount.") ) {
+  else if ( attr.startsWith("traits.dm.amount.") || attr.startsWith("traits.hm.amount.") ) {
     const key = attr.slice(17);
-    const mapping = dnd5e.dataModels.actor.CharacterData.schema.getField("traits.dm.amount");
+    const mapping = dnd5e.dataModels.actor.CharacterData.schema.getField(attr.slice(0, 16));
     label = mapping.getFieldLabel(key);
   }
   else if ( attr.startsWith("traits.languages.communication.") ) {
