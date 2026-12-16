@@ -65,7 +65,7 @@ effects:
     type: base
     system:
       changes:
-        - key: system.bonuses.mwak.damage
+        - key: system.rolls.damage.mwak.bonus
           value: 1d8[radiant]
           priority: null
           type: add
