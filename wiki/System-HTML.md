@@ -2,6 +2,8 @@
 
 The D&D system provides several new CSS classes for formatting text. These styles can be applied to any text field by using the menu options under the "Custom" menu or by editing the Source HTML </> and following the examples below.
 
+![Custom Blocks Menu](https://raw.githubusercontent.com/foundryvtt/dnd5e/publish-wiki/wiki/images/styles/custom-blocks-menu.jpg)
+
 ## Advice and Quest Blocks
 The `fvtt advice` and `fvtt quest` classes share the same format, displaying an image on the left with accompanying text in a boxed layout on the right.
 Specify the image using the img src attribute within the figure block and the text within the article block.
@@ -42,6 +44,24 @@ The `notable` class is used within an aside tag to create a callout box for addi
 ```
 
 ![Notable Block](https://raw.githubusercontent.com/foundryvtt/dnd5e/publish-wiki/wiki/images/styles/fvttnotable.png)
+
+## Subfeatures
+The `subfeature` class can be used to give sections a hanging indent. The `compact` class can be added to that to removing the extra spaciang between paragraphs.
+
+```html
+<p class="subfeature">
+  <strong>Temporary Hit Points.</strong> When you assume a Wild Shape form, you gain a number of Temporary Hit Points equal to your Druid level.
+</p>
+
+<div class="subfeature compact">
+  <p><strong>Weapon Category:</strong> Simple Melee</p>
+  <p><strong>Damage on a Hit:</strong> 1d6 Psychic plus the ability modifier used for the attack roll</p>
+  <p><strong>Properties:</strong> Finesse, Thrown (range 60/120 feet)</p>
+  <p><strong>Mastery:</strong> Vex (you can use this property, and it doesn’t count against the number of properties you can use with Weapon Mastery)</p>
+</div>
+```
+
+![Subfeature Paragraphs](https://raw.githubusercontent.com/foundryvtt/dnd5e/publish-wiki/wiki/images/styles/subfeature.jpg)
 
 ## Habitat & Treasure
 
