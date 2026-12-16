@@ -17,79 +17,39 @@ system:
     license: CC-BY-4.0
     rules: '2014'
   uses:
-    max: '1'
-    recovery:
-      - period: lr
-        type: recoverAll
+    max: ''
+    recovery: []
     spent: 0
   type:
     value: class
     subtype: eldritchInvocation
   requirements: Warlock 2
   properties: []
-  activities:
-    dnd5eactivity000:
-      _id: dnd5eactivity000
-      type: save
-      activation:
-        type: action
-        value: 1
-        condition: ''
-        override: false
-      consumption:
-        targets:
-          - type: itemUses
-            target: ''
-            value: '1'
-            scaling:
-              mode: ''
-              formula: ''
-        scaling:
-          allowed: false
-          max: ''
-        spellSlot: true
-      description:
-        chatFlavor: ''
-      duration:
-        concentration: false
-        value: ''
-        units: ''
-        special: ''
-        override: false
-      effects: []
-      range:
-        value: '30'
-        units: ft
-        special: ''
-        override: false
-      target:
-        template:
-          count: ''
-          contiguous: false
-          type: ''
-          size: ''
-          width: ''
-          height: ''
-          units: ''
-        affects:
-          count: '3'
-          type: creature
-          choice: false
-          special: ''
-        prompt: true
-        override: false
-      damage:
-        onSave: half
-        parts: []
-      save:
-        ability: cha
-        dc:
-          calculation: cha
-          formula: ''
-      uses:
-        spent: 0
-        recovery: []
-      sort: 0
+  activities: {}
+  advancement:
+    WvwH7wfh2gWNL5cz:
+      _id: WvwH7wfh2gWNL5cz
+      type: ItemGrant
+      configuration:
+        items:
+          - optional: false
+            uuid: Compendium.dnd5e.spells.Item.95K2aUhAGV9qXjnf
+            sort: 0
+        optional: false
+        spell:
+          ability:
+            - cha
+          uses:
+            max: '1'
+            per: lr
+            requireSlot: true
+          method: pact
+          prepared: 2
+        sorting: m
+      value: {}
+      level: 0
+      hint: ''
+      flags: {}
   enchant: {}
   prerequisites:
     level: 2

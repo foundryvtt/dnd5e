@@ -17,10 +17,8 @@ system:
     license: CC-BY-4.0
     rules: '2014'
   uses:
-    max: '1'
-    recovery:
-      - period: lr
-        type: recoverAll
+    max: ''
+    recovery: []
     spent: 0
   type:
     value: class
@@ -29,69 +27,31 @@ system:
   properties: []
   prerequisites:
     level: 5
-  activities:
-    dnd5eactivity000:
-      _id: dnd5eactivity000
-      type: save
-      activation:
-        type: action
-        value: 1
-        condition: ''
-        override: false
-      consumption:
-        targets:
-          - type: itemUses
-            target: ''
-            value: '1'
-            scaling:
-              mode: ''
-              formula: ''
-        scaling:
-          allowed: false
-          max: ''
-        spellSlot: true
-      description:
-        chatFlavor: ''
-      duration:
-        concentration: false
-        value: '1'
-        units: minute
-        special: ''
-        override: false
-      effects: []
-      range:
-        value: '120'
-        units: ft
-        special: ''
-        override: false
-      target:
-        template:
-          count: ''
-          contiguous: false
-          type: cube
-          size: '40'
-          width: ''
-          height: ''
-          units: ft
-        affects:
-          count: ''
-          type: ''
-          choice: false
-          special: ''
-        prompt: true
-        override: false
-      damage:
-        onSave: half
-        parts: []
-      save:
-        ability: wis
-        dc:
-          calculation: cha
-          formula: ''
-      uses:
-        spent: 0
-        recovery: []
-      sort: 0
+  activities: {}
+  advancement:
+    g1wtGtcYP9Jn42hd:
+      _id: g1wtGtcYP9Jn42hd
+      type: ItemGrant
+      configuration:
+        items:
+          - optional: false
+            uuid: Compendium.dnd5e.spells.Item.yqUDoxk4x0NWG5Bz
+            sort: 0
+        optional: false
+        spell:
+          ability:
+            - cha
+          uses:
+            max: '1'
+            per: lr
+            requireSlot: true
+          method: pact
+          prepared: 2
+        sorting: m
+      value: {}
+      level: 0
+      hint: ''
+      flags: {}
   enchant: {}
   identifier: mire-the-mind
 flags: {}

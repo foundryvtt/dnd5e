@@ -29,71 +29,7 @@ system:
     subtype: ''
   requirements: Paladin 11
   properties: []
-  activities:
-    dnd5eactivity000:
-      _id: dnd5eactivity000
-      type: damage
-      activation:
-        type: ''
-        value: null
-        condition: ''
-        override: false
-      consumption:
-        targets: []
-        scaling:
-          allowed: false
-          max: ''
-        spellSlot: true
-      description:
-        chatFlavor: ''
-      duration:
-        concentration: false
-        value: ''
-        units: ''
-        special: ''
-        override: false
-      effects: []
-      range:
-        units: ''
-        special: ''
-        override: false
-      target:
-        template:
-          count: ''
-          contiguous: false
-          type: ''
-          size: ''
-          width: ''
-          height: ''
-          units: ''
-        affects:
-          count: ''
-          type: ''
-          choice: false
-          special: ''
-        prompt: true
-        override: false
-      damage:
-        critical:
-          allow: false
-          bonus: ''
-        parts:
-          - number: 1
-            denomination: 8
-            bonus: ''
-            types:
-              - radiant
-            custom:
-              enabled: false
-              formula: ''
-            scaling:
-              mode: whole
-              number: null
-              formula: ''
-      uses:
-        spent: 0
-        recovery: []
-      sort: 0
+  activities: {}
   enchant: {}
   prerequisites:
     level: null
@@ -129,7 +65,7 @@ effects:
     type: base
     system:
       changes:
-        - key: system.bonuses.mwak.damage
+        - key: system.rolls.damage.mwak.bonus
           value: 1d8[radiant]
           priority: null
           type: add
