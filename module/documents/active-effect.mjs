@@ -204,14 +204,15 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
 
   /** @inheritDoc */
   get isTemporary() {
-    return !this.isConcealed && (super.isTemporary || !!this.getFlag("dnd5e", "isTemporary"));
+    return !this.isConcealed
+      && (super.isTemporary || !!this.getFlag("dnd5e", "isTemporary") || (this.system.earlyExpiry?.size > 0));
   }
 
   /* -------------------------------------------- */
 
   /** @inheritDoc */
   get isExpiryTrackable() {
-    return super.isExpiryTrackable && !this.getFlag("dnd5e", "isTemporary");
+    return super.isExpiryTrackable && !this.getFlag("dnd5e", "isTemporary") && super.isTemporary;
   }
 
   /* -------------------------------------------- */
