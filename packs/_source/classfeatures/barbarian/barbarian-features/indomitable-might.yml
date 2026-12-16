@@ -32,7 +32,58 @@ system:
   identifier: indomitable-might
 flags: {}
 img: icons/skills/melee/unarmed-punch-fist-yellow-red.webp
-effects: []
+effects:
+  - name: Indomitable Might
+    img: icons/skills/melee/unarmed-punch-fist-yellow-red.webp
+    system:
+      magical: false
+      origin:
+        item: null
+        actor: null
+        behavior: null
+        effect: null
+        message: null
+      changes:
+        - key: system.abilities.str.check.roll.min
+          type: upgrade
+          value: '@abilities.str.value'
+          phase: initial
+          _id: RVF3O47TktdgkMTm
+          conditions: '{}'
+          replacement: ''
+          priority: null
+      conditions: '{}'
+      rider:
+        statuses: []
+    type: base
+    _id: jKqru5dDlrZWmS5D
+    disabled: false
+    start: null
+    duration:
+      value: null
+      units: seconds
+      expiry: null
+      expired: false
+    description: ''
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    showIcon: 1
+    folder: null
+    sort: 0
+    flags: {}
+    _stats:
+      coreVersion: '14.371'
+      systemId: dnd5e
+      systemVersion: 6.1.2
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+    _key: '!items.effects!Q1exex5ALteprrPo.jKqru5dDlrZWmS5D'
 folder: Q2ZQ0SlqfbgueFys
 sort: 0
 _stats:
