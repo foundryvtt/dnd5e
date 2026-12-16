@@ -46,7 +46,7 @@ The `notable` class is used within an aside tag to create a callout box for addi
 ![Notable Block](https://raw.githubusercontent.com/foundryvtt/dnd5e/publish-wiki/wiki/images/styles/fvttnotable.png)
 
 ## Subfeatures
-The `subfeature` class can be used to give sections a hanging indent. The `compact` class can be added to that to removing the extra spaciang between paragraphs.
+The `subfeature` class can be used to give sections a hanging indent. The `compact` class can be added to that to remove the extra spacing between paragraphs.
 
 ```html
 <p class="subfeature">
