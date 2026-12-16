@@ -27,7 +27,7 @@ export default class NPCActorSheet extends BaseActorSheet {
   /** @override */
   static PARTS = {
     header: {
-      template: "systems/dnd5e/templates/actors/npc-header.hbs"
+      template: "systems/dnd5e/templates/actors/npc/header.hbs"
     },
     sidebarCollapser: {
       container: { classes: ["main-content"], id: "main" },
@@ -35,7 +35,7 @@ export default class NPCActorSheet extends BaseActorSheet {
     },
     sidebar: {
       container: { classes: ["main-content"], id: "main" },
-      template: "systems/dnd5e/templates/actors/npc-sidebar.hbs"
+      template: "systems/dnd5e/templates/actors/npc/sidebar.hbs"
     },
     features: {
       container: { classes: ["tab-body"], id: "tabs" },
