@@ -24,61 +24,32 @@ system:
     value: class
     subtype: eldritchInvocation
   requirements: Warlock 2
-  properties:
-    - trait
-  activities:
-    dnd5eactivity000:
-      _id: dnd5eactivity000
-      type: utility
-      activation:
-        type: action
-        value: 1
-        condition: ''
-        override: false
-      consumption:
-        targets: []
-        scaling:
-          allowed: false
-          max: ''
-        spellSlot: true
-      description:
-        chatFlavor: ''
-      duration:
-        concentration: false
-        value: '1'
-        units: hour
-        special: ''
-        override: false
-      effects: []
-      range:
-        units: self
-        special: ''
-        override: false
-      target:
-        template:
-          count: ''
-          contiguous: false
-          type: ''
-          size: ''
-          width: ''
-          height: ''
-          units: ''
-        affects:
-          count: ''
-          type: self
-          choice: false
-          special: ''
-        prompt: true
-        override: false
-      roll:
-        formula: ''
-        name: ''
-        prompt: false
-        visible: false
-      uses:
-        spent: 0
-        recovery: []
-      sort: 0
+  properties: []
+  activities: {}
+  advancement:
+    9UD9B3ISgEuGFIox:
+      _id: 9UD9B3ISgEuGFIox
+      type: ItemGrant
+      configuration:
+        items:
+          - optional: false
+            uuid: Compendium.dnd5e.spells.Item.A3q2gTNqG6fvNGrv
+            sort: 0
+        optional: false
+        spell:
+          ability:
+            - cha
+          uses:
+            max: ''
+            per: ''
+            requireSlot: false
+          method: atwill
+          prepared: 0
+        sorting: m
+      value: {}
+      level: 0
+      hint: ''
+      flags: {}
   enchant: {}
   prerequisites:
     level: 2

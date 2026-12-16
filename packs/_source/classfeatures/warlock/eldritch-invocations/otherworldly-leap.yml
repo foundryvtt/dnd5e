@@ -24,63 +24,34 @@ system:
     value: class
     subtype: eldritchInvocation
   requirements: Warlock 9
-  properties:
-    - trait
+  properties: []
   prerequisites:
     level: 9
-  activities:
-    dnd5eactivity000:
-      _id: dnd5eactivity000
-      type: utility
-      activation:
-        type: action
-        value: 1
-        condition: ''
-        override: false
-      consumption:
-        targets: []
-        scaling:
-          allowed: false
-          max: ''
-        spellSlot: true
-      description:
-        chatFlavor: ''
-      duration:
-        concentration: false
-        value: '1'
-        units: minute
-        special: ''
-        override: false
-      effects: []
-      range:
-        units: self
-        special: ''
-        override: false
-      target:
-        template:
-          count: ''
-          contiguous: false
-          type: ''
-          size: ''
-          width: ''
-          height: ''
-          units: ''
-        affects:
-          count: ''
-          type: self
-          choice: false
-          special: ''
-        prompt: true
-        override: false
-      roll:
-        formula: ''
-        name: ''
-        prompt: false
-        visible: false
-      uses:
-        spent: 0
-        recovery: []
-      sort: 0
+  activities: {}
+  advancement:
+    QRg6GKwWIDvHHzDr:
+      _id: QRg6GKwWIDvHHzDr
+      type: ItemGrant
+      configuration:
+        items:
+          - optional: false
+            uuid: Compendium.dnd5e.spells.Item.ZrTc23tToJ0JpH2h
+            sort: 0
+        optional: false
+        spell:
+          ability:
+            - cha
+          uses:
+            max: ''
+            per: ''
+            requireSlot: false
+          method: atwill
+          prepared: 0
+        sorting: m
+      value: {}
+      level: 0
+      hint: ''
+      flags: {}
   enchant: {}
   identifier: otherworldly-leap
 flags: {}

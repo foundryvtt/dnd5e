@@ -24,79 +24,67 @@ system:
     value: class
     subtype: ''
   requirements: School of Evocation 10
-  properties:
-    - trait
-  activities:
-    dnd5eactivity000:
-      _id: dnd5eactivity000
-      type: damage
-      activation:
-        type: special
-        value: null
-        condition: ''
-        override: false
-      consumption:
-        targets: []
-        scaling:
-          allowed: false
-          max: ''
-        spellSlot: true
-      description:
-        chatFlavor: 'The bonus to one damage roll:'
-      duration:
-        concentration: false
-        value: ''
-        units: ''
-        special: ''
-        override: false
-      effects: []
-      range:
-        units: ''
-        special: ''
-        override: false
-      target:
-        template:
-          count: ''
-          contiguous: false
-          type: ''
-          size: ''
-          width: ''
-          height: ''
-          units: ''
-        affects:
-          count: ''
-          type: ''
-          choice: false
-          special: ''
-        prompt: true
-        override: false
-      damage:
-        critical:
-          allow: false
-          bonus: ''
-        parts:
-          - number: null
-            denomination: null
-            bonus: ''
-            types: []
-            custom:
-              enabled: true
-              formula: '@mod'
-            scaling:
-              mode: whole
-              number: null
-              formula: ''
-      uses:
-        spent: 0
-        recovery: []
-      sort: 0
+  properties: []
+  activities: {}
   enchant: {}
   prerequisites:
     level: null
   identifier: empowered-evocation
 flags: {}
 img: icons/magic/fire/explosion-mushroom-nuke-orange.webp
-effects: []
+effects:
+  - _id: sNbqJbaeqilIKyI2
+    disabled: false
+    duration:
+      value: null
+      units: seconds
+      expiry: null
+      expired: false
+    origin: null
+    transfer: true
+    flags: {}
+    tint: '#ffffff'
+    name: Empowered Evocation
+    description: ''
+    statuses: []
+    _stats:
+      compendiumSource: null
+      duplicateSource: null
+      coreVersion: '14.371'
+      systemId: dnd5e
+      systemVersion: 6.1.2
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+      exportSource: null
+    img: icons/magic/fire/explosion-mushroom-nuke-orange.webp
+    type: base
+    system:
+      changes:
+        - key: damage
+          type: dnd5e.bonus
+          value: '@abilities.int.mod'
+          phase: initial
+          _id: luE4iCa5FQ6ZrNaK
+          conditions: |-
+            [{
+              "k": "item.classIdentifier",
+              "v": "wizard"
+            }, {
+              "k": "item.school",
+              "v": "evo"
+            }]
+          replacement: ''
+          priority: null
+      conditions: '{}'
+      magical: false
+      rider:
+        statuses: []
+    sort: 0
+    start: null
+    showIcon: 1
+    folder: null
+    _key: '!items.effects!7O85kj6uDEG5NzUE.sNbqJbaeqilIKyI2'
 folder: YLWTEANVPKOUJNbs
 sort: 0
 _stats:

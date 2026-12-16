@@ -18,82 +18,41 @@ system:
     license: CC-BY-4.0
     rules: '2014'
   uses:
-    max: '1'
-    recovery:
-      - period: lr
-        type: recoverAll
+    max: ''
+    recovery: []
     spent: 0
   type:
     value: class
     subtype: eldritchInvocation
   requirements: Warlock 7
-  properties:
-    - trait
+  properties: []
   prerequisites:
     level: 7
-  activities:
-    dnd5eactivity000:
-      _id: dnd5eactivity000
-      type: save
-      activation:
-        type: action
-        value: 1
-        condition: ''
-        override: false
-      consumption:
-        targets:
-          - type: itemUses
-            target: ''
-            value: '1'
-            scaling:
-              mode: ''
-              formula: ''
-        scaling:
-          allowed: false
-          max: ''
-        spellSlot: true
-      description:
-        chatFlavor: ''
-      duration:
-        concentration: false
-        value: '1'
-        units: minute
-        special: ''
-        override: false
-      effects: []
-      range:
-        value: '30'
-        units: ft
-        special: ''
-        override: false
-      target:
-        template:
-          count: ''
-          contiguous: false
-          type: ''
-          size: ''
-          width: ''
-          height: ''
-          units: ''
-        affects:
-          count: ''
-          type: creature
-          choice: false
-          special: ''
-        prompt: true
-        override: false
-      damage:
-        onSave: half
-        parts: []
-      save:
-        ability: wis
-        dc:
-          calculation: cha
-          formula: ''
-      uses:
-        spent: 0
-        recovery: []
-      sort: 0
+  activities: {}
+  advancement:
+    EzTb0PLCmndRwxdn:
+      _id: EzTb0PLCmndRwxdn
+      type: ItemGrant
+      configuration:
+        items:
+          - optional: false
+            uuid: Compendium.dnd5e.spells.Item.P6f1PPKPd9BCb742
+            sort: 0
+        optional: false
+        spell:
+          ability:
+            - cha
+          uses:
+            max: '1'
+            per: lr
+            requireSlot: true
+          method: pact
+          prepared: 2
+        sorting: m
+      value: {}
+      level: 0
+      hint: ''
+      flags: {}
   enchant: {}
   identifier: bewitching-whispers
 flags: {}
