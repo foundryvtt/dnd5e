@@ -12,7 +12,7 @@
 // Import Configuration
 import DND5E from "./module/config.mjs";
 import {
-  applyLegacyRules, disableExhaustionAutomation, registerDeferredSettings, registerSystemKeybindings,
+  applyLegacyRules, disableConditionAutomation, registerDeferredSettings, registerSystemKeybindings,
   registerSystemSettings
 } from "./module/settings.mjs";
 
@@ -140,8 +140,8 @@ Hooks.once("init", function() {
   // Legacy rules.
   if ( dnd5e.settings.rulesVersion === "legacy" ) applyLegacyRules();
 
-  // Remove exhaustion automation if disabled. Must run after legacy rules are applied.
-  if ( dnd5e.settings.disableExhaustion ) disableExhaustionAutomation();
+  // Remove condition automation if disabled. Must run after legacy rules are applied.
+  if ( dnd5e.settings.disableConditions ) disableConditionAutomation();
 
   // Register system
   DND5E.SPELL_LISTS.forEach(uuid => dnd5e.registry.spellLists.register(uuid));
