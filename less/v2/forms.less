@@ -616,7 +616,7 @@
 
   /* Checkboxes */
   input[type=checkbox] {
-    &:not(:disabled) {
+    &:not(:disabled, [readonly]) {
       --checkbox-background-color: var(--dnd5e-color-gold);
       --checkbox-checked-color: var(--dnd5e-color-gold);
     }
