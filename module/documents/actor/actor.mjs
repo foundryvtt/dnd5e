@@ -21,7 +21,6 @@ import Proficiency from "./proficiency.mjs";
 import SelectChoices from "./select-choices.mjs";
 import * as Trait from "./trait.mjs";
 import ConditionData from "../../data/active-effect/condition.mjs";
-import AttributesFields from "../../data/actor/templates/attributes.mjs";
 
 /**
  * @import { RequestOptions5e } from "../../_types.mjs";
@@ -695,6 +694,22 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       // Assume spellcasting methods without progression are based on character level rather than class level.
       if ( foundry.utils.isEmpty(model.progression) ) model.computeProgression(progression, this);
       this.constructor.prepareSpellcastingSlots(this.system.spells, type, progression, { actor: this });
+    }
+
+    // Prepare reference data for spell slots.
+    if ( !this.system.attributes ) return;
+    this.system.attributes.spell ??= {};
+    const slots = this.system.attributes.spell.slots = {};
+    for ( const spell of foundry.utils.objectValues(this.system.spells) ) {
+      if ( !spell.type || !spell.max || !spell.level ) continue;
+      const data = slots[spell.type] ??= { largest: 0, largestAvailable: 0 };
+      if ( spell.level > data.largest ) {
+        data.largest = spell.level;
+        if ( spell.value ) data.largestAvailable = spell.level;
+      }
+
+      slots.largest = Math.max(slots.largest ?? null, data.largest);
+      slots.largestAvailable = Math.max(slots.largestAvailable ?? null, data.largestAvailable);
     }
   }
 
