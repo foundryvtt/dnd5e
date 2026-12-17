@@ -266,6 +266,8 @@
       }
     }
 
+    .control-hint { padding: 0; }
+
     .target.none {
       border: 1px solid var(--color-level-error-border);
       color: var(--color-level-error);
@@ -475,6 +477,14 @@
 .chat-log[data-modifier-shift] {
   .message :is(.message-header, .card-summary) .message-delete { display: unset; }
   .message .message-header:has(.message-delete) .chat-control { display: none; }
+}
+
+.chat-log {
+  .message button[data-skippable] > .skip-icon { display: none; }
+  &[data-skip-dialog] .message button[data-skippable] {
+    > :is(i, img, dnd5e-icon):not(.skip-icon) { display: none; }
+    > .skip-icon { display: unset; }
+  }
 }
 
 

@@ -73,7 +73,8 @@ export default class CheckActivity extends ActivityMixin(BaseCheckActivityData) 
         label: {
           hidden: check,
           value: dc ? _loc("EDITOR.DND5E.Inline.DC", { check, dc }) : check
-        }
+        },
+        skippable: true
       };
       if ( this.check.visible ) button.visibility = "all";
       buttons.push(button);

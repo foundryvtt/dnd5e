@@ -2,6 +2,7 @@ import aggregateDamageRolls from "../dice/aggregate-damage-rolls.mjs";
 import RollMessageData from "../data/chat-message/roll-message-data.mjs";
 import TargetsField from "../data/chat-message/fields/targets-field.mjs";
 import ContextMenu5e from "../applications/context-menu.mjs";
+import { areKeysPressed } from "../utils.mjs";
 
 /**
  * @import { ChatMessageEnrichmentOptions } from "./_types.mjs";
@@ -602,27 +603,34 @@ export default class ChatMessage5e extends foundry.documents.ChatMessage {
 
   /**
    * Listen for shift key being pressed to show the chat message "delete" icon, or released (or focus lost) to hide it.
+   * @param {Window} [win]  The window to bind listeners to.
    */
-  static activateListeners() {
-    window.addEventListener("keydown", this.toggleModifiers, { passive: true });
-    window.addEventListener("keyup", this.toggleModifiers, { passive: true });
-    window.addEventListener("blur", () => this.toggleModifiers({ releaseAll: true }), { passive: true });
+  static activateListeners(win=window) {
+    win.addEventListener("keydown", this.toggleModifiers, { passive: true });
+    win.addEventListener("keyup", this.toggleModifiers, { passive: true });
+    win.addEventListener("blur", event => this.toggleModifiers(event, { releaseAll: true }), { passive: true });
   }
 
   /* -------------------------------------------- */
 
   /**
    * Toggles attributes on the chatlog based on which modifier keys are being held.
+   * @param {KeyboardEvent} event                 The triggering event.
    * @param {object} [options]
    * @param {boolean} [options.releaseAll=false]  Force all modifiers to be considered released.
    */
-  static toggleModifiers({ releaseAll=false }={}) {
+  static toggleModifiers(event, { releaseAll=false }={}) {
     const { MODIFIER_KEYS } = foundry.helpers.interaction.KeyboardManager;
-    document.querySelectorAll("#chat .chat-scroll > ol").forEach(chatlog => {
+    const skipDialog = !releaseAll && game.settings.get("dnd5e", "controlHints")
+      && (areKeysPressed(event, "skipDialogNormal")
+        || areKeysPressed(event, "skipDialogAdvantage")
+        || areKeysPressed(event, "skipDialogDisadvantage"));
+    foundry.applications.detached.querySelectorAll(":is(#chat, #chat-popout) .chat-scroll > ol").forEach(chatlog => {
       for ( const key of Object.values(MODIFIER_KEYS) ) {
         if ( game.keyboard.isModifierActive(key) && !releaseAll ) chatlog.dataset[`modifier${key}`] = "";
         else delete chatlog.dataset[`modifier${key}`];
       }
+      chatlog.toggleAttribute("data-skip-dialog", skipDialog);
     });
   }
 

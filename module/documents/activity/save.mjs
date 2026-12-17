@@ -64,6 +64,7 @@ export default class SaveActivity extends ActivityMixin(BaseSaveActivityData) {
           hidden: promptTitle,
           value: dc ? _loc("DND5E.SavingThrowDC", { ability, dc }) : promptTitle
         },
+        skippable: true,
         visibility: this.save.visible ? "all" : undefined
       };
       if ( this.save.visible ) button.visibility = "all";
@@ -73,7 +74,8 @@ export default class SaveActivity extends ActivityMixin(BaseSaveActivityData) {
     if ( this.damage.parts.length ) buttons.push({
       action: "rollDamage",
       icon: "fa-solid fa-burst",
-      label: { short: "DND5E.Damage", value: "DND5E.Damage" }
+      label: { short: "DND5E.Damage", value: "DND5E.Damage" },
+      skippable: true
     });
     return buttons.concat(super._usageChatButtons(message));
   }

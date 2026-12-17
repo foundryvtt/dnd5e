@@ -717,6 +717,7 @@ Hooks.on("applyCompendiumArt", (documentClass, ...args) => documentClass.applyCo
 Hooks.on("renderChatInput", () => applications.ChatLog5e.applyTheme());
 Hooks.on("renderChatPopout", documents.ChatMessage5e.onRenderChatPopout);
 Hooks.on("renderChatPopout", () => applications.ChatLog5e.applyTheme());
+Hooks.on("openDetachedWindow", (id, win) => documents.ChatMessage5e.activateListeners(win));
 Hooks.on("getChatMessageContextOptions", documents.ChatMessage5e.addChatMessageContextOptions);
 
 Hooks.on("renderChatLog", (app, html, data) => {

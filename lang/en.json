@@ -1700,9 +1700,16 @@
   "LeftClick": "Left Click",
   "LockHint": "Middle-click to lock",
   "MiddleClick": "Middle Click",
+  "MoreControls": "More controls",
   "Name": "Enable Control Hints",
+  "SkipDialogsHint": "Hold <kbd>{key}</kbd> to skip dialogs",
   "Activity": {
-    "FastForwardHint": "<kbd>Shift</kbd> + <left-click> the item to skip this dialog"
+    "FastForwardHint": "<kbd>{key}</kbd> + <left-click> the activity to skip dialogs"
+  },
+  "Key": {
+    "Alt": "Alt",
+    "Control": "Control",
+    "Shift": "Shift"
   }
 },
 "DND5E.Challenge": "Challenge",
