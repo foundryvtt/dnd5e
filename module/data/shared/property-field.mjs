@@ -25,7 +25,7 @@ export default class PropertyField extends TypedSchemaField {
       components: { materials: new StringField() },
       duration: {},
       label: { label: new StringField() },
-      level: { level: new NumberField({ integer: true }) },
+      level: { empowered: new NumberField({ integer: true, initial: 0 }), level: new NumberField({ integer: true }) },
       mastery: { mastery: new StringField() },
       price: { denomination: new StringField(), value: new NumberField() },
       proficiency: { proficiency: new NumberField({ integer: true }) },
@@ -79,7 +79,10 @@ export default class PropertyField extends TypedSchemaField {
         }
         case "duration": return DurationField.getLabels({ duration, properties }).simple?.titleCase();
         case "label": return _loc(p.label);
-        case "level": return CONFIG.DND5E.spellLevels[p.level];
+        case "level":
+          let label = CONFIG.DND5E.spellLevels[p.level - p.empowered];
+          if ( p.empowered ) label = `${label} (${formatNumber(p.empowered, { signDisplay: "always" })})`;
+          return label;
         case "mastery": return CONFIG.DND5E.weaponMasteries[p.mastery]?.label;
         case "price": return (p.value && (p.denomination in CONFIG.DND5E.currencies))
           ? `${p.value} ${CONFIG.DND5E.currencies[p.denomination].label}`
