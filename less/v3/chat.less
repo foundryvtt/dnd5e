@@ -479,6 +479,14 @@
   .message .message-header:has(.message-delete) .chat-control { display: none; }
 }
 
+.chat-log {
+  .message button[data-skippable] > .skip-icon { display: none; }
+  &[data-skip-dialog] .message button[data-skippable] {
+    > :is(i, img, dnd5e-icon):not(.skip-icon) { display: none; }
+    > .skip-icon { display: unset; }
+  }
+}
+
 
 /* -------------------------------------------- */
 /*  Trays                                       */
