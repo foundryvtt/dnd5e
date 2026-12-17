@@ -603,11 +603,12 @@ export default class ChatMessage5e extends foundry.documents.ChatMessage {
 
   /**
    * Listen for shift key being pressed to show the chat message "delete" icon, or released (or focus lost) to hide it.
+   * @param {Window} [win]  The window to bind listeners to.
    */
-  static activateListeners() {
-    window.addEventListener("keydown", this.toggleModifiers, { passive: true });
-    window.addEventListener("keyup", this.toggleModifiers, { passive: true });
-    window.addEventListener("blur", event => this.toggleModifiers(event, { releaseAll: true }), { passive: true });
+  static activateListeners(win=window) {
+    win.addEventListener("keydown", this.toggleModifiers, { passive: true });
+    win.addEventListener("keyup", this.toggleModifiers, { passive: true });
+    win.addEventListener("blur", event => this.toggleModifiers(event, { releaseAll: true }), { passive: true });
   }
 
   /* -------------------------------------------- */
@@ -624,7 +625,7 @@ export default class ChatMessage5e extends foundry.documents.ChatMessage {
       && (areKeysPressed(event, "skipDialogNormal")
         || areKeysPressed(event, "skipDialogAdvantage")
         || areKeysPressed(event, "skipDialogDisadvantage"));
-    document.querySelectorAll("#chat .chat-scroll > ol").forEach(chatlog => {
+    foundry.applications.detached.querySelectorAll(":is(#chat, #chat-popout) .chat-scroll > ol").forEach(chatlog => {
       for ( const key of Object.values(MODIFIER_KEYS) ) {
         if ( game.keyboard.isModifierActive(key) && !releaseAll ) chatlog.dataset[`modifier${key}`] = "";
         else delete chatlog.dataset[`modifier${key}`];
