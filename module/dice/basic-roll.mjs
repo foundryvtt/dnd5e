@@ -1,4 +1,5 @@
 import RollConfigurationDialog from "../applications/dice/roll-configuration-dialog.mjs";
+import { areKeysPressed } from "../utils.mjs";
 import BasicDie from "./basic-die.mjs";
 
 const { DiceTerm, NumericTerm, PoolTerm, RollTerm } = foundry.dice.terms;
@@ -205,7 +206,9 @@ export default class BasicRoll extends Roll {
    * @param {BasicRollMessageConfiguration} message  Message configuration data.
    */
   static applyKeybindings(config, dialog, message) {
-    dialog.configure ??= true;
+    dialog.configure ??= !areKeysPressed(config.event, "skipDialogNormal")
+      && !areKeysPressed(config.event, "skipDialogAdvantage")
+      && !areKeysPressed(config.event, "skipDialogDisadvantage");
   }
 
   /* -------------------------------------------- */

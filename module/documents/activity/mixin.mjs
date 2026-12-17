@@ -4,7 +4,7 @@ import TemplatePlacement from "../../canvas/template-placement.mjs";
 import { ConsumptionError } from "../../data/activity/fields/consumption-targets-field.mjs";
 import { ActorDeltasField } from "../../data/chat-message/fields/deltas-field.mjs";
 import TargetsField from "../../data/chat-message/fields/targets-field.mjs";
-import { formatNumber, getSceneTargets, localizeSchema } from "../../utils.mjs";
+import { areKeysPressed, formatNumber, getSceneTargets, localizeSchema } from "../../utils.mjs";
 import AppliedRules from "../applied-rules.mjs";
 import DependentDocumentMixin from "../mixins/dependent.mjs";
 import PseudoDocumentMixin from "../mixins/pseudo-document.mjs";
@@ -232,7 +232,6 @@ export default function ActivityMixin(Base) {
       const usageConfig = activity._prepareUsageConfig(usage);
 
       const dialogConfig = foundry.utils.mergeObject({
-        configure: true,
         applicationClass: this.metadata.usage.dialog
       }, dialog);
 
@@ -243,6 +242,8 @@ export default function ActivityMixin(Base) {
         },
         hasConsumption: usageConfig.hasConsumption
       }, message);
+
+      activity._applyKeybindings(usageConfig, dialogConfig, messageConfig);
 
       /**
        * A hook event that fires before an activity usage is configured.
@@ -676,6 +677,21 @@ export default function ActivityMixin(Base) {
 
       if ( !returnErrors ) errors.forEach(err => ui.notifications.error(err.message, { console: false }));
       return errors.length ? returnErrors ? errors : false : updates;
+    }
+
+    /* -------------------------------------------- */
+
+    /**
+     * Apply any keybindings that might affect usage process.
+     * @param {ActivityUseConfiguration} config       Configuration info for the activation.
+     * @param {ActivityDialogConfiguration} dialog    Configuration info for the configuration dialog.
+     * @param {ActivityMessageConfiguration} message  Configuration info for the chat message created.
+     * @protected
+     */
+    _applyKeybindings(config, dialog, message) {
+      dialog.configure ??= !areKeysPressed(config.event, "skipDialogNormal")
+        && !areKeysPressed(config.event, "skipDialogAdvantage")
+        && !areKeysPressed(config.event, "skipDialogDisadvantage");
     }
 
     /* -------------------------------------------- */

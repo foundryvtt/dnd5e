@@ -87,6 +87,8 @@
  * @property {string} [label.hidden]              Label displayed when challenge details are concealed from the viewer.
  * @property {string} [label.short]               A short button label.
  * @property {string} label.value                 Localization key or label text.
+ * @property {boolean} [skippable]                Whether this button offers a modifier key that will skip an
+ *                                                interstitial dialog.
  * @property {"all"|"creator"|"gm"} [visibility]  Which users can see this button.
  */
 
