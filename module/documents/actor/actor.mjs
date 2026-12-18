@@ -3696,6 +3696,18 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
   /* -------------------------------------------- */
 
   /**
+   * Retrieve the effects that are contributing the given status to this creature.
+   * @param {string} statusId  The status.
+   * @returns {ActiveEffect5e[]}
+   */
+  getStatusSources(statusId) {
+    if ( !this.statuses.has(statusId) ) return [];
+    return this.allApplicableEffects().filter(e => e.active && e.statuses.has(statusId)).toArray();
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Toggle a configured status effect for the Actor.
    * @override
    * @param {string} statusId                       A status effect ID defined in CONFIG.statusEffects
@@ -3713,11 +3725,18 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
   async toggleStatusEffect(statusId, options={}) {
     const hasLevels = ConditionData.hasLevels(statusId);
     const ActiveEffect = getDocumentClass("ActiveEffect");
+    const status = CONFIG.statusEffects[statusId];
+    const existing = this.effects.get(status?._id);
     let created;
 
     if ( hasLevels ) created = await ConditionData._applyDelta(statusId, this, { levels: options.levels ?? 1 });
+    else if ( existing?.disabled && !existing.isSuppressed && (options.active !== false) ) {
+      const updates = { disabled: false };
+      if ( options.overlay ) updates["flags.core.overlay"] = true;
+      created = await existing.update(updates);
+      if ( !created ) return;
+    }
     created ??= await super.toggleStatusEffect(statusId, options);
-    const status = CONFIG.statusEffects[statusId];
     if ( !(created instanceof ActiveEffect) || !status.exclusiveGroup ) return created;
 
     const others = Object.values(CONFIG.statusEffects)

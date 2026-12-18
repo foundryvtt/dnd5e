@@ -1047,7 +1047,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
    */
   static _manageCondition(event, actor, status) {
     if ( ConditionData.hasLevels(status) ) return false;
-    const effects = new Set(actor.effects.filter(effect => effect.statuses.has(status)));
+    const effects = new Set(actor.getStatusSources(status).values().filter(effect => effect.parent === actor));
     if ( !effects.size ) return false;
     event.preventDefault();
     event.stopPropagation();
@@ -1066,7 +1066,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
    */
   static async deleteConditionDialog(actor, effects) {
     if ( foundry.utils.getType(effects) === "string" ) {
-      effects = new Set(actor.effects.filter(effect => effect.statuses.has(effects)));
+      effects = new Set(actor.getStatusSources(effects).values().filter(effect => effect.parent === actor));
     }
     if ( !effects.size ) return null;
     const choices = Object.fromEntries(Array.from(effects).map(effect => [effect.id, effect.name]));
