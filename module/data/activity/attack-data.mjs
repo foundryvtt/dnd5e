@@ -270,18 +270,24 @@ export default class BaseAttackActivityData extends BaseActivityData {
    * @param {string} [config.ammunition]
    * @param {string} [config.attackMode]
    * @param {string} [config.situational]
-   * @returns {{ data: object, parts: string[] }}
+   * @param {boolean} [config.labelBonuses=false]  Include source labels for the attack roll.
+   * @returns {{ data: object, parts: string[], attribution?: object }}
    */
-  getAttackData({ ability, ammunition, attackMode, situational }={}) {
+  getAttackData({ ability, ammunition, attackMode, situational, labelBonuses=false }={}) {
     const rollData = this.getRollData({ roll: { ability, attackMode } });
-    if ( this.attack.flat ) return CONFIG.Dice.BasicRoll.constructParts({ toHit: this.attack.bonus }, rollData);
+    if ( this.attack.flat ) {
+      const config = CONFIG.Dice.BasicRoll.constructParts({ toHit: this.attack.bonus }, rollData);
+      if ( labelBonuses ) config.attribution = { bonuses: [{ formula: "@toHit", label: _loc("DND5E.ToHit") }] };
+      return config;
+    }
 
     const weapon = this.item.system;
-    const ammo = this.actor?.items.get(ammunition)?.system;
-    const { bonus } = this.actor ? D20RollModificationField.combineFields(this.actor.system, [
+    const ammoItem = this.actor?.items.get(ammunition);
+    const ammo = ammoItem?.system;
+    const { bonus, bonusSources } = this.actor ? D20RollModificationField.combineFields(this.actor.system, [
       `abilities.${rollData.roll.ability}.attack.roll`,
       "rolls.attack", `rolls.attack.${this.getActionType(attackMode)}`
-    ], { rules: { category: "attack", actor: this.actor, item: this.item, rollData } }) : {};
+    ], { rules: { category: "attack", actor: this.actor, item: this.item, rollData }, labelBonuses }) : {};
     const { parts, data } = CONFIG.Dice.BasicRoll.constructParts({
       mod: rollData.roll.ability ? rollData.mod : null,
       prof: weapon.prof?.term,
@@ -295,7 +301,23 @@ export default class BaseAttackActivityData extends BaseActivityData {
     // Add exhaustion reduction
     this.actor?.addConditionRollReduction(parts, data);
 
-    return { data, parts };
+    const config = { data, parts };
+    if ( labelBonuses ) {
+      const abilityConfig = CONFIG.DND5E.abilities[rollData.roll.ability];
+      config.attribution = {
+        ruleBonuses: bonusSources,
+        bonuses: [
+          { formula: "@mod", label: abilityConfig
+            ? _loc("DND5E.ROLL.AbilityModifier", { ability: _loc(abilityConfig.label) })
+            : _loc("DND5E.AbilityModifier") },
+          { formula: "@prof", label: _loc("DND5E.ProficiencyBonus") },
+          { formula: "@bonus", label: _loc("DND5E.ItemAttackBonus") },
+          { formula: "@weaponMagic", label: _loc("DND5E.MagicalBonus") },
+          { formula: "@ammoMagic", label: ammoItem?.name }
+        ]
+      };
+    }
+    return config;
   }
 
   /* -------------------------------------------- */
@@ -426,11 +448,18 @@ export default class BaseAttackActivityData extends BaseActivityData {
       const isDeterministic = new Roll(roll.parts[0]).isDeterministic;
       const includeMod = (!rollConfig.attackMode?.endsWith("offhand") || (roll.data.mod < 0)) && !isDeterministic
         && !((this.attack.type.classification === "spell") && (this.item.system.type.value === "natural"));
-      if ( includeMod && !roll.parts.some(p => p.includes("@mod")) ) roll.parts.push("@mod");
+      if ( includeMod && !roll.parts.some(p => p.includes("@mod")) ) {
+        const ability = CONFIG.DND5E.abilities[roll.data.roll.ability];
+        const label = ability ? _loc("DND5E.ROLL.AbilityModifier", { ability: _loc(ability.label) })
+          : _loc("DND5E.AbilityModifier");
+        roll.options.attribution.bonuses.push({ formula: "@mod", label });
+        roll.parts.push("@mod");
+      }
 
       // Add magical bonus
       const magicalBonus = simplifyBonus(this.item.system.magicalBonus, rollData);
       if ( magicalBonus && this.item.system.magicAvailable ) {
+        roll.options.attribution.bonuses.push({ formula: "@magicalBonus", label: _loc("DND5E.MagicalBonus") });
         roll.parts.push("@magicalBonus");
         roll.data.magicalBonus = magicalBonus;
       }
@@ -439,6 +468,7 @@ export default class BaseAttackActivityData extends BaseActivityData {
       const ammo = rollConfig.ammunition?.system;
       const ammoMagicalBonus = simplifyBonus(ammo?.magicalBonus, rollData);
       if ( ammo?.magicAvailable && ammoMagicalBonus ) {
+        roll.options.attribution.bonuses.push({ formula: "@ammoBonus", label: rollConfig.ammunition.name });
         roll.parts.push("@ammoBonus");
         roll.data.ammoBonus = ammoMagicalBonus;
       }

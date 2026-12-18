@@ -922,20 +922,32 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
     const data = { ...rollData, roll: foundry.utils.deepClone(rollData.roll ?? {}) };
     data.roll.damage ??= {};
     data.roll.damage.type = (types.has(lastType) ? lastType : null) ?? types.first();
+    const attribution = {
+      base: _loc(damage.base ? "DND5E.ROLL.BaseDamage" : "DND5E.ROLL.ActivityDamagePart"),
+      bonuses: []
+    };
 
     if ( index === 0 ) {
       const actionType = this.getActionType(rollConfig.attackMode);
       const bonus = foundry.utils.getProperty(this.actor ?? {}, `system.rolls.damage.${actionType}.bonus`);
-      if ( bonus && !/^0+$/.test(bonus) ) parts.push(bonus);
-      if ( this.item.system.damage?.bonus ) parts.push(String(this.item.system.damage.bonus));
+      if ( bonus && !/^0+$/.test(bonus) ) {
+        attribution.bonuses.push({ part: parts.length, formula: bonus, label: _loc("DND5E.ROLL.Bonus") });
+        parts.push(bonus);
+      }
+      if ( this.item.system.damage?.bonus ) {
+        const formula = this.item.system.damage.bonus;
+        attribution.bonuses.push({ part: parts.length, formula, label: _loc("DND5E.ROLL.Bonus") });
+        parts.push(formula);
+      }
     }
 
     if ( rules ) {
       const ruleBonus = AppliedRules.createIterator(rules.bonus)
         .filterWith(data, { consumed: rules.consumed })
-        .toFormula();
-      if ( ruleBonus ) {
-        data.ruleBonus = ruleBonus;
+        .toBonusSources();
+      if ( ruleBonus.length ) {
+        attribution.ruleBonuses = ruleBonus;
+        data.ruleBonus = ruleBonus.map(source => source.formula).join(" + ");
         parts.push("@ruleBonus");
       }
     }
@@ -943,7 +955,8 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
     const options = {
       type: data.roll.damage.type,
       types: Array.from(types),
-      properties: data.roll.properties
+      properties: data.roll.properties,
+      attribution
     };
     if ( scaledFormula && (formulaOptions?.modifiers !== false) ) {
       options.modifiers = damage.modifiers.union(formulaOptions?.modifiers ?? new Set());

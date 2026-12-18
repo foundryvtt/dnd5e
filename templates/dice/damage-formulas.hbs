@@ -17,7 +17,9 @@
             {{!-- Formula & Type --}}
             <div class="formula-line">
                 <span class="formula">{{ roll.formula }}</span>
-                <span class="label">
+                <span class="label" {{#if formulaTooltip}}
+                      data-tooltip-text="{{ formulaTooltip }}" data-tooltip-class="dnd5e-formula-tooltip"
+                      {{#unless damageTypes}}tabindex="0"{{/unless}}{{/if}}>
                     {{#if damageTypes}}
                     <select name="roll.{{ @index }}.damageType">
                         {{ selectOptions damageTypes selected=roll.options.type }}
