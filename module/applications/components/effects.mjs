@@ -1,6 +1,4 @@
 import Actor5e from "../../documents/actor/actor.mjs";
-import ConditionData from "../../data/active-effect/condition.mjs";
-import { staticID } from "../../utils.mjs";
 import ContextMenu5e from "../context-menu.mjs";
 
 /**
@@ -331,16 +329,8 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
    * @protected
    */
   async _onToggleCondition(conditionId, { event }={}) {
-    // Leveled conditions increment/decrement.
-    if ( ConditionData.hasLevels(conditionId) ) {
-      return this.document.toggleStatusEffect(conditionId, { levels: event?.type === "contextmenu" ? -1 : 1 });
-    }
-
-    // Other conditions toggle on and off.
-    const existing = this.document.effects.get(staticID(`dnd5e${conditionId}`));
-    if ( existing ) return existing.delete();
-    const effect = await ActiveEffect.implementation.fromStatusEffect(conditionId);
-    return ActiveEffect.implementation.create(effect, { parent: this.document, keepId: true });
+    if ( ActiveEffect.implementation._manageCondition(event, this.document, conditionId) ) return;
+    return this.document.toggleStatusEffect(conditionId, { levels: event?.type === "contextmenu" ? -1 : 1 });
   }
 
   /* -------------------------------------------- */

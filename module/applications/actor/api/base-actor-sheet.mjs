@@ -261,14 +261,16 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       const id = staticID(`dnd5e${k}`);
       conditionIds.add(id);
       const existing = this.actor.effects.get(id);
-      const { disabled } = existing ?? {};
       const condition = {
         name, reference,
         id: k,
         img: existing?.img ?? img,
-        disabled: existing ? disabled : true
+        disabled: !this.actor.statuses.has(k)
       };
-      if ( ConditionData.hasLevels(k) ) condition.level = this.actor.system.conditions?.[k] ?? 0;
+      if ( ConditionData.hasLevels(k) ) {
+        condition.level = this.actor.system.conditions?.[k] ?? 0;
+        condition.disabled = !condition.level;
+      }
       arr.push(condition);
       return arr;
     }, []);

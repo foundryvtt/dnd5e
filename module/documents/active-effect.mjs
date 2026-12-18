@@ -1050,8 +1050,8 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
     if ( ConditionData.hasLevels(status) ) return false;
     const sources = actor.getStatusSources(status);
     if ( !sources.length ) return false;
-    event.preventDefault();
-    event.stopPropagation();
+    event?.preventDefault();
+    event?.stopPropagation();
     const [source] = sources;
     const prompt = (sources.length > 1) || (source.parent !== actor)
       || ((source.type !== "condition") && (source.statuses.size > 1));
