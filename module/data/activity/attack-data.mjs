@@ -1,4 +1,5 @@
 import simplifyRollFormula from "../../dice/simplify-roll-formula.mjs";
+import AppliedRules from "../../documents/applied-rules.mjs";
 import { convertLength, formatLength, formatNumber, simplifyBonus } from "../../utils.mjs";
 import FormulaField from "../fields/formula-field.mjs";
 import D20RollModificationField from "../shared/d20-roll-modification-field.mjs";
@@ -205,12 +206,17 @@ export default class BaseAttackActivityData extends BaseActivityData {
 
   /** @inheritDoc */
   prepareFinalData(rollData) {
+    rollData ??= this.getRollData({ deterministic: true });
+
     if ( this.attack.ability in CONFIG.DND5E.abilities ) this.attack.abilities.add(this.attack.ability);
     else if ( (this.attack.ability === "spellcasting") && this.spellcastingAbility ) {
       this.attack.abilities.add(this.spellcastingAbility);
     } else if ( !this.attack.ability ) {
       for ( const ability of this.availableAbilities ) this.attack.abilities.add(ability);
     }
+    this.attack.abilities = AppliedRules.collect("attack:ability", this.actor, this.item)
+      .filterWith(rollData)
+      .toSet(this.attack.abilities);
 
     if ( this.damage.includeBase && this.item.system.offersBaseDamage && this.item.system.damage.base.formula ) {
       const basePart = this.item.system.damage.base.clone(this.item.system.damage.base.toObject(false));
@@ -218,8 +224,6 @@ export default class BaseAttackActivityData extends BaseActivityData {
       basePart.locked = true;
       this.damage.parts.unshift(basePart);
     }
-
-    rollData ??= this.getRollData({ deterministic: true });
     super.prepareFinalData(rollData);
     this.prepareDamageLabel(rollData);
 
