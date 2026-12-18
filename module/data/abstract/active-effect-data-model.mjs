@@ -1,7 +1,7 @@
 import { getHumanReadableAttributeLabel, staticID } from "../../utils.mjs";
 import FiltersField from "../fields/filters-field.mjs";
 
-const { DocumentIdField, DocumentUUIDField, SchemaField, StringField } = foundry.data.fields;
+const { BooleanField, DocumentIdField, DocumentUUIDField, SchemaField, StringField } = foundry.data.fields;
 
 /**
  * @import { SharedActiveEffectSystemData } from "./_types.mjs";
@@ -40,6 +40,7 @@ export default class ActiveEffectDataModel extends foundry.data.ActiveEffectType
     schema.changes.element.extendFields({
       _id: new DocumentIdField({ initial: () => foundry.utils.randomID() }),
       conditions: new FiltersField(),
+      evaluateOnApplication: new BooleanField({ initial: false }),
       replacement: new StringField({
         required: true,
         blank: true,
