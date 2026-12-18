@@ -1,5 +1,7 @@
+import { getHumanReadableAttributeLabel } from "./utils.mjs";
+
 /**
- * @import { FilterDescription } from "./_types.mjs";
+ * @import { AttributeLabelOptions, FilterDescription } from "./_types.mjs";
  */
 
 /**
@@ -37,6 +39,17 @@ export class Filter {
       console.error(err);
       return false;
     }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Create a human-readable label for this filter.
+   * @param {AttributeLabelOptions} [options={}]  Options used to generate the appropriate labels.
+   * @returns {string}
+   */
+  makeLabel(options={}) {
+    return _label(this.#definition, options);
   }
 
   /* -------------------------------------------- */
@@ -107,6 +120,45 @@ function _check(data, keyPath, value, operation="exact") {
   const comparison = COMPARISON_FUNCTIONS[operation];
   if ( !comparison ) throw new Error(`Comparison function "${operation}" could not be found.`);
   return comparison(foundry.utils.getProperty(data, keyPath), value);
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Generate a label for the provided filter.
+ * @param {FilterDescription|FilterDescription[]} [filter=[]]
+ * @param {AttributeLabelOptions} [options={}]
+ * @returns {string}
+ * @internal
+ */
+function _label(filter=[], options={}) {
+  if ( Array.isArray(filter) ) {
+    if ( filter.length === 0 ) return "";
+    if ( filter.length > 1 ) return _label({ o: "AND", v: filter });
+    filter = filter[0];
+  }
+
+  const { k, o="exact", v } = filter;
+  if ( o in OPERATOR_FUNCTIONS ) {
+    let data;
+    if ( Array.isArray(v) ) {
+      const values = v.map(value => _label(value));
+      data = {
+        conjunction: game.i18n.getListFormatter({ type: "conjunction" }).format(values),
+        disjunction: game.i18n.getListFormatter({ type: "disjunction" }).format(values)
+      };
+    } else data = { value: _label(v) };
+    return _loc(`DND5E.FILTER.Description.Operator.${o}`, data);
+  }
+
+  else if ( o in COMPARISON_FUNCTIONS ) {
+    const data = { label: getHumanReadableAttributeLabel(k, options) || k };
+    if ( o.startsWith("has") && foundry.utils.isPlainObject(v) ) data.value = _label(v);
+    else data.value = String(v);
+    return _loc(`DND5E.FILTER.Description.Comparison.${o}`, data);
+  }
+
+  return "";
 }
 
 /* -------------------------------------------- */
