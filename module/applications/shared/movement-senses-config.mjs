@@ -2,6 +2,10 @@ import { defaultUnits } from "../../utils.mjs";
 import BaseConfigSheet from "../actor/api/base-config-sheet.mjs";
 
 /**
+ * @import { FormListOption } from "../../_types.mjs";
+ */
+
+/**
  * Configuration application for an actor or species' movement & senses.
  */
 export default class MovementSensesConfig extends BaseConfigSheet {
@@ -122,7 +126,7 @@ export default class MovementSensesConfig extends BaseConfigSheet {
   /**
    * Prepare the additional fields listed in the form.
    * @param {ApplicationRenderContext} context  Context being prepared.
-   * @returns {object[]}
+   * @returns {FormListOption[]}
    * @protected
    */
   _prepareExtraFields(context) {
