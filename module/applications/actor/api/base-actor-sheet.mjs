@@ -279,7 +279,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     for ( const category of Object.values(context.effects) ) {
       category.columns = columns;
       category.effects = await category.effects.reduce(async (arr, effect) => {
-        if ( conditionIds.has(effect.id) && !effect.duration.remaining ) return arr;
+        if ( conditionIds.has(effect.id) && !effect.isTemporary ) return arr;
         const toggleable = !this._concentration?.effects.has(effect);
         const isExpanded = this.expandedSections.get(`effects.${effect.id}`) === true;
         const ctx = {
