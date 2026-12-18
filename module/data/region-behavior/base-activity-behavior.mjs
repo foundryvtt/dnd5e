@@ -1,5 +1,9 @@
 import { createCheckboxInput } from "../../applications/fields.mjs";
 
+/**
+ * @import { FormListOption } from "../../_types.mjs";
+ */
+
 const PATH = Symbol("path");
 const SCHEMA = Symbol("schema");
 
@@ -78,9 +82,9 @@ export default class BaseActivityBehavior extends foundry.abstract.DataModel {
 
   /**
    * Perform customization on field before it is displayed in the form.
-   * @param {DataField} field  Data field being added to the form.
-   * @param {object} data      Data passed to template to render the field in the form.
-   * @returns {false|void}     Return `false` to prevent field from rendering.
+   * @param {DataField} field      Data field being added to the form.
+   * @param {FormListOption} data  Data passed to template to render the field in the form.
+   * @returns {false|void}         Return `false` to prevent field from rendering.
    */
   customizeField(field, data) {}
 
@@ -91,7 +95,7 @@ export default class BaseActivityBehavior extends foundry.abstract.DataModel {
    * @param {object} source               Source data for the activity behavior.
    * @param {object} [options={}]
    * @param {string} [options.prefix=""]  Prefix added before each field's name.
-   * @yields object
+   * @yields {FormListOption}
    */
   *generateFields(source, { prefix="", ...options }={}) {
     for ( const field of Object.values(options[SCHEMA] ?? this.constructor.schema.fields) ) {

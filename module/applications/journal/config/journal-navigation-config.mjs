@@ -25,7 +25,8 @@ export default class JournalNavigationConfig extends DocumentSheet5e {
   /** @override */
   static PARTS = {
     form: {
-      template: "systems/dnd5e/templates/journal/config/navigation-config.hbs"
+      classes: ["card"],
+      template: "systems/dnd5e/templates/shared/fields/fieldset.hbs"
     }
   };
 

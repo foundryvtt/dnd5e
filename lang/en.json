@@ -2775,7 +2775,15 @@
     "Type": {
       "Advantage": {
         "Hint": "Add a source of advantage or disadvantage for a d20 roll.",
-        "Label": "Advantage Mode"
+        "Label": "Advantage Mode",
+        "Value": {
+          "Advantage": "Advantage",
+          "Disadvantage": "Disadvantage",
+          "ForceAdvantage": "Force Advantage",
+          "ForceDisadvantage": "Force Disadvantage",
+          "PreventAdvantage": "Prevent Advantage",
+          "PreventDisadvantage": "Prevent Disadvantage"
+        }
       },
       "Bonus": {
         "Hint": "Add a bonus to a roll.",
