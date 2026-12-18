@@ -858,7 +858,10 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
 
     const rules = {
       bonus: AppliedRules.collect(`${this.constructor.damageRuleCategory}:bonus`, this.actor, this.item).toArray(),
-      consumed: new Set()
+      consumed: new Set(),
+      evaluationMethod: AppliedRules.collect(
+        `${this.constructor.damageRuleCategory}:evaluationMethod`, this.actor, this.item
+      ).toArray()
     };
     rollConfig.rolls = this._getDamageParts(config)
       .map((d, index) => this._processDamagePart(d, rollConfig, rollData, index, { formulaOptions, rules }))
@@ -930,6 +933,12 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
       if ( this.item.system.damage?.bonus ) parts.push(String(this.item.system.damage.bonus));
     }
 
+    const options = {
+      type: data.roll.damage.type,
+      types: Array.from(types),
+      properties: data.roll.properties
+    };
+
     if ( rules ) {
       const ruleBonus = AppliedRules.createIterator(rules.bonus)
         .filterWith(data, { consumed: rules.consumed })
@@ -938,13 +947,13 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
         data.ruleBonus = ruleBonus;
         parts.push("@ruleBonus");
       }
+
+      const evaluationMethod = AppliedRules.createIterator(rules.evaluationMethod)
+        .filterWith(data)
+        .toFirstMatch(v => CONFIG.Dice.BasicRoll.VALID_EVALUATION_METHODS.has(v));
+      if ( evaluationMethod ) options.evaluationMethod = evaluationMethod;
     }
 
-    const options = {
-      type: data.roll.damage.type,
-      types: Array.from(types),
-      properties: data.roll.properties
-    };
     if ( scaledFormula && (formulaOptions?.modifiers !== false) ) {
       options.modifiers = damage.modifiers.union(formulaOptions?.modifiers ?? new Set());
     }
