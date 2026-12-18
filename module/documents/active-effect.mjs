@@ -1,3 +1,4 @@
+import EffectSourceDialog from "../applications/actor/effect-source-dialog.mjs";
 import CreateDocumentDialog from "../applications/create-document-dialog.mjs";
 import ConditionData from "../data/active-effect/condition.mjs";
 import FormulaField from "../data/fields/formula-field.mjs";
@@ -1047,12 +1048,15 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
    */
   static _manageCondition(event, actor, status) {
     if ( ConditionData.hasLevels(status) ) return false;
-    const effects = new Set(actor.getStatusSources(status).values().filter(effect => effect.parent === actor));
-    if ( !effects.size ) return false;
+    const sources = actor.getStatusSources(status);
+    if ( !sources.length ) return false;
     event.preventDefault();
     event.stopPropagation();
-    if ( effects.size > 1 ) ActiveEffect5e.deleteConditionDialog(actor, effects);
-    else effects.first().delete();
+    const [source] = sources;
+    const prompt = (sources.length > 1) || (source.parent !== actor)
+      || ((source.type !== "condition") && (source.statuses.size > 1));
+    if ( prompt ) ActiveEffect5e.deleteConditionDialog(actor, status);
+    else source.delete();
     return true;
   }
 
@@ -1065,16 +1069,14 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
    * @returns {Promise<ActiveEffect5e[]|null>}
    */
   static async deleteConditionDialog(actor, effects) {
+    let status;
     if ( foundry.utils.getType(effects) === "string" ) {
-      effects = new Set(actor.getStatusSources(effects).values().filter(effect => effect.parent === actor));
+      status = effects;
+      effects = actor.getStatusSources(status);
     }
-    if ( !effects.size ) return null;
-    const choices = Object.fromEntries(Array.from(effects).map(effect => [effect.id, effect.name]));
-    const source = await ActiveEffect5e.#promptRemoveSource({
-      choices, hint: "DND5E.EFFECT.Status.DeleteDialog.hint", title: "DND5E.EFFECT.Status.DeleteDialog.title"
-    });
-    if ( source === null ) return null;
-    return actor.deleteEmbeddedDocuments("ActiveEffect", source ? [source] : Object.keys(choices));
+    const selected = await EffectSourceDialog.prompt(actor, effects, { status });
+    if ( !selected ) return null;
+    return actor.deleteEmbeddedDocuments("ActiveEffect", selected.map(effect => effect.id));
   }
 
   /* -------------------------------------------- */
@@ -1086,52 +1088,13 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
    * @returns {Promise<ActiveEffect5e[]|null>}    The effects concentration was ended on, or null if dismissed.
    */
   static async endConcentrationDialog(actor, effects) {
-    const choices = effects.reduce((acc, effect) => {
-      const item = effect.getFlag("dnd5e", "item");
-      acc[effect.id] = item?.data?.name ?? actor.items.get(item?.id)?.name ?? _loc("DND5E.CONCENTRATION.NoSource");
-      return acc;
-    }, {});
-    const source = await ActiveEffect5e.#promptRemoveSource({
-      choices, hint: "DND5E.CONCENTRATION.EndChoice", title: "DND5E.Concentration"
+    const selected = await EffectSourceDialog.prompt(actor, effects, {
+      hint: "DND5E.CONCENTRATION.EndChoice",
+      status: CONFIG.specialStatusEffects.CONCENTRATING,
+      window: { title: "DND5E.Concentration" }
     });
-    if ( source === null ) return null;
-    return actor.endConcentration(source || undefined);
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Prompt the user to pick one of several sources of an effect, or all of them.
-   * @param {object} config
-   * @param {Record<string, string>} config.choices  Mapping of option value to display label.
-   * @param {string} config.hint                     Localization key for the hint describing the choice.
-   * @param {string} config.title                    Localization key for the dialog title.
-   * @returns {Promise<string|null>}                 The selected value ("" for all sources), or null if dismissed.
-   */
-  static #promptRemoveSource({ choices, hint, title }) {
-    const sources = Object.entries(choices).sort((a, b) => a[1].localeCompare(b[1], game.i18n.lang));
-    const group = foundry.applications.fields.createFormGroup({
-      label: _loc("DND5E.EFFECT.Action.RemoveStatus.label"),
-      hint: _loc(hint),
-      input: foundry.applications.fields.createSelectInput({
-        name: "source",
-        options: [
-          { label: _loc("DND5E.EFFECT.Action.RemoveStatus.all"), rule: true, value: "" },
-          ...sources.map(([value, label]) => ({ label, value }))
-        ]
-      })
-    }).outerHTML;
-
-    return foundry.applications.api.DialogV2.prompt({
-      rejectClose: false,
-      content: `<fieldset>${group}</fieldset>`,
-      window: { title },
-      position: { width: 400 },
-      ok: {
-        label: "DND5E.Confirm",
-        callback: (event, button) => button.form.elements.source.value
-      }
-    });
+    if ( !selected ) return null;
+    return actor.endConcentration(selected.length === 1 ? selected[0] : undefined);
   }
 
   /* -------------------------------------------- */
