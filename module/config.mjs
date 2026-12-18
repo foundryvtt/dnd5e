@@ -4968,6 +4968,19 @@ DND5E.calendarDeltasRecoveryMapping = new Map([
 /* -------------------------------------------- */
 
 /**
+ * Separate expiry events that lead to an Active Effect ending before its normal time or expiry event.
+ * @enum {{ label: string }}
+ */
+DND5E.earlyExpiryEvents = {
+  makeAttack: {
+    label: "DND5E.EFFECT.Expiry.Type.MakeAttack"
+  }
+};
+preLocalize("earlyExpiryEvents", { key: "label" });
+
+/* -------------------------------------------- */
+
+/**
  * Active effect expiry events provided by the system.
  * @enum {string}
  */

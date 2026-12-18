@@ -182,6 +182,16 @@ export default class ActiveEffectSheet5e extends ApplicationV2Mixin(ActiveEffect
     const duration = this.element.querySelector("[data-duration]");
     if ( duration ) duration.hidden = !this.document.expirySupportsDuration();
 
+    // Insert field for Early Expiry Events
+    if ( context.systemFields.earlyExpiry ) {
+      const fieldset = this.element.querySelector('fieldset:has([name="duration.expiry"])');
+      fieldset?.append(context.systemFields.earlyExpiry.toFormGroup({}, {
+        disabled: !context.editable,
+        options: Object.entries(CONFIG.DND5E.earlyExpiryEvents).map(([value, { label }]) => ({ value, label })),
+        value: context.source.system.earlyExpiry
+      }));
+    }
+
     this.element.querySelectorAll("[data-context-menu]").forEach(control =>
       control.addEventListener("click", dnd5e.applications.ContextMenu5e.triggerEvent)
     );

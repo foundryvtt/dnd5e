@@ -2493,25 +2493,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
 
     // Expire active effects
     const expiryEvents = CONFIG.DND5E.restTypes[config.type ?? "long"]?.expiryEvents ?? [];
-    let operations = [];
-    if ( expiryEvents.length ) {
-      const expired = new Map();
-      const expireEffect = effect => {
-        if ( expiryEvents.includes(effect.duration.expiry) ) expired.getOrInsert(effect.parent, []).push(effect.id);
-      };
-      for ( const effect of this.effects ) {
-        if ( !effect.getFlag("dnd5e", "dependentOn") ) expireEffect(effect);
-      }
-      for ( const item of this.items ) {
-        for ( const effect of item.effects ) {
-          if ( effect.getFlag("dnd5e", "dependentOn") ) continue;
-          if ( effect.isAppliedEnchantment ) expireEffect(effect);
-        }
-      }
-      operations = expired.entries()
-        .map(([parent, ids]) => ({ action: "delete", documentName: "ActiveEffect", ids, parent }))
-        .toArray();
-    }
+    const operations = this.#generateActiveEffectEventOperations(expiryEvents, { checkDuration: false });
 
     // Perform updates
     await this.performBulkUpdate(
@@ -3883,6 +3865,65 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       ...options, ...updateOptions
     });
     return foundry.documents.modifyBatch(operations);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Trigger one or more actor events that may result in the expiry of effects on this actor.
+   * @param {string|string[]} event  One or more events to trigger.
+   */
+  async triggerEvent(event) {
+    const events = Array.isArray(event) ? event : [event];
+    const operations = this.#generateActiveEffectEventOperations(events);
+    await foundry.documents.modifyBatch(operations);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Generate the operations needed to handle removing Active Effects that have expired based on the provided events.
+   * @param {string[]} events                       One or more events to trigger.
+   * @param {object} [options={}]
+   * @param {boolean} [options.checkDuration=true]  Only expire normal expiry events if duration has been passed.
+   * @returns {DatabaseUpdateOperation[]}
+   */
+  #generateActiveEffectEventOperations(events, { checkDuration=true }={}) {
+    if ( !events.length ) return [];
+
+    const expired = new Map();
+    const { earlyEvents, standardEvents } = events.reduce(({ earlyEvents, standardEvents }, e) => {
+      if ( e in CONFIG.DND5E.earlyExpiryEvents ) earlyEvents.add(e);
+      else standardEvents.add(e);
+      return { earlyEvents, standardEvents };
+    }, { earlyEvents: new Set(), standardEvents: new Set() });
+    const expireEffect = effect => {
+      const durationReached = !checkDuration || (effect.duration.remaining <= 0)
+        || !Number.isFinite(effect.duration.remaining);
+      if ( (durationReached && standardEvents.has(effect.duration.expiry))
+        || (effect.system.earlyExpiry?.size && earlyEvents.intersects(effect.system.earlyExpiry)) ) {
+        expired.getOrInsert(effect.parent, []).push(effect);
+      }
+    };
+
+    for ( const effect of this.effects ) {
+      if ( !effect.getFlag("dnd5e", "dependentOn") ) expireEffect(effect);
+    }
+    for ( const item of this.items ) {
+      for ( const effect of item.effects ) {
+        if ( effect.getFlag("dnd5e", "dependentOn") ) continue;
+        if ( effect.isAppliedEnchantment ) expireEffect(effect);
+      }
+    }
+
+    return expired.entries()
+      .map(([parent, effects]) => ({
+        action: "update",
+        documentName: "ActiveEffect",
+        parent,
+        updates: effects.map(e => ({ _id: e._id, duration: { expired: true } }))
+      }))
+      .toArray();
   }
 }
 
