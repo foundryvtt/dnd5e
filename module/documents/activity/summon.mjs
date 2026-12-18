@@ -56,6 +56,16 @@ export default class SummonActivity extends ActivityMixin(BaseSummonActivityData
   }
 
   /* -------------------------------------------- */
+
+  /**
+   * Does this activity summon creatures by magic?
+   * @type {boolean}
+   */
+  get isMagical() {
+    return this.isSpell || !!this.item.system.properties?.has("mgc");
+  }
+
+  /* -------------------------------------------- */
   /*  Activation                                  */
   /* -------------------------------------------- */
 
@@ -258,6 +268,7 @@ export default class SummonActivity extends ActivityMixin(BaseSummonActivityData
     const prof = rollData.attributes?.prof ?? 0;
 
     // Add flags
+    tokenUpdates.flags = { dnd5e: { summon: { magical: this.isMagical } } };
     actorUpdates["flags.dnd5e.summon"] = {
       level: this.relevantLevel,
       mod: rollData.mod,

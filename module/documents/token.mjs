@@ -613,6 +613,18 @@ export default class TokenDocument5e extends SystemFlagsMixin(foundry.documents.
   /* -------------------------------------------- */
 
   /** @inheritDoc */
+  async _preUpdate(changed, options, user) {
+    if ( (await super._preUpdate(changed, options, user)) === false ) return false;
+
+    // Once revealed, a token subsequently hidden by the GM must stay hidden when antimagic ends.
+    if ( (changed.hidden === false) && this.getFlag("dnd5e", "antimagicSuppressed") ) {
+      foundry.utils.setProperty(changed, "flags.dnd5e.-=antimagicSuppressed", null);
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
     const distance = foundry.utils.getProperty(options, "dnd5e.fall.distance");
