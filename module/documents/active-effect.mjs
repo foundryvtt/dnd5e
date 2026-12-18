@@ -1247,12 +1247,12 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
    */
   async getSheetContext() {
     this.updateDuration();
-    const { id, name, img, disabled, duration } = this;
+    const { id, name, img, disabled, duration, uuid } = this;
     let source = await this.getSource();
     if ( source instanceof RegionBehavior ) source = this.getSourceActor() ?? source;
     const special = this.getSpecialDurationParts();
     return {
-      id, name, img, disabled, duration, source,
+      id, name, img, disabled, duration, source, uuid,
       changes: await Promise.all(this.changes.map(change => this.getSheetChangeContext(change))),
       durationIcon: special?.icon ?? "fa-clock",
       durationParts: special ? [special.label] : this.getDurationParts(),

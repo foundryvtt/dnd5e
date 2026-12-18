@@ -1845,7 +1845,10 @@ dialog.dnd5e2 {
 /*  Effect Source Dialog                        */
 /* -------------------------------------------- */
 
-.effect-source-dialog .window-content > section.flexcol { gap: var(--dnd5e-spacer-12); }
+.effect-source-dialog {
+  fieldset ul { margin: 0; }
+  .window-content > section.flexcol { gap: var(--dnd5e-spacer-12); }
+}
 
 /* -------------------------------------------- */
 /*  Create Document Dialog                      */
@@ -1990,6 +1993,15 @@ dialog.dnd5e2 {
         inline-size: 15px;
         text-align: center;
       }
+    }
+  }
+
+  .condition, .item {
+    transition: background 250ms ease, box-shadow 250ms ease;
+
+    &.highlighted {
+      background: var(--dnd5e-condition-hover);
+      box-shadow: inset 3px 0 var(--dnd5e-color-gold);
     }
   }
 }

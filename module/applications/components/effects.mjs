@@ -97,6 +97,8 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
           event.preventDefault();
           this._onAction(event.currentTarget, event.currentTarget.dataset.action, { event });
         });
+        control.addEventListener("pointerenter", this._onHoverCondition.bind(this));
+        control.addEventListener("pointerleave", this._onHoverCondition.bind(this));
       }
     }
 
@@ -314,6 +316,23 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
         return this._onToggleExpand(target, { effect });
       case "unfavorite":
         return this.document.system.removeFavorite(foundry.utils.buildRelativeUuid(effect, this.document));
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Highlight the sources of a given condition when hovering.
+   * @param {PointerEvent} event  The hover event.
+   * @protected
+   */
+  _onHoverCondition({ currentTarget, type }) {
+    this.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    if ( type === "pointerleave" ) return;
+    for ( const effect of this.document.getStatusSources(currentTarget.dataset.conditionId) ) {
+      const row = this.querySelector(`[data-uuid="${effect.uuid}"]`)
+        ?? this.querySelector(`[data-condition-id="${effect.system.type}"]`);
+      if ( row !== currentTarget ) row?.classList.add("highlighted");
     }
   }
 
