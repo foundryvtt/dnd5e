@@ -529,21 +529,38 @@ export default function ActivityMixin(Base) {
      */
     async _prepareUsageScaling(usageConfig, messageConfig, item) {
       const levelingFlag = this.item.getFlag("dnd5e", "spellLevel");
+      const itemUpdates = {};
       if ( levelingFlag ) {
         usageConfig.scaling = Math.max(0, levelingFlag.value - levelingFlag.base);
       } else if ( this.isSpell ) {
-        const level = this.actor.system.spells?.[usageConfig.spell?.slot]?.level;
-        if ( level ) usageConfig.scaling = level - item.system.level;
+        let level = this.actor.system.spells?.[usageConfig.spell?.slot]?.level;
+        if ( level ) {
+          if ( usageConfig.spell?.empower && (this.item.system.level !== 0) ) {
+            // Clamp empowered slot to possible spell levels & adjust empower value to match actual change
+            const newLevel = Math.clamp(level + usageConfig.spell.empower, 1, CONFIG.DND5E.spellLevels.max);
+            level += usageConfig.spell.empower = newLevel - level;
+            foundry.utils.setProperty(messageConfig, "data.system.empowered", usageConfig.spell.empower);
+            // TODO: Move to `dnd5e.scaling.empower` if https://github.com/foundryvtt/dnd5e/pull/7867 is merged
+            if ( usageConfig.spell.empower !== item.flags.dnd5e?.empowered ) {
+              itemUpdates["flags.dnd5e.empowered"] = usageConfig.spell.empower;
+            }
+          }
+          usageConfig.scaling = level - item.system.level;
+        }
       }
 
       if ( usageConfig.scaling ) {
         foundry.utils.setProperty(messageConfig, "data.system.scaling", usageConfig.scaling);
         if ( usageConfig.scaling !== item.flags.dnd5e?.scaling ) {
-          item.actor._embeddedPreparation = true;
-          item.updateSource({ "flags.dnd5e.scaling": usageConfig.scaling });
-          delete item.actor._embeddedPreparation;
-          item.prepareFinalAttributes();
+          itemUpdates["flags.dnd5e.scaling"] = usageConfig.scaling;
         }
+      }
+
+      if ( !foundry.utils.isEmpty(itemUpdates) ) {
+        item.actor._embeddedPreparation = true;
+        item.updateSource(itemUpdates);
+        delete item.actor._embeddedPreparation;
+        item.prepareFinalAttributes();
       }
     }
 
@@ -642,7 +659,7 @@ export default function ActivityMixin(Base) {
       else if ( ((config.consume === true) || config.consume.spellSlot)
         && this.requiresSpellSlot && this.consumption.spellSlot ) {
         const spellcasting = CONFIG.DND5E.spellcasting[this.item.system.method];
-        const effectiveLevel = this.item.system.level + (config.scaling ?? 0);
+        const effectiveLevel = this.item.system.level + (config.scaling ?? 0) - (config.spell?.empower ?? 0);
         const slot = config.spell?.slot ?? spellcasting?.getSpellSlotKey(effectiveLevel) ?? this.item.system.method;
         const slotData = this.actor.system.spells?.[slot];
         if ( slotData ) {
@@ -1126,7 +1143,8 @@ export default function ActivityMixin(Base) {
      */
     _prepareConsumeResourceUsageConfig(event, message) {
       const scaling = message.system.scaling;
-      return { consume: true, event, scaling };
+      const spell = message.system.empowered ? { empower: message.system.empowered } : undefined;
+      return { consume: true, event, scaling, spell };
     }
 
     /* -------------------------------------------- */
