@@ -1,0 +1,21 @@
+<section class="flexcol">
+    {{> "dnd5e.formlist" formSections }}
+
+    {{#if items}}
+    <div class="note warn">{{ localize "DND5E.EFFECT.Status.DeleteDialog.itemsWarning" }}</div>
+    <fieldset>
+        <legend>{{ localize "DOCUMENT.Items" }}</legend>
+        <ul>
+            {{#each items}}
+            <li>
+            {{#if contentLink}}
+            {{{ contentLink }}}
+            {{else}}
+            <span>{{ localize "DND5E.EFFECT.Status.DeleteDialog.unknownItem" }}</span>
+            {{/if}}
+            </li>
+            {{/each}}
+        </ul>
+    </fieldset>
+    {{/if}}
+</section>
