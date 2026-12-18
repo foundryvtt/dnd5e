@@ -1,7 +1,7 @@
 import aggregateDamageRolls from "../../dice/aggregate-damage-rolls.mjs";
 import simplifyRollFormula from "../../dice/simplify-roll-formula.mjs";
 import AppliedRules from "../../documents/applied-rules.mjs";
-import { safePropertyExists, staticID } from "../../utils.mjs";
+import { safePropertyExists, simplifyBonus, staticID } from "../../utils.mjs";
 import FormulaField from "../fields/formula-field.mjs";
 import IdentifierField from "../fields/identifier-field.mjs";
 import ActivationField from "../shared/activation-field.mjs";
@@ -891,6 +891,11 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
     rollData.activity = { ...this };
     rollData.consumed = this.item.flags.dnd5e?.consumed;
     rollData.mod = this.actor?.system.abilities?.[options.roll?.ability ?? this.ability]?.mod ?? 0;
+    const { abilityModifier } = this.item.system;
+    if ( abilityModifier ) {
+      const mod = this.actor?.system.abilities?.[this.spellcastingAbility]?.mod ?? 0;
+      rollData.mod = simplifyBonus(abilityModifier, { ...rollData, mod });
+    }
     return rollData;
   }
 

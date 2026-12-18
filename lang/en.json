@@ -1619,15 +1619,19 @@
       "challenge": {
         "attack": {
           "label": "Attack Bonus",
-          "hint": "Flat to hit bonus in place of the spell's normal attack bonus."
+          "hint": "Formula to use in place of the spell's normal attack bonus."
         },
         "save": {
           "label": "Save DC",
-          "hint": "Flat DC to use in place of the spell's normal save DC."
+          "hint": "Formula to use in place of the spell's normal save DC."
+        },
+        "modifier": {
+          "label": "Spellcasting Modifier",
+          "hint": "Formula to use in place of the spell's normal modifier."
         },
         "override": {
           "label": "Override Values",
-          "hint": "Override the spell's normal attack bonus & DC when casting."
+          "hint": "Override the spell's normal attack bonus, save DC, or spellcasting modifier when casting."
         }
       },
       "level": {
