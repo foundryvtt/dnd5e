@@ -1381,9 +1381,8 @@ export default class ActiveEffect5e extends DependentDocumentMixin(
     if ( embedHTML ) return embedHTML;
     const enriched = await TextEditor.enrichHTML(this.description ?? "", {
       ...options,
-      relativeTo: this
-      // TODO: Use this once https://github.com/foundryvtt/dnd5e/issues/5758 is resolved
-      // rollData: this.getRollData()
+      relativeTo: this,
+      rollData: this.getRollData()
     });
     const container = document.createElement("div");
     container.innerHTML = enriched;
