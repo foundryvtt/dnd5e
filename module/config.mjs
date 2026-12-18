@@ -1040,8 +1040,8 @@ DND5E.activityActivationTypes = {
     group: "DND5E.ACTIVATION.Category.Rest",
     passive: true
   },
-  bothRest: {
-    label: "DND5E.ACTIVATION.Type.BothRest.Label",
+  anyRest: {
+    label: "DND5E.ACTIVATION.Type.AnyRest.Label",
     group: "DND5E.ACTIVATION.Category.Rest",
     passive: true
   },
@@ -3009,7 +3009,7 @@ DND5E.restTypes = {
     label: "DND5E.REST.Short.Label",
     icon: "fa-solid fa-utensils",
     dialogClass: ShortRestDialog,
-    activationPeriods: ["bothRest", "shortRest"],
+    activationPeriods: ["anyRest", "shortRest"],
     expiryEvents: ["shortRest"],
     recoverPeriods: ["sr"],
     recoverSpellSlotTypes: new Set(["pact"])
@@ -3025,7 +3025,7 @@ DND5E.restTypes = {
     icon: "fa-solid fa-campground",
     dialogClass: LongRestDialog,
     newDay: true,
-    activationPeriods: ["bothRest", "longRest"],
+    activationPeriods: ["anyRest", "longRest"],
     expiryEvents: ["longRest", "shortRest"],
     recoverHitDice: true,
     recoverHitPoints: true,
