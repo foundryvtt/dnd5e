@@ -1021,6 +1021,7 @@ items:
         spent: 0
         recovery:
           - period: recharge
+            formula: '5'
             type: recoverAll
         max: '1'
       description:

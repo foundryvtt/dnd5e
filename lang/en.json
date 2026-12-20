@@ -262,6 +262,9 @@
       "Header": "Actions",
       "Label": "Action"
     },
+    "AnyRest": {
+      "Label": "End of a Short or Long Rest"
+    },
     "BonusAction": {
       "Header": "Bonus Actions",
       "Label": "Bonus Action"
@@ -1700,9 +1703,16 @@
   "LeftClick": "Left Click",
   "LockHint": "Middle-click to lock",
   "MiddleClick": "Middle Click",
+  "MoreControls": "More controls",
   "Name": "Enable Control Hints",
+  "SkipDialogsHint": "Hold <kbd>{key}</kbd> to skip dialogs",
   "Activity": {
-    "FastForwardHint": "<kbd>Shift</kbd> + <left-click> the item to skip this dialog"
+    "FastForwardHint": "<kbd>{key}</kbd> + <left-click> the activity to skip dialogs"
+  },
+  "Key": {
+    "Alt": "Alt",
+    "Control": "Control",
+    "Shift": "Shift"
   }
 },
 "DND5E.Challenge": "Challenge",
@@ -2494,6 +2504,8 @@
   },
   "Resistance": {
     "Falling": "Falling",
+    "Magical": "Magical",
+    "Spells": "Spells",
     "UniqueCategory": "Unique Types"
   },
   "Scaling": {
@@ -2518,7 +2530,8 @@
     "Radiant": "Radiant",
     "Slashing": "Slashing",
     "Thunder": "Thunder"
-  }
+  },
+  "Types": "Damage Types"
 },
 
 "DND5E.Damage": "Damage",
@@ -2554,7 +2567,6 @@
 "DND5E.DamageRoll": "Damage Roll",
 "DND5E.DamageThreshold": "Damage Threshold",
 "DND5E.DamageType": "Damage Type",
-"DND5E.DamageTypes": "Damage Types",
 
 "DND5E.Dawn": "Dawn",
 "DND5E.Day": "Day",
@@ -2758,34 +2770,47 @@
       "D20": "D20 Tests",
       "Damage": "Damage Rolls",
       "Healing": "Healing Rolls",
+      "HitPointDice": "Hit Point Dice Rolls",
       "Save": "Saving Throws"
     },
     "Label": "Change",
     "Title": "{effect} Change #{number}",
     "Type": {
       "Advantage": {
+        "Hint": "Add a source of advantage or disadvantage for a d20 roll.",
         "Label": "Advantage Mode"
       },
       "Bonus": {
+        "Hint": "Add a bonus to a roll.",
         "Label": "Bonus"
       },
       "DowngradeImmunityResistance": {
+        "Hint": "When applying damage, treat the target's immunity as resistance and ignore the target's resistance to a damage type.",
         "Label": "Downgrade Immunity & Resistance"
       },
       "IgnoreImmunity": {
+        "Hint": "When applying damage, ignore the target's immunity to a damage type.",
         "Label": "Ignore Immunity"
       },
       "IgnoreResistance": {
+        "Hint": "When applying damage, ignore the target's resistance to a damage type.",
         "Label": "Ignore Resistance"
       },
       "IgnoreVulnerability": {
+        "Hint": "When applying damage, ignore the target's vulnerability to a damage type.",
         "Label": "Ignore Vulnerability"
       },
       "Maximum": {
+        "Hint": "Set the maximum value that can be rolled by the main die.",
         "Label": "Roll Maximum"
       },
       "Minimum": {
+        "Hint": "Set the minimum value that can be rolled by the main die.",
         "Label": "Roll Minimum"
+      },
+      "Modifier": {
+        "Hint": "Add modifiers to the main dice of a roll such as 'xo' or 'rr'.",
+        "Label": "Roll Modifier"
       }
     }
   },
@@ -3499,13 +3524,28 @@
 
 "DND5E.FORWARD": {
   "FIELDS": {
-    "activity": {
-      "label": "Triggered Activity"
+    "forward": {
+      "label": "Forward Target",
+      "item": {
+        "label": "Target Item",
+        "hint": "Item identifier, type-prefixed identifier, or UUID of the item containing the activity, linked automatically to the matching item on the actor. Leave blank to use this item."
+      },
+      "activity": {
+        "label": "Target Activity",
+        "hint": "Activity ID on the target item. If left blank when targeting another item, the activity will be chosen when used."
+      }
     }
   },
-  "Hint": "Trigger another activity on this item with different consumption & scaling details.",
+  "Target": {
+    "Activity": {
+      "Placeholder": "Activity ID"
+    }
+  },
+  "Hint": "Trigger another activity from this item or another item you possess, with different consumption and scaling details.",
   "Title": "Forward",
   "Warning": {
+    "InvalidActivity": "{activity} on {item} targets an unavailable activity ({targetActivity}) on {targetItem}.",
+    "ItemNotFound": "Target item {target} was not found on this actor.",
     "NoActivity": "Linked activity must be configured before Forward activity can be used."
   }
 },
@@ -3696,6 +3736,7 @@
 "DND5E.HalfProficient": "Half Proficient",
 
 "DND5E.HEAL": {
+  "All": "All Healing",
   "FIELDS": {
     "healing": {
       "label": "Healing",
@@ -3757,7 +3798,14 @@
     "MaximumShort": "Max HP",
     "Temporary": "Temporary Hit Points",
     "TemporaryShort": "Temp HP"
-  }
+  },
+  "Types": "Healing Types"
+},
+
+"DND5E.HealingModification": {
+  "Label": "Healing Modification",
+  "Hint": "Formulas for amounts that will be added to typed healing applied to this actor. Negative values will reduce the healing given.",
+  "Formatter": "{name} Healing Modification"
 },
 
 "DND5E.Height": "Height",
@@ -5895,6 +5943,28 @@
     "other": "Traits",
     "title": "Traits"
   },
+  "Healing": {
+    "Immunity": {
+      "one": "Healing Nullification",
+      "other": "Healing Nullifications",
+      "title": "Healing Nullification"
+    },
+    "Modification": {
+      "one": "Healing Modification",
+      "other": "Healing Modifications",
+      "title": "Healing Modification"
+    },
+    "Resistance": {
+      "one": "Healing Halving",
+      "other": "Healing Halvings",
+      "title": "Healing Halving"
+    },
+    "Vulnerability": {
+      "one": "Healing Doubling",
+      "other": "Healing Doublings",
+      "title": "Healing Doubling"
+    }
+  },
   "Language": {
     "one": "Language",
     "other": "Languages",
@@ -7053,8 +7123,8 @@
 "SETTINGS.5eNoAdvancementsL": "Do not prompt for level-up or character creation choices.",
 "SETTINGS.5eNoConcentrationN": "Disable concentration tracking",
 "SETTINGS.5eNoConcentrationL": "Disable the system's automated tracking of concentration.",
-"SETTINGS.5eNoExhaustionN": "Disable exhaustion automation",
-"SETTINGS.5eNoExhaustionL": "Disable the system's automation of exhaustion effects.",
+"SETTINGS.5eNoConditionsN": "Disable condition automation",
+"SETTINGS.5eNoConditionsL": "Disable the system's automation of condition effects.",
 "SETTINGS.5eGridAlignedSquareTemplatesL": "When square templates are created as the result of casting a spell or using an item, they will be locked to the grid alignment and unable to be rotated.",
 "SETTINGS.5eGridAlignedSquareTemplatesN": "Grid-Aligned Square Templates",
 "SETTINGS.DND5E": {

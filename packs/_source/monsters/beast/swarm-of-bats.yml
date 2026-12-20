@@ -821,10 +821,13 @@ items:
         system:
           changes:
             - key: system.attributes.senses.blindsight
-              type: multiply
-              value: 1 - @statuses.deafened
+              type: override
+              value: 0
               phase: initial
               priority: null
+              conditions: '{"k":"statuses.deafened","v":1}'
+              _id: NoBlindsight0000
+              replacement: ''
         disabled: false
         start: null
         duration:

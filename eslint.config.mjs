@@ -20,7 +20,6 @@ export default defineConfig([
     },
     plugins: { dnd5e, jsdoc, "@stylistic": stylistic },
     rules: {
-      "@stylistic/array-bracket-spacing": ["warn", "never"],
       "array-callback-return": "warn",
       "@stylistic/arrow-spacing": "warn",
       "@stylistic/comma-dangle": ["warn", "never"],
@@ -159,6 +158,7 @@ export default defineConfig([
       }],
       "@stylistic/spaced-comment": "warn",
 
+      "dnd5e/bracket-spacing": "warn",
       "dnd5e/space-in-control-flow-parens": "warn",
 
       "jsdoc/check-access": "warn",

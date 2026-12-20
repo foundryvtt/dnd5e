@@ -100,7 +100,7 @@ export default class ItemMessageData extends ChatMessageDataModel {
 
   /** @override */
   async _prepareContext(options) {
-    const {concealed, description, item, showIdentity, subtitle} = this;
+    const { concealed, description, item, showIdentity, subtitle } = this;
     return {
       concealed, description, item,
       rows: {

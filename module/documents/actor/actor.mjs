@@ -14,6 +14,7 @@ import {
   convertTime, defaultUnits, formatLength, formatNumber, formatTime, getPluralLocalizationKey, simplifyBonus, staticID
 } from "../../utils.mjs";
 import ActiveEffect5e from "../active-effect.mjs";
+import AppliedRules from "../applied-rules.mjs";
 import Item5e from "../item.mjs";
 import SystemDocumentMixin from "../mixins/document.mjs";
 import Proficiency from "./proficiency.mjs";
@@ -177,7 +178,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
   get spellcastingAbility() {
     if ( this._lazy.spellcastingAbility !== undefined ) return this._lazy.spellcastingAbility;
     return this._lazy.spellcastingAbility = Object.values(this.spellcastingClasses).reduce((o, c) => {
-      const ability = c.system.spellcasting.ability;
+      const ability = c.spellcasting.ability;
       if ( this.system.abilities[ability]?.mod > o.mod ) return { ability, mod: this.system.abilities[ability].mod };
       return o;
     }, { ability: null, mod: -Infinity })?.ability ?? this.system.attributes?.spellcasting ?? "int";
@@ -888,39 +889,46 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       return false;
     };
 
-    const dm = this.system.traits?.dm ?? {};
     const rollData = this.getRollData({ deterministic: true });
-    const modifications = Object.entries(dm.amount ?? {}).reduce((obj, [type, formula]) => {
-      obj[type] = simplifyBonus(formula, rollData);
-      return obj;
-    }, {});
+    const resolvedModifications = {
+      damage: Object.entries(this.system.traits?.dm?.amount ?? {}).reduce((obj, [type, formula]) => {
+        obj[type] = simplifyBonus(formula, rollData);
+        return obj;
+      }, {}),
+      healing: Object.entries(this.system.traits?.hm?.amount ?? {}).reduce((obj, [type, formula]) => {
+        obj[type] = simplifyBonus(formula, rollData);
+        return obj;
+      }, {})
+    };
     const recordModification = (changes, type) => {
       const isSpecial = !(type in CONFIG.DND5E.damageTypes) && !(type in CONFIG.DND5E.healingTypes) && (type !== "ALL");
       this.#setDamageActive(
         "modification", changes, type === "ALL" ? "all" : isSpecial ? "special" : "type", isSpecial ? type : null
       );
     };
-    const applyModification = (d, type) => {
-      if ( this.#changeIsIgnored("modification", type, { options }) ) return;
+    const applyModification = (d, type, modifications, o) => {
+      if ( this.#changeIsIgnored("modification", type, o) ) return;
       recordModification(d.active, type);
       const originalValue = d.value;
       if ( Math.sign(d.value) !== Math.sign(d.value + modifications[type]) ) d.value = 0;
       else d.value += modifications[type];
       modifications[type] += originalValue - d.value;
     };
-    const handleModifications = (d, handler) => {
+    const handleModifications = (d, handler, o) => {
       if ( CONFIG.DND5E.damageTypes[d.type]?.isPhysical && d.properties?.size
-        && dm.bypasses?.intersection(d.properties).size ) return;
-      if ( modifications[d.type] ) handler(d, d.type);
-      for ( const [key, { filter }] of Object.entries(CONFIG.DND5E.damageResistanceTypes) ) {
-        if ( filter.check(d) && modifications[key] ) handler(d, key);
+        && this.system.traits?.dm?.bypasses?.intersection(d.properties).size ) return;
+      const modifications = resolvedModifications[o.isHealing ? "healing" : "damage"];
+      if ( modifications[d.type] ) handler(d, d.type, modifications, o);
+      const resistanceTypes = o.isHealing ? CONFIG.DND5E.healingResistanceTypes : CONFIG.DND5E.damageResistanceTypes;
+      for ( const [key, { filter }] of Object.entries(resistanceTypes) ) {
+        if ( filter && filter.check(d) && modifications[key] ) handler(d, key, modifications, o);
       }
-      if ( !(d.type in CONFIG.DND5E.healingTypes) && modifications.ALL ) handler(d, "ALL");
+      if ( modifications.ALL ) handler(d, "ALL", modifications, o);
     };
-    const recordDamage = (d, category, changes, options) => {
-      const source = this.#changeHasEffect(category, d, options);
-      if ( source ) this.#setDamageActive(category, changes, source.type, source.subtype);
-      return !!source;
+    const recordDamage = (d, category, changes, o) => {
+      const sources = this.#changeHasEffect(category, d, o);
+      sources.forEach(s => this.#setDamageActive(category, changes, s.type, s.subtype));
+      return sources.length > 0;
     };
 
     for ( const d of damages ) {
@@ -928,32 +936,34 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       d.potential ??= {};
       d.potential.multiplier ??= 1;
 
-      recordDamage(d, "immunity", d.potential);
-      recordDamage(d, "resistance", d.potential);
-      recordDamage(d, "vulnerability", d.potential);
-      handleModifications(d, (d, type) => recordModification(d.potential, type));
+      const o = { isHealing: d.type === "maximum" ? treatAs === "healing" : (d.type in CONFIG.DND5E.healingTypes) };
+      recordDamage(d, "immunity", d.potential, o);
+      recordDamage(d, "resistance", d.potential, o);
+      recordDamage(d, "vulnerability", d.potential, o);
+      handleModifications(d, (d, type) => recordModification(d.potential, type), o);
+      o.options = options;
 
       // Skip damage types with immunity
-      if ( skipped(d.type) || recordDamage(d, "immunity", d.active, { options }) ) {
+      if ( skipped(d.type) || recordDamage(d, "immunity", d.active, o) ) {
         d.value = 0;
         d.active.multiplier = 0;
         continue;
       }
 
       // Apply damage modification
-      handleModifications(d, applyModification);
+      handleModifications(d, applyModification, o);
 
       let damageMultiplier = multiplier;
       let appliedDamage = d.value * multiplier;
 
       // Apply damage resistance
-      if ( recordDamage(d, "resistance", d.active, { options }) ) {
+      if ( recordDamage(d, "resistance", d.active, o) ) {
         damageMultiplier /= 2;
         appliedDamage = Math.trunc(appliedDamage / 2);
       }
 
       // Apply damage vulnerability
-      if ( recordDamage(d, "vulnerability", d.active, { options }) ) {
+      if ( recordDamage(d, "vulnerability", d.active, o) ) {
         damageMultiplier *= 2;
         appliedDamage *= 2;
       }
@@ -1010,42 +1020,44 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
    * @param {DamageAffectCategory} category                  Type of change that should be considered.
    * @param {DamageDescription} damage                       Damage description to consider or a specific type.
    * @param {object} [options={}]
+   * @param {boolean} [options.isHealing]                    Is this damage being calculated from a healing roll?
    * @param {DamageApplicationOptions} [options.options={}]  Damage application options.
-   * @returns {{ type: "type"|"special", [subtype]: string }|null}
+   * @returns {{ type: "type"|"special", [subtype]: string }[]}
    */
-  #changeHasEffect(category, damage, { options={} }={}) {
-    const config = this.system.traits?.[`d${category.slice(0, 1)}`];
+  #changeHasEffect(category, damage, { isHealing, options={} }={}) {
+    const type = damage.type;
+    const config = this.system.traits?.[`${isHealing ? "h" : "d"}${category.slice(0, 1)}`];
     const downgrade = type => (options.downgrade === true) || options.downgrade?.has?.(type)
       || options.downgrade?.has?.("ALL");
-    const type = damage.type;
-    const isHealingType = type in CONFIG.DND5E.healingTypes;
+    const o = { isHealing, options };
+    const sources = [];
+
+    // Check filters against special resistance types
+    const resistanceTypes = isHealing ? CONFIG.DND5E.healingResistanceTypes : CONFIG.DND5E.damageResistanceTypes;
+    for ( const [key, { filter }] of Object.entries(resistanceTypes) ) {
+      if ( !config?.value.has(key) || this.#changeIsIgnored(category, key, o) ) continue;
+      if ( filter && filter.check(damage) ) sources.push({ type: "special", subtype: key });
+    }
 
     // If category is resistance, check for downgraded immunities
     if ( category === "resistance" ) {
-      if ( downgrade(type) && this.#hasImmunity(type, options) ) return { type: "type" };
+      if ( downgrade(type) && this.#hasImmunity(type, o) ) return [{ type: "type" }, ...sources];
       for ( const [key, { filter }] of Object.entries(CONFIG.DND5E.damageResistanceTypes) ) {
-        if ( !downgrade(key) || !this.system.traits?.di?.value.has(key) || !filter.check(damage) ) continue;
-        if ( this.#hasImmunity(key, options) ) return { type: "special", subtype: key };
+        if ( !downgrade(key) || !this.system.traits?.di?.value.has(key) || !filter || !filter.check(damage) ) continue;
+        if ( this.#hasImmunity(key, o) ) return [{ type: "special", subtype: key }, ...sources];
       }
     }
 
     // If damage type is physical and bypass present in properties, skip further checks
     if ( CONFIG.DND5E.damageTypes[type]?.isPhysical && damage.properties?.size
-      && config?.bypasses?.intersection(damage.properties)?.size ) return null;
+      && config?.bypasses?.intersection(damage.properties)?.size ) return sources;
 
     // If specific damage type isn't ignored and actor either has all damage in this category
     // (healing types are excluded from "All Damage") or has specific damage type in this category
-    const o = { options };
     if ( !this.#changeIsIgnored(category, type, o)
-      && ((!isHealingType && config?.value.has("ALL")) || config?.value.has(type)) ) return { type: "type" };
+      && (config?.value.has("ALL") || config?.value.has(type)) ) sources.unshift({ type: "type" });
 
-    // Check filters against special resistance types
-    for ( const [key, { filter }] of Object.entries(CONFIG.DND5E.damageResistanceTypes) ) {
-      if ( !config?.value.has(key) || this.#changeIsIgnored(category, key, o) ) continue;
-      if ( filter.check(damage) ) return { type: "special", subtype: key };
-    }
-
-    return null;
+    return sources;
   }
 
   /* -------------------------------------------- */
@@ -1055,11 +1067,12 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
    * @param {DamageAffectCategory} category                  Type of change that should be considered.
    * @param {string} type                                    Specific damage type to consider.
    * @param {object} [options={}]
+   * @param {boolean} [options.isHealing]                    Is this damage being calculated from a healing roll?
    * @param {DamageApplicationOptions} [options.options={}]  Damage application options.
    * @param {boolean} [options.skipDowngrade=false]          Should downgrades not be taken into account?
    * @returns {boolean}
    */
-  #changeIsIgnored(category, type, { options={}, skipDowngrade=false }={}) {
+  #changeIsIgnored(category, type, { isHealing, options={}, skipDowngrade=false }={}) {
     const downgrade = type => (options.downgrade === true) || options.downgrade?.has?.(type)
       || options.downgrade?.has?.("ALL");
 
@@ -1074,7 +1087,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     if ( (category === "immunity") && downgrade(type) && !skipDowngrade ) return true;
 
     // When downgrading, resistances should be decided by whether immunity is applied
-    if ( (category === "resistance") && downgrade(type) && !this.#hasImmunity(type) ) return true;
+    if ( (category === "resistance") && downgrade(type) && !this.#hasImmunity(type, { isHealing }) ) return true;
 
     return false;
   }
@@ -1083,14 +1096,16 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
 
   /**
    * Whether this creature has immunity to the given damage type.
-   * @param {string} type                            The damage type.
-   * @param {DamageApplicationOptions} [options={}]  Options forwarded to #changeIsIgnored.
+   * @param {string} type                                    The damage type.
+   * @param {object} [options={}]
+   * @param {boolean} [options.isHealing]                    Is this damage being calculated from a healing roll?
+   * @param {DamageApplicationOptions} [options.options={}]  Options forwarded to #changeIsIgnored.
    * @returns {boolean}
    */
-  #hasImmunity(type, options={}) {
-    if ( this.#changeIsIgnored("immunity", type, { options, skipDowngrade: true }) ) return false;
-    const value = this.system.traits?.di?.value;
-    return (!(type in CONFIG.DND5E.healingTypes) && value?.has("ALL")) || value?.has(type);
+  #hasImmunity(type, { isHealing, options={} }={}) {
+    if ( this.#changeIsIgnored("immunity", type, { isHealing, options, skipDowngrade: true }) ) return false;
+    const value = this.system.traits?.[isHealing ? "hi" : "di"]?.value;
+    return value?.has("ALL") || value?.has(type);
   }
 
   /* -------------------------------------------- */
@@ -1129,7 +1144,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
 
     // Update the actor if the new amount is greater than the current
     const tmp = parseInt(hp.temp) || 0;
-    return amount > tmp ? this.update({"system.attributes.hp.temp": amount}) : this;
+    return amount > tmp ? this.update({ "system.attributes.hp.temp": amount }) : this;
   }
 
   /* -------------------------------------------- */
@@ -1337,7 +1352,8 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
   static async handleSavingThrowRequest(actor, request, config, { event }={}) {
     const data = {};
     foundry.utils.setProperty(data, "flags.dnd5e.requestResult", { actorUuid: actor.uuid, requestId: request.id });
-    const [roll] = (await actor.rollSavingThrow({ ...config, event }, {}, { data })) ?? [];
+    const rollConfig = await Actor5e.#resolveRollRequestConfig(config);
+    const [roll] = (await actor.rollSavingThrow({ ...rollConfig, event }, {}, { data })) ?? [];
     return roll?.parent ?? null;
   }
 
@@ -1354,8 +1370,26 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
   static async handleSkillCheckRequest(actor, request, config, { event }={}) {
     const data = {};
     foundry.utils.setProperty(data, "flags.dnd5e.requestResult", { actorUuid: actor.uuid, requestId: request.id });
-    const [roll] = (await actor.rollSkill({ ...config, event }, {}, { data })) ?? [];
+    const rollConfig = await Actor5e.#resolveRollRequestConfig(config);
+    const [roll] = (await actor.rollSkill({ ...rollConfig, event }, {}, { data })) ?? [];
     return roll?.parent ?? null;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Restore source documents from a stored group roll request.
+   * @param {object} config                 Stored roll configuration.
+   * @param {string} [config.activityUuid]  Source activity UUID.
+   * @param {string} [config.itemUuid]      Source item UUID.
+   * @returns {Promise<object>}             Roll configuration with resolved source documents.
+   */
+  static async #resolveRollRequestConfig({ activityUuid, itemUuid, ...config }) {
+    const [activity, item] = await Promise.all([fromUuid(activityUuid), fromUuid(itemUuid)]);
+    if ( activity?.item instanceof Item5e ) config.activity = activity;
+    if ( item instanceof Item5e ) config.item = item;
+    else if ( config.activity ) config.item = config.activity.item;
+    return config;
   }
 
   /* -------------------------------------------- */
@@ -1441,6 +1475,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const pace = TravelField.getTravelPaceMode(config.pace, config.skill);
 
     const rollData = this.getRollData({ roll: true });
+    const sourceData = config.activity?.getRollData() ?? config.item?.getRollData();
     rollData.roll = {
       ability: abilityId,
       proficient: dnd5e.dataModels.actor.CommonTemplate
@@ -1448,6 +1483,8 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       [type]: config[type],
       type
     };
+    if ( sourceData?.activity ) rollData.roll.activity = sourceData.activity;
+    if ( sourceData?.item ) rollData.roll.item = sourceData.item;
     const { advantage, disadvantage } = D20RollModificationField.combineFields(this.system, [
       `abilities.${abilityId}.check.roll`,
       "rolls.ability.check",
@@ -1456,7 +1493,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     ], {
       advantages: { count: Number(doubleProf) + Number(pace.advantage) },
       disadvantages: { count: Number(pace.disadvantage) },
-      rules: { category: "check", actor: this, rollData }
+      rules: { category: "check", actor: this, item: config.item, rollData }
     });
 
     const rollConfig = foundry.utils.mergeObject({
@@ -1536,6 +1573,9 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const originalProf = calculateSkillToolProficiency(hostActor, abilityId, process);
     if ( originalProf?.multiplier > prof.multiplier ) prof = originalProf;
     const rollData = this.getRollData({ roll: true });
+    const sourceData = process.activity?.getRollData() ?? process.item?.getRollData();
+    if ( sourceData?.activity ) rollData.roll.activity = sourceData.activity;
+    if ( sourceData?.item ) rollData.roll.item = sourceData.item;
     Object.assign(rollData.roll, {
       ability: abilityId,
       proficient: prof.multiplier >= 1,
@@ -1543,12 +1583,12 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       type: type
     });
 
-    const { bonus, maximum, minimum } = D20RollModificationField.combineFields(this.system, [
+    const { bonus, maximum, minimum, modifiers } = D20RollModificationField.combineFields(this.system, [
       `abilities.${abilityId}.check.roll`,
       "rolls.ability.check",
       `rolls.ability.${type}`,
       `${type}s.${type === "skill" ? process.skill : process.tool}.roll`
-    ], { rules: { category: "check", actor: this, rollData } });
+    ], { rules: { category: "check", actor: this, item: process.item, rollData } });
 
     let { parts, data } = CONFIG.Dice.D20Roll.constructParts({
       mod: ability?.mod,
@@ -1560,7 +1600,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     // Add condition reductions.
     this.addConditionRollReduction(parts, data);
 
-    config.options = CONFIG.Dice.D20Roll.mergeOptions({ maximum, minimum }, config.options ?? {});
+    config.options = CONFIG.Dice.D20Roll.mergeOptions({ maximum, minimum, modifiers }, config.options ?? {});
     config.parts = [...(config.parts ?? []), ...parts];
     config.data = { ...data, ...(config.data ?? {}) };
     config.data.abilityId = abilityId;
@@ -1664,6 +1704,9 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const abilityConfig = CONFIG.DND5E.abilities[config.ability];
 
     const rollData = this.getRollData({ roll: true });
+    const sourceData = config.activity?.getRollData() ?? config.item?.getRollData();
+    if ( sourceData?.activity ) rollData.roll.activity = sourceData.activity;
+    if ( sourceData?.item ) rollData.roll.item = sourceData.item;
     Object.assign(rollData.roll, {
       ability: config.ability,
       proficient: ability?.[type]?.prof?.multiplier >= 1,
@@ -1671,7 +1714,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     });
     const { bonus, ...options } = D20RollModificationField.combineFields(this.system, [
       `abilities.${config.ability}.${type}.roll`, `rolls.ability.${type}`
-    ], { rules: { category: type, actor: this, rollData } });
+    ], { rules: { category: type, actor: this, item: config.item, rollData } });
     let { parts, data } = CONFIG.Dice.D20Roll.constructParts({
       mod: ability?.mod,
       prof: ability?.[type].prof.hasProficiency ? ability[type].prof.term : null,
@@ -1920,7 +1963,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       proficient: init.prof.multiplier >= 1,
       type: "initiative"
     });
-    const { advantage, disadvantage, bonus, maximum, minimum } = D20RollModificationField.combineFields(this.system, [
+    const { bonus, ...additionalOptions } = D20RollModificationField.combineFields(this.system, [
       `abilities.${abilityId}.check.roll`, "attributes.init.roll", "rolls.ability.check"
     ], { rules: { category: "check", actor: this, rollData } });
     let { parts, data } = CONFIG.Dice.D20Roll.constructParts({
@@ -1941,8 +1984,8 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const scoreMode = game.settings.get("dnd5e", "initiativeScore");
     const useScore = (scoreMode === "all") || ((scoreMode === "npcs") && game.user.isGM && this.system.isNPC);
 
-    options = foundry.utils.mergeObject({
-      advantage, disadvantage, maximum, minimum,
+    options = CONFIG.Dice.D20Roll.mergeOptions({
+      ...additionalOptions,
       ability: abilityId,
       fixed: useScore ? init.score : undefined,
       flavor: options.flavor ?? _loc("DND5E.Initiative"),
@@ -2054,9 +2097,6 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
    * @returns {Promise<BasicRoll[]|null>}            The created Roll instances, or `null` if no hit die was rolled.
    */
   async rollHitDie(config={}, dialog={}, message={}) {
-    let formula;
-    let oldFormat = false;
-
     let cls = null;
 
     // NPCs only have one denomination
@@ -2090,12 +2130,19 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
         return null;
       }
     }
+
+    const rollData = this.getRollData({ roll: true });
+    Object.assign(rollData.roll, { hitDie: Number(config.denomination.slice(1)), type: "hitDie" });
     const rulesVersion = dnd5e.settings.rulesVersion;
     const minimumValue = rulesVersion === "modern" ? 1 : 0;
-    formula ??= `max(${minimumValue}, 1${config.denomination} + @abilities.con.mod)`;
+    const bonus = AppliedRules.collect("hitDie:bonus", this).filterWith(rollData).toFormula(["@abilities.con.mod"]);
+    const modifiers = AppliedRules.collect("hitDie:modifier", this).filterWith(rollData).toModifiers();
     const rollConfig = foundry.utils.deepClone(config);
     rollConfig.hookNames = [...(config.hookNames ?? []), "hitDie"];
-    rollConfig.rolls = [{ parts: [formula], data: this.getRollData() }].concat(config.rolls ?? []);
+    rollConfig.rolls = [{
+      parts: [`max(${minimumValue}, 1${config.denomination}${Array.from(modifiers).join("")} + ${bonus})`],
+      data: rollData
+    }].concat(config.rolls ?? []);
     rollConfig.subject = this;
 
     const dialogConfig = foundry.utils.mergeObject({
@@ -2106,7 +2153,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const messageConfig = foundry.utils.mergeObject({
       rollMode: CONFIG.Dice.BasicRoll.getMessageMode(),
       data: {
-        speaker: ChatMessage.implementation.getSpeaker({actor: this}),
+        speaker: ChatMessage.implementation.getSpeaker({ actor: this }),
         flavor,
         title: `${flavor}: ${this.name}`,
         type: "hitDie"
@@ -2115,7 +2162,6 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
 
     const rolls = await CONFIG.Dice.BasicRoll.build(rollConfig, dialogConfig, messageConfig);
     if ( !rolls.length ) return null;
-    const returnValue = oldFormat && rolls?.length ? rolls[0] : rolls;
 
     const updates = { actor: {}, class: {} };
     if ( rollConfig.modifyHitDice !== false ) {
@@ -2142,8 +2188,8 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
      * @param {object} data.updates.class  Updates that will be applied to the class.
      * @returns {boolean}                  Explicitly return `false` to prevent updates from being performed.
      */
-    if ( Hooks.call("dnd5e.rollHitDie", rolls, { subject: this, updates }) === false ) return returnValue;
-    if ( Hooks.call("dnd5e.rollHitDieV2", rolls, { subject: this, updates }) === false ) return returnValue;
+    if ( Hooks.call("dnd5e.rollHitDie", rolls, { subject: this, updates }) === false ) return rolls;
+    if ( Hooks.call("dnd5e.rollHitDieV2", rolls, { subject: this, updates }) === false ) return rolls;
 
     // Perform updates
     if ( !foundry.utils.isEmpty(updates.actor) ) await this.update(updates.actor);
@@ -2159,7 +2205,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
      */
     Hooks.callAll("dnd5e.postRollHitDie", rolls, { subject: this });
 
-    return returnValue;
+    return rolls;
   }
 
   /* -------------------------------------------- */
@@ -2174,9 +2220,15 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
    */
   async rollClassHitPoints(item, { chatMessage=true }={}) {
     if ( item.type !== "class" ) throw new Error("Hit points can only be rolled for a class item.");
+
+    const rollData = item.getRollData({ roll: true });
+    Object.assign(rollData.roll, { hitDie: Number(item.system.hd.denomination.slice(1)), type: "classHitPoints" });
+    const modifiers = AppliedRules.collect("hitDie:modifier", this).filterWith(rollData).toModifiers();
     const config = {
-      formula: `1${item.system.hd.denomination}`,
-      data: item.getRollData(),
+      formula: AppliedRules.collect("hitDie:bonus", this).filterWith(rollData).toFormula([
+        `1${item.system.hd.denomination}${Array.from(modifiers).join("")}`
+      ]),
+      data: rollData,
       chatMessage
     };
     const flavor = _loc("DND5E.ADVANCEMENT.HitPoints.Action.RollClass", { class: item.name });
@@ -3663,7 +3715,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const ActiveEffect = getDocumentClass("ActiveEffect");
     let created;
 
-    if ( hasLevels ) created = await ConditionData._applyDelta(statusId, this, { levels: options.levels ?? 1});
+    if ( hasLevels ) created = await ConditionData._applyDelta(statusId, this, { levels: options.levels ?? 1 });
     created ??= await super.toggleStatusEffect(statusId, options);
     const status = CONFIG.statusEffects[statusId];
     if ( !(created instanceof ActiveEffect) || !status.exclusiveGroup ) return created;

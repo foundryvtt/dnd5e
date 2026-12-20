@@ -218,7 +218,7 @@ export default class ContainerSheet extends ItemSheet5e {
       transformAll: (itemData, options) => this._onDropSingleItem(itemData, { ...options, event })
     });
     if ( this.item.folder ) toCreate.forEach(d => d.folder = this.item.folder.id);
-    return Item5e.createDocuments(toCreate, {pack: this.item.pack, parent: this.item.parent, keepId: true});
+    return Item5e.createDocuments(toCreate, { pack: this.item.pack, parent: this.item.parent, keepId: true });
   }
 
   /* -------------------------------------------- */
@@ -324,7 +324,7 @@ export default class ContainerSheet extends ItemSheet5e {
     }
 
     // Perform the sort
-    const sortUpdates = foundry.utils.performIntegerSort(item, {target, siblings});
+    const sortUpdates = foundry.utils.performIntegerSort(item, { target, siblings });
     const updateData = sortUpdates.map(u => {
       const update = u.update;
       update._id = u.target.id;
@@ -332,7 +332,7 @@ export default class ContainerSheet extends ItemSheet5e {
     });
 
     // Perform the update
-    Item.updateDocuments(updateData, {pack: this.item.pack, parent: this.item.actor});
+    Item.updateDocuments(updateData, { pack: this.item.pack, parent: this.item.actor });
   }
 
   /* -------------------------------------------- */

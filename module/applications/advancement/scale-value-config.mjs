@@ -68,7 +68,7 @@ export default class ScaleValueConfig extends AdvancementConfig {
     context.type = {
       ...type.metadata,
       fields: type.schema.fields,
-      options: Object.entries(TYPES).map(([value, d]) => ({ value, label: _loc(d.metadata.label )}))
+      options: Object.entries(TYPES).map(([value, d]) => ({ value, label: _loc(d.metadata.label ) }))
     };
 
     return context;

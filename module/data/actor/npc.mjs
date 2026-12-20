@@ -125,7 +125,7 @@ export default class NPCData extends CreatureTemplate {
           })
         }, { label: "DND5E.LegendaryResistance.Label" }),
         lair: new SchemaField({
-          value: new BooleanField({required: true, label: "DND5E.LAIR.Action.Uses"}),
+          value: new BooleanField({ required: true, label: "DND5E.LAIR.Action.Uses" }),
           initiative: new NumberField({
             required: true, integer: true, label: "DND5E.LAIR.Action.Initiative"
           }),

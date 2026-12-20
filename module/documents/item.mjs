@@ -13,7 +13,7 @@ import SpellData from "../data/item/spell.mjs";
 import ActivitiesTemplate from "../data/item/templates/activities.mjs";
 import PhysicalItemTemplate from "../data/item/templates/physical-item.mjs";
 import PropertyField from "../data/shared/property-field.mjs";
-import { staticID } from "../utils.mjs";
+import { areKeysPressed, staticID } from "../utils.mjs";
 import Scaling from "./scaling.mjs";
 import Proficiency from "./actor/proficiency.mjs";
 import SelectChoices from "./actor/select-choices.mjs";
@@ -758,8 +758,12 @@ export default class Item5e extends SystemDocumentMixin(foundry.documents.Item) 
       let dialogConfig = dialog;
       let messageConfig = message;
       let activity = activities[0];
-      if ( ((activities.length > 1) || chooseActivity) && !event?.shiftKey ) {
-        activity = await ActivityChoiceDialog.create(this, { sheet: dialog.options?.sheet });
+      const skipDialog = areKeysPressed(event, "skipDialogNormal")
+        || areKeysPressed(event, "skipDialogAdvantage")
+        || areKeysPressed(event, "skipDialogDisadvantage");
+      if ( ((activities.length > 1) || chooseActivity) && !skipDialog ) {
+        ({ activity, event } = (await ActivityChoiceDialog.create(this, { sheet: dialog.options?.sheet })) ?? {});
+        usageConfig.event = event;
       }
       if ( !activity ) return;
       return activity.use(usageConfig, dialogConfig, messageConfig);
@@ -1304,7 +1308,7 @@ export default class Item5e extends SystemDocumentMixin(foundry.documents.Item) 
         yes: { callback: (event, button) => {
           const deleteContents = button.form.elements.deleteContents.checked;
           this.delete({ ...operation, deleteContents });
-        }}
+        } }
       }, dialogOptions);
       if ( sheet ) return sheet._confirmDialog(config);
       return foundry.applications.api.DialogV2.confirm(config);

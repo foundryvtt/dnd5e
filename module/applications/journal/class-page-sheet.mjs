@@ -226,9 +226,9 @@ export default class JournalClassPageSheet extends JournalEntryPageHandlebarsShe
     const scaleValues = (item.advancement.byType.ScaleValue ?? []);
     const spellProgression = await this._getSpellProgression(item);
 
-    const headers = [[{content: _loc("DND5E.Level")}]];
-    if ( item.type === "class" ) headers[0].push({content: _loc("DND5E.ProficiencyBonus")});
-    if ( hasFeatures ) headers[0].push({content: _loc("DND5E.Features")});
+    const headers = [[{ content: _loc("DND5E.Level") }]];
+    if ( item.type === "class" ) headers[0].push({ content: _loc("DND5E.ProficiencyBonus") });
+    if ( hasFeatures ) headers[0].push({ content: _loc("DND5E.Features") });
     headers[0].push(...scaleValues.map(a => ({ content: a.name })));
     if ( spellProgression?.headers?.length > 1 ) {
       headers[0].forEach(h => h.rowSpan = 2);
@@ -239,9 +239,9 @@ export default class JournalClassPageSheet extends JournalEntryPageHandlebarsShe
     }
 
     const cols = [{ class: "level", span: 1 }];
-    if ( item.type === "class" ) cols.push({class: "prof", span: 1});
-    if ( hasFeatures ) cols.push({class: "features", span: 1});
-    if ( scaleValues.length ) cols.push({class: "scale", span: scaleValues.length});
+    if ( item.type === "class" ) cols.push({ class: "prof", span: 1 });
+    if ( hasFeatures ) cols.push({ class: "features", span: 1 });
+    if ( scaleValues.length ) cols.push({ class: "scale", span: scaleValues.length });
     if ( spellProgression?.cols?.length ) cols.push(...spellProgression.cols);
 
     const rows = [];
@@ -271,10 +271,10 @@ export default class JournalClassPageSheet extends JournalEntryPageHandlebarsShe
       }
 
       // Level & proficiency bonus
-      const cells = [{class: "level", content: modernStyle ? level : level.ordinalString()}];
-      if ( item.type === "class" ) cells.push({class: "prof", content: `+${Proficiency.calculateMod(level)}`});
-      if ( hasFeatures ) cells.push({class: "features", content: features.join(", ")});
-      scaleValues.forEach(s => cells.push({class: "scale", content: s.valueForLevel(level)?.display}));
+      const cells = [{ class: "level", content: modernStyle ? level : level.ordinalString() }];
+      if ( item.type === "class" ) cells.push({ class: "prof", content: `+${Proficiency.calculateMod(level)}` });
+      if ( hasFeatures ) cells.push({ class: "features", content: features.join(", ") });
+      scaleValues.forEach(s => cells.push({ class: "scale", content: s.valueForLevel(level)?.display }));
       const spellCells = spellProgression?.rows?.[level - 1];
       if ( spellCells ) cells.push(...spellCells);
 
@@ -317,7 +317,7 @@ export default class JournalClassPageSheet extends JournalEntryPageHandlebarsShe
         { content: _loc("JOURNALENTRYPAGE.DND5E.Class.SpellSlots") },
         { content: _loc("JOURNALENTRYPAGE.DND5E.Class.SpellSlotLevel") }
       ]];
-      table.cols = [{class: "spellcasting", span: 2}];
+      table.cols = [{ class: "spellcasting", span: 2 }];
 
       // Loop through each level, gathering "Spell Slots" & "Slot Level" for each one
       table.rows = [];
@@ -361,10 +361,10 @@ export default class JournalClassPageSheet extends JournalEntryPageHandlebarsShe
 
       // Prepare headers & columns
       table.headers = [
-        [{content: _loc("JOURNALENTRYPAGE.DND5E.Class.SpellSlotsPerSpellLevel"), colSpan: largestSlot}],
-        Array.fromRange(largestSlot, 1).map(spellLevel => ({content: spellLevel.ordinalString()}))
+        [{ content: _loc("JOURNALENTRYPAGE.DND5E.Class.SpellSlotsPerSpellLevel"), colSpan: largestSlot }],
+        Array.fromRange(largestSlot, 1).map(spellLevel => ({ content: spellLevel.ordinalString() }))
       ];
-      table.cols = [{class: "spellcasting", span: largestSlot}];
+      table.cols = [{ class: "spellcasting", span: largestSlot }];
       table.rows.reverse();
     }
 
@@ -643,12 +643,12 @@ export default class JournalClassPageSheet extends JournalEntryPageHandlebarsShe
     const type = this.type === item.type ? "linked" : item.type;
     switch ( type ) {
       case "linked":
-        await this.document.update({"system.item": item.uuid});
+        await this.document.update({ "system.item": item.uuid });
         break;
       case "subclass":
         const itemSet = this.document.system.subclassItems;
         itemSet.add(item.uuid);
-        await this.document.update({"system.subclassItems": Array.from(itemSet)});
+        await this.document.update({ "system.subclassItems": Array.from(itemSet) });
         break;
       default:
         return false;

@@ -4918,12 +4918,13 @@ items:
         type: base
         system:
           changes:
-            - key: system.attributes.movement.walk
+            - key: system.attributes.movement.bonus
               value: 10
               priority: null
               type: add
               phase: initial
               _id: Z6qzQqcHp0zwJCW9
+          conditions: '{"o":"NOT","v":{"k":"attributes.ac.equippedArmor.system.type.value","v":"heavy"}}'
         sort: 0
         start:
           combat: null
@@ -7253,7 +7254,7 @@ items:
               threshold: null
             flat: false
             type:
-              value: melee
+              value: ''
               classification: weapon
           damage:
             critical:

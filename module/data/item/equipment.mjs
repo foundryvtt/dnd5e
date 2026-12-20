@@ -74,7 +74,7 @@ export default class EquipmentData extends ItemDataModel.mixin(
     compendiumGearSource: true,
     hasEffects: true,
     enchantable: true
-  }, {inplace: false}));
+  }, { inplace: false }));
 
   /* -------------------------------------------- */
 

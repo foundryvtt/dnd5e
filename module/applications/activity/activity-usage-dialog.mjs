@@ -245,16 +245,18 @@ export default class ActivityUsageDialog extends Dialog5e {
     context.fields = [];
     context.notes = [];
 
-    const activationConfig = CONFIG.DND5E.activityActivationTypes[this.activity.activation.type];
+    const { linkedActivity: linked } = context;
+    const activating = linked?.type === "forward" ? linked : this.activity;
+    const activationConfig = CONFIG.DND5E.activityActivationTypes[activating.activation.type];
     if ( activationConfig?.consume && this._shouldDisplay("consume.action") ) {
       const { property } = activationConfig.consume;
-      const containsConsumption = this.activity.consumption.targets.find(t => {
+      const containsConsumption = activating.consumption.targets.find(t => {
         return (t.type === "attribute") && (t.target === `${property}.value`);
       });
       const current = foundry.utils.getProperty(this.actor.system, property);
       if ( current && !containsConsumption ) {
         const value = (this.config.consume !== false) && (this.config.consume?.action !== false);
-        const warn = (current.value < this.activity.activation.value) && value;
+        const warn = (current.value < activating.activation.value) && value;
         context.fields.push({
           value, warn,
           field: new BooleanField({
@@ -267,8 +269,8 @@ export default class ActivityUsageDialog extends Dialog5e {
                 { number: `<strong>${formatNumber(current.value)}</strong>` }
               ),
               cost: _loc(
-                getPluralLocalizationKey(this.activity.activation.value, pr => `${activationConfig.counted}.${pr}`),
-                { number: `<strong>${formatNumber(this.activity.activation.value)}</strong>` }
+                getPluralLocalizationKey(activating.activation.value, pr => `${activationConfig.counted}.${pr}`),
+                { number: `<strong>${formatNumber(activating.activation.value)}</strong>` }
               )
             })
           }),

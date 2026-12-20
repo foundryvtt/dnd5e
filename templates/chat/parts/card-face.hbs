@@ -54,4 +54,13 @@
     {{> "dnd5e.card-buttons" }}
     {{> "dnd5e.card-buttons" buttonGroups=additionalButtons rowIcon="fa-toolbox"
         rowLabel="DND5E.CHATMESSAGE.Row.Additional" }}
+
+    {{!-- Control Hint --}}
+    {{#if controlHint}}
+    <div class="control-hint skip-hint">
+        {{{ controlHint }}}
+        <span>&bull;</span>
+        <a data-action="showControls">{{ localize "DND5E.Controls.MoreControls" }}</a>
+    </div>
+    {{/if}}
 </div>

@@ -53,7 +53,8 @@ export default class HealActivity extends ActivityMixin(BaseHealActivityData) {
       label: {
         short: "DND5E.HEAL.HealingButton.Short",
         value: "DND5E.HEAL.HealingButton.Full"
-      }
+      },
+      skippable: true
     }].concat(super._usageChatButtons(message));
   }
 

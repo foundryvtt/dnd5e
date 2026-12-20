@@ -1,49 +1,49 @@
 .activity.sheet {
-  max-block-size: 85vh;
+  max-block-size: 85vb;
   body.detached & { max-block-size: unset; }
-  .window-content { overflow-y: auto; }
+  .window-content { overflow-block: auto; }
 
   .additional-tray {
-    margin-block-start: 4px;
+    margin-block-start: var(--dnd5e-spacer-4);
     transition: all 250ms ease;
 
-    &.collapsed { margin-block-end: -2px; }
+    &.collapsed { margin-block-end: calc(var(--dnd5e-spacer-2) * -1); }
 
     .wrapper {
-      padding-inline: 6px;
-      > :first-child { margin-block-start: 8px; }
+      padding-inline: var(--dnd5e-spacer-6);
+      > :first-child { margin-block-start: var(--dnd5e-spacer-8); }
       > :last-child { margin-block-end: 3px; }
     }
 
     > label {
       cursor: var(--cursor-pointer);
       display: flex;
-      justify-content: center;
-      gap: .25rem;
       font-size: var(--font-size-10);
+      gap: var(--dnd5e-spacer-4);
+      justify-content: center;
 
       > span { flex: none; }
       .fa-gears { color: var(--color-text-tertiary); }
 
       &::before, &::after {
+        align-self: center;
+        border-block-start: 1px dotted var(--dnd5e-color-gold);
         content: "";
         flex-basis: 50%;
-        border-top: 1px dotted var(--dnd5e-color-gold);
-        align-self: center;
       }
     }
   }
   .separated-list {
-    margin-top: 4px;
+    margin-block-start: var(--dnd5e-spacer-4);
     > li {
-      padding: 6px;
       box-shadow: 0 0 6px var(--dnd5e-shadow-15);
+      padding: var(--dnd5e-spacer-6);
 
       &.empty {
         border: none;
         box-shadow: none;
-        font-style: italic;
         color: var(--color-text-secondary);
+        font-style: italic;
         padding-block: 0;
       }
 
@@ -51,47 +51,47 @@
     }
     .details { align-items: stretch; }
     .content-link {
-      display: block;
       align-content: center;
+      display: block;
+      line-height: normal;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: normal;
     }
     .name { flex: 1 0 175px; }
     .gold-icon {
       --icon-size: 24px;
       --icon-fill: var(--activity-icon-color);
-      flex: 0 0 24px;
-      height: 24px;
+      block-size: 24px;
       border-width: 1px;
+      flex: 0 0 24px;
     }
 
-    &.enchantments > li { padding-top: 9px; }
+    &.enchantments > li { padding-block-start: 9px; }
 
     .split-group.full-width {
-      padding: 0;
       box-shadow: none;
+      padding: 0;
 
       > .form-fields { align-items: end; }
 
       .sep {
-        height: var(--form-field-height);
+        block-size: var(--form-field-height);
         display: grid;
-        place-content: center;
         padding: 0 1px;
+        place-content: center;
       }
     }
   }
 
   .editor.prosemirror.slim {
-    margin-inline: -10px;
+    margin-inline: calc(var(--dnd5e-spacer-10) * -1);
     menu { border-radius: 0; }
   }
 }
 
-/* ----------------------------------------- */
-/*  Cast Activity                            */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Cast Activity                               */
+/* -------------------------------------------- */
 
 .cast-activity.sheet .spell-details {
   margin-block-end: 0;
@@ -101,40 +101,40 @@
   }
 }
 
-/* ----------------------------------------- */
-/*  Summon & Transform Activity              */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Summon & Transform Activity                 */
+/* -------------------------------------------- */
 
 :is(.summon-activity, .transform-activity).sheet .separated-list:not(.effects-list) {
   .content-link, .name {
-    display: flex;
-    align-items: center;
     align-content: center;
+    align-items: center;
+    display: flex;
   }
 
-  .drop-area { height: var(--form-field-height); }
+  .drop-area { block-size: var(--form-field-height); }
 
   .content-link {
-    height: var(--form-field-height);
-    text-align: center;
+    block-size: var(--form-field-height);
     border: var(--dnd5e-border-dashed);
     border-radius: 4px;
     font-size: var(--font-size-11);
+    text-align: center;
   }
 
   .form-fields > .sep { flex: none; }
 }
 
-/* ----------------------------------------- */
-/*  Usage Dialog                             */
-/* ----------------------------------------- */
+/* -------------------------------------------- */
+/*  Usage Dialog                                */
+/* -------------------------------------------- */
 
 .activity-usage {
   .scaling-fields {
     .separator, .max {
       flex: 0;
-      padding-inline: 3px;
       font-weight: bold;
+      padding-inline: 3px;
     }
     .separator { color: var(--dnd5e-color-gold); }
   }
@@ -146,52 +146,52 @@
     font-size: inherit;
     padding: 0;
   }
-  [data-application-part="consumption"] .form-group:not(.label-top) > label { flex: 4; }
+  [data-application-part=consumption] .form-group:not(.label-top) > label { flex: 4; }
   [data-application-part=order] {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
   }
   .description {
-    padding: 16px;
     display: flex;
-    justify-content: center;
-    gap: 8px;
     font-family: var(--dnd5e-font-roboto-condensed);
     font-size: var(--font-size-16);
+    gap: var(--dnd5e-spacer-8);
+    justify-content: center;
+    padding: var(--dnd5e-spacer-16);
   }
   fieldset.harvesting {
     display: flex;
     flex-direction: row;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
 
     > ul, > document-tags { flex: 1 }
 
     .quantity {
-      flex: 0 0 60px;
-      display: flex;
       align-items: center;
-      gap: 8px;
+      display: flex;
+      flex: 0 0 60px;
+      gap: var(--dnd5e-spacer-8);
 
       .separator { color: var(--color-text-secondary); }
     }
   }
 
   .animals .animal {
-    display: flex;
     align-items: center;
+    display: flex;
     justify-content: space-between;
   }
 }
 
-/* ---------------------------------- */
-/*  Choice Dialog                     */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Choice Dialog                               */
+/* -------------------------------------------- */
 
 .activity-choice menu {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--dnd5e-spacer-8);
 
   button {
     --button-size: 38px;
@@ -199,22 +199,22 @@
     align-items: center;
     display: flex;
     inline-size: 100%;
-    padding: 6px 56px 6px 6px;
+    padding: var(--dnd5e-spacer-6) 56px var(--dnd5e-spacer-6) var(--dnd5e-spacer-6);
     position: relative;
 
     > .name {
       flex: 1;
-      text-transform: none;
       font-family: var(--dnd5e-font-roboto-slab);
-      line-height: normal;
       font-size: var(--font-size-14);
+      line-height: normal;
+      text-transform: none;
     }
 
     > .uses {
       align-items: center;
       color: var(--color-text-secondary);
       display: flex;
-      gap: 2px;
+      gap: var(--dnd5e-spacer-2);
       inline-size: 56px;
       inset-inline-end: 0;
       justify-content: center;
@@ -225,16 +225,18 @@
     }
 
     > .icon {
+      block-size: 24px;
       flex: 0 0 50px;
-      height: 24px;
-      text-align: left;
+      text-align: start;
     }
 
     .gold-icon {
       --icon-size: 24px;
+      block-size: 24px;
       border-width: 1px;
-      width: 24px;
-      height: 24px;
+      inline-size: 24px;
     }
   }
 }
+
+.activity-choice .control-hint { padding-block-start: var(--dnd5e-spacer-10); }

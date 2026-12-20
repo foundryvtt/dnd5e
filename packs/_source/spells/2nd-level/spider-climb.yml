@@ -76,7 +76,8 @@ system:
         units: inst
         concentration: false
         override: false
-      effects: []
+      effects:
+        - _id: ePoOPQwLqzESWoGj
       range:
         override: false
       target:
@@ -121,16 +122,16 @@ effects:
           type: upgrade
     disabled: false
     duration:
-      value: null
+      value: 3600
       units: seconds
-      expiry: null
+      expiry: turnStart
       expired: false
     description: >-
       <p>Until the spell ends, you gain the ability to move up, down, and across
       vertical surfaces and upside down along ceilings, while leaving your hands
       free. You also gain a climbing speed equal to your walking speed.</p>
     tint: '#ffffff'
-    transfer: true
+    transfer: false
     statuses: []
     sort: 0
     flags:

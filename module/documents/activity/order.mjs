@@ -54,6 +54,13 @@ export default class OrderActivity extends ActivityMixin(BaseOrderActivityData) 
   /*  Activation                                  */
   /* -------------------------------------------- */
 
+  /** @override */
+  _applyKeybindings(config, dialog, message) {
+    dialog.configure ??= true;
+  }
+
+  /* -------------------------------------------- */
+
   /**
    * Update building configuration.
    * @param {OrderUseConfiguration} usageConfig  Order configuration.

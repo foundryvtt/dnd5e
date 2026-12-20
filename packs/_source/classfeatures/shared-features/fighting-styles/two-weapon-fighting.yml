@@ -31,7 +31,67 @@ system:
   identifier: two-weapon-fighting
 flags: {}
 img: icons/skills/melee/weapons-crossed-swords-white-blue.webp
-effects: []
+effects:
+  - name: Two-Weapon Fighting
+    img: icons/skills/melee/weapons-crossed-swords-white-blue.webp
+    system:
+      magical: false
+      origin:
+        item: Compendium.dnd5e.classfeatures.Item.mHcSjcHJ8oZu3hkb
+        actor: null
+        behavior: null
+        effect: null
+        message: null
+      changes:
+        - key: damage
+          type: dnd5e.bonus
+          value: '@mod'
+          phase: initial
+          _id: X480mMsdzvG16euk
+          conditions: |-
+            [{
+              "k": "roll.attack.mode",
+              "o": "endswith",
+              "v": "offhand"
+            }, {
+              "k": "mod",
+              "o": "gt",
+              "v": 0
+            }]
+          replacement: ''
+          priority: null
+      conditions: '{}'
+      rider:
+        statuses: []
+    type: base
+    _id: VIMFLOAXl0IGFIy8
+    disabled: false
+    start: null
+    duration:
+      value: null
+      units: seconds
+      expiry: null
+      expired: false
+    description: ''
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    showIcon: 1
+    folder: null
+    sort: 0
+    flags: {}
+    _stats:
+      coreVersion: '14.369'
+      systemId: dnd5e
+      systemVersion: 6.1.2
+      createdTime: 1797628851145
+      modifiedTime: 1797628851145
+      lastModifiedBy: dnd5ebuilder0000
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+    _key: '!items.effects!mHcSjcHJ8oZu3hkb.VIMFLOAXl0IGFIy8'
 folder: 159EPyqZTcus1HNJ
 sort: 0
 _stats:

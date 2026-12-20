@@ -15,8 +15,8 @@ export default class RuleJournalPageData extends foundry.abstract.TypeDataModel 
   /** @inheritDoc */
   static defineSchema() {
     return {
-      tooltip: new HTMLField({textSearch: true, label: "DND5E.Rule.Tooltip"}),
-      type: new StringField({blank: false, initial: "rule", label: "DND5E.Rule.Type.Label"})
+      tooltip: new HTMLField({ textSearch: true, label: "DND5E.Rule.Tooltip" }),
+      type: new StringField({ blank: false, initial: "rule", label: "DND5E.Rule.Type.Label" })
     };
   }
 

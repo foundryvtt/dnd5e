@@ -1179,15 +1179,15 @@ items:
               level: {}
           range:
             override: false
-            units: self
+            units: ft
             special: ''
-            value: ''
+            value: '10'
           target:
             template:
               contiguous: false
               units: ft
-              type: radius
-              size: '10'
+              type: ''
+              size: ''
               count: ''
             affects:
               choice: false
@@ -1281,8 +1281,8 @@ items:
           <p class="feature"><em>Dexterity Saving Throw:</em> DC [[lookup
           @save.dc.value activity=aDWVHpJgsNPPNrDs]], [[lookup
           @target.affects.special activity=aDWVHpJgsNPPNrDs]] the [[lookup @name
-          lowercase]]{monster} can see within [[lookup @target.template.size
-          activity=aDWVHpJgsNPPNrDs]] [[lookup @target.template.units
+          lowercase]]{monster} can see within [[lookup @range.value
+          activity=aDWVHpJgsNPPNrDs]] [[lookup @range.units
           activity=aDWVHpJgsNPPNrDs]].</p><p><em>Failure:</em> The target has
           the &amp;Reference[Grappled] condition (escape DC [[lookup
           @skills.ath.passive]]).</p>

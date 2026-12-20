@@ -384,8 +384,8 @@ effects:
     system:
       changes:
         - key: system.abilities.str.value
-          value: 4
-          priority: null
+          value: 4 <= 30
+          priority: 45
           type: add
         - key: system.abilities.str.max
           value: 30

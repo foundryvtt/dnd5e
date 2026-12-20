@@ -165,7 +165,7 @@ function _simplifyDiceTerms(terms) {
   }, {});
 
   // Add new die and operator terms to simplified for each die size and sign
-  const simplified = Object.entries(diceQuantities).flatMap(([key, {number, modifiers}]) => ([
+  const simplified = Object.entries(diceQuantities).flatMap(([key, { number, modifiers }]) => ([
     new OperatorTerm({ operator: key.charAt(0) }),
     key.slice(1) === "c"
       ? new Coin({ number: number })

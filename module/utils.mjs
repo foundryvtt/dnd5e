@@ -672,6 +672,22 @@ export function areKeysPressed(event, action) {
 }
 
 /* -------------------------------------------- */
+
+/**
+ * Localized name for the first key provided by a keybinding.
+ * @param {string} name  Name of the key binding within the `dnd5e` namespace.
+ * @returns {string|null}
+ */
+export function localizedKeybinding(name) {
+  const keybinding = game.keybindings.get("dnd5e", name)[0];
+  if ( !keybinding ) return null;
+  const keyName = `DND5E.Controls.Key.${keybinding.key.replace(/(?:Left|Right)$/, "")}`;
+  return game.i18n.has(keyName)
+    ? _loc(keyName)
+    : foundry.helpers.interaction.KeyboardManager.getKeycodeDisplayString(keybinding.key);
+}
+
+/* -------------------------------------------- */
 /*  Logging                                     */
 /* -------------------------------------------- */
 
@@ -790,10 +806,10 @@ export function linkForUuid(uuid, { tooltip, renderBroken }={}) {
     return "";
   }
   if ( uuid.startsWith("Compendium.") && !(doc instanceof foundry.abstract.Document) ) {
-    const {collection} = foundry.utils.parseUuid(uuid);
+    const { collection } = foundry.utils.parseUuid(uuid);
     const cls = collection.documentClass;
     // Minimal "shell" of a document using index data
-    doc = new cls(foundry.utils.deepClone(doc), {pack: collection.metadata.id});
+    doc = new cls(foundry.utils.deepClone(doc), { pack: collection.metadata.id });
   }
   const a = doc.toAnchor();
   if ( tooltip ) a.dataset.tooltip = tooltip;
@@ -849,6 +865,56 @@ export function getSceneTargets(actor, { checkBaseActor }={}) {
   if ( !targets.length && actor ) targets = actor.getActiveTokens();
   else if ( !targets.length && game.user.character ) targets = game.user.character.getActiveTokens();
   return targets;
+}
+
+/* -------------------------------------------- */
+/*  Measurement                                 */
+/* -------------------------------------------- */
+
+/**
+ * Measure the minimum distance between two token spaces.
+ * @param {TokenDocument5e} source  The source token document.
+ * @param {TokenDocument5e} target  The target token document.
+ * @returns {number}  Distance in scene grid units, or {@link Infinity} if unmeasurable.
+ */
+export function measureTokenDistance(source, target) {
+  const grid = source.parent?.grid;
+  if ( !grid ) return Infinity;
+
+  // Determine the optimal elevation pair by choosing the closest endpoints between the two vertical extents.
+  // If the ranges overlap, the elevation difference is 0.
+  const sourceBottom = source.elevation;
+  const sourceTop    = source.elevation + (source.depth ?? 0) * grid.distance;
+  const targetBottom = target.elevation;
+  const targetTop    = target.elevation + (target.depth ?? 0) * grid.distance;
+
+  let sourceElevation;
+  let targetElevation;
+  if ( sourceBottom <= targetTop && targetBottom <= sourceTop ) {
+    // Elevation ranges overlap - use the same elevation for both points.
+    const sharedElevation = Math.max(sourceBottom, targetBottom);
+    sourceElevation = targetElevation = sharedElevation;
+  } else if ( sourceBottom > targetTop ) {
+    // Source is entirely above the target.
+    sourceElevation = sourceBottom;
+    targetElevation = targetTop;
+  } else {
+    // Target is entirely above the source.
+    sourceElevation = sourceTop;
+    targetElevation = targetBottom;
+  }
+
+  const sourcePoints = source.getContainmentTestPoints().map(point => ({ ...point, elevation: sourceElevation }));
+  const targetPoints = target.getContainmentTestPoints().map(point => ({ ...point, elevation: targetElevation }));
+
+  let minimumDistance = Infinity;
+  for ( const sourcePoint of sourcePoints ) {
+    for ( const targetPoint of targetPoints ) {
+      const distance = grid.measurePath([sourcePoint, targetPoint]).cost;
+      if ( distance < minimumDistance ) minimumDistance = distance;
+    }
+  }
+  return minimumDistance === Infinity ? Infinity : Math.max(0, minimumDistance.toNearest(0.01));
 }
 
 /* -------------------------------------------- */
@@ -1152,7 +1218,6 @@ export async function preloadHandlebarsTemplates() {
     "systems/dnd5e/templates/chat/parts/card-rolls.hbs",
     "systems/dnd5e/templates/chat/parts/card-rows.hbs",
     "systems/dnd5e/templates/chat/parts/damage-breakdown.hbs",
-    "systems/dnd5e/templates/chat/parts/roll.hbs",
 
     // Item Sheet Partials
     "systems/dnd5e/templates/items/details/details-background.hbs",
@@ -1715,9 +1780,9 @@ export function getHumanReadableAttributeLabel(attr, { actor, item, prefixItemNa
   }
 
   // Traits
-  else if ( attr.startsWith("traits.dm.amount.") ) {
+  else if ( attr.startsWith("traits.dm.amount.") || attr.startsWith("traits.hm.amount.") ) {
     const key = attr.slice(17);
-    const mapping = dnd5e.dataModels.actor.CharacterData.schema.getField("traits.dm.amount");
+    const mapping = dnd5e.dataModels.actor.CharacterData.schema.getField(attr.slice(0, 16));
     label = mapping.getFieldLabel(key);
   }
   else if ( attr.startsWith("traits.languages.communication.") ) {
@@ -1785,21 +1850,21 @@ export async function synchronizeActorSpells(actorPack, spellsPack) {
   }, {});
 
   // Unlock the pack
-  await actorPack.configure({locked: false});
+  await actorPack.configure({ locked: false });
 
   // Iterate over actors
-  SceneNavigation.displayProgressBar({label: "Synchronizing Spell Data", pct: 0});
+  SceneNavigation.displayProgressBar({ label: "Synchronizing Spell Data", pct: 0 });
   for ( const [i, actor] of actors.entries() ) {
-    const {toDelete, toCreate} = _synchronizeActorSpells(actor, spellsMap);
+    const { toDelete, toCreate } = _synchronizeActorSpells(actor, spellsMap);
     if ( toDelete.length ) await actor.deleteEmbeddedDocuments("Item", toDelete);
-    if ( toCreate.length ) await actor.createEmbeddedDocuments("Item", toCreate, {keepId: true});
+    if ( toCreate.length ) await actor.createEmbeddedDocuments("Item", toCreate, { keepId: true });
     console.debug(`${actor.name} | Synchronized ${toCreate.length} spells`);
-    SceneNavigation.displayProgressBar({label: actor.name, pct: ((i / actors.length) * 100).toFixed(0)});
+    SceneNavigation.displayProgressBar({ label: actor.name, pct: ((i / actors.length) * 100).toFixed(0) });
   }
 
   // Re-lock the pack
-  await actorPack.configure({locked: true});
-  SceneNavigation.displayProgressBar({label: "Synchronizing Spell Data", pct: 100});
+  await actorPack.configure({ locked: true });
+  SceneNavigation.displayProgressBar({ label: "Synchronizing Spell Data", pct: 100 });
 }
 
 /* -------------------------------------------- */
@@ -1815,7 +1880,7 @@ function _synchronizeActorSpells(actor, spellsMap) {
   const spells = actor.itemTypes.spell;
   const toDelete = [];
   const toCreate = [];
-  if ( !spells.length ) return {toDelete, toCreate};
+  if ( !spells.length ) return { toDelete, toCreate };
 
   for ( const spell of spells ) {
     const source = spellsMap[spell.name];
@@ -1826,8 +1891,8 @@ function _synchronizeActorSpells(actor, spellsMap) {
 
     // Combine source data with the preparation and uses data from the actor
     const spellData = source.toObject();
-    const {preparation, uses, save} = spell.toObject().system;
-    Object.assign(spellData.system, {preparation, uses});
+    const { preparation, uses, save } = spell.toObject().system;
+    Object.assign(spellData.system, { preparation, uses });
     spellData.system.save.dc = save.dc;
     foundry.utils.setProperty(spellData, "_stats.compendiumSource", source.uuid);
 
@@ -1835,5 +1900,5 @@ function _synchronizeActorSpells(actor, spellsMap) {
     toDelete.push(spell.id);
     toCreate.push(spellData);
   }
-  return {toDelete, toCreate};
+  return { toDelete, toCreate };
 }

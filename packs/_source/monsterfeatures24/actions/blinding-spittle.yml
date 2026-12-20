@@ -29,7 +29,9 @@ system:
         units: inst
         concentration: false
         override: false
-      effects: []
+      effects:
+        - _id: ZsONDi9D0HnUuZKa
+          onSave: false
       range:
         override: false
         value: '30'

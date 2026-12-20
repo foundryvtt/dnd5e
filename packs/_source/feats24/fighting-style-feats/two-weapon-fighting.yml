@@ -5,10 +5,7 @@ system:
       <p><em>(Prerequisite: Fighting Style Feature)</em></p><p>When you make an
       extra attack as a result of using a weapon that has the Light property,
       you can add your ability modifier to the damage of that attack if you
-      aren't already adding it to the damage.</p><section class="secret"
-      id="secret-hYptyfGCa0gLDQRT"><p><strong>Foundry Note</strong></p><p>This
-      feature is not automated. You can add your modifier in the Situational
-      Bonus field of the damage roll.</p></section>
+      aren't already adding it to the damage.</p>
     chat: ''
   source:
     custom: ''
@@ -36,7 +33,67 @@ system:
 _id: phbfstTwoWeaponF
 type: feat
 img: icons/skills/melee/swords-parry-block-yellow.webp
-effects: []
+effects:
+  - name: Two-Weapon Fighting
+    img: icons/skills/melee/swords-parry-block-yellow.webp
+    system:
+      magical: false
+      origin:
+        item: Compendium.dnd5e.feats24.Item.phbfstTwoWeaponF
+        actor: null
+        behavior: null
+        effect: null
+        message: null
+      changes:
+        - key: damage
+          type: dnd5e.bonus
+          value: '@mod'
+          phase: initial
+          _id: 8mpcbN1lFgpFt1FE
+          conditions: |-
+            [{
+              "k": "roll.attack.mode",
+              "o": "endswith",
+              "v": "offhand"
+            }, {
+              "k": "mod",
+              "o": "gt",
+              "v": 0
+            }]
+          replacement: ''
+          priority: null
+      conditions: '{}'
+      rider:
+        statuses: []
+    type: base
+    _id: 7EDBL3YqteFuxx9W
+    disabled: false
+    start: null
+    duration:
+      value: null
+      units: seconds
+      expiry: null
+      expired: false
+    description: ''
+    origin: null
+    tint: '#ffffff'
+    transfer: true
+    statuses: []
+    showIcon: 1
+    folder: null
+    sort: 0
+    flags: {}
+    _stats:
+      coreVersion: '14.369'
+      systemId: dnd5e
+      systemVersion: 6.1.2
+      createdTime: 1797628851145
+      modifiedTime: 1797628851145
+      lastModifiedBy: dnd5ebuilder0000
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
+    _key: '!items.effects!phbfstTwoWeaponF.7EDBL3YqteFuxx9W'
 folder: O942K0m1gZMIIoMB
 sort: 100782
 ownership:

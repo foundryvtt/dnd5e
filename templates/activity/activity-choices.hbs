@@ -20,6 +20,10 @@
     </menu>
 
     {{#if controlHint}}
-    <div class="control-hint ff-hint">{{{ controlHint }}}</div>
+    <div class="control-hint ff-hint">
+        {{{ controlHint }}}
+        <span>&bull;</span>
+        <a data-action="showControls">{{ localize "DND5E.Controls.MoreControls" }}</a>
+    </div>
     {{/if}}
 </section>

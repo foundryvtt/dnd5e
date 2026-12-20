@@ -3,15 +3,9 @@
 /* -------------------------------------------- */
 
 .dnd5e2.sheet.actor.faction {
-
-  /* -------------------------------------------- */
-  /*  Outer Window                                */
-  /* -------------------------------------------- */
-
-  &:not(.minimized)::before {
-    content: var(--dnd5e-faction-header-content, none);
-    background: var(--dnd5e-faction-header-image) no-repeat center / cover;
-  }
+  --dnd5e-sheet-banner-content: var(--dnd5e-faction-header-content, none);
+  --dnd5e-sheet-banner-image: var(--dnd5e-faction-header-image);
+  --dnd5e-sheet-banner-position: center;
 
   /* -------------------------------------------- */
   /*  Header                                      */
@@ -27,7 +21,10 @@
   /*  Inventory                                   */
   /* -------------------------------------------- */
 
-  .tab[data-tab=inventory] { padding: 8px 4px calc(1.5rem + 30px) 16px; }
+  .tab[data-tab=inventory] {
+    padding-block: var(--dnd5e-sheet-gutter) var(--dnd5e-spacer-create-child);
+    padding-inline: var(--dnd5e-sheet-gutter) var(--dnd5e-scroll-pad);
+  }
 
   /* -------------------------------------------- */
   /*  Members                                     */
@@ -36,19 +33,17 @@
   .tab[data-tab=members] {
     padding-block-end: 32px;
 
-    .pill-lg.empty { margin-block-end: 0; }
-
     .members {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: var(--dnd5e-spacer-12);
     }
 
     .member, .renown {
       align-items: center;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--dnd5e-spacer-6);
       inline-size: 72px;
       justify-content: start;
       padding-inline: 0;
@@ -98,11 +93,11 @@
 
       .caption {
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
         display: -webkit-box;
         font-family: var(--dnd5e-font-roboto-condensed);
         font-size: var(--font-size-11);
         font-weight: bold;
+        -webkit-line-clamp: 2;
         line-height: 1.15;
         overflow: hidden;
         text-align: center;

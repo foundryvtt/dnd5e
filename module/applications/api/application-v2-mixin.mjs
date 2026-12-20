@@ -111,13 +111,6 @@ export default function ApplicationV2Mixin(Base, { handlebars=true }={}) {
       }
     }
 
-    /* -------------------------------------------- */
-
-    /** @inheritDoc */
-    _onFirstRender(context, options) {
-      super._onFirstRender(context, options);
-      this._renderContainers(context, options);
-    }
 
     /* -------------------------------------------- */
 
@@ -230,6 +223,7 @@ export default function ApplicationV2Mixin(Base, { handlebars=true }={}) {
         }
       }
       super._replaceHTML(result, content, options);
+      this._renderContainers({}, options);
     }
 
     /* -------------------------------------------- */

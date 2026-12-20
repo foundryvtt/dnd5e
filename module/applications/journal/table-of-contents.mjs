@@ -106,7 +106,7 @@ export default class TableOfContentsCompendium extends TableOfContentsMixin(Comp
   /** @inheritDoc */
   _onDragStart(event) {
     let dragData;
-    if ( ui.context ) ui.context.close({animate: false});
+    if ( ui.context ) ui.context.close({ animate: false });
     dragData = this._getEntryDragData(event.target.dataset.documentId);
     if ( !dragData ) return;
     event.dataTransfer.setData("text/plain", JSON.stringify(dragData));

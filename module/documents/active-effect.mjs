@@ -4,6 +4,7 @@ import FormulaField from "../data/fields/formula-field.mjs";
 import MappingField from "../data/fields/mapping-field.mjs";
 import { parseOrString, simplifyBonus, staticID } from "../utils.mjs";
 import DependentDocumentMixin from "./mixins/dependent.mjs";
+import EmbeddableDocumentMixin from "./mixins/embeddable.mjs";
 import Scaling from "./scaling.mjs";
 
 const TextEditor = foundry.applications.ux.TextEditor.implementation;
@@ -16,13 +17,17 @@ const { NumberField, ObjectField, SchemaField, SetField, StringField } = foundry
  * @import Item5e from "./item.mjs";
  */
 
-const BONUS_SHIM_REGEX = new RegExp(/system\.(abilities|skills|tools)\.(\w+)\.bonuses\.(check|save)/);
 const ATTACK_ABILITY_SHIM_REGEX = new RegExp(/system\.activities\.\w+\.attack\.ability/);
+const BONUS_SHIM_REGEX = new RegExp(/system\.(abilities|skills|tools)\.(\w+)\.bonuses\.(check|save)/);
+const DAMAGE_MODIFICATION_SHIM_REGEX = new RegExp(/^system\.traits\.dm\.amount\.(\w+)$/);
+const DAMAGE_TRAIT_SHIM_REGEX = new RegExp(/^system\.traits\.d([riv])\.value$/);
 
 /**
  * Extend the base ActiveEffect class to implement system-specific logic.
  */
-export default class ActiveEffect5e extends DependentDocumentMixin(foundry.documents.ActiveEffect) {
+export default class ActiveEffect5e extends DependentDocumentMixin(
+  EmbeddableDocumentMixin(foundry.documents.ActiveEffect)
+) {
 
   /**
    * The default icon used for newly created Active Effect documents.
@@ -354,6 +359,21 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
     // Apply shims to moved fields
     change = change.effect?._applyChangeShim(change) ?? change;
 
+    // Shim healing resistance, immunity, & vulnerability
+    const [, trait] = change.key.match(DAMAGE_TRAIT_SHIM_REGEX) ?? [];
+    if ( trait ) {
+      const isHealing = type => (type !== "maximum") && (type in CONFIG.DND5E.healingTypes);
+      const values = Array.isArray(change.value) ? change.value : [change.value];
+      const [damage, healing] = values.partition(isHealing);
+      if ( healing.length ) {
+        const result = this.applyChange(model, {
+          ...change, key: `system.traits.h${trait}.value`, value: healing
+        }, options);
+        if ( damage.length ) Object.assign(result, this.applyChange(model, { ...change, value: damage }, options));
+        return result;
+      }
+    }
+
     // Manually check conditions for changes without associated effects
     if ( !change.effect && (change.conditions?.check(options.replacementData ?? {}) === false) ) return {};
 
@@ -528,9 +548,17 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
     }
     if ( !shim ) {
       const [, category, key, type] = change.key.match(BONUS_SHIM_REGEX) ?? [];
-      if ( !category ) return change;
-      shim = { key: `system.${category}.${key}.${category === "abilities" ? `${type}.` : ""}roll.bonus` };
+      if ( category ) {
+        shim = { key: `system.${category}.${key}.${category === "abilities" ? `${type}.` : ""}roll.bonus` };
+      }
     }
+    if ( !shim ) {
+      const [, type] = change.key.match(DAMAGE_MODIFICATION_SHIM_REGEX) ?? [];
+      if ( (type !== "maximum") && (type in CONFIG.DND5E.healingTypes) ) {
+        shim = { key: `system.traits.hm.amount.${type}` };
+      }
+    }
+    if ( !shim ) return change;
     if ( shim.warning ) foundry.utils.logCompatibilityWarning(
       `The active effect key "${change.key}" has been deprecated and should be changed to "${shim.key}".`,
       shim.warning
@@ -960,7 +988,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
       system: {
         type: "concentrating"
       }
-    }, data, {inplace: false});
+    }, data, { inplace: false });
     delete effectData.id;
     if ( item.type === "spell" ) effectData["flags.dnd5e.spellLevel"] = item.system.level;
 
@@ -1343,6 +1371,22 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
     }, dialogOptions);
     if ( sheet ) return sheet._confirmDialog(config);
     return foundry.applications.api.DialogV2.confirm(config);
+  }
+
+  /* -------------------------------------------- */
+
+  /** @override */
+  async _buildEmbedHTML(config, options={}) {
+    const embedHTML = await super._buildEmbedHTML(config, options);
+    if ( embedHTML ) return embedHTML;
+    const enriched = await TextEditor.enrichHTML(this.description ?? "", {
+      ...options,
+      relativeTo: this,
+      rollData: this.getRollData()
+    });
+    const container = document.createElement("div");
+    container.innerHTML = enriched;
+    return container.children;
   }
 
   /* -------------------------------------------- */

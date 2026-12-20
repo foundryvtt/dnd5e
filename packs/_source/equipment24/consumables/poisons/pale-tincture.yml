@@ -29,7 +29,9 @@ system:
         concentration: false
         override: false
         value: '24'
-      effects: []
+      effects:
+        - _id: o6ZuvxhWeXsg50MH
+          onSave: false
       range:
         override: false
         units: self
