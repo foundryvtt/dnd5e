@@ -3,7 +3,13 @@ import ActiveEffectDataModel from "../abstract/active-effect-data-model.mjs";
 const { NumberField, StringField } = foundry.data.fields;
 
 /**
+ * @import { EnchantmentActiveEffectSystemData } from "./_types.mjs";
+ */
+
+/**
  * System data model for condition active effects.
+ * @extends {ActiveEffectDataModel<ConditionActiveEffectSystemData>}
+ * @mixes ConditionActiveEffectSystemData
  */
 export default class ConditionData extends ActiveEffectDataModel {
   /** @inheritDoc */
@@ -107,7 +113,7 @@ export default class ConditionData extends ActiveEffectDataModel {
    */
   async decrease(levels=1) {
     if ( !this.hasLevels ) return this;
-    await this.parent.update({ "system.level": this.level - levels }, { dnd5e: { originalLevel: this.level }});
+    await this.parent.update({ "system.level": this.level - levels }, { dnd5e: { originalLevel: this.level } });
     return this.parent;
   }
 
@@ -121,7 +127,7 @@ export default class ConditionData extends ActiveEffectDataModel {
   async increase(levels=1) {
     if ( !this.hasLevels ) return this;
     const level = Math.clamp(this.level + levels, 0, this.maxLevel);
-    await this.parent.update({ "system.level": level }, { dnd5e: { originalLevel: this.level }});
+    await this.parent.update({ "system.level": level }, { dnd5e: { originalLevel: this.level } });
     return this.parent;
   }
 
@@ -170,7 +176,7 @@ export default class ConditionData extends ActiveEffectDataModel {
     super._onUpdate(data, options, userId);
 
     if ( !this.hasLevels ) return;
-    const delta = this.level - (options.dnd5e?.originalLevel ?? Infinite);
+    const delta = this.level - (options.dnd5e?.originalLevel ?? Infinity);
     if ( Number.isFinite(delta) ) this.parent._displayScrollingStatus(delta > 0);
   }
 

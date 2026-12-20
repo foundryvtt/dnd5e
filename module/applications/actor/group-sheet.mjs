@@ -206,6 +206,8 @@ export default class GroupActorSheet extends MultiActorSheet {
   _renderInventoryToggle() {
     const groupInventory = this.inventorySource === this.actor;
     this.element.classList.toggle("vehicle-inventory", !groupInventory);
+    if ( groupInventory ) this.element.querySelector(".sheet-footer > .bottom")?.remove();
+    else this._renderInventoryFooter();
     const currency = this.element.querySelector(".inventory-element .currency");
     if ( !currency || !this.actor.isOwner || !this.actor.system.primaryVehicle?.isOwner ) return;
     currency.querySelectorAll("[name]").forEach(el => {
@@ -227,7 +229,6 @@ export default class GroupActorSheet extends MultiActorSheet {
       </button>
     `;
     currency.append(button);
-    if ( !groupInventory ) this._renderCreateInventory();
   }
 
   /* -------------------------------------------- */
@@ -266,8 +267,8 @@ export default class GroupActorSheet extends MultiActorSheet {
     const systemUnits = dnd5e.settings.metricWeightUnits ? "metric" : "imperial";
     context.encumbrance = {
       pct,
-      max: convertWeight(max, baseUnits[systemUnits], defaultUnits[systemUnits]),
-      value: convertWeight(value, baseUnits[systemUnits], defaultUnits[systemUnits])
+      max: convertWeight(max, baseUnits[systemUnits], { to: defaultUnits[systemUnits], legacy: false }).value,
+      value: convertWeight(value, baseUnits[systemUnits], { to: defaultUnits[systemUnits], legacy: false }).value
     };
   }
 

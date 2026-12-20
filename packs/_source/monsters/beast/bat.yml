@@ -523,10 +523,13 @@ items:
         system:
           changes:
             - key: system.attributes.senses.blindsight
-              type: multiply
-              value: 1 - @statuses.deafened
+              type: override
+              value: 0
               phase: initial
               priority: null
+              conditions: '{"k":"statuses.deafened","v":1}'
+              _id: NoBlindsight0000
+              replacement: ''
         disabled: false
         start: null
         duration:
@@ -557,8 +560,7 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-        _key: >-
-          !actors.items.effects!qav2dvMIUiMQCCsy.xL1zgEf89s0xSVlW.sRd5qKTprNF6ciPZ
+        _key: '!actors.items.effects!qav2dvMIUiMQCCsy.xL1zgEf89s0xSVlW.sRd5qKTprNF6ciPZ'
     folder: null
     sort: 0
     ownership:

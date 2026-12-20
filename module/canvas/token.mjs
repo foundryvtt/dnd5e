@@ -118,7 +118,7 @@ export default class Token5e extends foundry.canvas.placeables.Token {
         const occupiedGridSpaces = this.document.getOccupiedGridSpaceOffsets(waypoint);
         const elevationOffset = Math.floor((waypoint.elevation / canvas.grid.distance) + 1e-8);
         if ( occupiedGridSpaces.some(space =>
-          this.layer.isOccupiedGridSpaceBlocking({...space, k: elevationOffset}, this, {preview}))
+          this.layer.isOccupiedGridSpaceBlocking({ ...space, k: elevationOffset }, this, { preview }))
         ) {
           blockedIndex = i;
           break;
@@ -162,7 +162,7 @@ export default class Token5e extends foundry.canvas.placeables.Token {
   /** @inheritDoc */
   async _drawEffect(src, tint) {
     const icon = await super._drawEffect(src, tint);
-    if ( !game.user.isGM ) return icon;
+    if ( !game.user.isGM || dnd5e.settings.disableFalling ) return icon;
     if ( icon && src && (src === CONFIG.statusEffects.falling?.img) ) {
       icon.eventMode = "static";
       icon.cursor = "pointer";
@@ -189,7 +189,7 @@ export default class Token5e extends foundry.canvas.placeables.Token {
   _drawHPBar(number, bar, data) {
 
     // Extract health data
-    let {value, max, effectiveMax, temp, tempmax} = this.document.actor.system.attributes.hp;
+    let { value, max, effectiveMax, temp, tempmax } = this.document.actor.system.attributes.hp;
     temp = Number(temp || 0);
     tempmax = Number(tempmax || 0);
 
@@ -218,13 +218,13 @@ export default class Token5e extends foundry.canvas.placeables.Token {
     bar.beginFill(blk, 0.5).lineStyle(bs, blk, 1.0).drawRoundedRect(0, 0, bw, bh, 3 * s);
 
     // Temporary maximum HP
-    if (tempmax > 0) {
+    if ( tempmax > 0 ) {
       const pct = max / effectiveMax;
       bar.beginFill(c.tempmax, 1.0).lineStyle(1, blk, 1.0).drawRoundedRect(pct * bw, 0, (1 - pct) * bw, bh, 2 * s);
     }
 
     // Maximum HP penalty
-    else if (tempmax < 0) {
+    else if ( tempmax < 0 ) {
       const pct = (max + tempmax) / max;
       bar.beginFill(c.negmax, 1.0).lineStyle(1, blk, 1.0).drawRoundedRect(pct * bw, 0, (1 - pct) * bw, bh, 2 * s);
     }
@@ -248,7 +248,7 @@ export default class Token5e extends foundry.canvas.placeables.Token {
   _onApplyStatusEffect(statusId, active) {
     const applicableEffects = [CONFIG.specialStatusEffects.DEFEATED, CONFIG.specialStatusEffects.INVISIBLE];
     if ( applicableEffects.includes(statusId) && this.hasDynamicRing ) {
-      this.renderFlags.set({refreshRingVisuals: true});
+      this.renderFlags.set({ refreshRingVisuals: true });
     }
     super._onApplyStatusEffect(statusId, active);
   }

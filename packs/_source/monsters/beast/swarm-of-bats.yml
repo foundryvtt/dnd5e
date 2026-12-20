@@ -758,8 +758,7 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-        _key: >-
-          !actors.items.effects!PcZ0QjIG6bHpffp9.cBVltbg8hNBBuTZ7.B9IRImqWRVpejk9Z
+        _key: '!actors.items.effects!PcZ0QjIG6bHpffp9.cBVltbg8hNBBuTZ7.B9IRImqWRVpejk9Z'
     folder: null
     sort: 100000
     ownership:
@@ -822,10 +821,13 @@ items:
         system:
           changes:
             - key: system.attributes.senses.blindsight
-              type: multiply
-              value: 1 - @statuses.deafened
+              type: override
+              value: 0
               phase: initial
               priority: null
+              conditions: '{"k":"statuses.deafened","v":1}'
+              _id: NoBlindsight0000
+              replacement: ''
         disabled: false
         start: null
         duration:
@@ -856,8 +858,7 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-        _key: >-
-          !actors.items.effects!PcZ0QjIG6bHpffp9.FqRwxHqTceLq5rDG.sRd5qKTprNF6ciPZ
+        _key: '!actors.items.effects!PcZ0QjIG6bHpffp9.FqRwxHqTceLq5rDG.sRd5qKTprNF6ciPZ'
     folder: UIqfXYMLB6oOsW3Z
     sort: 50000
     ownership:

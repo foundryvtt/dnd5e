@@ -50,7 +50,9 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
         supply: new NumberField({ required: true, initial: 0, min: 0, label: "DND5E.SpellMaterialsSupply" })
       }, { label: "DND5E.SpellMaterials" }),
       method: new StringField({ required: true, initial: "", label: "DND5E.SpellPreparation.Method" }),
-      prepared: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
+      prepared: new NumberField({
+        required: true, nullable: false, integer: true, min: 0, initial: 0, label: "DND5E.SpellPreparation.Label"
+      }),
       properties: new SetField(new StringField(), { label: "DND5E.SpellComponents" }),
       range: new RangeField(),
       school: new StringField({ required: true, label: "DND5E.SpellSchool" }),
@@ -167,14 +169,7 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
    * @type {string}
    */
   get classIdentifier() {
-    if ( !this.sourceItem ) return "";
-    let sourceItem = this.parent?.actor?.identifiedItems.get(this.sourceItem)?.first();
-    if ( sourceItem && (sourceItem.type !== "class") && (sourceItem.type !== "subclass") ) {
-      sourceItem = this.parent?.actor?.items.get(sourceItem.getFlag("dnd5e", "advancementRoot")?.slice(0, 16));
-    }
-    if ( sourceItem?.type === "class" ) return sourceItem.identifier;
-    if ( sourceItem?.type === "subclass" ) return sourceItem.system.classIdentifier ?? "";
-    return "";
+    return this.getClassIdentifier(this.sourceItem);
   }
 
   /* -------------------------------------------- */

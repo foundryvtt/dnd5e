@@ -1289,8 +1289,7 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-        _key: >-
-          !actors.items.effects!u0FWdplSOMTXGnN1.t7C48MOTONNfLBUV.JG2uXIqEJlTnRHpq
+        _key: '!actors.items.effects!u0FWdplSOMTXGnN1.t7C48MOTONNfLBUV.JG2uXIqEJlTnRHpq'
     folder: 5cwqjeuI64dkrUa8
     sort: 475000
     ownership:
@@ -1594,7 +1593,7 @@ items:
           addition, you can use either an action or a bonus action on your turn,
           but not both.</p><p>These effects last for 1 minute. You can repeat
           the saving throw at the end of each of your turns, ending the effect
-          on yourself with a succesful save.</p>
+          on yourself with a successful save.</p>
         tint: '#ffffff'
         statuses: []
         showIcon: 1
@@ -1614,8 +1613,7 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-        _key: >-
-          !actors.items.effects!u0FWdplSOMTXGnN1.A9Cya4gGBfMB0WCr.5E6iveIba4rYeUbc
+        _key: '!actors.items.effects!u0FWdplSOMTXGnN1.A9Cya4gGBfMB0WCr.5E6iveIba4rYeUbc'
     folder: null
     sort: 550000
     ownership:
@@ -2067,7 +2065,7 @@ items:
             max: ''
             recovery: []
           damage:
-            onSave: half
+            onSave: none
             parts:
               - custom:
                   enabled: false

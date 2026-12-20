@@ -4,8 +4,7 @@ import TemplatePlacement from "../../canvas/template-placement.mjs";
 import { ConsumptionError } from "../../data/activity/fields/consumption-targets-field.mjs";
 import { ActorDeltasField } from "../../data/chat-message/fields/deltas-field.mjs";
 import TargetsField from "../../data/chat-message/fields/targets-field.mjs";
-import PropertyField from "../../data/shared/property-field.mjs";
-import { formatNumber, generateIcon, getSceneTargets, localizeSchema } from "../../utils.mjs";
+import { areKeysPressed, formatNumber, getSceneTargets, localizeSchema } from "../../utils.mjs";
 import AppliedRules from "../applied-rules.mjs";
 import DependentDocumentMixin from "../mixins/dependent.mjs";
 import PseudoDocumentMixin from "../mixins/pseudo-document.mjs";
@@ -233,7 +232,6 @@ export default function ActivityMixin(Base) {
       const usageConfig = activity._prepareUsageConfig(usage);
 
       const dialogConfig = foundry.utils.mergeObject({
-        configure: true,
         applicationClass: this.metadata.usage.dialog
       }, dialog);
 
@@ -244,6 +242,8 @@ export default function ActivityMixin(Base) {
         },
         hasConsumption: usageConfig.hasConsumption
       }, message);
+
+      activity._applyKeybindings(usageConfig, dialogConfig, messageConfig);
 
       /**
        * A hook event that fires before an activity usage is configured.
@@ -290,7 +290,7 @@ export default function ActivityMixin(Base) {
       }
 
       // Create chat message
-      activity._finalizeMessageConfig(usageConfig, messageConfig, results);
+      await activity._finalizeMessageConfig(usageConfig, messageConfig, results);
       results.message = await activity._createUsageMessage(messageConfig);
 
       // Perform any final usage steps
@@ -309,9 +309,8 @@ export default function ActivityMixin(Base) {
 
       // Trigger any primary action provided by this activity
       if ( usageConfig.subsequentActions !== false ) {
-        const deltas = results.message?.system?.deltas ?? results.message?.data?.system?.deltas;
-        const consumed = this.createConsumedFlag(this.actor, deltas);
-        if ( consumed ) item.updateSource({ "flags.dnd5e.consumed": consumed });
+        const { deltas, scaling } = results.message?.system ?? results.message?.data?.system ?? {};
+        const activity = this.#createActionActivity(this.actor, deltas, scaling);
         activity._triggerSubsequentActions(usageConfig, results);
       }
 
@@ -455,9 +454,10 @@ export default function ActivityMixin(Base) {
 
       const ignoreLinkedConsumption = this.isSpell && !this.consumption.spellSlot;
       if ( config.consume !== false ) {
-        const activationConfig = CONFIG.DND5E.activityActivationTypes[this.activation.type] ?? {};
+        const activating = linked?.type === "forward" ? linked : this;
+        const activationConfig = CONFIG.DND5E.activityActivationTypes[activating.activation.type] ?? {};
         const hasActionConsumption = activationConfig.consume
-          && (activationConfig.consume.canConsume?.(this) !== false);
+          && (activationConfig.consume.canConsume?.(activating) !== false);
         const hasResourceConsumption = !!this.consumption.targets.find(c => !c.hasZeroCost(config));
         const hasLinkedConsumption = (linked?.consumption.targets.length > 0) && !ignoreLinkedConsumption;
         const hasSpellSlotConsumption = this.requiresSpellSlot && this.consumption.spellSlot;
@@ -564,14 +564,16 @@ export default function ActivityMixin(Base) {
       const errors = [];
 
       // Handle auto consumption.
-      const activationConfig = CONFIG.DND5E.activityActivationTypes[this.activation.type];
+      const linked = config.cause ? this.getLinkedActivity(config.cause.activity) : null;
+      const activating = linked?.type === "forward" ? linked : this;
+      const activationConfig = CONFIG.DND5E.activityActivationTypes[activating.activation.type];
       if ( ((config.consume === true) || config.consume.action) && activationConfig?.consume ) {
         const { property } = activationConfig.consume;
         const valueProperty = `${property}.value`;
-        const containsConsumption = this.consumption.targets.find(t => {
+        const containsConsumption = activating.consumption.targets.find(t => {
           return (t.type === "attribute") && (t.target === valueProperty);
         });
-        const count = this.activation.value ?? 1;
+        const count = activating.activation.value ?? 1;
         const current = foundry.utils.getProperty(this.actor.system, property);
         if ( current && !containsConsumption ) {
           let message;
@@ -599,7 +601,7 @@ export default function ActivityMixin(Base) {
           if ( target.hasZeroCost(config) ) continue;
           try {
             await target.consume(config, updates);
-          } catch (err) {
+          } catch ( err ) {
             if ( err instanceof ConsumptionError ) errors.push(err);
             else throw err;
           }
@@ -625,7 +627,7 @@ export default function ActivityMixin(Base) {
             updates.rolls.push(...results.rolls);
             // Mark this item for deletion if it is linked to a cast activity that will be deleted
             const otherLinkedActivity = linkedActivity.type === "forward"
-              ? linkedActivity.item.system.activities.get(linkedActivity.activity.id) : linkedActivity;
+              ? linkedActivity.forward.activity : linkedActivity;
             if ( updates.delete.includes(linkedActivity.item.id)
               && (this.item.getFlag("dnd5e", "cachedFor") === otherLinkedActivity?.relativeUUID) ) {
               updates.delete.push(this.item.id);
@@ -680,6 +682,21 @@ export default function ActivityMixin(Base) {
     /* -------------------------------------------- */
 
     /**
+     * Apply any keybindings that might affect usage process.
+     * @param {ActivityUseConfiguration} config       Configuration info for the activation.
+     * @param {ActivityDialogConfiguration} dialog    Configuration info for the configuration dialog.
+     * @param {ActivityMessageConfiguration} message  Configuration info for the chat message created.
+     * @protected
+     */
+    _applyKeybindings(config, dialog, message) {
+      dialog.configure ??= !areKeysPressed(config.event, "skipDialogNormal")
+        && !areKeysPressed(config.event, "skipDialogAdvantage")
+        && !areKeysPressed(config.event, "skipDialogDisadvantage");
+    }
+
+    /* -------------------------------------------- */
+
+    /**
      * Determine if the configuration dialog is required based on the configuration options. Does not guarantee a dialog
      * is shown if the dialog is suppressed in the activation dialog configuration.
      * @param {ActivityUseConfiguration} config
@@ -704,7 +721,7 @@ export default function ActivityMixin(Base) {
      * @param {ActivityUsageResults} results                Final details on the activation.
      * @protected
      */
-    _finalizeMessageConfig(usageConfig, messageConfig, results) {
+    async _finalizeMessageConfig(usageConfig, messageConfig, results) {
       messageConfig.data.rolls = (messageConfig.data.rolls ?? []).concat(results.updates.rolls);
       if ( this.metadata.usage.applyEffectsInChat ) {
         const effects = this.applicableEffects?.map(e => e.relativeUUID);
@@ -726,17 +743,26 @@ export default function ActivityMixin(Base) {
       if ( this.target?.template?.type ) buttons.push({
         action: "placeTemplate",
         icon: "fa-solid fa-bullseye",
-        label: { value: "DND5E.TARGET.Action.PlaceTemplate" }
+        label: {
+          short: "DND5E.TARGET.Action.PlaceTemplate.Short",
+          value: "DND5E.TARGET.Action.PlaceTemplate.Full"
+        }
       });
 
       if ( message.hasConsumption ) buttons.push({
         action: "consumeResource",
         icon: "fa-solid fa-cubes-stacked",
-        label: { value: "DND5E.CONSUMPTION.Action.ConsumeResource" }
+        label: {
+          short: "DND5E.CONSUMPTION.Action.ConsumeResource.Short",
+          value: "DND5E.CONSUMPTION.Action.ConsumeResource.Full"
+        }
       }, {
         action: "refundResource",
         icon: "fa-solid fa-clock-rotate-left",
-        label: { value: "DND5E.CONSUMPTION.Action.RefundResource" }
+        label: {
+          short: "DND5E.CONSUMPTION.Action.RefundResource.Short",
+          value: "DND5E.CONSUMPTION.Action.RefundResource.Full"
+        }
       });
 
       return buttons;
@@ -779,10 +805,7 @@ export default function ActivityMixin(Base) {
         type: messageType
       };
       const buttons = this._usageChatButtons(message);
-      this.#migrateLegacyChatButtons(buttons);
       if ( buttons.length ) foundry.utils.setProperty(data, "system.buttons", buttons);
-      const legacyContent = await this.#legacyUsageContent(message);
-      if ( legacyContent ) data.content = legacyContent;
       const messageConfig = foundry.utils.mergeObject({
         data,
         rollMode: CONFIG.Dice.BasicRoll.getMessageMode()
@@ -927,11 +950,15 @@ export default function ActivityMixin(Base) {
     _buildDamageConfig(process, config, formData, index) {
       if ( index === 0 ) process.rules = {
         bonus: AppliedRules.collect(`${this.constructor.damageRuleCategory}:bonus`, this.actor, this.item).toArray(),
-        consumed: new Set()
+        consumed: new Set(),
+        modifier: AppliedRules.collect(
+          `${this.constructor.damageRuleCategory}:modifier`, this.actor, this.item
+        ).toArray()
       };
 
       config.data.roll ??= {};
-      config.data.roll.damageType = config.options.type;
+      config.data.roll.damage ??= {};
+      config.data.roll.damage.type = config.options.type;
       const ruleBonus = AppliedRules.createIterator(process.rules.bonus)
         .filterWith(config.data, { consumed: process.rules.consumed })
         .toFormula();
@@ -942,6 +969,10 @@ export default function ActivityMixin(Base) {
       } else if ( rulePartIndex >= 0 ) {
         config.parts.splice(rulePartIndex, 1);
       }
+
+      if ( config.options.modifiers ) config.options.modifiers = AppliedRules.createIterator(process.rules.modifier)
+        .filterWith(config.data)
+        .toModifiers(config.options.modifiers);
 
       return config;
     }
@@ -1011,12 +1042,8 @@ export default function ActivityMixin(Base) {
      * @param {ChatMessage5e} message  Message associated with the activation.
      */
     async onChatAction(event, target, message) {
-      const consumed = this.createConsumedFlag(message.getAssociatedActor(), message.system.deltas);
-      const scaling = message.system.scaling ?? 0;
-      const item = (consumed || scaling) ? this.item.clone({
-        "flags.dnd5e": { consumed, scaling }
-      }, { keepId: true }) : this.item;
-      const activity = item.system.activities.get(this.id);
+      const { deltas, scaling } = message.system;
+      const activity = this.#createActionActivity(message.getAssociatedActor(), deltas, scaling);
       const action = target.dataset.action ?? message.system.getButton(target)?.action;
       const handler = this.metadata.usage?.actions?.[action];
       target.disabled = true;
@@ -1026,7 +1053,7 @@ export default function ActivityMixin(Base) {
         else if ( action === "refundResource" ) await this.#refundResource(event, target, message);
         else if ( action === "placeTemplate" ) await this.#placeTemplate();
         else await activity._onChatAction(event, target, message);
-      } catch (err) {
+      } catch ( err ) {
         Hooks.onError("Activity#onChatAction", err, { log: "error", notify: "error" });
       } finally {
         target.disabled = false;
@@ -1128,7 +1155,7 @@ export default function ActivityMixin(Base) {
       try {
         const result = await TemplatePlacement.fromActivity(this);
         if ( result ) templates.push(...result);
-      } catch (err) {
+      } catch ( err ) {
         Hooks.onError("Activity#placeTemplate", err, {
           msg: _loc("DND5E.TARGET.Warning.PlaceTemplate"),
           log: "error",
@@ -1180,6 +1207,23 @@ export default function ActivityMixin(Base) {
       const container = document.createElement("div");
       container.innerHTML = enriched;
       return container.children;
+    }
+
+    /* -------------------------------------------- */
+
+    /**
+     * Create an activity clone with the proper flags that can be used to trigger an action.
+     * @param {Actor5e} actor             The actor performing the action.
+     * @param {ActorDeltasData} [deltas]  Deltas for the activity's consumption.
+     * @param {number} [scaling=0]        Scaling for the usage.
+     * @returns {Activity}
+     */
+    #createActionActivity(actor, deltas, scaling=0) {
+      const consumed = this.createConsumedFlag(actor, deltas);
+      const item = (consumed || scaling) ? this.item.clone({
+        "flags.dnd5e": { consumed, scaling }
+      }, { keepId: true }) : this.item;
+      return item.system.activities.get(this.id);
     }
 
     /* -------------------------------------------- */
@@ -1343,133 +1387,6 @@ export default function ActivityMixin(Base) {
       return Object.entries(CONFIG.DND5E.activityTypes)
         .filter(([, c]) => !c.hidden && (c.configurable !== false) && c.documentClass.availableForItem(parent))
         .map(([k]) => k);
-    }
-
-    /* -------------------------------------------- */
-    /*  Deprecations                                */
-    /* -------------------------------------------- */
-
-    /**
-     * @deprecated
-     * @since 6.0.0
-     * @ignore
-     */
-    activateChatListeners(message, html) {}
-
-    /* -------------------------------------------- */
-
-    /**
-     * @deprecated
-     * @since 6.0.0
-     * @ignore
-     */
-    _activateLegacyChatListeners(message, html) {
-      if ( foundry.utils.getDefiningClass(this, "activateChatListeners") === Activity ) return;
-      foundry.utils.logCompatibilityWarning(
-        `The "${this.type}" activity defines "activateChatListeners". Register chat card actions through the `
-        + '"usage.actions" metadata or "_onChatAction" instead.',
-        { since: "DnD5e 6.0", until: "DnD5e 6.2", once: true }
-      );
-      this.activateChatListeners(message, html);
-    }
-
-    /* -------------------------------------------- */
-
-    /**
-     * @deprecated
-     * @since 6.0.0
-     * @ignore
-     */
-    async _usageChatContext(message) {
-      const data = await this.item.system.getCardData({ activity: this });
-      const properties = PropertyField.getLabels(data.properties.filter(p => !p.identity), {
-        ...data, properties: data.item.properties
-      });
-      const supplements = [];
-      if ( this.activation.condition ) {
-        supplements.push(`<strong>${_loc("DND5E.Trigger")}</strong> ${this.activation.condition}`);
-      }
-      if ( data.materials ) {
-        supplements.push(`<strong>${_loc("DND5E.Materials")}</strong> ${data.materials}`);
-      }
-      const buttons = this._usageChatButtons(message);
-      this.#migrateLegacyChatButtons(buttons);
-      const legacy = buttons.map(button => {
-        const label = _loc(button.label?.value ?? "");
-        return {
-          ...button,
-          dataset: { ...button.dataset, action: button.action },
-          icon: generateIcon(button.icon)?.outerHTML ?? "",
-          label: button.label?.hidden
-            ? `<span class="visible-dc">${label}</span><span class="hidden-dc">${_loc(button.label.hidden)}</span>`
-            : label
-        };
-      });
-
-      return {
-        activity: this,
-        actor: this.item.actor,
-        item: this.item,
-        token: this.item.actor?.token,
-        buttons: legacy.length ? legacy : null,
-        concealed: data.concealed,
-        description: data.description,
-        properties: properties.length ? properties : null,
-        subtitle: this.description.chatFlavor || data.subtitle.filterJoin(" • "),
-        supplements
-      };
-    }
-
-    /* -------------------------------------------- */
-
-    /**
-     * @deprecated
-     * @since 6.0.0
-     * @ignore
-     */
-    #migrateLegacyChatButtons(buttons) {
-      const legacy = buttons.filter(b => !b.action || (typeof b.label === "string") || b.icon?.startsWith("<"));
-      if ( !legacy.length ) return;
-      foundry.utils.logCompatibilityWarning(
-        `The "${this.type}" activity supplies chat buttons in a legacy format. Buttons must now define an "action", `
-        + 'a "label" object, and an "icon" given as FontAwesome classes or an image path.',
-        { since: "DnD5e 6.0", until: "DnD5e 6.2", once: true }
-      );
-      for ( const button of legacy ) {
-        button.action ??= button.dataset?.action;
-        if ( typeof button.label === "string" ) {
-          const label = foundry.utils.parseHTML(`<div>${button.label}</div>`);
-          const dc = label.querySelector(".visible-dc");
-          button.label = dc
-            ? { hidden: label.querySelector(".hidden-dc")?.textContent.trim(), value: dc.textContent.trim() }
-            : { value: button.label };
-        }
-        if ( button.icon?.startsWith("<") ) {
-          const icon = foundry.utils.parseHTML(button.icon);
-          button.icon = icon?.dataset?.src ?? icon?.getAttribute?.("src") ?? icon?.className ?? "";
-        }
-      }
-    }
-
-    /* -------------------------------------------- */
-
-    /**
-     * @deprecated
-     * @since 6.0.0
-     * @ignore
-     */
-    async #legacyUsageContent(message) {
-      const { chatCard } = this.metadata.usage;
-      if ( !chatCard
-        && (foundry.utils.getDefiningClass(this, "_usageChatContext") === Activity) ) return;
-      foundry.utils.logCompatibilityWarning(
-        `The "${this.type}" activity supplies a legacy usage card. "usage.chatCard" and "_usageChatContext" are `
-        + 'deprecated. Set "message.data.content" in "_createUsageMessage" to keep custom card content.',
-        { since: "DnD5e 6.0", until: "DnD5e 6.2", once: true }
-      );
-      return foundry.applications.handlebars.renderTemplate(
-        chatCard ?? "systems/dnd5e/templates/chat/activity-card.hbs", await this._usageChatContext(message)
-      );
     }
   }
   return Activity;

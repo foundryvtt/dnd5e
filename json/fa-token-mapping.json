@@ -34,7 +34,13 @@
     },
     "mmSolar000000000": {
       "actor": "systems/dnd5e/tokens/thumbs/celestial/Solar.webp",
-      "token": "systems/dnd5e/tokens/celestial/Solar.webp"
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/celestial/Solar.webp",
+          "scaleX": 2,
+          "scaleY": 2
+        }
+      }
     },
     "mmFleshGolem0000": {
       "actor": "systems/dnd5e/tokens/construct/FleshGolem.webp",
@@ -174,7 +180,33 @@
     },
     "mmOtyugh00000000": {
       "actor": "systems/dnd5e/tokens/thumbs/aberration/Otyugh.webp",
-      "token": "systems/dnd5e/tokens/aberration/Otyugh.webp"
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/aberration/Otyugh.webp",
+          "scaleX": 1.3,
+          "scaleY": 1.3
+        }
+      }
+    },
+    "mmAllosaurus0000": {
+      "actor": "systems/dnd5e/tokens/thumbs/beast/Allosaurus.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/beast/Allosaurus.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
+    },
+    "mmAnkylosaurus00": {
+      "actor": "systems/dnd5e/tokens/thumbs/beast/Ankylosaurus.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/beast/Ankylosaurus.webp",
+          "scaleX": 1.66,
+          "scaleY": 1.66
+        }
+      }
     },
     "mmApe00000000000": {
       "actor": "systems/dnd5e/tokens/beast/Ape.webp",
@@ -370,7 +402,13 @@
     },
     "mmGiantBat000000": {
       "actor": "systems/dnd5e/tokens/thumbs/beast/GiantBat.webp",
-      "token": "systems/dnd5e/tokens/beast/GiantBat.webp"
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/beast/GiantBat.webp",
+          "scaleX": 2,
+          "scaleY": 2
+        }
+      }
     },
     "mmGiantBoar00000": {
       "actor": "systems/dnd5e/tokens/thumbs/beast/GiantBoar.webp",
@@ -422,13 +460,7 @@
     },
     "mmGiantElk000000": {
       "actor": "systems/dnd5e/tokens/thumbs/beast/GiantElk.webp",
-      "token": {
-        "texture": {
-          "src": "systems/dnd5e/tokens/beast/GiantElk.webp",
-          "scaleX": 1.5,
-          "scaleY": 1.5
-        }
-      }
+      "token": "systems/dnd5e/tokens/beast/GiantElk.webp"
     },
     "mmGiantFireBeetl": {
       "actor": "systems/dnd5e/tokens/beast/GiantFireBeetle.webp",
@@ -708,6 +740,16 @@
       "actor": "systems/dnd5e/tokens/beast/Quipper.webp",
       "token": "systems/dnd5e/tokens/beast/Quipper.webp"
     },
+    "mmPteranodon0000": {
+      "actor": "systems/dnd5e/tokens/thumbs/beast/Pterosaur.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/beast/Pterosaur.webp",
+          "scaleX": 2,
+          "scaleY": 2
+        }
+      }
+    },
     "mmRat00000000000": {
       "actor": "systems/dnd5e/tokens/beast/Rat.webp",
       "token": "systems/dnd5e/tokens/beast/Rat.webp"
@@ -799,6 +841,10 @@
           "scaleY": 1.25
         }
       }
+    },
+    "mmSwarmOfCrawlin": {
+      "actor": "systems/dnd5e/tokens/undead/ZombieSwarmOfLimbs.webp",
+      "token": "systems/dnd5e/tokens/undead/ZombieSwarmOfLimbs.webp"
     },
     "mmSwarmOfVenomou": {
       "actor": "systems/dnd5e/tokens/beast/SwarmPoisonousSnakes.webp",
@@ -912,7 +958,13 @@
     },
     "mmPegasus0000000": {
       "actor": "systems/dnd5e/tokens/thumbs/celestial/Pegasus.webp",
-      "token": "systems/dnd5e/tokens/celestial/Pegasus.webp"
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/celestial/Pegasus.webp",
+          "scaleX": 2.7,
+          "scaleY": 2.7
+        }
+      }
     },
     "mmPlanetar000000": {
       "actor": "systems/dnd5e/tokens/thumbs/celestial/Planetar.webp",
@@ -1062,7 +1114,13 @@
     },
     "mmSilverDragonWy": {
       "actor": "systems/dnd5e/tokens/thumbs/dragon/SilverDragonWyrmling.webp",
-      "token": "systems/dnd5e/tokens/dragon/SilverDragonWyrmling.webp"
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/dragon/SilverDragonWyrmling.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
     },
     "mmWhiteDragonWyr": {
       "actor": "systems/dnd5e/tokens/thumbs/dragon/WhiteDragonWyrmling.webp",
@@ -1145,8 +1203,8 @@
       }
     },
     "mmAzerSentinel00": {
-      "actor": "systems/dnd5e/tokens/elemental/Azer.webp",
-      "token": "systems/dnd5e/tokens/elemental/Azer.webp"
+      "actor": "systems/dnd5e/tokens/elemental/AzerSentinel.webp",
+      "token": "systems/dnd5e/tokens/elemental/AzerSentinel.webp"
     },
     "mmDjinni00000000": {
       "actor": "systems/dnd5e/tokens/elemental/Djinni.webp",
@@ -1313,6 +1371,16 @@
     "mmImp00000000000": {
       "actor": "systems/dnd5e/tokens/fiend/Imp.webp",
       "token": "systems/dnd5e/tokens/fiend/Imp.webp"
+    },
+    "mmIncubus0000000": {
+      "actor": "systems/dnd5e/tokens/thumbs/fiend/Incubus.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/fiend/Incubus.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
     },
     "mmLemure00000000": {
       "actor": "systems/dnd5e/tokens/fiend/Lemure.webp",
@@ -1497,8 +1565,22 @@
       }
     },
     "mmGnollWarrior00": {
-      "actor": "systems/dnd5e/tokens/humanoid/Gnoll.webp",
-      "token": "systems/dnd5e/tokens/humanoid/Gnoll.webp"
+      "actor": "systems/dnd5e/tokens/thumbs/humanoid/GnollWarrior.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/humanoid/GnollWarrior.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
+    },
+    "mmGoblinBoss0000": {
+      "actor": "systems/dnd5e/tokens/humanoid/GoblinFighterSwordShield.webp",
+      "token": "systems/dnd5e/tokens/humanoid/GoblinFighterSwordShield.webp"
+    },
+    "mmGoblinMinion00": {
+      "actor": "systems/dnd5e/tokens/humanoid/GoblinRanger.webp",
+      "token": "systems/dnd5e/tokens/humanoid/GoblinRanger.webp"
     },
     "mmGoblinWarrior0": {
       "actor": "systems/dnd5e/tokens/humanoid/Goblin.webp",
@@ -1511,6 +1593,14 @@
     "mmGuard000000000": {
       "actor": "systems/dnd5e/tokens/humanoid/Guard.webp",
       "token": "systems/dnd5e/tokens/humanoid/Guard.webp"
+    },
+    "mmGuardCaptain00": {
+      "actor": "systems/dnd5e/tokens/humanoid/GuardStandardBearer.webp",
+      "token": "systems/dnd5e/tokens/humanoid/GuardStandardBearer.webp"
+    },
+    "mmHobgoblinCapta": {
+      "actor": "systems/dnd5e/tokens/humanoid/HobgoblinWarlord.webp",
+      "token": "systems/dnd5e/tokens/humanoid/HobgoblinWarlord.webp"
     },
     "mmHobgoblinWarri": {
       "actor": "systems/dnd5e/tokens/humanoid/Hobgoblin.webp",
@@ -1535,6 +1625,14 @@
     "mmNoble000000000": {
       "actor": "systems/dnd5e/tokens/humanoid/Noble.webp",
       "token": "systems/dnd5e/tokens/humanoid/Noble.webp"
+    },
+    "mmPirate00000000": {
+      "actor": "systems/dnd5e/tokens/humanoid/PirateBrute.webp",
+      "token": "systems/dnd5e/tokens/humanoid/PirateBrute.webp"
+    },
+    "mmPirateCaptain0": {
+      "actor": "systems/dnd5e/tokens/humanoid/PirateCaptain.webp",
+      "token": "systems/dnd5e/tokens/humanoid/PirateCaptain.webp"
     },
     "mmPriest00000000": {
       "actor": "systems/dnd5e/tokens/humanoid/Priest.webp",
@@ -1609,14 +1707,8 @@
       }
     },
     "mmCentaurTrooper": {
-      "actor": "systems/dnd5e/tokens/thumbs/monstrosity/Centaur.webp",
-      "token": {
-        "texture": {
-          "src": "systems/dnd5e/tokens/monstrosity/Centaur.webp",
-          "scaleX": 1.5,
-          "scaleY": 1.5
-        }
-      }
+      "actor": "systems/dnd5e/tokens/monstrosity/CentaurTrooper.webp",
+      "token": "systems/dnd5e/tokens/monstrosity/CentaurTrooper.webp"
     },
     "mmChimera0000000": {
       "actor": "systems/dnd5e/tokens/thumbs/monstrosity/Chimera.webp",
@@ -1716,7 +1808,13 @@
     },
     "mmManticore00000": {
       "actor": "systems/dnd5e/tokens/thumbs/monstrosity/Manticore.webp",
-      "token": "systems/dnd5e/tokens/monstrosity/Manticore.webp"
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/monstrosity/Manticore.webp",
+          "scaleX": 2,
+          "scaleY": 2
+        }
+      }
     },
     "mmMedusa00000000": {
       "actor": "systems/dnd5e/tokens/monstrosity/Medusa.webp",
@@ -1782,7 +1880,15 @@
     },
     "mmTarrasque00000": {
       "actor": "systems/dnd5e/tokens/thumbs/monstrosity/Tarrasque.webp",
-      "token": "systems/dnd5e/tokens/monstrosity/Tarrasque.webp"
+      "token": {
+        "width": 11,
+        "height": 11,
+        "texture": {
+          "src": "systems/dnd5e/tokens/monstrosity/Tarrasque.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
     },
     "mmWinterWolf0000": {
       "actor": "systems/dnd5e/tokens/monstrosity/WinterWolf.webp",
@@ -1994,6 +2100,18 @@
         }
       }
     },
+    "mmAncientBlackDr": {
+      "actor": "systems/dnd5e/tokens/thumbs/dragon/BlackDragonAncient.webp",
+      "token": {
+        "width": 13,
+        "height": 13,
+        "texture": {
+          "src": "systems/dnd5e/tokens/dragon/BlackDragonAncient.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
+    },
     "mmAncientBlueDra": {
       "actor": "systems/dnd5e/tokens/thumbs/dragon/BlueDragonAncient.webp",
       "token": {
@@ -2049,6 +2167,40 @@
           "src": "systems/dnd5e/tokens/dragon/BronzeDragonAdult.webp",
           "scaleX": 2.33,
           "scaleY": 2.33
+        }
+      }
+    },
+    "phbginGiantCenti": {
+      "actor": "systems/dnd5e/tokens/beast/GiantCentipede.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/beast/GiantCentipede.webp",
+          "scaleX": 1.875,
+          "scaleY": 1.875
+        }
+      }
+    },
+    "phbginGiantSpide": {
+      "actor": "systems/dnd5e/tokens/beast/GiantSpider.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/beast/GiantSpider.webp",
+          "scaleX": 1.5,
+          "scaleY": 1.5
+        }
+      }
+    },
+    "phbginGiantWasp0": {
+      "actor": "systems/dnd5e/tokens/beast/GiantWasp.webp",
+      "token": "systems/dnd5e/tokens/beast/GiantWasp.webp"
+    },
+    "dmgAvatarofDeath": {
+      "actor": "systems/dnd5e/tokens/thumbs/undead/Reaper.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/undead/Reaper.webp",
+          "scaleX": 3,
+          "scaleY": 3
         }
       }
     },
@@ -2356,7 +2508,13 @@
     },
     "lOYt73eaJojBDxAV": {
       "actor": "systems/dnd5e/tokens/thumbs/celestial/Solar.webp",
-      "token": "systems/dnd5e/tokens/celestial/Solar.webp"
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/celestial/Solar.webp",
+          "scaleX": 2,
+          "scaleY": 2
+        }
+      }
     },
     "Hm4o2FgPZsdbXjLq": {
       "actor":"systems/dnd5e/tokens/construct/FleshGolem.webp",
@@ -2744,13 +2902,7 @@
     },
     "hQt3qIahnB1Odb40": {
       "actor": "systems/dnd5e/tokens/thumbs/beast/GiantElk.webp",
-      "token": {
-        "texture": {
-          "src": "systems/dnd5e/tokens/beast/GiantElk.webp",
-          "scaleX": 1.5,
-          "scaleY": 1.5
-        }
-      }
+      "token": "systems/dnd5e/tokens/beast/GiantElk.webp"
     },
     "Z0GiAv3bJxTjUfjM": {
       "actor": "systems/dnd5e/tokens/beast/GiantFireBeetle.webp",
@@ -3853,8 +4005,14 @@
       }
     },
     "R2GPY9BhRmmwZwkh": {
-      "actor": "systems/dnd5e/tokens/humanoid/Gnoll.webp",
-      "token": "systems/dnd5e/tokens/humanoid/Gnoll.webp"
+      "actor": "systems/dnd5e/tokens/thumbs/humanoid/GnollWarrior.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/humanoid/GnollWarrior.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
     },
     "TjWQOgI3A4UAl7lC": {
       "actor": "systems/dnd5e/tokens/humanoid/Goblin.webp",
@@ -3973,14 +4131,8 @@
       }
     },
     "5kZNNWzZ6HrfKuWf": {
-      "actor": "systems/dnd5e/tokens/thumbs/monstrosity/Centaur.webp",
-      "token": {
-        "texture": {
-          "src": "systems/dnd5e/tokens/monstrosity/Centaur.webp",
-          "scaleX": 1.5,
-          "scaleY": 1.5
-        }
-      }
+      "actor": "systems/dnd5e/tokens/monstrosity/CentaurTrooper.webp",
+      "token": "systems/dnd5e/tokens/monstrosity/CentaurTrooper.webp"
     },
     "kr6r8bhSehACPfZ8": {
       "actor": "systems/dnd5e/tokens/thumbs/monstrosity/Chimera.webp",
@@ -4146,7 +4298,15 @@
     },
     "KCvt4FdOVJbuZ3T0": {
       "actor": "systems/dnd5e/tokens/thumbs/monstrosity/Tarrasque.webp",
-      "token": "systems/dnd5e/tokens/monstrosity/Tarrasque.webp"
+      "token": {
+        "width": 11,
+        "height": 11,
+        "texture": {
+          "src": "systems/dnd5e/tokens/monstrosity/Tarrasque.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
     },
     "yGTh874etxUckmAf": {
       "actor": "systems/dnd5e/tokens/monstrosity/WinterWolf.webp",
@@ -4358,6 +4518,18 @@
         }
       }
     },
+    "qNdFhY3JOkCfhG3d": {
+      "actor": "systems/dnd5e/tokens/thumbs/dragon/BlackDragonAncient.webp",
+      "token": {
+        "width": 13,
+        "height": 13,
+        "texture": {
+          "src": "systems/dnd5e/tokens/dragon/BlackDragonAncient.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
+    },
     "SNT0JNVSngUTsj4m": {
       "actor": "systems/dnd5e/tokens/thumbs/dragon/BlueDragonAncient.webp",
       "token": {
@@ -4405,6 +4577,16 @@
     "oDspGxRQFBhE74L2": {
       "actor": "systems/dnd5e/tokens/elemental/InvisibleStalker.webp",
       "token": "systems/dnd5e/tokens/elemental/InvisibleStalker.webp"
+    },
+    "XiSWKZzAUxdmFOLL": {
+      "actor": "systems/dnd5e/tokens/thumbs/undead/Reaper.webp",
+      "token": {
+        "texture": {
+          "src": "systems/dnd5e/tokens/undead/Reaper.webp",
+          "scaleX": 3,
+          "scaleY": 3
+        }
+      }
     },
     "VCuG0Z3MrO8kfDU0": {
       "actor": "systems/dnd5e/tokens/thumbs/dragon/BronzeDragonAdult.webp",

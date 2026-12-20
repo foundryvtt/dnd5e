@@ -4,12 +4,23 @@ import FiltersField from "../fields/filters-field.mjs";
 const { DocumentIdField, DocumentUUIDField, SchemaField, StringField } = foundry.data.fields;
 
 /**
+ * @import { SharedActiveEffectSystemData } from "./_types.mjs";
+ */
+
+/**
  * Abstract base class to add some shared functionality to all of the system's custom active effect types.
+ * @extends {ActiveEffectTypeDataModel<SharedActiveEffectSystemData>}
+ * @mixes SharedActiveEffectSystemData
  * @abstract
  */
 export default class ActiveEffectDataModel extends foundry.data.ActiveEffectTypeDataModel {
   /* -------------------------------------------- */
   /*  Model Configuration                         */
+  /* -------------------------------------------- */
+
+  /** @override */
+  static LOCALIZATION_PREFIXES = ["DND5E.EFFECT.BASE"];
+
   /* -------------------------------------------- */
 
   /** @inheritDoc */
@@ -126,6 +137,16 @@ export default class ActiveEffectDataModel extends foundry.data.ActiveEffectType
   }
 
   /* -------------------------------------------- */
+
+  /**
+   * Does this active effect have rider activities or effects that should be tracked on the item.
+   * @type {boolean}
+   */
+  get trackRiders() {
+    return false;
+  }
+
+  /* -------------------------------------------- */
   /*  Event Listeners and Handlers                */
   /* -------------------------------------------- */
 
@@ -139,6 +160,31 @@ export default class ActiveEffectDataModel extends foundry.data.ActiveEffectType
 
   /* -------------------------------------------- */
   /*  Helpers                                     */
+  /* -------------------------------------------- */
+
+  /**
+   * Apply rider operations to actor & item in-memory.
+   * @param {DatabaseWriteOperation[]} operations  Database operations to apply.
+   */
+  applyRidersSource(operations) {
+    for ( const operation of operations ) {
+      const collectionName = getDocumentClass(operation.documentName)?.metadata.collection;
+      if ( operation.action === "create" ) {
+        if ( !operation.parent ) throw new Error("In-memory rider updates cannot create world documents.");
+        operation.data.forEach(d => d._id ??= foundry.utils.randomID());
+        operation.parent.updateSource({ [collectionName]: operation.data });
+      } else if ( operation.action === "update" ) {
+        const collection = operation.parent ? operation.parent[collectionName] : game[collectionName];
+        for ( const updateData of operation.updates ) {
+          const { _id, ...update } = updateData;
+          collection.get(_id)?.updateSource(update);
+        }
+      } else if ( operation.action === "delete" ) {
+        throw new Error("Delete operations not permitted for in-memory rider updates.");
+      }
+    }
+  }
+
   /* -------------------------------------------- */
 
   /**

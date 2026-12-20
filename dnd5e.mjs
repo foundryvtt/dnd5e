@@ -12,7 +12,7 @@
 // Import Configuration
 import DND5E from "./module/config.mjs";
 import {
-  applyLegacyRules, disableExhaustionAutomation, registerDeferredSettings, registerSystemKeybindings,
+  applyLegacyRules, disableConditionAutomation, registerDeferredSettings, registerSystemKeybindings,
   registerSystemSettings
 } from "./module/settings.mjs";
 
@@ -80,6 +80,7 @@ Hooks.once("init", function() {
   CONFIG.Item.documentClass = documents.Item5e;
   CONFIG.JournalEntryPage.documentClass = documents.JournalEntryPage5e;
   CONFIG.RollTable.documentClass = documents.RollTable5e;
+  CONFIG.Scene.documentClass = documents.Scene5e;
   CONFIG.Token.documentClass = documents.TokenDocument5e;
   CONFIG.Token.hudClass = applications.hud.TokenHUD5e;
   CONFIG.Token.objectClass = canvas.Token5e;
@@ -139,8 +140,8 @@ Hooks.once("init", function() {
   // Legacy rules.
   if ( dnd5e.settings.rulesVersion === "legacy" ) applyLegacyRules();
 
-  // Remove exhaustion automation if disabled. Must run after legacy rules are applied.
-  if ( dnd5e.settings.disableExhaustion ) disableExhaustionAutomation();
+  // Remove condition automation if disabled. Must run after legacy rules are applied.
+  if ( dnd5e.settings.disableConditions ) disableConditionAutomation();
 
   // Register system
   DND5E.SPELL_LISTS.forEach(uuid => dnd5e.registry.spellLists.register(uuid));
@@ -451,7 +452,7 @@ function _configureFonts() {
  */
 function _configureStatusEffects() {
   const statusEffects = {};
-  const addEffect = ({special, ...data}) => {
+  const addEffect = ({ special, ...data }) => {
     data = foundry.utils.deepClone(data);
     data._id = utils.staticID(`dnd5e${data.id}`);
     data.order ??= Infinity;
@@ -536,7 +537,9 @@ function documentIndexLookup(query, { ignoreCompendiumFiltering, ...options }={}
     ...options,
     filterEntries: entry => {
       if ( entry.entry.system?.container ) return false;
-      if ( !ignoreCompendiumFiltering && (dnd5e.settings.packSourceConfiguration[entry.pack] === false) ) return false;
+      const pack = game.packs.get(entry.pack);
+      if ( !ignoreCompendiumFiltering && pack
+        && !applications.settings.CompendiumBrowserSettingsConfig.isSourceEnabled(pack) ) return false;
       return options.filterEntries?.(entry) ?? true;
     }
   });
@@ -560,7 +563,7 @@ Hooks.once("i18nInit", () => {
       },
       DND5E: {
         "Feature.Class.ArtificerPlan": _loc("DND5E.Feature.Class.ArtificerInfusion"),
-        "Feature.Species": _loc("DND5E.Feature.Species.LabelLegacy"),
+        "Feature.Species.Label": _loc("DND5E.Feature.Species.LabelLegacy"),
         FlagsAlertHint: _loc("DND5E.FlagsAlertHintLegacy"),
         FlagsRemarkableAthleteHint: _loc("DND5E.FlagsRemarkableAthleteHintLegacy"),
         ItemSpeciesDetails: _loc("DND5E.ItemSpeciesDetailsLegacy"),
@@ -714,6 +717,7 @@ Hooks.on("applyCompendiumArt", (documentClass, ...args) => documentClass.applyCo
 Hooks.on("renderChatInput", () => applications.ChatLog5e.applyTheme());
 Hooks.on("renderChatPopout", documents.ChatMessage5e.onRenderChatPopout);
 Hooks.on("renderChatPopout", () => applications.ChatLog5e.applyTheme());
+Hooks.on("openDetachedWindow", (id, win) => documents.ChatMessage5e.activateListeners(win));
 Hooks.on("getChatMessageContextOptions", documents.ChatMessage5e.addChatMessageContextOptions);
 
 Hooks.on("renderChatLog", (app, html, data) => {
@@ -732,6 +736,7 @@ Hooks.on("renderActorDirectory", (app, html, data) => documents.Actor5e.onRender
 
 Hooks.on("getActorContextOptions", documents.Actor5e.addDirectoryContextOptions);
 Hooks.on("getItemContextOptions", documents.Item5e.addDirectoryContextOptions);
+Hooks.on("getFolderContextOptions", applications.journal.TableOfContentsFolder.addFolderContextOptions);
 
 Hooks.on("preImportAdventure", (adventure, options, toCreate, toUpdate) => {
   for ( const scene of toUpdate.Scene ?? [] ) {

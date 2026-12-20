@@ -40,6 +40,22 @@ export function getCollectionDocumentOptions(collection, { disabled }={}) {
 /* -------------------------------------------- */
 
 /**
+ * Convert a currency value from one denomination to another.
+ * @param {number} value             The currency value.
+ * @param {string} from              The current denomination.
+ * @param {UnitConversionOptions} [options={}]
+ * @param {boolean} [options.round]  Round currency according to maximum decimal digits allowed by denomination.
+ * @returns {{ value: number, denomination: string }}
+ */
+export function convertCurrency(value, from, { round, ...options }={}) {
+  const message = unit => `Currency ${unit} not defined in CONFIG.DND5E.currencies`;
+  const r = _convertSystemUnits(value, from, CONFIG.DND5E.currencies, { ...options, message, invertConversion: true });
+  return { value: round ? roundCurrency(r.value, r.unit) : r.value, denomination: r.unit };
+}
+
+/* -------------------------------------------- */
+
+/**
  * Round a specific denomination to the number of digits specified in the configuration.
  * @param {number} value         Currency value to round.
  * @param {string} denomination  Denomination that the value represents.
@@ -59,29 +75,45 @@ export function roundCurrency(value, denomination) {
 
 /**
  * Bulk version of `fromUuid` that performs only a single fetch per compendium.
- * @param {string[]} uuids           UUIDs of documents to retrieve.
- * @returns {Map<string, Document>}  Documents mapped to the provided UUID.
+ * @param {string[]} uuids               UUIDs of documents to retrieve.
+ * @param {object} [options={}]
+ * @param {Document} [options.relative]  A Document to resolve relative UUIDs against.
+ * @returns {Map<string, Document>}      Documents mapped to the provided UUID.
  */
-export async function bulkFromUuid(uuids) {
+export async function bulkFromUuid(uuids, { relative }={}) {
   const collections = new Map();
+  const fetches = [];
   const redirected = new Map();
 
   for ( const uuid of uuids ) {
-    const { collection, id, uuid: redirectedUuid } = foundry.utils.parseUuid(uuid);
-    collections.getOrInsert(collection, []).push(id);
+    const { collection, id, primaryId, uuid: redirectedUuid } = foundry.utils.parseUuid(uuid, { relative });
+    collections.getOrInsert(collection, []).push(primaryId ?? id);
     redirected.set(redirectedUuid, uuid);
   }
 
-  const fetches = [];
   for ( const [collection, ids] of collections.entries() ) {
     if ( collection instanceof foundry.documents.collections.CompendiumCollection ) {
       fetches.push(collection.getDocuments({ _id__in: ids }));
-    } else {
-      fetches.push(ids.map(id => collection.get(id)));
     }
   }
 
-  return (await Promise.all(fetches)).flat().reduce((map, doc) => {
+  await Promise.all(fetches);
+
+  const _fromUuid = async uuid => {
+    let doc = await fromUuid(uuid, { relative });
+    if ( !doc && relative?.parent && uuid.startsWith(".") ) {
+      const resolved = foundry.utils.parseUuid(uuid, { relative }).uuid;
+      const embedded = resolved.slice(relative.parent.uuid.length + 1).split(".");
+      doc = relative.parent;
+      while ( doc && (embedded.length > 1) ) {
+        const [embeddedName, embeddedId] = embedded.splice(0, 2);
+        doc = doc.getEmbeddedDocument(embeddedName, embeddedId);
+      }
+    }
+    return doc;
+  };
+
+  return (await Promise.all(uuids.map(uuid => _fromUuid(uuid)))).reduce((map, doc) => {
     if ( doc ) map.set(redirected.get(doc.uuid), doc);
     return map;
   }, new Map());
@@ -302,17 +334,6 @@ export function formatRange(min, max, options) {
 /* -------------------------------------------- */
 
 /**
- * A helper function to format textarea text to HTML with linebreaks.
- * @param {string} value  The text to format.
- * @returns {Handlebars.SafeString}
- */
-export function formatText(value) {
-  return new Handlebars.SafeString(value?.replaceAll("\n", "<br>") ?? "");
-}
-
-/* -------------------------------------------- */
-
-/**
  * A helper function that formats a time in a human-readable format.
  * @param {number} value         Time to display.
  * @param {string} unit          Units as defined in `CONFIG.DND5E.timeUnits`.
@@ -504,10 +525,10 @@ export function prepareFormulaValue(model, keyPath, label, rollData) {
   const item = model.item ?? model.parent;
   const property = _loc(label);
   try {
-    const formula = replaceFormulaData(value, rollData, { item, property });
+    const formula = replaceFormulaData(value, rollData, { item, property, warn: !model.isRider });
     const roll = new Roll(formula);
     foundry.utils.setProperty(model, keyPath, roll.evaluateSync().total);
-  } catch (err) {
+  } catch ( err ) {
     if ( item.isEmbedded ) {
       const message = _loc("DND5E.FormulaMalformedError", { property, name: model.name ?? item.name });
       item.actor._preparationWarnings.push({ message, link: item.uuid, type: "error" });
@@ -530,13 +551,15 @@ const MISSING = Symbol("missingReferences");
  * @param {Actor5e} [options.actor]            Actor for which the value is being prepared.
  * @param {Item5e} [options.item]              Item for which the value is being prepared.
  * @param {string|null} [options.missing="0"]  Value to use when replacing missing references, or `null` to not replace.
+ * @param {boolean} [options.warn=true]        Add preparation warning to actor if references are missing.
  * @param {string} [options.property]          Name of the property to which this formula belongs.
  * @param {boolean} [options.recursive=true]   Recursively replace data references.
  * @returns {string}                 Formula with replaced data.
  */
 export function replaceFormulaData(formula, data, options={}) {
   let {
-    actor, item, missing="0", property, recursive=true, [DEPTH]: depth=0, [MISSING]: missingReferences=new Set()
+    actor, item, missing="0", property, recursive=true, warn=true,
+    [DEPTH]: depth=0, [MISSING]: missingReferences=new Set()
   } = options;
   const dataRgx = new RegExp(/@([a-z.0-9_-]+)/gi);
   formula = String(formula).replace(dataRgx, (match, term) => {
@@ -558,7 +581,7 @@ export function replaceFormulaData(formula, data, options={}) {
     }
   });
   actor ??= item?.parent;
-  if ( (depth < 1) && (missingReferences.size > 0) && actor && property ) {
+  if ( warn && (depth < 1) && (missingReferences.size > 0) && actor && property ) {
     const listFormatter = new Intl.ListFormat(game.i18n.lang, { style: "long", type: "conjunction" });
     const message = _loc("DND5E.FormulaMissingReferenceWarn", {
       property, name: item?.name ?? actor.name, references: listFormatter.format(missingReferences)
@@ -585,7 +608,7 @@ export function simplifyBonus(bonus, data={}, { strict }={}) {
   try {
     const roll = new Roll(bonus, data);
     return roll.isDeterministic ? roll.evaluateSync().total : 0;
-  } catch (err) {
+  } catch ( err ) {
     if ( strict ) throw err;
     console.error(err);
     return 0;
@@ -646,6 +669,22 @@ export function areKeysPressed(event, action) {
     if ( b.modifiers.length ) return false;
     return activeModifiers[b.key];
   });
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Localized name for the first key provided by a keybinding.
+ * @param {string} name  Name of the key binding within the `dnd5e` namespace.
+ * @returns {string|null}
+ */
+export function localizedKeybinding(name) {
+  const keybinding = game.keybindings.get("dnd5e", name)[0];
+  if ( !keybinding ) return null;
+  const keyName = `DND5E.Controls.Key.${keybinding.key.replace(/(?:Left|Right)$/, "")}`;
+  return game.i18n.has(keyName)
+    ? _loc(keyName)
+    : foundry.helpers.interaction.KeyboardManager.getKeycodeDisplayString(keybinding.key);
 }
 
 /* -------------------------------------------- */
@@ -767,10 +806,10 @@ export function linkForUuid(uuid, { tooltip, renderBroken }={}) {
     return "";
   }
   if ( uuid.startsWith("Compendium.") && !(doc instanceof foundry.abstract.Document) ) {
-    const {collection} = foundry.utils.parseUuid(uuid);
+    const { collection } = foundry.utils.parseUuid(uuid);
     const cls = collection.documentClass;
     // Minimal "shell" of a document using index data
-    doc = new cls(foundry.utils.deepClone(doc), {pack: collection.metadata.id});
+    doc = new cls(foundry.utils.deepClone(doc), { pack: collection.metadata.id });
   }
   const a = doc.toAnchor();
   if ( tooltip ) a.dataset.tooltip = tooltip;
@@ -992,7 +1031,9 @@ export function convertWeight(value, from, options={}, _options={}) {
  * @param {function(string): string} [options.message]  Method used to produce the error message if unit not found.
  * @returns {{ value: number, unit: string }}
  */
-export function _convertSystemUnits(value, from, config, { message, strict, system, truncate, to, validTargetUnits }) {
+export function _convertSystemUnits(value, from, config, {
+  invertConversion, message, strict, system, truncate, to, validTargetUnits
+}) {
   if ( (from === to) || (!to && system && (config[from]?.type === system)) ) {
     return { value: truncate ? Math.floor(value) : value, unit: from };
   }
@@ -1009,16 +1050,19 @@ export function _convertSystemUnits(value, from, config, { message, strict, syst
     const unitOptions = Object.entries(config)
       .reduce((arr, [key, v]) => {
         if ( validTargetUnits && !validTargetUnits.has(key) ) return arr;
-        const fits = truncate ? base >= v.conversion : ((base % v.conversion === 0) || (base >= v.conversion * 2));
+        const conversion = invertConversion ? 1 / v.conversion : v.conversion;
+        const fits = truncate ? base >= conversion : ((base % conversion === 0) || (base >= conversion * 2));
         if ( fits && (config[from]?.type === v.type) ) arr.push({ key, conversion: v.conversion });
         return arr;
       }, [])
-      .sort((lhs, rhs) => rhs.conversion - lhs.conversion);
+      .sort((lhs, rhs) => invertConversion ? lhs.conversion - rhs.conversion : rhs.conversion - lhs.conversion);
     to = unitOptions[0]?.key ?? from;
   }
 
   if ( !config[to] || (from === to) ) return { value: truncate ? Math.floor(value) : value, unit: from };
-  const converted = value * (config[from].conversion ?? 1) / (config[to].conversion ?? 1);
+  const converted = value
+    * (config[invertConversion ? to : from].conversion ?? 1)
+    / (config[invertConversion ? from : to].conversion ?? 1);
   return { value: truncate ? Math.floor(converted) : converted, unit: to };
 }
 
@@ -1174,7 +1218,6 @@ export async function preloadHandlebarsTemplates() {
     "systems/dnd5e/templates/chat/parts/card-rolls.hbs",
     "systems/dnd5e/templates/chat/parts/card-rows.hbs",
     "systems/dnd5e/templates/chat/parts/damage-breakdown.hbs",
-    "systems/dnd5e/templates/chat/parts/roll.hbs",
 
     // Item Sheet Partials
     "systems/dnd5e/templates/items/details/details-background.hbs",
@@ -1416,7 +1459,6 @@ export function registerHandlebarsHelpers() {
     "dnd5e-numberFormat": (value, options) => formatNumber(value, options.hash),
     "dnd5e-numberParts": (value, options) => formatNumberParts(value, options.hash),
     "dnd5e-object": makeObject,
-    "dnd5e-textFormat": formatText,
     "dnd5e-tooltip": ({ hash }) => loadingTooltip(hash)
   });
 }
@@ -1618,9 +1660,17 @@ export function getHumanReadableAttributeLabel(attr, { actor, item, prefixItemNa
     if ( prefixItemName && (item instanceof Item) ) name = item.name;
     type = "item";
     if ( _attributeLabelCache.item.has(attr) ) label = _attributeLabelCache.item.get(attr);
+    else if ( attr === "ability" ) label = "DND5E.ATTACK.FIELDS.attack.abilities.label";
+    else if ( attr === "attack.bonus" ) label = "DND5E.ATTACK.FIELDS.attack.bonus.label";
+    else if ( attr === "attack.flat" ) label = "DND5E.ATTACK.FIELDS.attack.flat.label";
+    else if ( attr === "damageBonus" ) label = "DND5E.BonusDamage";
+    else if ( attr === "damage.parts" ) label = "DND5E.DAMAGE.FIELDS.damage.parts.label";
+    else if ( attr === "damage.types" ) label = "DND5E.DAMAGE.FIELDS.damage.parts.FIELDS.types.label";
     else if ( attr === "hd.spent" ) label = "DND5E.HitDice";
     else if ( attr === "level" ) label = "DND5E.Level";
     else if ( attr === "properties" ) label = "DND5E.Properties";
+    else if ( attr === "save.dc" ) label = "DND5E.SAVE.FIELDS.save.dc.formula.label";
+    else if ( attr === "save.scaling" ) label = "DND5E.SAVE.FIELDS.save.dc.calculation.label";
     else if ( attr === "uses.spent" ) label = "DND5E.Uses";
     else label = getSchemaLabel(attr, "Item", item);
   }
@@ -1708,6 +1758,12 @@ export function getHumanReadableAttributeLabel(attr, { actor, item, prefixItemNa
     }
   }
 
+  // Status Effects
+  else if ( attr.startsWith("statuses.") ) {
+    const key = attr.slice(9);
+    label = CONFIG.statusEffects[key]?.name;
+  }
+
   // Subclasses
   else if ( attr.startsWith("subclasses.") ) {
     const [, identifier, ...rest] = attr.split(".");
@@ -1724,10 +1780,15 @@ export function getHumanReadableAttributeLabel(attr, { actor, item, prefixItemNa
   }
 
   // Traits
-  else if ( attr.startsWith("traits.dm.amount.") ) {
-    const key = attr.replace("traits.dm.amount.", "");
-    const mapping = dnd5e.dataModels.actor.CharacterData.schema.getField("traits.dm.amount");
+  else if ( attr.startsWith("traits.dm.amount.") || attr.startsWith("traits.hm.amount.") ) {
+    const key = attr.slice(17);
+    const mapping = dnd5e.dataModels.actor.CharacterData.schema.getField(attr.slice(0, 16));
     label = mapping.getFieldLabel(key);
+  }
+  else if ( attr.startsWith("traits.languages.communication.") ) {
+    const [key, ...path] = attr.slice(31).split(".");
+    const mapping = dnd5e.dataModels.actor.CharacterData.schema.getField("traits.languages.communication");
+    label = mapping.getFieldLabel(key, path.reverse());
   }
 
   // Attempt to find the attribute in a data model
@@ -1789,21 +1850,21 @@ export async function synchronizeActorSpells(actorPack, spellsPack) {
   }, {});
 
   // Unlock the pack
-  await actorPack.configure({locked: false});
+  await actorPack.configure({ locked: false });
 
   // Iterate over actors
-  SceneNavigation.displayProgressBar({label: "Synchronizing Spell Data", pct: 0});
+  SceneNavigation.displayProgressBar({ label: "Synchronizing Spell Data", pct: 0 });
   for ( const [i, actor] of actors.entries() ) {
-    const {toDelete, toCreate} = _synchronizeActorSpells(actor, spellsMap);
+    const { toDelete, toCreate } = _synchronizeActorSpells(actor, spellsMap);
     if ( toDelete.length ) await actor.deleteEmbeddedDocuments("Item", toDelete);
-    if ( toCreate.length ) await actor.createEmbeddedDocuments("Item", toCreate, {keepId: true});
+    if ( toCreate.length ) await actor.createEmbeddedDocuments("Item", toCreate, { keepId: true });
     console.debug(`${actor.name} | Synchronized ${toCreate.length} spells`);
-    SceneNavigation.displayProgressBar({label: actor.name, pct: ((i / actors.length) * 100).toFixed(0)});
+    SceneNavigation.displayProgressBar({ label: actor.name, pct: ((i / actors.length) * 100).toFixed(0) });
   }
 
   // Re-lock the pack
-  await actorPack.configure({locked: true});
-  SceneNavigation.displayProgressBar({label: "Synchronizing Spell Data", pct: 100});
+  await actorPack.configure({ locked: true });
+  SceneNavigation.displayProgressBar({ label: "Synchronizing Spell Data", pct: 100 });
 }
 
 /* -------------------------------------------- */
@@ -1819,7 +1880,7 @@ function _synchronizeActorSpells(actor, spellsMap) {
   const spells = actor.itemTypes.spell;
   const toDelete = [];
   const toCreate = [];
-  if ( !spells.length ) return {toDelete, toCreate};
+  if ( !spells.length ) return { toDelete, toCreate };
 
   for ( const spell of spells ) {
     const source = spellsMap[spell.name];
@@ -1830,8 +1891,8 @@ function _synchronizeActorSpells(actor, spellsMap) {
 
     // Combine source data with the preparation and uses data from the actor
     const spellData = source.toObject();
-    const {preparation, uses, save} = spell.toObject().system;
-    Object.assign(spellData.system, {preparation, uses});
+    const { preparation, uses, save } = spell.toObject().system;
+    Object.assign(spellData.system, { preparation, uses });
     spellData.system.save.dc = save.dc;
     foundry.utils.setProperty(spellData, "_stats.compendiumSource", source.uuid);
 
@@ -1839,5 +1900,5 @@ function _synchronizeActorSpells(actor, spellsMap) {
     toDelete.push(spell.id);
     toCreate.push(spellData);
   }
-  return {toDelete, toCreate};
+  return { toDelete, toCreate };
 }

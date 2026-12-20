@@ -29,7 +29,7 @@ export default class CombatTracker5e extends foundry.applications.sidebar.tabs.C
     const combatantId = btn.closest(".combatant").dataset.combatantId;
     const combatant = this.viewed.combatants.get(combatantId);
     const action = btn.dataset.control || btn.dataset.action;
-    if ( (action === "rollInitiative") && combatant?.actor ) return combatant.actor.rollInitiativeDialog();
+    if ( (action === "rollInitiative") && combatant?.actor ) return combatant.actor.rollInitiativeDialog({ event });
     return super._onCombatantControl(event, target);
   }
 

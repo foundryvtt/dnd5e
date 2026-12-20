@@ -77,10 +77,23 @@ system:
           - number: null
             denomination: null
             bonus: ''
-            types: []
+            types:
+              - bludgeoning
+              - piercing
+              - slashing
+              - acid
+              - cold
+              - fire
+              - force
+              - lightning
+              - necrotic
+              - poison
+              - psychic
+              - radiant
+              - thunder
             custom:
               enabled: true
-              formula: '@mod'
+              formula: '@abilities.int.mod'
             scaling:
               mode: whole
               number: null

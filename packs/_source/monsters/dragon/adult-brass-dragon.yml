@@ -1474,8 +1474,7 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-        _key: >-
-          !actors.items.effects!7vswgicsiMfS4ZTS.XyhdTtNxXj219dlP.JG2uXIqEJlTnRHpq
+        _key: '!actors.items.effects!7vswgicsiMfS4ZTS.XyhdTtNxXj219dlP.JG2uXIqEJlTnRHpq'
     folder: 5cwqjeuI64dkrUa8
     sort: 400000
     ownership:
@@ -1741,8 +1740,8 @@ items:
           expiry: turnStart
           expired: false
         description: >-
-          <p>You are &amp;reference[unconcious apply=false] for 10 minutes. This
-          effect ends for you when you take damage or when someone uses and
+          <p>You are &amp;reference[unconscious apply=false] for 10 minutes. This
+          effect ends for you when you take damage or when someone uses an
           action to wake you.</p>
         tint: '#ffffff'
         statuses:
@@ -1764,8 +1763,7 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-        _key: >-
-          !actors.items.effects!7vswgicsiMfS4ZTS.bylvyjev8yh0oVj6.P1rGrKiV7x2OMiN0
+        _key: '!actors.items.effects!7vswgicsiMfS4ZTS.bylvyjev8yh0oVj6.P1rGrKiV7x2OMiN0'
     folder: null
     sort: 500000
     ownership:
@@ -2068,7 +2066,7 @@ items:
             max: ''
             recovery: []
           damage:
-            onSave: half
+            onSave: none
             parts:
               - custom:
                   enabled: false

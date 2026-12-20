@@ -893,8 +893,8 @@ items:
           expiry: turnStart
           expired: false
         description: >-
-          <p>You are &amp;reference[unconcious apply=false] for 1 minute. This
-          effect ends for you when you take damage or when someone uses and
+          <p>You are &amp;reference[unconscious apply=false] for 1 minute. This
+          effect ends for you when you take damage or when someone uses an
           action to wake you.</p>
         tint: '#ffffff'
         statuses:
@@ -916,8 +916,7 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-        _key: >-
-          !actors.items.effects!azCbLQt5LAYwTI7U.JmVLjWM4G6OOQxl4.P1rGrKiV7x2OMiN0
+        _key: '!actors.items.effects!azCbLQt5LAYwTI7U.JmVLjWM4G6OOQxl4.P1rGrKiV7x2OMiN0'
     folder: null
     sort: 0
     ownership:

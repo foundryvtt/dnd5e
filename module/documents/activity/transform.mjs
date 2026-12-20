@@ -95,7 +95,10 @@ export default class TransformActivity extends ActivityMixin(BaseTransformActivi
     return [{
       action: "transformActor",
       icon: "fa-solid fa-frog",
-      label: { value: form ?? "DND5E.TRANSFORM.Action.Transform" }
+      label: {
+        short: "DND5E.TRANSFORM.Action.Transform",
+        value: form ?? "DND5E.TRANSFORM.Action.Transform"
+      }
     }].concat(super._usageChatButtons(message));
   }
 
@@ -143,7 +146,7 @@ export default class TransformActivity extends ActivityMixin(BaseTransformActivi
     if ( profile.sizes.size ) makeFilter(profile.sizes, "size");
     if ( profile.types.size ) makeFilter(profile.types, "type");
     if ( profile.movement.size ) makeFilter(profile.movement, "movement", true);
-    return CompendiumBrowser.selectOne({ filters: { locked }});
+    return CompendiumBrowser.selectOne({ filters: { locked } });
   }
 
   /* -------------------------------------------- */

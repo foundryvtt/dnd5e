@@ -16,7 +16,7 @@ export default function simplifyRollFormula(formula, { preserveFlavor=false, det
   // Create a new roll and verify that the formula is valid before attempting simplification.
   let roll;
   try { roll = new Roll(formula); }
-  catch (err) { console.warn(`Unable to simplify formula '${formula}': ${err}`); }
+  catch ( err ) { console.warn(`Unable to simplify formula '${formula}': ${err}`); }
   Roll.validate(roll.formula);
 
   // Optionally strip flavor annotations.
@@ -165,7 +165,7 @@ function _simplifyDiceTerms(terms) {
   }, {});
 
   // Add new die and operator terms to simplified for each die size and sign
-  const simplified = Object.entries(diceQuantities).flatMap(([key, {number, modifiers}]) => ([
+  const simplified = Object.entries(diceQuantities).flatMap(([key, { number, modifiers }]) => ([
     new OperatorTerm({ operator: key.charAt(0) }),
     key.slice(1) === "c"
       ? new Coin({ number: number })

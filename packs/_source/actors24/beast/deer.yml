@@ -479,8 +479,8 @@ prototypeToken:
     anchorX: 0.5
     anchorY: 0.5
     fit: contain
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     tint: '#ffffff'
     alphaThreshold: 0.75
   lockRotation: false
@@ -774,8 +774,7 @@ items:
         showIcon: 2
         start: null
         folder: null
-        _key: >-
-          !actors.items.effects!mmDeer0000000000.mmRam00000000000.HUmtXTzr92ZaAvf3
+        _key: '!actors.items.effects!mmDeer0000000000.mmRam00000000000.HUmtXTzr92ZaAvf3'
     flags:
       dnd5e:
         riders:

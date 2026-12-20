@@ -3,6 +3,7 @@ import { defineConfig, includeIgnoreFile } from "eslint/config";
 import jsdoc from "eslint-plugin-jsdoc";
 import globals from "globals";
 import { fileURLToPath } from "node:url";
+import dnd5e from "./utils/eslint/plugin.mjs";
 
 export default defineConfig([
   includeIgnoreFile(fileURLToPath(new URL(".gitignore", import.meta.url)), { gitignoreResolution: true }),
@@ -17,9 +18,8 @@ export default defineConfig([
       },
       sourceType: "module"
     },
-    plugins: { jsdoc, "@stylistic": stylistic },
+    plugins: { dnd5e, jsdoc, "@stylistic": stylistic },
     rules: {
-      "@stylistic/array-bracket-spacing": ["warn", "never"],
       "array-callback-return": "warn",
       "@stylistic/arrow-spacing": "warn",
       "@stylistic/comma-dangle": ["warn", "never"],
@@ -143,7 +143,7 @@ export default defineConfig([
       "@stylistic/nonblock-statement-body-position": ["warn", "beside"],
       "one-var": ["warn", "never"],
       "@stylistic/operator-linebreak": ["warn", "before", {
-        overrides: { "=": "after", "+=": "after", "-=": "after" }
+        overrides: { "=": "after", "+=": "after", "-=": "after", "??=": "after", "||=": "after", "&&=": "after" }
       }],
       "prefer-template": "warn",
       "@stylistic/quote-props": ["warn", "as-needed", { keywords: false }],
@@ -157,6 +157,9 @@ export default defineConfig([
         catch: "always"
       }],
       "@stylistic/spaced-comment": "warn",
+
+      "dnd5e/bracket-spacing": "warn",
+      "dnd5e/space-in-control-flow-parens": "warn",
 
       "jsdoc/check-access": "warn",
       "jsdoc/check-alignment": "warn",

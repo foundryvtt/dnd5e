@@ -1588,7 +1588,7 @@ items:
           expiry: turnStart
           expired: false
         description: >-
-          <p>You are weakened. While weakened, you have disadavntage on
+          <p>You are weakened. While weakened, you have disadvantage on
           Strength-based attack rolls, Strength checks, and Strength saving
           throws for 1 minute. You can repeat the saving throw at the end of
           each of your turns, ending the effect on yourself on a success.</p>
@@ -1611,8 +1611,7 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-        _key: >-
-          !actors.items.effects!MO382D2sxtAIuUC5.yAA3vcH0THsoKJfy.a5q0M5lHMSOhKxFi
+        _key: '!actors.items.effects!MO382D2sxtAIuUC5.yAA3vcH0THsoKJfy.a5q0M5lHMSOhKxFi'
     folder: null
     sort: 600000
     ownership:
@@ -1976,8 +1975,7 @@ items:
           compendiumSource: null
           duplicateSource: null
           exportSource: null
-        _key: >-
-          !actors.items.effects!MO382D2sxtAIuUC5.W6aNcnRIymq6cl2M.JG2uXIqEJlTnRHpq
+        _key: '!actors.items.effects!MO382D2sxtAIuUC5.W6aNcnRIymq6cl2M.JG2uXIqEJlTnRHpq'
     folder: 5cwqjeuI64dkrUa8
     sort: 425000
     ownership:
@@ -2280,7 +2278,7 @@ items:
             max: ''
             recovery: []
           damage:
-            onSave: half
+            onSave: none
             parts:
               - custom:
                   enabled: false

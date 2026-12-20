@@ -39,10 +39,6 @@ export default class VehicleData extends CommonTemplate {
     return this.mergeSchema(super.defineSchema(), {
       attributes: new SchemaField({
         ...AttributesFields.common,
-        ac: new SchemaField({
-          ...AttributesFields.armorClass,
-          calc: new StringField({ initial: "flat", label: "DND5E.ARMORCLASS.Calculation.Label" })
-        }, { label: "DND5E.ArmorClass" }),
         hp: new SchemaField({
           ...AttributesFields.hitPoints,
           mt: new NumberField({
@@ -379,7 +375,9 @@ export default class VehicleData extends CommonTemplate {
     }, 0);
     const { weight } = this.traits;
     if ( weight.value ) {
-      encumbrance.max = Math.max(0, encumbrance.max - convertWeight(weight.value, weight.units, units));
+      encumbrance.max = Math.max(0, encumbrance.max - convertWeight(weight.value, weight.units, {
+        to: units, legacy: false
+      }).value);
     }
     if ( encumbrance.max ) encumbrance.pct = Math.clamp((encumbrance.value * 100) / encumbrance.max, 0, 100);
     return encumbrance;
@@ -446,7 +444,7 @@ export default class VehicleData extends CommonTemplate {
  */
 function makePassengerData(schemaOptions={}) {
   return new SchemaField({
-    name: new StringField({required: true}),
+    name: new StringField({ required: true }),
     quantity: new NumberField({
       required: true, nullable: false, integer: true, initial: 0, min: 0
     })

@@ -1,7 +1,6 @@
 import { loadingTooltip } from "../../utils.mjs";
 import DragDropApplicationMixin from "../api/drag-drop-mixin.mjs";
 import CheckboxElement from "../components/checkbox.mjs";
-import ItemSheet5e from "../item/item-sheet.mjs";
 
 /**
  * @import { FilterState5e, ItemListComparator5e } from "../components/_types.mjs";
@@ -254,7 +253,9 @@ export default function PrimarySheetMixin(Base) {
       await super._onFirstRender(context, options);
       if ( this.tabGroups.primary ) this.element.classList.add(`tab-${this.tabGroups.primary}`);
 
-      // Create child button
+      // Footer & create child button
+      const footer = document.createElement("footer");
+      footer.classList.add("sheet-footer");
       if ( this.isEditable ) {
         const button = document.createElement("button");
         button.type = "button";
@@ -262,8 +263,9 @@ export default function PrimarySheetMixin(Base) {
         button.classList.add("create-child", "gold-button", "always-interactive");
         button.dataset.action = "addDocument";
         button.innerHTML = '<i class="fas fa-plus" inert></i>';
-        this.element.querySelector(".window-content").append(button);
+        footer.append(button);
       }
+      this.element.querySelector(".window-content").append(footer);
     }
 
     /* -------------------------------------------- */
@@ -331,7 +333,7 @@ export default function PrimarySheetMixin(Base) {
         uuid = item?.uuid;
       } else if ( !uuid && target.dataset.effectId ) {
         const { effectId, parentId } = target.dataset;
-        const collection = parentId ? this.actor?.items.get(parentId).effects : this.actor?.effects;
+        const collection = parentId ? this.actor?.items.get(parentId).effects : this.document?.effects;
         uuid = collection?.get(effectId)?.uuid;
       }
       if ( !uuid ) return;
@@ -517,7 +519,7 @@ export default function PrimarySheetMixin(Base) {
       const uuid = target.closest("[data-uuid]")?.dataset.uuid;
       const doc = await fromUuid(uuid);
       const mode = target.dataset.action === "showDocument" ? "PLAY" : "EDIT";
-      this._openDocumentSheet(doc, { mode: ItemSheet5e.MODES[mode] });
+      this._openDocumentSheet(doc, { mode: this.constructor.MODES[mode] });
     }
 
     /* -------------------------------------------- */

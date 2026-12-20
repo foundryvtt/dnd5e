@@ -29,7 +29,9 @@ system:
         concentration: false
         override: false
         value: '24'
-      effects: []
+      effects:
+        - _id: o6ZuvxhWeXsg50MH
+          onSave: false
       range:
         override: false
         units: self
@@ -163,8 +165,7 @@ effects:
     sort: 0
     flags: {}
     _stats:
-      compendiumSource: >-
-        Compendium.dnd5e.equipment24.Item.dmgAssassinsBloo.ActiveEffect.zpDCMRInMzrnRAAd
+      compendiumSource: Compendium.dnd5e.equipment24.Item.dmgAssassinsBloo.ActiveEffect.zpDCMRInMzrnRAAd
       duplicateSource: null
       coreVersion: '14.364'
       systemId: dnd5e

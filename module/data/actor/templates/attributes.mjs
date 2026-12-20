@@ -2,7 +2,9 @@ import ActiveEffect5e from "../../../documents/active-effect.mjs";
 import Proficiency from "../../../documents/actor/proficiency.mjs";
 import AppliedRules from "../../../documents/applied-rules.mjs";
 import { applyFallProne } from "../../../rules/falling.mjs";
-import { convertLength, convertWeight, defaultUnits, replaceFormulaData, simplifyBonus } from "../../../utils.mjs";
+import {
+  convertCurrency, convertLength, convertWeight, defaultUnits, replaceFormulaData, simplifyBonus
+} from "../../../utils.mjs";
 import AdvantageModeField from "../../fields/advantage-mode-field.mjs";
 import ConditionData from "../../active-effect/condition.mjs";
 import FormulaField from "../../fields/formula-field.mjs";
@@ -39,7 +41,7 @@ export default class AttributesFields {
       }),
       calc: new StringField({ persisted: false, label: "DND5E.ARMORCLASS.FIELDS.attributes.ac.calc.label" }),
       calcs: new SetField(new StringField(), {
-        initial: ["unarmored", "armored"], label: "DND5E.ARMORCLASS.FIELDS.attributes.ac.calcs.label",
+        initial: () => ["unarmored", "armored"], label: "DND5E.ARMORCLASS.FIELDS.attributes.ac.calcs.label",
         hint: "DND5E.ARMORCLASS.FIELDS.attributes.ac.calcs.hint"
       }),
       cover: new NumberField({
@@ -190,19 +192,17 @@ export default class AttributesFields {
     if ( !ac.calc ) return;
     switch ( ac.calc ) {
       case "custom":
-        ac.formulas ??= [];
-        ac.formulas.push({ formula: ac.formula });
+        ac.formulas ??= [{ formula: ac.formula }];
         break;
       case "flat":
-        ac.override = ac.flat;
+        if ( !("override" in ac) ) ac.override = ac.flat;
         break;
       case "default": break;
       case "natural":
-        ac.calcs = ["natural"];
+        ac.calcs ??= ["natural"];
         break;
       default:
-        ac.calcs ??= ["unarmored", "armored"];
-        ac.calcs.push(ac.calc);
+        ac.calcs ??= ["unarmored", "armored", ac.calc];
         break;
     }
     delete ac.calc;
@@ -232,7 +232,24 @@ export default class AttributesFields {
    * Initialize derived AC fields for Active Effects to target.
    * @this {CharacterData|NPCData|VehicleData}
    */
-  static prepareBaseArmorClass() {}
+  static prepareBaseArmorClass() {
+    const { armors, shields } = this.parent.itemTypes.equipment.reduce((obj, equip) => {
+      if ( !equip.system.equipped || !(equip.system.type.value in CONFIG.DND5E.armorTypes) ) return obj;
+      if ( equip.system.type.value === "shield" ) obj.shields.push(equip);
+      else obj.armors.push(equip);
+      return obj;
+    }, { armors: [], shields: [] });
+
+    this.attributes.ac.equippedArmor = armors[0] ?? null;
+    this.attributes.ac.equippedShield = shields[0] ?? null;
+
+    if ( armors.length > 1 ) this.parent._preparationWarnings.push({
+      message: _loc("DND5E.WarnMultipleArmor"), type: "warning"
+    });
+    if ( shields.length > 1 ) this.parent._preparationWarnings.push({
+      message: _loc("DND5E.WarnMultipleShields"), type: "warning"
+    });
+  }
 
   /* -------------------------------------------- */
 
@@ -267,21 +284,14 @@ export default class AttributesFields {
       .map(([id, data]) => ({ ...data, id, type: "base" }));
     ac.formulas.unshift(...baseFormulas);
 
-    // Identify Equipped Items
-    const { armors, shields } = this.parent.itemTypes.equipment.reduce((obj, equip) => {
-      if ( !equip.system.equipped || !(equip.system.type.value in CONFIG.DND5E.armorTypes)) return obj;
-      if ( equip.system.type.value === "shield" ) obj.shields.push(equip);
-      else obj.armors.push(equip);
-      return obj;
-    }, { armors: [], shields: [] });
+    const armorValue = item => {
+      const { magicAvailable, armor: { magicalBonus, value } } = item.system;
+      return value + (magicAvailable ? simplifyBonus(magicalBonus, rollData) : 0);
+    };
 
     // Equipped Armor
-    if ( armors.length ) {
-      if ( armors.length > 1 ) this.parent._preparationWarnings.push({
-        message: _loc("DND5E.WarnMultipleArmor"), type: "warning"
-      });
-      ac.equippedArmor = armors[0];
-      ac.armor = ac.equippedArmor.system.armor.value ?? ac.armor;
+    if ( ac.equippedArmor ) {
+      ac.armor = armorValue(ac.equippedArmor);
       if ( ac.equippedArmor.system.properties.has("stealthDisadvantage")
         && ("ste" in CONFIG.DND5E.skills)
         && this.skills ) {
@@ -290,13 +300,7 @@ export default class AttributesFields {
     }
 
     // Equipped Shield
-    if ( shields.length ) {
-      if ( shields.length > 1 ) this.parent._preparationWarnings.push({
-        message: _loc("DND5E.WarnMultipleShields"), type: "warning"
-      });
-      ac.equippedShield = shields[0];
-      ac.shield = ac.equippedShield.system.armor.value ?? 0;
-    }
+    if ( ac.equippedShield ) ac.shield = armorValue(ac.equippedShield);
 
     // If armor is equipped, prepare clamped abilities
     const isHeavy = ac.equippedArmor?.system.type.value === "heavy";
@@ -598,11 +602,9 @@ export default class AttributesFields {
    */
   static preparePrice() {
     const { price } = this.attributes;
-    const { conversion } = CONFIG.DND5E.currencies[price.denomination] ?? {};
-    const { conversion: defaultConversion } = CONFIG.DND5E.currencies[CONFIG.DND5E.defaultCurrency] ?? {};
-    if ( (price.value !== null) && conversion && defaultConversion ) {
-      price.valueInGP = Math.floor(price.value * defaultConversion / conversion);
-    }
+    if ( price.value === null ) return;
+    const valueInGP = convertCurrency(price.value, price.denomination, { to: CONFIG.DND5E.defaultCurrency });
+    if ( valueInGP.denomination === CONFIG.DND5E.defaultCurrency ) price.valueInGP = valueInGP.value;
   }
 
   /* -------------------------------------------- */

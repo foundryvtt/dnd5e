@@ -6,13 +6,14 @@ import CreateDocumentDialog from "../applications/create-document-dialog.mjs";
 import CreateScrollDialog from "../applications/item/create-scroll-dialog.mjs";
 import BastionTurnMessageData from "../data/chat-message/bastion-turn-message-data.mjs";
 import ClassData from "../data/item/class.mjs";
+import ConsumableData from "../data/item/consumable.mjs";
 import ContainerData from "../data/item/container.mjs";
 import EquipmentData from "../data/item/equipment.mjs";
 import SpellData from "../data/item/spell.mjs";
 import ActivitiesTemplate from "../data/item/templates/activities.mjs";
 import PhysicalItemTemplate from "../data/item/templates/physical-item.mjs";
 import PropertyField from "../data/shared/property-field.mjs";
-import { staticID } from "../utils.mjs";
+import { areKeysPressed, staticID } from "../utils.mjs";
 import Scaling from "./scaling.mjs";
 import Proficiency from "./actor/proficiency.mjs";
 import SelectChoices from "./actor/select-choices.mjs";
@@ -32,9 +33,9 @@ const TextEditor = foundry.applications.ux.TextEditor.implementation;
  */
 
 /**
- * Override and extend the basic Item implementation.
+ * Extend the base Item class to implement system-specific logic.
  */
-export default class Item5e extends SystemDocumentMixin(Item) {
+export default class Item5e extends SystemDocumentMixin(foundry.documents.Item) {
 
   /** @override */
   static DEFAULT_ICON = "systems/dnd5e/icons/svg/documents/item.svg";
@@ -498,7 +499,7 @@ export default class Item5e extends SystemDocumentMixin(Item) {
   get areEffectsSuppressed() {
     if ( this.isHidden ) return true;
     const requireEquipped = (this.type !== "consumable")
-      || ["rod", "trinket", "wand"].includes(this.system.type.value);
+      || ConsumableData.EQUIPPABLE.has(this.system.type.value);
     if ( requireEquipped && (this.system.equipped === false) ) return true;
     if ( this.parent?.system?.isGroup ) return true;
     return !this.system.attuned && (this.system.attunement === "required");
@@ -540,10 +541,11 @@ export default class Item5e extends SystemDocumentMixin(Item) {
   static migrateData(source) {
     source = super.migrateData(source);
     ActivitiesTemplate.initializeActivities(source);
-    if ( source.type === "class" ) ClassData._migrateTraitAdvancement(source);
-    else if ( source.type === "container" ) ContainerData._migrateWeightlessData(source);
-    else if ( source.type === "equipment" ) EquipmentData._migrateStealth(source);
-    else if ( source.type === "spell" ) SpellData._migrateComponentData(source);
+    const type = foundry.data.operators.DataFieldOperator.get(source.type);
+    if ( type === "class" ) ClassData._migrateTraitAdvancement(source);
+    else if ( type === "container" ) ContainerData._migrateWeightlessData(source);
+    else if ( type === "equipment" ) EquipmentData._migrateStealth(source);
+    else if ( type === "spell" ) SpellData._migrateComponentData(source);
     return source;
   }
 
@@ -756,8 +758,12 @@ export default class Item5e extends SystemDocumentMixin(Item) {
       let dialogConfig = dialog;
       let messageConfig = message;
       let activity = activities[0];
-      if ( ((activities.length > 1) || chooseActivity) && !event?.shiftKey ) {
-        activity = await ActivityChoiceDialog.create(this, { sheet: dialog.options?.sheet });
+      const skipDialog = areKeysPressed(event, "skipDialogNormal")
+        || areKeysPressed(event, "skipDialogAdvantage")
+        || areKeysPressed(event, "skipDialogDisadvantage");
+      if ( ((activities.length > 1) || chooseActivity) && !skipDialog ) {
+        ({ activity, event } = (await ActivityChoiceDialog.create(this, { sheet: dialog.options?.sheet })) ?? {});
+        usageConfig.event = event;
       }
       if ( !activity ) return;
       return activity.use(usageConfig, dialogConfig, messageConfig);
@@ -1161,6 +1167,14 @@ export default class Item5e extends SystemDocumentMixin(Item) {
   /* -------------------------------------------- */
 
   /** @inheritDoc */
+  _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
+    super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
+    if ( (userId === game.user.id) && (collection === "effects") ) this.updateRiderFlags();
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
   async _preUpdate(changed, options, user) {
     if ( (await super._preUpdate(changed, options, user)) === false ) return false;
     await this.system.preUpdateActivities?.(changed, options, user);
@@ -1178,12 +1192,73 @@ export default class Item5e extends SystemDocumentMixin(Item) {
   /* -------------------------------------------- */
 
   /** @inheritDoc */
+  _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
+    super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
+    if ( (userId === game.user.id) && (collection === "effects") ) this.updateRiderFlags();
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
   async _onDelete(options, userId) {
     super._onDelete(options, userId);
     await this.system.onDeleteActivities?.(options, userId);
     if ( game.user.isActiveGM ) this.effects.forEach(e => e.getDependents().forEach(e => e.delete()));
     if ( userId !== game.user.id ) return;
     this.parent?.endConcentration?.(this);
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
+    super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
+    if ( (userId === game.user.id) && (collection === "effects") ) this.updateRiderFlags();
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Track changes to rider activities & effects and store values in flag.
+   * @param {object} [changes]  Ongoing change from a pre-update.
+   */
+  updateRiderFlags(changes) {
+    const item = changes ? this.clone(foundry.utils.deepClone(changes)) : this;
+    const riders = { activity: new Set(), effect: new Set() };
+
+    // Consolidate riders from included enchantments
+    for ( const effect of item.effects ) {
+      if ( !effect.system.trackRiders ) continue;
+      effect.system.rider.activities?.forEach(a => riders.activity.add(a));
+      effect.system.rider.effects?.forEach(e => {
+        if ( e.startsWith(".ActiveEffect.") ) riders.effect.add(e.slice(14));
+      });
+    }
+
+    // Consolidate riders from activities
+    for ( const activity of item.system.activities ?? [] ) {
+      if ( !activity.metadata.hasRiders ) continue;
+      activity.effects.forEach(profile => {
+        profile.riders.activity.forEach(a => riders.activity.add(a));
+        profile.riders.effect.forEach(e => riders.effect.add(e));
+      });
+    }
+
+    // Completely remove flag if no riders set
+    if ( !riders.activity.size && !riders.effect.size ) {
+      if ( changes ) foundry.utils.setProperty(changes, "flags.dnd5e.riders", _del);
+      else this.unsetFlag("dnd5e", "riders");
+    }
+
+    // Selectively add/remove categories and set flag
+    else {
+      const update = Object.entries(riders).reduce((update, [key, value]) => {
+        update[key] = value.size ? Array.from(value) : _del;
+        return update;
+      }, {});
+      if ( changes ) foundry.utils.setProperty(changes, "flags.dnd5e.riders", update);
+      else this.update({ flags: { dnd5e: { riders: { ...update } } } });
+    }
   }
 
   /* -------------------------------------------- */
@@ -1233,7 +1308,7 @@ export default class Item5e extends SystemDocumentMixin(Item) {
         yes: { callback: (event, button) => {
           const deleteContents = button.form.elements.deleteContents.checked;
           this.delete({ ...operation, deleteContents });
-        }}
+        } }
       }, dialogOptions);
       if ( sheet ) return sheet._confirmDialog(config);
       return foundry.applications.api.DialogV2.confirm(config);

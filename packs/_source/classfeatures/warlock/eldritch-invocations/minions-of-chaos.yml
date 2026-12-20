@@ -18,10 +18,8 @@ system:
     license: CC-BY-4.0
     rules: '2014'
   uses:
-    max: '1'
-    recovery:
-      - period: lr
-        type: recoverAll
+    max: ''
+    recovery: []
     spent: 0
   type:
     value: class
@@ -30,66 +28,31 @@ system:
   properties: []
   prerequisites:
     level: 9
-  activities:
-    dnd5eactivity000:
-      _id: dnd5eactivity000
-      type: utility
-      activation:
-        type: action
-        value: 1
-        condition: ''
-        override: false
-      consumption:
-        targets:
-          - type: itemUses
-            target: ''
-            value: '1'
-            scaling:
-              mode: ''
-              formula: ''
-        scaling:
-          allowed: false
-          max: ''
-        spellSlot: true
-      description:
-        chatFlavor: ''
-      duration:
-        concentration: false
-        value: '1'
-        units: hour
-        special: ''
-        override: false
-      effects: []
-      range:
-        value: '90'
-        units: ft
-        special: ''
-        override: false
-      target:
-        template:
-          count: ''
-          contiguous: false
-          type: ''
-          size: ''
-          width: ''
-          height: ''
-          units: ft
-        affects:
-          count: '10'
-          type: space
-          choice: false
-          special: ''
-        prompt: true
-        override: false
-      roll:
-        formula: ''
-        name: ''
-        prompt: false
-        visible: false
-      uses:
-        spent: 0
-        recovery: []
-      sort: 0
+  activities: {}
+  advancement:
+    m4i1Q5Aa28R1gD9H:
+      _id: m4i1Q5Aa28R1gD9H
+      type: ItemGrant
+      configuration:
+        items:
+          - optional: false
+            uuid: Compendium.dnd5e.spells.Item.1LkZvINag7KqBmDR
+            sort: 0
+        optional: false
+        spell:
+          ability:
+            - cha
+          uses:
+            max: '1'
+            per: lr
+            requireSlot: true
+          method: pact
+          prepared: 2
+        sorting: m
+      value: {}
+      level: 0
+      hint: ''
+      flags: {}
   enchant: {}
   identifier: minions-of-chaos
 flags: {}

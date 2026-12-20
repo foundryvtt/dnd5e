@@ -34,7 +34,7 @@ export default class ItemSharedConfig extends AdvancementConfig {
    */
   static async #toggleSorting(event, target) {
     const sorting = this.advancement.configuration.sorting === "m" ? "a" : "m";
-    this.submit({ updateData: { configuration: { sorting } }});
+    this.submit({ updateData: { configuration: { sorting } } });
   }
 
   /* -------------------------------------------- */

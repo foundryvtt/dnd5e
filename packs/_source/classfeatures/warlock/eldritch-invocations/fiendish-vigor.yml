@@ -25,70 +25,34 @@ system:
     subtype: eldritchInvocation
   requirements: Warlock 2
   properties: []
-  activities:
-    dnd5eactivity000:
-      _id: dnd5eactivity000
-      type: heal
-      activation:
-        type: action
-        value: 1
-        condition: ''
-        override: false
-      consumption:
-        targets: []
-        scaling:
-          allowed: false
-          max: ''
-        spellSlot: true
-      description:
-        chatFlavor: ''
-      duration:
-        concentration: false
-        value: '1'
-        units: hour
-        special: ''
-        override: false
-      effects: []
-      range:
-        units: self
-        special: ''
-        override: false
-      target:
-        template:
-          count: ''
-          contiguous: false
-          type: ''
-          size: ''
-          width: ''
-          height: ''
-          units: ''
-        affects:
-          count: ''
-          type: self
-          choice: false
-          special: ''
-        prompt: true
-        override: false
-      healing:
-        number: 1
-        denomination: 4
-        bonus: '4'
-        types:
-          - temphp
-        custom:
-          enabled: false
-          formula: ''
-        scaling:
-          mode: whole
-          number: null
-          formula: ''
-      uses:
-        spent: 0
-        recovery: []
-      sort: 0
+  activities: {}
+  advancement:
+    ESNwxtGsCfH23ZB6:
+      _id: ESNwxtGsCfH23ZB6
+      type: ItemGrant
+      configuration:
+        items:
+          - optional: false
+            uuid: Compendium.dnd5e.spells.Item.7e3QXF10hLNDEdr6
+            sort: 0
+        optional: false
+        spell:
+          ability:
+            - cha
+          uses:
+            max: ''
+            per: ''
+            requireSlot: false
+          method: atwill
+          prepared: 0
+        sorting: m
+      value: {}
+      level: 0
+      hint: ''
+      flags: {}
   enchant: {}
   prerequisites:
-    level: null
+    level: 2
   identifier: fiendish-vigor
 flags: {}
 img: icons/magic/death/undead-zombie-grave-green.webp

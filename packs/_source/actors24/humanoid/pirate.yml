@@ -487,8 +487,8 @@ prototypeToken:
     anchorX: 0.5
     anchorY: 0.5
     fit: contain
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     tint: '#ffffff'
     alphaThreshold: 0.75
   lockRotation: false
@@ -1051,8 +1051,7 @@ items:
         showIcon: 2
         start: null
         folder: null
-        _key: >-
-          !actors.items.effects!mmPirate00000000.mmEnthrallingPan.sxNoZcfI2KVb3zHr
+        _key: '!actors.items.effects!mmPirate00000000.mmEnthrallingPan.sxNoZcfI2KVb3zHr'
     flags:
       dnd5e:
         riders:

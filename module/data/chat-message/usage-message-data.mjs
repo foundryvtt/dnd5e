@@ -1,3 +1,4 @@
+import { localizedKeybinding } from "../../utils.mjs";
 import ItemMessageData from "./item-message-data.mjs";
 import { ActorDeltasField } from "./fields/deltas-field.mjs";
 import SourceReferenceField from "./fields/source-reference-field.mjs";
@@ -38,8 +39,10 @@ export default class UsageMessageData extends ItemMessageData {
         icon: new StringField(),
         label: new SchemaField({
           hidden: new StringField(),
+          short: new StringField(),
           value: new StringField()
         }),
+        skippable: new BooleanField(),
         visibility: new StringField({ choices: ["all", "creator", "gm"], initial: "creator", required: true })
       })),
       cause: new StringField(), // TODO: Replace with DocumentUUIDField with `relative: true` in DnD5e 6.0
@@ -54,6 +57,9 @@ export default class UsageMessageData extends ItemMessageData {
 
   /** @inheritDoc */
   static metadata = Object.freeze(foundry.utils.mergeObject(super.metadata, {
+    actions: {
+      showControls: UsageMessageData.#showControls
+    },
     template: "systems/dnd5e/templates/chat/usage-card.hbs"
   }, { inplace: false }));
 
@@ -203,7 +209,8 @@ export default class UsageMessageData extends ItemMessageData {
     return this._prepareButtons()
       .filter(b => b.canGroup && !b.hidden && (b.action === forwardAction))
       .map(({ icon, index, label }) => ({
-        icon, label,
+        icon,
+        label: label.value,
         onClick: (event, group) => {
           group.dataset.index = index;
           return activity.onChatAction(event, group, this.parent);
@@ -229,6 +236,11 @@ export default class UsageMessageData extends ItemMessageData {
     if ( activity ) {
       context.buttons = this._prepareButtons();
       this._prepareButtonGroups(context);
+      const key = localizedKeybinding("skipDialogNormal");
+      if ( game.settings.get("dnd5e", "controlHints") && key
+        && foundry.utils.iterateValues(context.buttonGroups ?? {}).some(g => g.entries.some(b => b.skippable)) ) {
+        context.controlHint = _loc("DND5E.Controls.SkipDialogsHint", { key });
+      }
     }
     if ( this.activity.name ) context.subtitle = this.activity.name;
     if ( game.settings.get("dnd5e", "chatCardSummary") ) {
@@ -268,10 +280,14 @@ export default class UsageMessageData extends ItemMessageData {
         hidden = (visibility === "gm") && !game.user.isGM;
         hidden ||= !isCreator || activity?.shouldHideChatButton(button, this.parent);
       }
-      const label = this.parent.shouldDisplayChallenge
+      const value = this.parent.shouldDisplayChallenge
         ? button.label.value
         : (button.label.hidden || button.label.value);
-      return { ...button, hidden, index, label, dataset: { ...button.dataset, /** @deprecated */ action } };
+      return {
+        ...button, hidden, index,
+        dataset: { ...button.dataset, /** @deprecated */ action },
+        label: { value, short: button.label.short }
+      };
     });
   }
 
@@ -283,24 +299,35 @@ export default class UsageMessageData extends ItemMessageData {
    * @protected
    */
   _prepareButtonGroups(context) {
-    context.buttonGroups = context.buttons.reduce((obj, button) => {
+    context.buttonGroups = {};
+    context.additionalButtons = {};
+    const genericActions = ["placeTemplate", "consumeResource", "refundResource"];
+    for ( const button of context.buttons ) {
       const { action, canGroup, hidden, icon, label } = button;
-      if ( hidden ) return obj;
-      obj[action] ??= { icon, entries: [] };
+      if ( hidden ) continue;
+      const group = context[genericActions.includes(action) ? "additionalButtons" : "buttonGroups"];
+      group[action] ??= { icon, entries: [] };
       if ( canGroup ) {
         context.rows[action] ??= { icon, entries: [], label: `DND5E.CHATMESSAGE.Row.${action}` };
-        context.rows[action].entries.push({ label });
-        if ( obj[action].entries.length ) {
-          obj[action].entries[0].singleton = false;
-          return obj;
+        context.rows[action].entries.push({ label: label.value });
+        if ( group[action].entries.length ) {
+          group[action].entries[0].singleton = false;
+          continue;
         }
-        obj[action].entries.push({ ...button, label: `DND5E.CHATMESSAGE.Button.${action}`, singleton: true });
+        group[action].entries.push({
+          ...button,
+          label: {
+            short: `DND5E.CHATMESSAGE.Button.${action}.Short`,
+            value: `DND5E.CHATMESSAGE.Button.${action}.Full`
+          },
+          singleton: true
+        });
       } else {
-        obj[action].entries.push(button);
+        group[action].entries.push(button);
       }
-      return obj;
-    }, {});
+    }
     if ( foundry.utils.isEmpty(context.buttonGroups) ) delete context.buttonGroups;
+    if ( foundry.utils.isEmpty(context.additionalButtons) ) delete context.additionalButtons;
   }
 
   /* -------------------------------------------- */
@@ -311,7 +338,6 @@ export default class UsageMessageData extends ItemMessageData {
     if ( this.parent.shouldDisplayChallenge ) element.dataset.displayChallenge = "";
     const activity = this.parent.getAssociatedActivity();
     activity?.onRenderChatCard(this.parent, element);
-    activity?._activateLegacyChatListeners(this.parent, element);
     element.addEventListener("pointerover", this.#onHoverInSummary.bind(this));
     element.addEventListener("pointerout", this.#onHoverOutSummary.bind(this));
   }
@@ -324,6 +350,16 @@ export default class UsageMessageData extends ItemMessageData {
   _onClickAction(event, target) {
     if ( event.button !== 0 ) return;
     this.parent.getAssociatedActivity()?.onChatAction(event, target, this.parent);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Show the dnd5e controls reference.
+   * @this {UsageMessageData}
+   */
+  static #showControls() {
+    new foundry.applications.sidebar.apps.ControlsConfig({ initialCategory: "system" }).render({ force: true });
   }
 
   /* -------------------------------------------- */
@@ -377,20 +413,5 @@ export default class UsageMessageData extends ItemMessageData {
       delete source.spellLevel;
     }
     return source;
-  }
-
-  /* -------------------------------------------- */
-  /*  Deprecations                                */
-  /* -------------------------------------------- */
-
-  /**
-   * @ignore
-   * @deprecated
-   * @since 6.0.0
-   */
-  get spellLevel() {
-    foundry.utils.logCompatibilityWarning("UsageMessageData#spellLevel is deprecated. "
-      + "Please use the 'level' property instead.", { since: "DnD5e 6.0", until: "DnD5e 6.2" });
-    return this.level;
   }
 }

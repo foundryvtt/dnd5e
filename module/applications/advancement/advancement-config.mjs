@@ -213,7 +213,7 @@ export default class AdvancementConfig extends FormApplication {
 
     try {
       this._validateDroppedItem(event, item);
-    } catch (err) {
+    } catch ( err ) {
       ui.notifications.error(err.message);
       return null;
     }
@@ -232,9 +232,9 @@ export default class AdvancementConfig extends FormApplication {
       return null;
     }
 
-    await this.advancement.update({[`configuration.${this.options.dropKeyPath}`]: [
+    await this.advancement.update({ [`configuration.${this.options.dropKeyPath}`]: [
       ...existingItems, { uuid: item.uuid }
-    ]});
+    ] });
   }
 
   /* -------------------------------------------- */

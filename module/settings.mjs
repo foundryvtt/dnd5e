@@ -221,13 +221,13 @@ export function registerSystemSettings() {
     type: Boolean
   });
 
-  // Disable Exhaustion Automation
-  game.settings.register("dnd5e", "disableExhaustion", {
-    name: "SETTINGS.5eNoExhaustionN",
-    hint: "SETTINGS.5eNoExhaustionL",
+  // Disable Condition Automation
+  game.settings.register("dnd5e", "disableConditions", {
+    name: "SETTINGS.5eNoConditionsN",
+    hint: "SETTINGS.5eNoConditionsL",
     scope: "world",
     config: true,
-    default: false,
+    default: game.settings.storage.get("world")?.find(s => s.key === "dnd5e.disableExhaustion")?.value ?? false,
     type: Boolean,
     requiresReload: true
   });
@@ -856,6 +856,8 @@ export function applyLegacyRules() {
     DND5E.transformation.presets[preset].settings.keep.delete("hp");
     DND5E.transformation.presets[preset].settings.keep.delete("languages");
     DND5E.transformation.presets[preset].settings.keep.delete("type");
+    delete DND5E.transformation.presets[preset].settings.minimumAC;
+    delete DND5E.transformation.presets[preset].settings.spellLists;
     delete DND5E.transformation.presets[preset].settings.tempFormula;
   }
 
@@ -906,19 +908,20 @@ export function applyLegacyRules() {
 /* -------------------------------------------- */
 
 /**
- * Disable exhaustion automation if applicable.
+ * Disable condition automation if applicable.
  */
-export function disableExhaustionAutomation() {
+export function disableConditionAutomation() {
   const DND5E = CONFIG.DND5E;
 
   // Roll and speed reductions (modern) and death at maximum level.
-  delete DND5E.conditionTypes.exhaustion.reduction;
-  delete DND5E.conditionTypes.exhaustion.conditions;
+  for ( const condition of Object.values(DND5E.conditionTypes) ) {
+    delete condition.reduction;
+    delete condition.conditions;
+  }
 
-  // Graded condition effects (legacy).
   for ( const effects of Object.values(DND5E.conditionEffects) ) {
     for ( const key of effects ) {
-      if ( key.startsWith("exhaustion-") ) effects.delete(key);
+      if ( !(key in DND5E.encumbrance.effects) ) effects.delete(key);
     }
   }
 

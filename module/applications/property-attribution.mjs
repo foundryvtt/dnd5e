@@ -65,7 +65,7 @@ export default class PropertyAttribution extends Application5e {
   async _prepareContext(options) {
     const property = foundry.utils.getProperty(this.object.system, this.property);
     let total;
-    if ( Number.isNumeric(property)) total = property;
+    if ( Number.isNumeric(property) ) total = property;
     else if ( typeof property === "object" && Number.isNumeric(property.value) ) total = property.value;
     const sources = foundry.utils.duplicate(this.attributions);
     for ( const source of sources ) {
@@ -81,7 +81,7 @@ export default class PropertyAttribution extends Application5e {
       sources: sources.map(entry => {
         if ( entry.label.startsWith("@") ) entry.label = this.getPropertyLabel(entry.label.slice(1));
         if ( (entry.type === "add") && (entry.value < 0) ) {
-          entry.negative = true;
+          entry.type = "subtract";
           entry.value = entry.value * -1;
         }
         return entry;

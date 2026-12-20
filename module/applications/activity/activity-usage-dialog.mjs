@@ -245,16 +245,18 @@ export default class ActivityUsageDialog extends Dialog5e {
     context.fields = [];
     context.notes = [];
 
-    const activationConfig = CONFIG.DND5E.activityActivationTypes[this.activity.activation.type];
+    const { linkedActivity: linked } = context;
+    const activating = linked?.type === "forward" ? linked : this.activity;
+    const activationConfig = CONFIG.DND5E.activityActivationTypes[activating.activation.type];
     if ( activationConfig?.consume && this._shouldDisplay("consume.action") ) {
       const { property } = activationConfig.consume;
-      const containsConsumption = this.activity.consumption.targets.find(t => {
+      const containsConsumption = activating.consumption.targets.find(t => {
         return (t.type === "attribute") && (t.target === `${property}.value`);
       });
       const current = foundry.utils.getProperty(this.actor.system, property);
       if ( current && !containsConsumption ) {
         const value = (this.config.consume !== false) && (this.config.consume?.action !== false);
-        const warn = (current.value < this.activity.activation.value) && value;
+        const warn = (current.value < activating.activation.value) && value;
         context.fields.push({
           value, warn,
           field: new BooleanField({
@@ -267,8 +269,8 @@ export default class ActivityUsageDialog extends Dialog5e {
                 { number: `<strong>${formatNumber(current.value)}</strong>` }
               ),
               cost: _loc(
-                getPluralLocalizationKey(this.activity.activation.value, pr => `${activationConfig.counted}.${pr}`),
-                { number: `<strong>${formatNumber(this.activity.activation.value)}</strong>` }
+                getPluralLocalizationKey(activating.activation.value, pr => `${activationConfig.counted}.${pr}`),
+                { number: `<strong>${formatNumber(activating.activation.value)}</strong>` }
               )
             })
           }),
@@ -330,7 +332,7 @@ export default class ActivityUsageDialog extends Dialog5e {
     if ( this.activity.target?.template?.type && this._shouldDisplay("create.measuredTemplate") ) {
       context.hasCreation = true;
       context.template = {
-        field: new BooleanField({ label: _loc("DND5E.TARGET.Action.PlaceTemplate") }),
+        field: new BooleanField({ label: _loc("DND5E.TARGET.Action.PlaceTemplate.Full") }),
         name: "create.measuredTemplate",
         value: this.config.create?.measuredTemplate
       };
@@ -417,6 +419,12 @@ export default class ActivityUsageDialog extends Dialog5e {
         return { value, label, disabled, selected: spellSlotValue === value };
       }).filter(_ => _);
 
+      if ( spellSlotValue && (spellSlotValue !== this.config.spell.slot) ) {
+        this.config.spell.slot = spellSlotValue;
+        this.config.scaling = Math.max(0, this.actor.system.spells[spellSlotValue].level - this.item.system.level);
+        this.#item = this.#item.scaledClone(this.config.scaling);
+      }
+
       context.spellSlots = {
         field: new StringField({ required: true, blank: false, label: _loc("DND5E.SpellCastUpcast") }),
         name: "spell.slot",
@@ -424,7 +432,7 @@ export default class ActivityUsageDialog extends Dialog5e {
         options: spellSlotOptions
       };
 
-      if ( !spellSlotOptions.some(o => !o.disabled) ) context.notes.push({
+      if ( consumeSlot && !spellSlotOptions.some(o => !o.disabled) ) context.notes.push({
         type: "warn", message: _loc("DND5E.SpellCastNoSlotsLeft", {
           name: this.item.name
         })

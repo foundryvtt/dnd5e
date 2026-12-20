@@ -1,6 +1,6 @@
 import Actor5e from "../../documents/actor/actor.mjs";
 import ConditionData from "../../data/active-effect/condition.mjs";
-import {staticID} from "../../utils.mjs";
+import { staticID } from "../../utils.mjs";
 import ContextMenu5e from "../context-menu.mjs";
 
 /**
@@ -241,7 +241,7 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
         onClick: (event, target) => this._onAction(target, "toggle", { event })
       },
       {
-        label: "DND5E.CONCENTRATION.Action.Break",
+        label: "DND5E.CONCENTRATION.Action.Break.Full",
         icon: '<dnd5e-icon src="systems/dnd5e/icons/svg/break-concentration.svg"></dnd5e-icon>',
         group: "state",
         visible: () => isConcentrationEffect,

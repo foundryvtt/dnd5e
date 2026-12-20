@@ -1,6 +1,6 @@
 import * as Filter from "../filter.mjs";
 import SourceField from "../data/shared/source-field.mjs";
-import {bulkFromUuid, formatIdentifier, getPluralLocalizationKey, loadingTooltip} from "../utils.mjs";
+import { bulkFromUuid, formatIdentifier, getPluralLocalizationKey, loadingTooltip } from "../utils.mjs";
 import Application5e from "./api/application.mjs";
 import CompendiumBrowserSettingsConfig from "./settings/compendium-browser-settings.mjs";
 
@@ -905,7 +905,7 @@ export default class CompendiumBrowser extends Application5e {
     try {
       const { type } = foundry.utils.parseUuid(uuid);
       event.dataTransfer.setData("text/plain", JSON.stringify({ type, uuid }));
-    } catch (err) {
+    } catch ( err ) {
       console.error(err);
     }
   }

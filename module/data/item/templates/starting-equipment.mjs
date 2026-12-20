@@ -19,7 +19,7 @@ export default class StartingEquipmentTemplate extends SystemDataModel {
   /** @inheritDoc */
   static defineSchema() {
     return {
-      startingEquipment: new ArrayField(new EmbeddedDataField(EquipmentEntryData), {required: true}),
+      startingEquipment: new ArrayField(new EmbeddedDataField(EquipmentEntryData), { required: true }),
       wealth: new FormulaField({ label: "DND5E.StartingEquipment.Wealth.Label",
         hint: "DND5E.StartingEquipment.Wealth.Hint" })
     };

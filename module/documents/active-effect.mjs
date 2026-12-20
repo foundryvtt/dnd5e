@@ -4,24 +4,30 @@ import FormulaField from "../data/fields/formula-field.mjs";
 import MappingField from "../data/fields/mapping-field.mjs";
 import { parseOrString, simplifyBonus, staticID } from "../utils.mjs";
 import DependentDocumentMixin from "./mixins/dependent.mjs";
+import EmbeddableDocumentMixin from "./mixins/embeddable.mjs";
 import Scaling from "./scaling.mjs";
 
 const TextEditor = foundry.applications.ux.TextEditor.implementation;
 const { NumberField, ObjectField, SchemaField, SetField, StringField } = foundry.data.fields;
 
 /**
+ * @import { EffectRollData, RollDataOptions } from "./_types.mjs";
  * @import { FavoriteData5e } from "../data/abstract/_types.mjs";
  * @import Actor5e from "./actor/actor.mjs";
  * @import Item5e from "./item.mjs";
  */
 
-const BONUS_SHIM_REGEX = new RegExp(/system\.(abilities|skills|tools)\.(\w+)\.bonuses\.(check|save)/);
 const ATTACK_ABILITY_SHIM_REGEX = new RegExp(/system\.activities\.\w+\.attack\.ability/);
+const BONUS_SHIM_REGEX = new RegExp(/system\.(abilities|skills|tools)\.(\w+)\.bonuses\.(check|save)/);
+const DAMAGE_MODIFICATION_SHIM_REGEX = new RegExp(/^system\.traits\.dm\.amount\.(\w+)$/);
+const DAMAGE_TRAIT_SHIM_REGEX = new RegExp(/^system\.traits\.d([riv])\.value$/);
 
 /**
  * Extend the base ActiveEffect class to implement system-specific logic.
  */
-export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect) {
+export default class ActiveEffect5e extends DependentDocumentMixin(
+  EmbeddableDocumentMixin(foundry.documents.ActiveEffect)
+) {
 
   /**
    * The default icon used for newly created Active Effect documents.
@@ -244,7 +250,10 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
    */
   getSourceActor() {
     const o = this.system.origin ?? {};
-    const origin = fromUuidSync(o.actor ?? o.item ?? o.activity ?? this.origin, { strict: false });
+    const origin = fromUuidSync(o.actor, { strict: false })
+      ?? fromUuidSync(o.item, { strict: false })?.actor
+      ?? fromUuidSync(o.activity, { strict: false })?.actor
+      ?? fromUuidSync(this.origin, { strict: false });
     return (origin instanceof dnd5e.documents.Actor5e) ? origin : (origin?.actor || null);
   }
 
@@ -350,6 +359,21 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
     // Apply shims to moved fields
     change = change.effect?._applyChangeShim(change) ?? change;
 
+    // Shim healing resistance, immunity, & vulnerability
+    const [, trait] = change.key.match(DAMAGE_TRAIT_SHIM_REGEX) ?? [];
+    if ( trait ) {
+      const isHealing = type => (type !== "maximum") && (type in CONFIG.DND5E.healingTypes);
+      const values = Array.isArray(change.value) ? change.value : [change.value];
+      const [damage, healing] = values.partition(isHealing);
+      if ( healing.length ) {
+        const result = this.applyChange(model, {
+          ...change, key: `system.traits.h${trait}.value`, value: healing
+        }, options);
+        if ( damage.length ) Object.assign(result, this.applyChange(model, { ...change, value: damage }, options));
+        return result;
+      }
+    }
+
     // Manually check conditions for changes without associated effects
     if ( !change.effect && (change.conditions?.check(options.replacementData ?? {}) === false) ) return {};
 
@@ -421,13 +445,13 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
 
     // Handle `<=` when adding and `>=` when subtracting from number fields
     if ( (field instanceof NumberField)
-      && (((change.type === "add") && change.value.includes?.("<="))
-      || ((change.type === "subtract") && change.value.includes?.(">="))) ) {
+      && (((change.type === "add") && change.value?.includes?.("<="))
+      || ((change.type === "subtract") && change.value?.includes?.(">="))) ) {
       let [delta, limit] = change.value.split(/<=|>=/);
       try {
         delta = simplifyBonus(field._replaceDataRefs(delta, replacementData), {}, { strict: true });
         limit = simplifyBonus(field._replaceDataRefs(limit, replacementData), {}, { strict: true });
-      } catch (err) {
+      } catch ( err ) {
         const warningHeader = change.effect ? `Active Effect (${change.effect.uuid}) | ` : "";
         console.warn(`${warningHeader} "${change.type}" change to ${change.key} failed to resolve: ${err.message}`);
         return current;
@@ -524,9 +548,17 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
     }
     if ( !shim ) {
       const [, category, key, type] = change.key.match(BONUS_SHIM_REGEX) ?? [];
-      if ( !category ) return change;
-      shim = { key: `system.${category}.${key}.${category === "abilities" ? `${type}.` : ""}roll.bonus` };
+      if ( category ) {
+        shim = { key: `system.${category}.${key}.${category === "abilities" ? `${type}.` : ""}roll.bonus` };
+      }
     }
+    if ( !shim ) {
+      const [, type] = change.key.match(DAMAGE_MODIFICATION_SHIM_REGEX) ?? [];
+      if ( (type !== "maximum") && (type in CONFIG.DND5E.healingTypes) ) {
+        shim = { key: `system.traits.hm.amount.${type}` };
+      }
+    }
+    if ( !shim ) return change;
     if ( shim.warning ) foundry.utils.logCompatibilityWarning(
       `The active effect key "${change.key}" has been deprecated and should be changed to "${shim.key}".`,
       shim.warning
@@ -730,9 +762,10 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
   toDragData() {
     const data = super.toDragData();
     const activity = this.item?.system.activities?.getByType("enchant").find(a => {
-      return a.effects.some(e => e._id === this.id);
+      return !a.isHidden && a.effects.some(e => e._id === this.id);
     });
     if ( activity ) data.activityId = activity.id;
+    data.effectType = this.type;
     return data;
   }
 
@@ -829,7 +862,10 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
   async _preDelete(options, user) {
     const dependents = this.getDependents();
     if ( dependents.length && !game.users.activeGM ) {
-      ui.notifications.warn("DND5E.CONCENTRATION.Warning.BreakWithoutGM", { localize: true });
+      const warn = this.statuses.has(CONFIG.specialStatusEffects.CONCENTRATING)
+        ? "DND5E.CONCENTRATION.Warning.BreakWithoutGM"
+        : "DND5E.EFFECT.Warning.DependentsWithoutGM";
+      ui.notifications.warn(warn, { format: { name: this.name } });
       return false;
     }
     return super._preDelete(options, user);
@@ -952,7 +988,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
       system: {
         type: "concentrating"
       }
-    }, data, {inplace: false});
+    }, data, { inplace: false });
     delete effectData.id;
     if ( item.type === "spell" ) effectData["flags.dnd5e.spellLevel"] = item.system.level;
 
@@ -1223,12 +1259,24 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
       extras, properties,
       description: await TextEditor.enrichHTML(this.description ?? "", {
         ...enrichmentOptions,
-        relativeTo: this
-        // TODO: Use this once https://github.com/foundryvtt/dnd5e/issues/5758 is resolved
-        // rollData: this.getRollData()
+        relativeTo: this,
+        rollData: this.getRollData()
       }),
       effect: this
     };
+  }
+
+  /* -------------------------------------------------- */
+
+  /**
+   * Prepare a data object which defines the data schema used by dice roll commands against this ActiveEffect.
+   * @param {RollDataOptions} [options]
+   * @returns {EffectRollData}
+   */
+  getRollData(options={}) {
+    const rollData = this.isEmbedded ? this.parent.getRollData(options) : {};
+    rollData.effect = { ...this.system, name: this.name, flags: this.flags };
+    return rollData;
   }
 
   /* -------------------------------------------- */
@@ -1264,9 +1312,11 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
     const context = {
       ...change,
       typeLabel: _loc(ActiveEffect.CHANGE_TYPES[change.type]?.label),
-      value: foundry.utils.isPlainObject(change.value) ? JSON.stringify(change.value, null, 2) : change.value,
+      value: foundry.utils.isPlainObject(change.value) || Array.isArray(change.value)
+        ? JSON.stringify(change.value, null, 2) : change.value,
       ...((await this.system.getSheetChangeContext?.(change)) ?? {})
     };
+    context.showValue = context.value !== undefined;
     context.name ||= change.key;
     return context;
   }
@@ -1321,6 +1371,22 @@ export default class ActiveEffect5e extends DependentDocumentMixin(ActiveEffect)
     }, dialogOptions);
     if ( sheet ) return sheet._confirmDialog(config);
     return foundry.applications.api.DialogV2.confirm(config);
+  }
+
+  /* -------------------------------------------- */
+
+  /** @override */
+  async _buildEmbedHTML(config, options={}) {
+    const embedHTML = await super._buildEmbedHTML(config, options);
+    if ( embedHTML ) return embedHTML;
+    const enriched = await TextEditor.enrichHTML(this.description ?? "", {
+      ...options,
+      relativeTo: this,
+      rollData: this.getRollData()
+    });
+    const container = document.createElement("div");
+    container.innerHTML = enriched;
+    return container.children;
   }
 
   /* -------------------------------------------- */

@@ -38,6 +38,19 @@ export default class TraitsField {
           label: "DND5E.DAMAGE.PhysicalBypass.Label", hint: "DND5E.DAMAGE.PhysicalBypass.Hint"
         })
       }),
+      hi: new DamageTraitField({ bypasses: false }, { label: "DND5E.TRAIT.Healing.Immunity.title" }),
+      hr: new DamageTraitField({ bypasses: false }, { label: "DND5E.TRAIT.Healing.Resistance.title" }),
+      hv: new DamageTraitField({ bypasses: false }, { label: "DND5E.TRAIT.Healing.Vulnerability.title" }),
+      hm: new SchemaField({
+        amount: new MappingField(
+          new FormulaField({ deterministic: true, labelFormatter: "DND5E.HealingModification.Formatter" }),
+          {
+            label: "DND5E.TRAIT.Healing.Modification.title",
+            labels: { value: "DND5E.TRAIT.Healing.Modification.title" },
+            entryLabel: key => Trait.keyLabel(key, { trait: "hm" })
+          }
+        )
+      }),
       ci: new SimpleTraitField({}, { label: "DND5E.TRAIT.Condition.Immunity.title" })
     };
   }
@@ -52,9 +65,17 @@ export default class TraitsField {
     return {
       languages: new SimpleTraitField({
         communication: new MappingField(new SchemaField({
-          units: new StringField({ initial: () => defaultUnits("length") }),
-          value: new NumberField({ required: true, min: 0 })
-        }))
+          units: new StringField({
+            initial: () => defaultUnits("length"), labelFormatter: "DND5E.Language.Communication.Formatter.Units"
+          }),
+          value: new NumberField({
+            required: true, min: 0, labelFormatter: "DND5E.Language.Communication.Formatter.Value"
+          })
+        }, {
+          labelFormatter: "{name}"
+        }), {
+          entryLabel: key => CONFIG.DND5E.communicationTypes[key]?.label, label: "DND5E.Language.Communication.Label"
+        })
       }, { label: "DND5E.Languages" })
     };
   }
@@ -126,14 +147,16 @@ export default class TraitsField {
     }
 
     // Clear other damage resistances/immunities/vulnerabilities if All is set
-    for ( const key of ["dr", "di", "dv"] ) {
+    for ( const key of ["dr", "di", "dv", "hr", "hi", "hv"] ) {
       const entry = this.traits[key];
       if ( entry.value.has("ALL") ) {
         entry.value.clear();
         entry.value.add("ALL");
         if ( key === "di" ) this.traits.dr.value.clear();
+        else if ( key === "hi" ) this.traits.hr.value.clear();
       }
       else if ( key === "di" ) entry.value.forEach(k => this.traits.dr.value.delete(k));
+      else if ( key === "hi" ) entry.value.forEach(k => this.traits.hr.value.delete(k));
     }
   }
 

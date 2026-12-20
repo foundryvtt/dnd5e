@@ -412,9 +412,8 @@ export default class VehicleActorSheet extends BaseActorSheet {
 
   /** @inheritDoc */
   async _onRender(context, options) {
-    this._renderContainers(context, options);
     await super._onRender(context, options);
-    if ( !this.actor.limited ) this._renderCreateInventory();
+    if ( !this.actor.limited ) this._renderInventoryFooter();
     for ( const input of this.element.querySelectorAll('[data-action="toggleEditInline"] input[hidden]') ) {
       input.addEventListener("blur", event => VehicleActorSheet.#onToggleEditInline.call(this, event, input));
     }

@@ -1,13 +1,18 @@
 import aggregateDamageRolls from "../dice/aggregate-damage-rolls.mjs";
+import RollMessageData from "../data/chat-message/roll-message-data.mjs";
 import TargetsField from "../data/chat-message/fields/targets-field.mjs";
 import ContextMenu5e from "../applications/context-menu.mjs";
+import { areKeysPressed } from "../utils.mjs";
 
 /**
  * @import { ChatMessageEnrichmentOptions } from "./_types.mjs";
  * @import Item5e from "./item.mjs";
  */
 
-export default class ChatMessage5e extends ChatMessage {
+/**
+ * Extend the base ChatMessage class to implement system-specific logic.
+ */
+export default class ChatMessage5e extends foundry.documents.ChatMessage {
 
   /**
    * HTML tag names for chat trays that can open and close.
@@ -94,6 +99,15 @@ export default class ChatMessage5e extends ChatMessage {
   _trayStates;
 
   /* -------------------------------------------- */
+
+  /**
+   * Store the state of the main chat card description.
+   * @type {boolean}
+   * @protected
+   */
+  _expanded;
+
+  /* -------------------------------------------- */
   /*  Data Migration                              */
   /* -------------------------------------------- */
 
@@ -144,7 +158,7 @@ export default class ChatMessage5e extends ChatMessage {
     if ( foundry.utils.getType(this.system?.getHTML) === "function" ) {
       await this.system.getHTML(html, options);
     } else {
-      if ( game.settings.get("dnd5e", "autoCollapseItemCards") ) {
+      if ( !(this._expanded ?? !game.settings.get("dnd5e", "autoCollapseItemCards")) ) {
         html.querySelectorAll(".description.collapsible").forEach(el => el.classList.add("collapsed"));
       }
       await this._enrichChatCard(html);
@@ -498,8 +512,9 @@ export default class ChatMessage5e extends ChatMessage {
       type: roll.options.type,
       properties: new Set(roll.options.properties ?? [])
     }));
+    const applicationOptions = this.system.getDamageApplicationOptions?.({ multiplier }) ?? { multiplier };
     return Promise.all(canvas.tokens.controlled.map(t => {
-      return t.actor?.applyDamage(damages, { multiplier, isDelta: true, originatingMessage: this });
+      return t.actor?.applyDamage(damages, { ...applicationOptions, isDelta: true, originatingMessage: this });
     }));
   }
 
@@ -560,12 +575,6 @@ export default class ChatMessage5e extends ChatMessage {
    */
   static onRenderChatPopout(app, html) {
     if ( game.user.isGM ) html.dataset.gmUser = "";
-    const close = html.querySelector(".header-button.close");
-    if ( close ) {
-      close.innerHTML = '<i class="fas fa-times"></i>';
-      close.dataset.tooltip = _loc("Close");
-      close.setAttribute("aria-label", close.dataset.tooltip);
-    }
     html.querySelector(".message-metadata [data-context-menu]")?.remove();
   }
 
@@ -594,27 +603,34 @@ export default class ChatMessage5e extends ChatMessage {
 
   /**
    * Listen for shift key being pressed to show the chat message "delete" icon, or released (or focus lost) to hide it.
+   * @param {Window} [win]  The window to bind listeners to.
    */
-  static activateListeners() {
-    window.addEventListener("keydown", this.toggleModifiers, { passive: true });
-    window.addEventListener("keyup", this.toggleModifiers, { passive: true });
-    window.addEventListener("blur", () => this.toggleModifiers({ releaseAll: true }), { passive: true });
+  static activateListeners(win=window) {
+    win.addEventListener("keydown", this.toggleModifiers, { passive: true });
+    win.addEventListener("keyup", this.toggleModifiers, { passive: true });
+    win.addEventListener("blur", event => this.toggleModifiers(event, { releaseAll: true }), { passive: true });
   }
 
   /* -------------------------------------------- */
 
   /**
    * Toggles attributes on the chatlog based on which modifier keys are being held.
+   * @param {KeyboardEvent} event                 The triggering event.
    * @param {object} [options]
    * @param {boolean} [options.releaseAll=false]  Force all modifiers to be considered released.
    */
-  static toggleModifiers({ releaseAll=false }={}) {
-    const MODIFIER_KEYS = (foundry.helpers?.interaction?.KeyboardManager ?? KeyboardManager).MODIFIER_KEYS;
-    document.querySelectorAll(".chat-sidebar > ol, #chat .chat-scroll > ol").forEach(chatlog => {
+  static toggleModifiers(event, { releaseAll=false }={}) {
+    const { MODIFIER_KEYS } = foundry.helpers.interaction.KeyboardManager;
+    const skipDialog = !releaseAll && game.settings.get("dnd5e", "controlHints")
+      && (areKeysPressed(event, "skipDialogNormal")
+        || areKeysPressed(event, "skipDialogAdvantage")
+        || areKeysPressed(event, "skipDialogDisadvantage"));
+    foundry.applications.detached.querySelectorAll(":is(#chat, #chat-popout) .chat-scroll > ol").forEach(chatlog => {
       for ( const key of Object.values(MODIFIER_KEYS) ) {
         if ( game.keyboard.isModifierActive(key) && !releaseAll ) chatlog.dataset[`modifier${key}`] = "";
         else delete chatlog.dataset[`modifier${key}`];
       }
+      chatlog.toggleAttribute("data-skip-dialog", skipDialog);
     });
   }
 
@@ -768,7 +784,8 @@ export default class ChatMessage5e extends ChatMessage {
    * @type {ChatMessage5e}
    */
   getOriginatingMessage() {
-    return this.system.origin ?? game.messages.get(this.getFlag("dnd5e", "originatingMessage")) ?? this;
+    const origin = this.system instanceof RollMessageData ? this.system.origin : null;
+    return origin ?? game.messages.get(this.getFlag("dnd5e", "originatingMessage")) ?? this;
   }
 
   /* -------------------------------------------- */
