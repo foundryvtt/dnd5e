@@ -201,13 +201,13 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
       foundry.utils.setProperty(source, updated, value);
     }
     if ( paths ) return;
-    for ( const value of Object.values(source.abilities ?? {}) ) {
+    for ( const value of foundry.utils.objectValues(source.abilities ?? {}) ) {
       CommonTemplate.#migrateBonusData(value, CommonTemplate.#ABILITY_BONUS_FIELD_PATHS);
     }
-    for ( const value of Object.values(source.skills ?? {}) ) {
+    for ( const value of foundry.utils.objectValues(source.skills ?? {}) ) {
       CommonTemplate.#migrateBonusData(value, CommonTemplate.#SKILL_TOOL_BONUS_FIELD_PATHS);
     }
-    for ( const value of Object.values(source.tools ?? {}) ) {
+    for ( const value of foundry.utils.objectValues(source.tools ?? {}) ) {
       CommonTemplate.#migrateBonusData(value, CommonTemplate.#SKILL_TOOL_BONUS_FIELD_PATHS);
     }
   }
@@ -255,13 +255,13 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
       });
     }
     if ( paths ) return;
-    for ( const [key, value] of Object.entries(this.abilities ?? {}) ) {
+    for ( const [key, value] of foundry.utils.objectEntries(this.abilities ?? {}) ) {
       this.shimBonusData(value, CommonTemplate.#ABILITY_BONUS_FIELD_PATHS, `abilities.${key}.`);
     }
-    for ( const [key, value] of Object.entries(this.skills ?? {}) ) {
+    for ( const [key, value] of foundry.utils.objectEntries(this.skills ?? {}) ) {
       this.shimBonusData(value, CommonTemplate.#SKILL_TOOL_BONUS_FIELD_PATHS, `skills.${key}.`);
     }
-    for ( const [key, value] of Object.entries(this.tools ?? {}) ) {
+    for ( const [key, value] of foundry.utils.objectEntries(this.tools ?? {}) ) {
       this.shimBonusData(value, CommonTemplate.#SKILL_TOOL_BONUS_FIELD_PATHS, `tools.${key}.`);
     }
   }
@@ -308,7 +308,7 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
    * Set the validity of each ability score.
    */
   prepareBaseAbilities() {
-    Object.values(this.abilities).forEach(a => a.valid = a.value !== null);
+    foundry.utils.objectValues(this.abilities).forEach(a => a.valid = a.value !== null);
   }
 
   /* -------------------------------------------- */
@@ -320,9 +320,13 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
    * @param {object} [options.originalSaves]       Original ability data for transformed actors.
    */
   prepareAbilities({ rollData={}, originalSaves }={}) {
+    for ( const abl of foundry.utils.objectValues(this.abilities) ) {
+      if ( !abl.valid ) abl.value = null;
+      abl.mod = abl.valid ? Math.floor((abl.value - 10) / 2) : 0;
+    }
+
     const flags = this.parent.flags.dnd5e ?? {};
-    const { prof = 0, ac } = this.attributes ?? {};
-    Object.values(this.abilities).forEach(a => a.mod = a.valid ? Math.floor((a.value - 10) / 2) : 0);
+    const { prof=0, ac } = this.attributes ?? {};
     const checkBonus = simplifyBonus(this.rolls?.ability?.check?.bonus, rollData);
     const saveBonus = simplifyBonus(this.rolls?.ability?.save?.bonus, rollData);
     const dcBonus = simplifyBonus(this.bonuses?.spell?.dc, rollData);
@@ -334,7 +338,7 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
       AdvantageModeField.setMode(this, "rolls.attack.mode", -1);
     }
 
-    for ( const [id, abl] of Object.entries(this.abilities) ) {
+    for ( const [id, abl] of foundry.utils.objectEntries(this.abilities) ) {
       if ( flags.diamondSoul ) abl.proficient = 1;  // Diamond Soul is proficient in all saves
       abl.proficient = Math.max(abl.proficient, this.rolls?.ability?.save?.proficiency ?? -Infinity);
       const originalAbility = originalSaves?.[id];
