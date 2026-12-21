@@ -20,9 +20,9 @@
                         {{#each abilities}}
                         <tr>
                             <th scope="row">{{ label }}</th>
-                            <td class="score">{{ dnd5e-numberFormat value }}</td>
-                            <td>{{ dnd5e-numberFormat mod signDisplay="always" }}</td>
-                            <td>{{ dnd5e-numberFormat save.value signDisplay="always" }}</td>
+                            <td class="score">{{ ifThen valid (dnd5e-numberFormat value) "—" }}</td>
+                            <td>{{ ifThen valid (dnd5e-numberFormat mod signDisplay="always") "—" }}</td>
+                            <td>{{ ifThen valid (dnd5e-numberFormat save.value signDisplay="always") "—" }}</td>
                         </tr>
                         {{/each}}
                     </tbody>
@@ -31,7 +31,10 @@
                 {{#each system.abilities}}
                 <div class="ability">
                     <span class="name">{{ lookup (lookup @root.CONFIG.abilities @key) "abbreviation" }}</span>
-                    <span class="score">{{ dnd5e-numberFormat value }} ({{ dnd5e-numberFormat mod signDisplay="always" }})</span>
+                    <span class="score">
+                        {{~#if valid}}{{ dnd5e-numberFormat value }} ({{ dnd5e-numberFormat mod signDisplay="always" }})
+                        {{else}}&mdash;{{/if~}}
+                    </span>
                 </div>
                 {{/each}}
                 {{/each}}

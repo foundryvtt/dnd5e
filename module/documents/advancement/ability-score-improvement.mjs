@@ -188,10 +188,10 @@ export default class AbilityScoreImprovementAdvancement extends Advancement {
     if ( (value.type === "asi") && !foundry.utils.isEmpty(data.assignments) ) {
       const updates = {};
       value.assignments = {};
-      for ( let [key, delta] of Object.entries(data.assignments) ) {
+      for ( let [key, delta] of foundry.utils.objectEntries(data.assignments) ) {
         const ability = this.actor.system.abilities[key];
         const source = this.actor.system._source.abilities[key] ?? {};
-        if ( !ability || !this.canImprove(key) ) continue;
+        if ( !ability?.valid || !this.canImprove(key) ) continue;
         const max = Math.max(ability.max, this.configuration.max ?? -Infinity);
         delta = Math.min(delta, max - source.value);
         if ( delta ) {
@@ -222,6 +222,12 @@ export default class AbilityScoreImprovementAdvancement extends Advancement {
   /** @inheritDoc */
   restore(level, data) {
     data.uuid = Object.values(data.feat ?? {})[0];
+    if ( data.type === "asi" ) {
+      data.assignments ??= {};
+      for ( const [key, value] of foundry.utils.objectEntries(this.configuration.fixed) ) {
+        if ( value ) data.assignments[key] ??= value;
+      }
+    }
     this.apply(level, data);
   }
 
@@ -233,9 +239,9 @@ export default class AbilityScoreImprovementAdvancement extends Advancement {
 
     if ( this.value.type === "asi" ) {
       const updates = {};
-      for ( const [key, change] of Object.entries(this.value.assignments ?? {}) ) {
+      for ( const [key, change] of foundry.utils.objectEntries(this.value.assignments ?? {}) ) {
         const ability = this.actor.system.toObject().abilities[key];
-        if ( !ability || !this.canImprove(key) ) continue;
+        if ( (ability?.value === null) || !this.canImprove(key) ) continue;
         updates[`system.abilities.${key}.value`] = ability.value - change;
       }
       this.actor.updateSource(updates);
