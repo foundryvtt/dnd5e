@@ -8,11 +8,11 @@
         <ul>
             {{#each items}}
             <li>
-            {{#if contentLink}}
-            {{{ contentLink }}}
-            {{else}}
-            <span>{{ localize "DND5E.EFFECT.Status.DeleteDialog.unknownItem" }}</span>
-            {{/if}}
+                {{#if contentLink}}
+                {{{ contentLink }}}
+                {{else}}
+                <span>{{ localize "DND5E.EFFECT.Status.DeleteDialog.unknownItem" }}</span>
+                {{/if}}
             </li>
             {{/each}}
         </ul>

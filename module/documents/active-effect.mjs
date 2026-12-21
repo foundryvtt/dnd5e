@@ -1040,13 +1040,15 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
   /* -------------------------------------------- */
 
   /**
-   * Manage custom condition handling when interacting with the token HUD.
-   * @param {PointerEvent} event        The triggering event.
-   * @param {Actor5e} actor             The actor belonging to the token.
-   * @param {string} status             The status condition.
-   * @returns {boolean}                 Whether the status was resolved via this method.
+   * Manage custom condition handling when interacting with the token HUD or actor sheet effects widget.
+   * @param {PointerEvent} event             The triggering event.
+   * @param {Actor5e} actor                  The actor belonging to the token.
+   * @param {string} status                  The status condition.
+   * @param {object} [options={}]
+   * @param {ApplicationV2} [options.sheet]  The sheet that triggered this action.
+   * @returns {boolean}                      Whether the status was resolved via this method.
    */
-  static _manageCondition(event, actor, status) {
+  static _manageCondition(event, actor, status, { sheet }={}) {
     if ( ConditionData.hasLevels(status) ) return false;
     const sources = actor.getStatusSources(status);
     if ( !sources.length ) return false;
@@ -1055,7 +1057,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
     const [source] = sources;
     const prompt = (sources.length > 1) || (source.parent !== actor)
       || ((source.type !== "condition") && (source.statuses.size > 1));
-    if ( prompt ) ActiveEffect5e.deleteConditionDialog(actor, status);
+    if ( prompt ) ActiveEffect5e.deleteConditionDialog(actor, status, { sheet });
     else source.delete();
     return true;
   }
@@ -1066,15 +1068,17 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
    * Prompt the user to delete one of several conditions.
    * @param {Actor5e} actor                           The owner of the effects.
    * @param {string|Set<ActiveEffect5e>} effects      A set of effects, or the status to derive them from.
+   * @param {object} [options={}]
+   * @param {ApplicationV2} [options.sheet]           The sheet that triggered this action.
    * @returns {Promise<ActiveEffect5e[]|null>}
    */
-  static async deleteConditionDialog(actor, effects) {
+  static async deleteConditionDialog(actor, effects, { sheet }={}) {
     let status;
     if ( foundry.utils.getType(effects) === "string" ) {
       status = effects;
       effects = actor.getStatusSources(status);
     }
-    const selected = await EffectSourceDialog.prompt(actor, effects, { status });
+    const selected = await EffectSourceDialog.prompt(actor, effects, { sheet, status });
     if ( !selected ) return null;
     return actor.deleteEmbeddedDocuments("ActiveEffect", selected.map(effect => effect.id));
   }

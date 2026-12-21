@@ -191,14 +191,16 @@ export default class EffectSourceDialog extends Dialog5e {
    * @param {Actor5e} actor                     The target actor.
    * @param {Iterable<ActiveEffect5e>} effects  The effect sources.
    * @param {Partial<ApplicationConfiguration & EffectSourceDialogOptions>} [options={}]
+   * @param {ApplicationV2} [options.sheet]     The sheet that triggered this prompt.
    * @returns {Promise<ActiveEffect5e[]|null>}
    */
-  static async prompt(actor, effects, options={}) {
+  static async prompt(actor, effects, { sheet, ...options }={}) {
     const app = new this({ ...options, effects, document: actor });
     if ( !app.#effects.length && !app.#items.size ) return null;
     const { promise, resolve } = Promise.withResolvers();
     app.addEventListener("close", () => resolve(app.selected), { once: true });
-    app.render({ force: true });
+    if ( sheet ) sheet._renderChild(app);
+    else app.render({ force: true });
     return promise;
   }
 }

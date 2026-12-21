@@ -2868,7 +2868,7 @@
     "ChangeInactive": "Change Inactive",
     "DeleteDialog": {
       "choice": "{name} (also {statuses})",
-      "hint": "Pick which effect to end. Any other conditions it imposes will end with it.",
+      "hint": "Pick which effect to end. Ending an effect with multiple conditions will end all conditions it imposes.",
       "itemsWarning": "Effects from items cannot be ended here.",
       "title": "Remove Effect",
       "unknownItem": "Unknown Item"

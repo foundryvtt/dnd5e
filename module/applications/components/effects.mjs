@@ -347,7 +347,8 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
    * @protected
    */
   async _onToggleCondition(conditionId, { event }={}) {
-    if ( ActiveEffect.implementation._manageCondition(event, this.document, conditionId) ) return;
+    const options = { sheet: this.app };
+    if ( ActiveEffect.implementation._manageCondition(event, this.document, conditionId, options) ) return;
     return this.document.toggleStatusEffect(conditionId, { levels: event?.type === "contextmenu" ? -1 : 1 });
   }
 
