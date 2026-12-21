@@ -63,7 +63,7 @@ export default class CreatureTemplate extends CommonTemplate {
               label: "DND5E.ROLL.FIELDS.rolls.ability.tool.proficiency.label"
             })
           }, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.ability.tool." })
-        }, { required: false }),
+        }),
         attack: new D20RollModificationField({
           msak: new D20RollModificationField({}, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.attack.msak." }),
           mwak: new D20RollModificationField({}, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.attack.mwak." }),
@@ -75,7 +75,7 @@ export default class CreatureTemplate extends CommonTemplate {
           mwak: new DamageRollModificationField({}, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.damage.mwak." }),
           rsak: new DamageRollModificationField({}, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.damage.rsak." }),
           rwak: new DamageRollModificationField({}, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.damage.rwak." })
-        }, { required: false })
+        })
       }),
       combat: new SchemaField({
         attacks: new SchemaField({
