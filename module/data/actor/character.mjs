@@ -53,6 +53,13 @@ export default class CharacterData extends CreatureTemplate {
   /** @inheritDoc */
   static defineSchema() {
     return this.mergeSchema(super.defineSchema(), {
+      advancement: new SchemaField({
+        abilities: new SchemaField({
+          assignments: new TypedObjectField(new NumberField({ min: 0, integer: true })),
+          method: new StringField(),
+          rolls: new ArrayField(new JSONField())
+        })
+      }),
       attributes: new SchemaField({
         ...AttributesFields.common,
         ...AttributesFields.creature,
@@ -115,13 +122,6 @@ export default class CharacterData extends CreatureTemplate {
         age: new StringField({ label: "DND5E.Age" }),
         weight: new StringField({ label: "DND5E.Weight" })
       }, { label: "DND5E.Details" }),
-      progression: new SchemaField({
-        abilities: new SchemaField({
-          assignments: new TypedObjectField(new NumberField({ min: 0, integer: true })),
-          method: new StringField(),
-          rolls: new ArrayField(new JSONField())
-        })
-      }),
       traits: new SchemaField({
         ...TraitsFields.common,
         ...TraitsFields.creature,

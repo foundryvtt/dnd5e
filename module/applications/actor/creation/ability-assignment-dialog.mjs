@@ -97,8 +97,8 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     context.source = this.document.system._source;
-    const methodConfig = CONFIG.DND5E.abilityAssignment[context.source.progression.abilities.method];
-    if ( methodConfig ) context.method = { ...methodConfig, id: context.source.progression.abilities.method };
+    const methodConfig = CONFIG.DND5E.abilityAssignment[context.source.advancement.abilities.method];
+    if ( methodConfig ) context.method = { ...methodConfig, id: context.source.advancement.abilities.method };
     return context;
   }
 
@@ -127,7 +127,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
    * @protected
    */
   async _prepareArrayContext(context, options) {
-    const assignments = context.source.progression.abilities.assignments;
+    const assignments = context.source.advancement.abilities.assignments;
     const abilities = Object.entries(CONFIG.DND5E.abilities);
     const scores = this.effectiveScores;
     context.scores = abilities.map(([key, config]) => ({
@@ -151,7 +151,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
    * @protected
    */
   async _prepareFooterContext(context, options) {
-    context.buttons = this.document.system.progression.abilities.method ? [{
+    context.buttons = this.document.system.advancement.abilities.method ? [{
       label: "DND5E.ABILITY.Assignment.Action.ChooseAnotherMethod",
       type: "reset"
     }, {
@@ -195,7 +195,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
    * @protected
    */
   async _preparePointsContext(context, options) {
-    const assignments = context.source.progression.abilities.assignments;
+    const assignments = context.source.advancement.abilities.assignments;
     const config = CONFIG.DND5E.abilityAssignment.points;
     const sortedKeys = Object.keys(config.costs).map(k => Number(k)).sort((lhs, rhs) => lhs - rhs);
     const minScore = sortedKeys.shift();
@@ -235,7 +235,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
    * @protected
    */
   async _prepareRandomContext(context, options) {
-    const abilities = context.source.progression.abilities;
+    const abilities = context.source.advancement.abilities;
     context.rolls = abilities.rolls.map((r, index) => {
       let roll;
       try {
@@ -284,7 +284,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
   async _onResetForm(formConfig, event) {
     event.preventDefault();
     await this.document.update({
-      "system.progression.abilities": {
+      "system.advancement.abilities": {
         assignments: _replace({}),
         method: ""
       }
@@ -298,15 +298,15 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
     const submitData = super._prepareSubmitData(event, form, formData, updateData);
 
     const input = event.target;
-    if ( input?.name?.startsWith("system.progression.abilities.assignments.") ) {
-      const key = input.name.replace("system.progression.abilities.assignments.", "");
+    if ( input?.name?.startsWith("system.advancement.abilities.assignments.") ) {
+      const key = input.name.replace("system.advancement.abilities.assignments.", "");
       const value = Number(event.target.value);
-      const otherChecked = Object.entries(this.document.system._source.progression.abilities.assignments)
+      const otherChecked = Object.entries(this.document.system._source.advancement.abilities.assignments)
         .find(([k, v]) => (k !== key) && (v === value));
       if ( otherChecked ) foundry.utils.setProperty(
         submitData,
-        `system.progression.abilities.assignments.${otherChecked[0]}`,
-        this.document.system._source.progression.abilities.assignments[key] ?? null
+        `system.advancement.abilities.assignments.${otherChecked[0]}`,
+        this.document.system._source.advancement.abilities.assignments[key] ?? null
       );
     }
 
@@ -323,7 +323,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
     if ( event.submitter?.type === "submit" ) {
       if ( !form.reportValidity() ) return result;
 
-      const abilities = this.document.system._source.progression.abilities;
+      const abilities = this.document.system._source.advancement.abilities;
       const updates = {};
       switch ( abilities.method ) {
         case "array":
@@ -368,8 +368,8 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
   static async #onBuyScore(event, target) {
     const increase = target.dataset.action === "increaseScore";
     const key = target.closest("[data-key]").dataset.key;
-    const current = this.document.system._source.progression.abilities.assignments[key] ?? 0;
-    this.document.update({ [`system.progression.abilities.assignments.${key}`]: increase ? current + 1 : current - 1 });
+    const current = this.document.system._source.advancement.abilities.assignments[key] ?? 0;
+    this.document.update({ [`system.advancement.abilities.assignments.${key}`]: increase ? current + 1 : current - 1 });
   }
 
   /* -------------------------------------------- */
@@ -383,7 +383,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
     const update = { method: target.closest("[data-method]")?.dataset?.method };
 
     // If selected method is random and no saved rolls, perform the rolls
-    const abilities = this.document.system.progression.abilities;
+    const abilities = this.document.system.advancement.abilities;
     if ( (update.method === "random") && !abilities.rolls.length ) {
       update.rolls = await CONFIG.Dice.BasicRoll.build({
         event,
@@ -402,6 +402,6 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
       if ( !update.rolls ) return;
     }
 
-    this.document.update({ "system.progression.abilities": update });
+    this.document.update({ "system.advancement.abilities": update });
   }
 }
