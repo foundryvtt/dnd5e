@@ -71,13 +71,13 @@
 
 /**
  * @typedef CharacterAbilityAssignmentData
- * @property {Record<string, number>} assignments        Object mapping an ability's ID to data used to determine its
- *                                                       score. For `array` this value is the index within the standard
- *                                                       array, for `random` it is the index within the array of rolls,
- *                                                       and for `points` it is the steps of increase above the minimum
- *                                                       ability score.
- * @property {"array"|"manual"|"points|"random"} method  Method used to assign initial ability scores.
- * @property {string[]} rolls                            Serialized JSON for rolls performed for ability assignment.
+ * @property {Record<string, number>} assignments         Object mapping an ability's ID to data used to determine its
+ *                                                        score. For `array` this value is the index within the standard
+ *                                                        array, for `random` it is the index within the array of rolls,
+ *                                                        and for `points` it is the steps of increase above the minimum
+ *                                                        ability score.
+ * @property {"array"|"manual"|"points"|"random"} method  Method used to assign initial ability scores.
+ * @property {string[]} rolls                             Serialized JSON for rolls performed for ability assignment.
  */
 
 /**
