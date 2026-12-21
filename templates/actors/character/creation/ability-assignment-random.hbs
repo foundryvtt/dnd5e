@@ -1,7 +1,14 @@
 <section class="flexcol">
     {{~#if (eq method.id "random")}}
     <fieldset class="rolls">
-        <legend>{{ localize "DND5E.ABILITY.Assignment.RandomGeneration.MessageFlavor" }}</legend>
+        <legend>
+            {{ localize "DND5E.ABILITY.Assignment.RandomGeneration.MessageFlavor" }}
+            {{#if (and allowReroll (not rollRequired))}}
+            <button type="button" class="unbutton control-button icon fa-solid fa-dice" data-action="rollScores"
+                    data-tooltip aria-label="{{ localize 'DND5E.ABILITY.Assignment.Action.RerollScores' }}"></button>
+            {{/if}}
+        </legend>
+        {{#if rolls.length}}
         <ul class="unlist">
             {{#each rolls}}
             <li class="dice-tooltip">
@@ -13,6 +20,13 @@
             </li>
             {{/each}}
         </ul>
+        {{/if}}
+        {{#if rollRequired}}
+        <button type="button" data-action="rollScores">
+            <i class="fa-solid fa-dice" inert></i>
+            <span>{{ localize "DND5E.ABILITY.Assignment.Action.RollScores" }}</span>
+        </button>
+        {{/if}}
     </fieldset>
     {{> "systems/dnd5e/templates/actors/character/creation/ability-assignment-scores.hbs" }}
     {{/if~}}
