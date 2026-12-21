@@ -1474,13 +1474,6 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const doubleProf = !!relevant?.prof.hasProficiency && !!alternate?.prof.hasProficiency;
     const pace = TravelField.getTravelPaceMode(config.pace, config.skill);
 
-    if ( this.system.abilities?.[abilityId]?.valid === false ) {
-      ui.notifications.warn("DND5E.ROLL.Warning.AbilityCheckAbilityNull", {
-        localize: true, format: { ability: CONFIG.DND5E.abilities[abilityId]?.label ?? "", actor: this.name }
-      });
-      return;
-    }
-
     const rollData = this.getRollData({ roll: true });
     const sourceData = config.activity?.getRollData() ?? config.item?.getRollData();
     rollData.roll = {
@@ -1709,13 +1702,6 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
 
     const ability = this.system.abilities?.[config.ability];
     const abilityConfig = CONFIG.DND5E.abilities[config.ability];
-
-    if ( ability?.valid === false ) {
-      ui.notifications.warn(`DND5E.ROLL.Warning.${name}AbilityNull`, {
-        localize: true, format: { ability: abilityConfig?.label ?? "", actor: this.name }
-      });
-      return;
-    }
 
     const rollData = this.getRollData({ roll: true });
     const sourceData = config.activity?.getRollData() ?? config.item?.getRollData();

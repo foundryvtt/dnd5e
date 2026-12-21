@@ -241,7 +241,7 @@ export default class AbilityScoreImprovementAdvancement extends Advancement {
       const updates = {};
       for ( const [key, change] of foundry.utils.objectEntries(this.value.assignments ?? {}) ) {
         const ability = this.actor.system.toObject().abilities[key];
-        if ( !ability?.valid || !this.canImprove(key) ) continue;
+        if ( (ability?.value === null) || !this.canImprove(key) ) continue;
         updates[`system.abilities.${key}.value`] = ability.value - change;
       }
       this.actor.updateSource(updates);
