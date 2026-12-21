@@ -79,7 +79,11 @@ export default class NPCData extends CreatureTemplate {
           }),
           threshold: new SchemaField({
             success: new NumberField({ integer: true, min: 1, initial: 3, nullable: false }),
-            failure: new NumberField({ integer: true, min: 1, initial: 3, nullable: false })
+            failure: new NumberField({ integer: true, min: 1, initial: 3, nullable: false }),
+            critical: new SchemaField({
+              success: new NumberField({ integer: true, min: 1, max: 20, initial: 20, nullable: false }),
+              failure: new NumberField({ integer: true, min: 1, max: 20, initial: 1, nullable: false })
+            })
           }, { persisted: false }),
           bonuses: new SchemaField({}, { persisted: false })
         }, { label: "DND5E.DeathSave", labelPrefix: "DND5E.DEATH.FIELDS.attributes.death.roll." }),

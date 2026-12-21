@@ -748,8 +748,8 @@ export default class AttributesFields {
    * @param {DeathSaveData} death          Current death save data.
    * @param {object} result
    * @param {boolean} result.isSuccess     Whether the save succeeded.
-   * @param {boolean} [result.isCritical]  Whether the save was a natural 20.
-   * @param {boolean} [result.isFumble]    Whether the save was a natural 1.
+   * @param {boolean} [result.isCritical]  Whether the save was a critical success.
+   * @param {boolean} [result.isFumble]    Whether the save was a critical failure.
    * @returns {{ outcome: DeathSaveOutcome, updates: object }}
    */
   static applyDeathSaveResult(death, { isSuccess, isCritical=false, isFumble=false }) {

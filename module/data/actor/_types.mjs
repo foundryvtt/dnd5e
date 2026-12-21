@@ -76,11 +76,14 @@
 
 /**
  * @typedef {Omit<RollConfigData, "ability">} DeathSaveData
- * @property {number} success            Number of successful death saves.
- * @property {number} failure            Number of failed death saves.
- * @property {object} threshold          Death save thresholds.
- * @property {number} threshold.success  Successes required to stabilize.
- * @property {number} threshold.failure  Failures required to die.
+ * @property {number} success                     Number of successful death saves.
+ * @property {number} failure                     Number of failed death saves.
+ * @property {object} threshold                   Death save thresholds.
+ * @property {number} threshold.success           Successes required to stabilize.
+ * @property {number} threshold.failure           Failures required to die.
+ * @property {object} threshold.critical          Death save critical thresholds.
+ * @property {number} threshold.critical.success  Minimum d20 result that counts as a critical success.
+ * @property {number} threshold.critical.failure  Maximum d20 result that counts as a critical failure.
  */
 
 /* -------------------------------------------- */

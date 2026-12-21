@@ -1791,6 +1791,8 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const { bonus, ...options } = D20RollModificationField.combineFields(this.system, [
       "attributes.death.roll"
     ]);
+    options.criticalSuccess = death.threshold.critical.success;
+    options.criticalFailure = death.threshold.critical.failure;
     const { parts, data } = CONFIG.Dice.D20Roll.constructParts({
       prof: this.getFlag("dnd5e", "diamondSoul") ? new Proficiency(this.system.attributes.prof, 1).term : null,
       deathBonus: bonus
