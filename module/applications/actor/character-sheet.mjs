@@ -540,9 +540,10 @@ export default class CharacterActorSheet extends BaseActorSheet {
       open: this._deathTrayOpen
     };
     for ( const deathSave of ["success", "failure"] ) {
+      const max = attributes.death.threshold[deathSave];
       context.death[deathSave] = [];
-      for ( let i = 1; i < 4; i++ ) {
-        const n = deathSave === "failure" ? i : 4 - i;
+      for ( let i = 1; i <= max; i++ ) {
+        const n = deathSave === "failure" ? i : max + 1 - i;
         const i18nKey = `DND5E.DeathSave${deathSave.titleCase()}Label`;
         const filled = attributes.death[deathSave] >= n;
         const classes = ["pip"];

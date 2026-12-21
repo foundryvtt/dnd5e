@@ -78,6 +78,14 @@ export default class CharacterData extends CreatureTemplate {
           failure: new NumberField({
             required: true, nullable: false, integer: true, min: 0, initial: 0, label: "DND5E.DeathSaveFailures"
           }),
+          threshold: new SchemaField({
+            success: new NumberField({ integer: true, min: 1, initial: 3, nullable: false }),
+            failure: new NumberField({ integer: true, min: 1, initial: 3, nullable: false }),
+            critical: new SchemaField({
+              success: new NumberField({ integer: true, min: 1, max: 20, initial: 20, nullable: false }),
+              failure: new NumberField({ integer: true, min: 1, max: 20, initial: 1, nullable: false })
+            })
+          }, { persisted: false }),
           bonuses: new SchemaField({}, { persisted: false })
         }, { label: "DND5E.DeathSave", labelPrefix: "DND5E.DEATH.FIELDS.attributes.death.roll." }),
         inspiration: new BooleanField({ required: true, label: "DND5E.Inspiration" }),

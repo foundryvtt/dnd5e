@@ -500,12 +500,19 @@
               &:not(:disabled):hover { filter: drop-shadow(0 0 4px var(--color-shadow-primary)); }
             }
 
+            .pips {
+              flex-wrap: wrap;
+              justify-content: center;
+              padding: 0 var(--dnd5e-spacer-6);
+            }
+
             .pip {
               background: black;
 
               &.filled { background: var(--dnd5e-color-gold); }
 
               &.filled.failure::before {
+                color: var(--color-text-dark-primary);
                 content: "\f00d";
                 font-family: var(--font-awesome);
                 font-size: var(--font-size-14);
