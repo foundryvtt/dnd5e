@@ -4725,7 +4725,11 @@
     "Minimum": "Minimum Roll"
   },
   "Section": "{label} Rolls",
-  "Status": "Status"
+  "Status": "Status",
+  "Warning": {
+    "AbilityCheckAbilityNull": "Checks made with {ability} will automatically fail because {actor} is missing that an ability score.",
+    "SavingThrowAbilityNull": "Saving throws made with {ability} will automatically fail because {actor} is missing that an ability score."
+  }
 },
 
 "DND5E.Roll": "Roll",
