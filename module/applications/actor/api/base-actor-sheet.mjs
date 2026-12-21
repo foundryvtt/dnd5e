@@ -1759,7 +1759,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   async _onDropActiveEffect(event, effect) {
     if ( !this.actor.isOwner || !this.isEditable ) return null;
     if ( effect.actor === this.actor ) {
-      const result = EffectsElement.sortActiveEffect(event, effect);
+      const result = await EffectsElement.sortActiveEffect(event, effect);
       return result?.length ? effect : null;
     }
     return super._onDropActiveEffect(event, effect);
