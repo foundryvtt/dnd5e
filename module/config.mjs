@@ -123,8 +123,7 @@ DND5E.abilities = {
     abbreviation: "DND5E.AbilitySanAbbr",
     type: "mental",
     fullKey: "sanity",
-    defaults: { npc: "wis" },
-    improvement: false
+    defaults: { npc: "wis" }
   }
 };
 preLocalize("abilities", { keys: ["label", "abbreviation"] });
@@ -164,6 +163,7 @@ DND5E.abilityAssignment = {
     label: "DND5E.ABILITY.Assignment.StandardArray.Label",
     hint: "DND5E.ABILITY.Assignment.StandardArray.Hint",
     icon: "systems/dnd5e/icons/svg/character-creation/ability-assignment-array.svg",
+    additionalScore: 11,
     scores: [15, 14, 13, 12, 10, 8]
   },
   random: {
@@ -176,8 +176,9 @@ DND5E.abilityAssignment = {
     label: "DND5E.ABILITY.Assignment.PointCost.Label",
     hint: "DND5E.ABILITY.Assignment.PointCost.Hint",
     icon: "systems/dnd5e/icons/svg/character-creation/ability-assignment-points.svg",
-    points: 27,
-    costs: { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 }
+    additionalPoints: 3,
+    costs: { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 },
+    points: 27
   }
 };
 preLocalize("abilityAssignment", { key: "label" });

@@ -54,12 +54,32 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
   /* -------------------------------------------- */
 
   /**
-   * Limited set of ability scores that are set at character creation.
-   * @type {[string, AbilityConfiguration][]}
+   * Number of points adjusted to take into account additional abilities.
+   * @type {number}
    */
-  get abilityEntries() {
-    return Object.entries(CONFIG.DND5E.abilities)
-      .filter(([, config]) => config.improvement !== false);
+  get effectivePoints() {
+    const additionalAbilities = Math.max(
+      0, Object.keys(CONFIG.DND5E.abilities).length - CONFIG.DND5E.abilityAssignment.array.scores.length
+    );
+    return CONFIG.DND5E.abilityAssignment.points.points
+      + (additionalAbilities * CONFIG.DND5E.abilityAssignment.points.additionalPoints);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * List of scores adjusted to take into account additional abilities.
+   * @type {Array<number>}
+   */
+  get effectiveScores() {
+    const abilityCount = Object.keys(CONFIG.DND5E.abilities).length;
+    const scores = Array.from(CONFIG.DND5E.abilityAssignment.array.scores);
+    if ( scores.length < abilityCount ) {
+      Array.fromRange(abilityCount - scores.length)
+        .forEach(() => scores.push(CONFIG.DND5E.abilityAssignment.array.additionalScore));
+      scores.sort((lhs, rhs) => rhs - lhs);
+    }
+    return scores;
   }
 
   /* -------------------------------------------- */
@@ -108,9 +128,11 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
    */
   async _prepareArrayContext(context, options) {
     const assignments = context.source.progression.abilities.assignments;
-    context.scores = this.abilityEntries.map(([key, config]) => ({
+    const abilities = Object.entries(CONFIG.DND5E.abilities);
+    const scores = this.effectiveScores;
+    context.scores = abilities.map(([key, config]) => ({
       ...config, key,
-      values: CONFIG.DND5E.abilityAssignment.array.scores.map((a, index) => ({
+      values: scores.map((a, index) => ({
         index,
         checked: index === assignments[key],
         number: formatNumber(a)
@@ -151,12 +173,10 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
   async _prepareMethodsContext(context, options) {
     const hintData = {
       array: game.i18n.getListFormatter({ type: "unit" })
-        .format(CONFIG.DND5E.abilityAssignment.array.scores.map(s => formatNumber(s))),
-      count: formatNumber(
-        Object.values(CONFIG.DND5E.abilities).filter(a => a.improvement !== false).length, { words: true }
-      ),
+        .format(this.effectiveScores.map(s => formatNumber(s))),
+      count: formatNumber(Object.values(CONFIG.DND5E.abilities).length, { words: true }),
       formula: CONFIG.DND5E.abilityAssignment.random.formula,
-      points: CONFIG.DND5E.abilityAssignment.points.points
+      points: this.effectivePoints
     };
     context.methods = Object.entries(CONFIG.DND5E.abilityAssignment).map(([key, config]) => ({
       ...config, key,
@@ -181,12 +201,12 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
     const minScore = sortedKeys.shift();
     const maxScore = sortedKeys.pop();
 
-    context.points = { max: config.points };
+    context.points = { max: this.effectivePoints };
     context.points.spent = Object.values(assignments).reduce((s, v) => s + config.costs[minScore + v] ?? 0, 0);
     context.points.remaining = context.points.max - context.points.spent;
     context.points.pct = context.points.remaining / context.points.max * 100;
 
-    context.scores = this.abilityEntries.map(([key, abilityConfig]) => {
+    context.scores = Object.entries(CONFIG.DND5E.abilities).map(([key, abilityConfig]) => {
       const value = minScore + (assignments[key] ?? 0);
       const score = {
         ...abilityConfig, key, value,
@@ -223,7 +243,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
       } catch {
         return null;
       }
-      const results = roll.terms.flatMap(t => t.results.map(r => ({
+      const results = roll.dice.flatMap(t => t.results.map(r => ({
         classes: t.getResultCSS(r).filterJoin(" "),
         result: t.getResultLabel(r)
       })));
@@ -231,7 +251,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
     });
 
     const sortedRolls = context.rolls.toSorted((lhs, rhs) => (rhs?.roll.total ?? 0) - (lhs?.roll.total ?? 0));
-    context.scores = this.abilityEntries.map(([key, config]) => ({
+    context.scores = Object.entries(CONFIG.DND5E.abilities).map(([key, config]) => ({
       ...config, key,
       values: sortedRolls.map(r => r ? {
         checked: r.index === abilities.assignments[key],
@@ -307,19 +327,19 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
       const updates = {};
       switch ( abilities.method ) {
         case "array":
-          for ( const [key, index] of Object.entries(abilities.assignments) ) {
-            updates[`system.abilities.${key}.value`] = CONFIG.DND5E.abilityAssignment.array.scores[index] ?? 0;
+          for ( const [key, index] of foundry.utils.objectEntries(abilities.assignments) ) {
+            updates[`system.abilities.${key}.value`] = this.effectiveScores[index] ?? 0;
           }
           break;
         case "points":
           const minScore = Object.keys(CONFIG.DND5E.abilityAssignment.points.costs)
             .reduce((min, score) => (Number(score) < min ? Number(score) : min), Infinity);
-          for ( const [key] of this.abilityEntries ) {
+          for ( const [key] of foundry.utils.objectEntries(CONFIG.DND5E.abilities) ) {
             updates[`system.abilities.${key}.value`] = minScore + (abilities.assignments[key] ?? 0);
           }
           break;
         case "random":
-          for ( const [key, index] of Object.entries(abilities.assignments) ) {
+          for ( const [key, index] of foundry.utils.objectEntries(abilities.assignments) ) {
             let roll;
             try { roll = JSON.parse(abilities.rolls[index]); }
             catch { continue; }
@@ -368,13 +388,14 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
       update.rolls = await CONFIG.Dice.BasicRoll.build({
         event,
         hookNames: ["abilityGeneration"],
-        rolls: this.abilityEntries.map(() => ({ parts: [CONFIG.DND5E.abilityAssignment.random.formula] })),
+        rolls: Object.entries(CONFIG.DND5E.abilities)
+          .map(() => ({ parts: [CONFIG.DND5E.abilityAssignment.random.formula] })),
         subject: this.document
       }, {
         configure: false
       }, {
         data: {
-          speaker: ChatMessage.implementation.getSpeaker({ actor: this }),
+          speaker: ChatMessage.implementation.getSpeaker({ actor: this.document }),
           flavor: _loc("DND5E.ABILITY.Assignment.RandomGeneration.MessageFlavor")
         }
       });
