@@ -14,7 +14,8 @@ import DetailsFields from "./templates/details.mjs";
 import TraitsFields from "./templates/traits.mjs";
 
 const {
-  ArrayField, BooleanField, HTMLField, IntegerSortField, NumberField, SchemaField, SetField, StringField
+  ArrayField, BooleanField, HTMLField, IntegerSortField, JSONField, NumberField,
+  SchemaField, SetField, StringField, TypedObjectField
 } = foundry.data.fields;
 
 /**
@@ -52,6 +53,13 @@ export default class CharacterData extends CreatureTemplate {
   /** @inheritDoc */
   static defineSchema() {
     return this.mergeSchema(super.defineSchema(), {
+      advancement: new SchemaField({
+        abilities: new SchemaField({
+          assignments: new TypedObjectField(new NumberField({ min: 0, integer: true })),
+          method: new StringField(),
+          rolls: new ArrayField(new JSONField())
+        })
+      }),
       attributes: new SchemaField({
         ...AttributesFields.common,
         ...AttributesFields.creature,

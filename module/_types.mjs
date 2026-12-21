@@ -18,6 +18,19 @@
  * @property {string} [icon]                              An SVG icon that represents the ability.
  */
 
+/**
+ * @typedef AbilityAssignmentConfig
+ * @property {string} label                    Localized label.
+ * @property {string} hint                     Localizable hint that accepts `array`, `count`, `formula`, `points` data.
+ * @property {string} icon                     Image representing the method.
+ * @property {number} [additionalPoints]       These points are added to the point total for each optional ability.
+ * @property {number} [additionalScore]        This score is added to the Standard Array for each optional ability.
+ * @property {Record<number, number>} [costs]  Total point cost required to reach a certain score.
+ * @property {string} [formula]                Dice formula rolled when using the Random Generation method.
+ * @property {number} [points]                 Total number of points available when using Point Cost method.
+ * @property {number[]} [scores]               Scores available when using Standard Array method.
+ */
+
 /* -------------------------------------------- */
 
 /**
