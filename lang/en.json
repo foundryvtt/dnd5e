@@ -2870,8 +2870,11 @@
     "ChangeActive": "Change Active",
     "ChangeInactive": "Change Inactive",
     "DeleteDialog": {
-      "hint": "You are under the effects of this condition from more than one source. Pick which effect to end.",
-      "title": "Remove Effect"
+      "choice": "{name} (also {statuses})",
+      "hint": "Pick which effect to end. Ending an effect with multiple conditions will end all conditions it imposes.",
+      "itemsWarning": "Effects from items cannot be ended here.",
+      "title": "Remove Effect",
+      "unknownItem": "Unknown Item"
     },
     "Inactive": "Inactive",
     "Passive": "Passive",

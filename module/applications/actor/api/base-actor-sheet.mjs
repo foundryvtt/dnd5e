@@ -261,14 +261,16 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       const id = staticID(`dnd5e${k}`);
       conditionIds.add(id);
       const existing = this.actor.effects.get(id);
-      const { disabled } = existing ?? {};
       const condition = {
         name, reference,
         id: k,
         img: existing?.img ?? img,
-        disabled: existing ? disabled : true
+        disabled: !this.actor.statuses.has(k)
       };
-      if ( ConditionData.hasLevels(k) ) condition.level = this.actor.system.conditions?.[k] ?? 0;
+      if ( ConditionData.hasLevels(k) ) {
+        condition.level = this.actor.system.conditions?.[k] ?? 0;
+        condition.disabled = !condition.level;
+      }
       arr.push(condition);
       return arr;
     }, []);
@@ -277,7 +279,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     for ( const category of Object.values(context.effects) ) {
       category.columns = columns;
       category.effects = await category.effects.reduce(async (arr, effect) => {
-        if ( conditionIds.has(effect.id) && !effect.duration.remaining ) return arr;
+        if ( conditionIds.has(effect.id) && !effect.isTemporary ) return arr;
         const toggleable = !this._concentration?.effects.has(effect);
         const isExpanded = this.expandedSections.get(`effects.${effect.id}`) === true;
         const ctx = {

@@ -1,6 +1,4 @@
 import Actor5e from "../../documents/actor/actor.mjs";
-import ConditionData from "../../data/active-effect/condition.mjs";
-import { staticID } from "../../utils.mjs";
 import ContextMenu5e from "../context-menu.mjs";
 
 /**
@@ -99,6 +97,8 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
           event.preventDefault();
           this._onAction(event.currentTarget, event.currentTarget.dataset.action, { event });
         });
+        control.addEventListener("pointerenter", this._onHoverCondition.bind(this));
+        control.addEventListener("pointerleave", this._onHoverCondition.bind(this));
       }
     }
 
@@ -177,7 +177,6 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
     // Iterate over active effects, classifying them into categories
     for ( const e of effects ) {
       if ( e.isConcealed ) continue;
-      if ( ( e.type === "condition" ) && !e.statuses.has(CONFIG.specialStatusEffects.CONCENTRATING) ) continue;
       if ( e.isAppliedEnchantment ) {
         if ( e.disabled || e.duration.expired ) categories.enchantmentInactive.effects.push(e);
         else categories.enchantmentActive.effects.push(e);
@@ -323,6 +322,23 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
   /* -------------------------------------------- */
 
   /**
+   * Highlight the sources of a given condition when hovering.
+   * @param {PointerEvent} event  The hover event.
+   * @protected
+   */
+  _onHoverCondition({ currentTarget, type }) {
+    this.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    if ( type === "pointerleave" ) return;
+    for ( const effect of this.document.getStatusSources(currentTarget.dataset.conditionId) ) {
+      const row = this.querySelector(`[data-uuid="${effect.uuid}"]`)
+        ?? this.querySelector(`[data-condition-id="${effect.system.type}"]`);
+      if ( row !== currentTarget ) row?.classList.add("highlighted");
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Handle toggling a condition.
    * @param {string} conditionId            The condition identifier.
    * @param {object} [options]
@@ -331,16 +347,9 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
    * @protected
    */
   async _onToggleCondition(conditionId, { event }={}) {
-    // Leveled conditions increment/decrement.
-    if ( ConditionData.hasLevels(conditionId) ) {
-      return this.document.toggleStatusEffect(conditionId, { levels: event?.type === "contextmenu" ? -1 : 1 });
-    }
-
-    // Other conditions toggle on and off.
-    const existing = this.document.effects.get(staticID(`dnd5e${conditionId}`));
-    if ( existing ) return existing.delete();
-    const effect = await ActiveEffect.implementation.fromStatusEffect(conditionId);
-    return ActiveEffect.implementation.create(effect, { parent: this.document, keepId: true });
+    const options = { sheet: this.app };
+    if ( ActiveEffect.implementation._manageCondition(event, this.document, conditionId, options) ) return;
+    return this.document.toggleStatusEffect(conditionId, { levels: event?.type === "contextmenu" ? -1 : 1 });
   }
 
   /* -------------------------------------------- */
