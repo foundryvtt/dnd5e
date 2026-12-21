@@ -2602,9 +2602,9 @@
     }
   },
   "Outcome": {
-    "death": "{name} has died after reaching the required number of death save failures!",
+    "death": "{name} has died with {failures} death save failures!",
     "revive": "{name} critically succeeded on a death saving throw and has regained 1 Hit Point!",
-    "stable": "{name} has survived after reaching the required number of death save successes and is now stable!"
+    "stable": "{name} has survived with {successes} death save successes and is now stable!"
   }
 },
 
@@ -7188,7 +7188,7 @@
     },
     "AutoApplyDowned": {
       "Name": "Auto-Apply Downed",
-      "Hint": "Automatically mark a creature as Dead or Unconscious when it is reduced to 0 HP in combat. Unimportant NPCs are marked Dead. Important NPCs and PCs are marked Unconscious first, and Dead when they reach their failed death save threshold.",
+      "Hint": "Automatically mark a creature as Dead or Unconscious when it is reduced to 0 HP in combat. Unimportant NPCs are marked Dead. Important NPCs and PCs are marked Unconscious first, and Dead if they fail three death saving throws.",
       "None": "Never",
       "DeadOnly": "For NPCs (dead only)",
       "NPCs": "For NPCs (dead and unconscious)",

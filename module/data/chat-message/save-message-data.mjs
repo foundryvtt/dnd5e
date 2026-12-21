@@ -124,9 +124,12 @@ export default class SaveMessageData extends RollMessageData {
       };
       context.deltas = ActorDeltasField.processDeltas.call(deltas, actor, this.parent.rolls);
     }
-    if ( context.death && this.outcome ) context.outcome = _loc(`DND5E.DEATH.Outcome.${this.outcome}`, {
-      name: actor?.name ?? ""
-    });
+    if ( context.death && this.outcome ) {
+      const threshold = actor?.system.attributes?.death?.threshold;
+      context.outcome = _loc(`DND5E.DEATH.Outcome.${this.outcome}`, {
+        failures: threshold?.failure ?? 3, name: actor?.name ?? "", successes: threshold?.success ?? 3
+      });
+    }
     const item = this.parent.getAssociatedItem();
     const isPrivate = !this.parent.isContentVisible;
     if ( !isPrivate && item ) context.header = {

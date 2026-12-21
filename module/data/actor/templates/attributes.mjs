@@ -17,6 +17,7 @@ const { NumberField, SchemaField, SetField, StringField } = foundry.data.fields;
 
 /**
  * @import { ActorRollData, DeathSaveOutcome } from "../../../documents/_types.mjs";
+ * @import { DeathSaveData } from "../_types.mjs";
  * @import { ArmorClassData, AttributesCommonData, AttributesCreatureData, HitPointsData } from "./_types.mjs";
  */
 
@@ -744,17 +745,15 @@ export default class AttributesFields {
 
   /**
    * Determine the actor updates and terminal outcome resulting from a death saving throw.
-   * @param {object} death                            Current death save data.
-   * @param {number} death.success                    Number of successful death saves.
-   * @param {number} death.failure                    Number of failed death saves.
-   * @param {{ success: number, failure: number }} death.threshold  Success and failure thresholds.
+   * @param {DeathSaveData} death          Current death save data.
    * @param {object} result
-   * @param {boolean} result.isSuccess                    Whether the save succeeded.
-   * @param {boolean} [result.isCritical]                 Whether the save was a natural 20.
-   * @param {boolean} [result.isFumble]                   Whether the save was a natural 1.
+   * @param {boolean} result.isSuccess     Whether the save succeeded.
+   * @param {boolean} [result.isCritical]  Whether the save was a natural 20.
+   * @param {boolean} [result.isFumble]    Whether the save was a natural 1.
    * @returns {{ outcome: DeathSaveOutcome, updates: object }}
    */
   static applyDeathSaveResult(death, { isSuccess, isCritical=false, isFumble=false }) {
+    const { failure: failureThreshold=3, success: successThreshold=3 } = death.threshold ?? {};
     const updates = {};
     let outcome = null;
     if ( isSuccess ) {
@@ -771,7 +770,7 @@ export default class AttributesFields {
       }
 
       // Normal success - stabilize when the success threshold is reached.
-      else if ( successes >= death.threshold.success ) {
+      else if ( successes >= successThreshold ) {
         Object.assign(updates, {
           "system.attributes.death.success": 0,
           "system.attributes.death.failure": 0
@@ -779,13 +778,13 @@ export default class AttributesFields {
         outcome = "stable";
       }
 
-      else updates["system.attributes.death.success"] = Math.clamp(successes, 0, death.threshold.success);
+      else updates["system.attributes.death.success"] = Math.clamp(successes, 0, successThreshold);
     }
 
     else {
-      const failures = Math.clamp((death.failure || 0) + (isFumble ? 2 : 1), 0, death.threshold.failure);
+      const failures = Math.clamp((death.failure || 0) + (isFumble ? 2 : 1), 0, failureThreshold);
       updates["system.attributes.death.failure"] = failures;
-      if ( failures >= death.threshold.failure ) outcome = "death";
+      if ( failures >= failureThreshold ) outcome = "death";
     }
 
     return { outcome, updates };
