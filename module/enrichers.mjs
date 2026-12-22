@@ -494,6 +494,7 @@ export async function enrichAward(config, label, options) {
  */
 export async function enrichCheck(config, label, options) {
   config = parseCheckConfig(config, options);
+  if ( !config ) return null;
 
   const groups = new Map();
   let invalid = false;
@@ -638,6 +639,7 @@ export async function enrichCheck(config, label, options) {
  */
 function handleCheckCommand(config) {
   config = parseCheckConfig(config);
+  if ( !config ) return;
   config.type = "check";
   if ( (config.tool.length === 1) && (config.skill.length > 0) && (dnd5e.settings.rulesVersion === "modern") ) {
     config.usingTool = config.tool.pop();
@@ -687,7 +689,7 @@ function createCheckRequestButtons(dataset) {
  * Parse the raw configuration data for a check enricher.
  * @param {object} config                   Configuration data.
  * @param {EnrichmentOptions} [options={}]  Options provided to customize text enrichment.
- * @returns {object}
+ * @returns {object|null}
  */
 export function parseCheckConfig(config, options={}) {
   const lookup = CONFIG.DND5E.enrichmentLookup;
@@ -703,7 +705,7 @@ export function parseCheckConfig(config, options={}) {
   }
   delete config.values;
 
-  return config;
+  return config.ability === "concentration" ? null : config;
 }
 
 /* -------------------------------------------- */
@@ -771,8 +773,11 @@ export function parseCheckConfig(config, options={}) {
 export async function enrichSave(config, label, options) {
   config = parseSaveConfig(config, options);
 
-  const activity = config.activity ? options.relativeTo?.system?.activities?.get(config.activity)
-    : !config.ability.length ? options.relativeTo?.system?.activities?.getByType("save")[0] : null;
+  const activity = config.activity
+    ? options.relativeTo?.system?.activities?.get(config.activity)
+    : !config.ability.length && !(config._isConcentration && config.dc)
+      ? options.relativeTo?.system?.activities?.getByType("save")[0]
+      : null;
 
   if ( activity ) {
     if ( !activity.isLike("save") ) {
@@ -780,7 +785,7 @@ export async function enrichSave(config, label, options) {
       return null;
     }
 
-    config.ability = Array.from(activity.save.ability);
+    if ( !config._isConcentration ) config.ability = Array.from(activity.save.ability);
     config.activityUuid = activity.uuid;
     config.dc = activity.save.dc.value;
     delete config.activity;
@@ -898,7 +903,7 @@ async function rollCheckSave(config, event) {
         await actor.rollConcentration(options);
         break;
       case "save":
-        await actor.rollSavingThrow(options);
+        await actor.rollSavingThrow({ ...options, ability });
         break;
       case "skill":
         await actor.rollSkill({ skill, tool: config.usingTool, ...options });
@@ -1334,7 +1339,7 @@ export async function enrichReference(config, label, options) {
     key = slugify(config.values.join(""));
     for ( const [t, { references }] of Object.entries(CONFIG.DND5E.ruleTypes) ) {
       source = foundry.utils.getProperty(CONFIG.DND5E, references)?.[key];
-      if ( source ) {
+      if ( foundry.utils.isPlainObject(source) ? source.reference : source ) {
         type = t;
         break;
       }
@@ -1344,7 +1349,7 @@ export async function enrichReference(config, label, options) {
     logWarning(`No valid rule found while enriching ${config._input}.`, options);
     return null;
   }
-  const uuid = foundry.utils.getType(source) === "Object" ? source.reference : source;
+  const uuid = foundry.utils.isPlainObject(source) ? source.reference : source;
   if ( !uuid ) return null;
   const doc = await fromUuid(uuid);
   const span = document.createElement("span");
