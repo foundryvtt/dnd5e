@@ -439,6 +439,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
           flavor: _loc("DND5E.ABILITY.Assignment.RandomGeneration.MessageFlavor")
         }
       });
+      if ( !newRolls.length ) return;
 
       const updateData = {
         rolls: (isReroll || !rolls.length) ? newRolls
