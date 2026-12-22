@@ -773,9 +773,11 @@ export function parseCheckConfig(config, options={}) {
 export async function enrichSave(config, label, options) {
   config = parseSaveConfig(config, options);
 
-  const activity = config.activity ? options.relativeTo?.system?.activities?.get(config.activity)
+  const activity = config.activity
+    ? options.relativeTo?.system?.activities?.get(config.activity)
     : !config.ability.length && !(config._isConcentration && config.dc)
-      ? options.relativeTo?.system?.activities?.getByType("save")[0] : null;
+      ? options.relativeTo?.system?.activities?.getByType("save")[0]
+      : null;
 
   if ( activity ) {
     if ( !activity.isLike("save") ) {
@@ -783,7 +785,7 @@ export async function enrichSave(config, label, options) {
       return null;
     }
 
-    config.ability = Array.from(activity.save.ability);
+    if ( !config._isConcentration ) config.ability = Array.from(activity.save.ability);
     config.activityUuid = activity.uuid;
     config.dc = activity.save.dc.value;
     delete config.activity;
@@ -1337,7 +1339,7 @@ export async function enrichReference(config, label, options) {
     key = slugify(config.values.join(""));
     for ( const [t, { references }] of Object.entries(CONFIG.DND5E.ruleTypes) ) {
       source = foundry.utils.getProperty(CONFIG.DND5E, references)?.[key];
-      if ( source ) {
+      if ( foundry.utils.isPlainObject(source) ? source.reference : source ) {
         type = t;
         break;
       }
@@ -1347,7 +1349,7 @@ export async function enrichReference(config, label, options) {
     logWarning(`No valid rule found while enriching ${config._input}.`, options);
     return null;
   }
-  const uuid = foundry.utils.getType(source) === "Object" ? source.reference : source;
+  const uuid = foundry.utils.isPlainObject(source) ? source.reference : source;
   if ( !uuid ) return null;
   const doc = await fromUuid(uuid);
   const span = document.createElement("span");
