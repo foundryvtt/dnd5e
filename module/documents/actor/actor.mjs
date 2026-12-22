@@ -2659,8 +2659,10 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     // Handle simpler HD recovery for NPCs
     if ( this.system.isNPC ) {
       const hd = this.system.attributes.hd;
-      const recovered = Math.min(
-        Math.max(1, Math.floor(hd.max * fraction)), hd.spent, maxHitDice ?? Infinity
+      const recovered = fraction === 0 ? 0 : Math.clamp(
+        Math.max(fraction > 0 ? 1 : -Infinity, Math.trunc(hd.max * fraction)),
+        -hd.value,
+        Math.min(hd.spent, maxHitDice ?? Infinity)
       );
       foundry.utils.mergeObject(result, {
         deltas: {
