@@ -1261,7 +1261,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(
     return {
       id, name, img, disabled, duration, source, uuid,
       changes: (await Promise.all(this.changes.map(change => this.getSheetChangeContext(change))))
-        .sort((lhs, rhs) => lhs.sort - rhs.sort),
+        .sort((lhs, rhs) => (lhs.priority - rhs.priority) || lhs.key.localeCompare(rhs.key, "en")),
       durationIcon: special?.icon ?? "fa-clock",
       durationParts: special ? [special.label] : this.getDurationParts(),
       showDuration: !this.expirySupportsDuration() || Number.isFinite(this.duration.value),

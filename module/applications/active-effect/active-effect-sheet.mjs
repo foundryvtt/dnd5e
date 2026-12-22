@@ -1,4 +1,3 @@
-import { nextSortValue } from "../../utils.mjs";
 import ApplicationV2Mixin from "../api/application-v2-mixin.mjs";
 import DragDropApplicationMixin from "../api/drag-drop-mixin.mjs";
 import EffectChangeConfig from "./effect-change-config.mjs";
@@ -91,7 +90,7 @@ export default class ActiveEffectSheet5e extends DragDropApplicationMixin(
   async _prepareChangesContext(context, options) {
     context.changes = (await Promise.all(
       context.document.system.changes.map(c => this.document.getSheetChangeContext(c))
-    )).sort((lhs, rhs) => lhs.sort - rhs.sort);
+    )).sort((lhs, rhs) => (lhs.priority - rhs.priority) || lhs.key.localeCompare(rhs.key, "en"));
     return context;
   }
 
@@ -198,7 +197,8 @@ export default class ActiveEffectSheet5e extends DragDropApplicationMixin(
         dragstart: this._onDragStart.bind(this),
         dragover: this._onDragOver.bind(this),
         drop: this._onDrop.bind(this)
-      }
+      },
+      permissions: { drop: this._canDragDrop.bind(this) }
     }).bind(this.element);
   }
 
@@ -309,10 +309,7 @@ export default class ActiveEffectSheet5e extends DragDropApplicationMixin(
         system: {
           changes: [
             ...this.document.system.toObject().changes,
-            {
-              ...this.document.system.schema.fields.changes.element.getInitialValue(),
-              sort: nextSortValue(this.document.system.changes)
-            }
+            this.document.system.schema.fields.changes.element.getInitialValue()
           ]
         }
       }
@@ -354,6 +351,18 @@ export default class ActiveEffectSheet5e extends DragDropApplicationMixin(
 
   /* -------------------------------------------- */
 
+  /**
+   * Define whether a user is able to conclude a drag-and-drop workflow for a given drop selector.
+   * @param {string} selector       The candidate HTML selector for the drop target.
+   * @returns {boolean}             Can the current user drop on this selector?
+   * @protected
+   */
+  _canDragDrop(selector) {
+    return this.isEditable;
+  }
+
+  /* -------------------------------------------- */
+
   /** @override */
   _defaultDropBehavior(event, data) {
     return data.parent === this.document.uuid ? "move" : "copy";
@@ -381,7 +390,7 @@ export default class ActiveEffectSheet5e extends DragDropApplicationMixin(
 
     // Set data transfer
     event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
-    if ( !this.document.isOwner || this.document.collection?.locked ) {
+    if ( !this.document.isOwner || this.document.compendium?.locked ) {
       event.dataTransfer.effectAllowed = "copyLink";
     }
   }
@@ -397,25 +406,13 @@ export default class ActiveEffectSheet5e extends DragDropApplicationMixin(
   async _onDrop(event) {
     event._behavior = this._dropBehavior(event);
     const data = TextEditor.getDragEventData(event);
+    if ( data.type !== "ActiveEffectChange" ) return;
 
-    // Reorder changes when dragging on same effect document
-    if ( (event._behavior === "move") && (data.parent === this.document.uuid) ) {
-      const targetId = event.target.closest("[data-change-id]")?.dataset.changeId;
-      const target = this.document.system.changes.find(c => c._id === targetId);
-      if ( !target || (target._id === data.data._id) ) return;
-      const siblings = this.document.system.changes.filter(c => c._id !== data.data._id);
-      const sortUpdates = foundry.utils.performIntegerSort(data.data, { target, siblings });
-      const updateData = this.document.system.toObject().changes.map(c => {
-        const update = sortUpdates.find(u => u.target._id === c._id);
-        if ( update ) c.sort = update.update.sort;
-        return c;
-      });
-      await this.document.update({ "system.changes": updateData });
-      return sortUpdates.length > 0 ? this.document : null;
-    }
+    // Skip move operations when dropping onto the same effect document
+    if ( (event._behavior === "move") && (data.parent === this.document.uuid) ) return;
 
     // Create new change
-    const change = { ...data.data, _id: foundry.utils.randomID(), sort: nextSortValue(this.document.system.changes) };
+    const change = { ...data.data, _id: foundry.utils.randomID() };
     await this.submit({
       updateData: {
         system: {

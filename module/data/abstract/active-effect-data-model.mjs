@@ -1,7 +1,7 @@
 import { getHumanReadableAttributeLabel, staticID } from "../../utils.mjs";
 import FiltersField from "../fields/filters-field.mjs";
 
-const { DocumentIdField, DocumentUUIDField, IntegerSortField, SchemaField, StringField } = foundry.data.fields;
+const { DocumentIdField, DocumentUUIDField, SchemaField, StringField } = foundry.data.fields;
 
 /**
  * @import { SharedActiveEffectSystemData } from "./_types.mjs";
@@ -47,8 +47,7 @@ export default class ActiveEffectDataModel extends foundry.data.ActiveEffectType
           origin: "DND5E.EFFECT.Replacement.Origin",
           target: "DND5E.EFFECT.Replacement.Target"
         }
-      }),
-      sort: new IntegerSortField()
+      })
     });
     return schema;
   }
