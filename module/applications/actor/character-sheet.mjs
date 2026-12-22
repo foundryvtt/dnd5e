@@ -1,10 +1,11 @@
 import { formatNumber, getPluralLocalizationKey } from "../../utils.mjs";
 import AdvancementManager from "../advancement/advancement-manager.mjs";
+import Item5e from "../../documents/item.mjs";
+import * as Trait from "../../documents/actor/trait.mjs";
 import CompendiumBrowser from "../compendium-browser.mjs";
 import ContextMenu5e from "../context-menu.mjs";
 import BaseActorSheet from "./api/base-actor-sheet.mjs";
-import Item5e from "../../documents/item.mjs";
-import * as Trait from "../../documents/actor/trait.mjs";
+import AbilityAssignmentDialog from "./creation/ability-assignment-dialog.mjs";
 
 const TextEditor = foundry.applications.ux.TextEditor.implementation;
 
@@ -21,6 +22,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /** @override */
   static DEFAULT_OPTIONS = {
     actions: {
+      assignAbilities: CharacterActorSheet.#assignAbilities,
       deleteFavorite: CharacterActorSheet.#deleteFavorite,
       deleteOccupant: CharacterActorSheet.#deleteOccupant,
       findItem: CharacterActorSheet.#findItem,
@@ -362,6 +364,8 @@ export default class CharacterActorSheet extends BaseActorSheet {
         valid: true
       };
     }
+    context.requireAbilityAssignment = this.isEditable
+      && Object.values(this.actor.system.abilities).every(a => !a.valid);
 
     // Senses
     context.senses = this._prepareSenses(context);
@@ -929,6 +933,17 @@ export default class CharacterActorSheet extends BaseActorSheet {
 
   /* -------------------------------------------- */
   /*  Event Listeners and Handlers                */
+  /* -------------------------------------------- */
+
+  /**
+   * Handle opening the ability assignment dialog.
+   * @this {CharacterActorSheet}
+   * @type {ApplicationClickAction}
+   */
+  static #assignAbilities(event, target) {
+    new AbilityAssignmentDialog({ document: this.actor }).render(true);
+  }
+
   /* -------------------------------------------- */
 
   /**

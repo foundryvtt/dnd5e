@@ -290,6 +290,16 @@ export function registerSystemSettings() {
     })
   });
 
+  // Allow Players to Reroll Ability Scores
+  game.settings.register("dnd5e", "allowAbilityRerolls", {
+    name: "SETTINGS.DND5E.PERMISSIONS.AllowAbilityRerolls.Name",
+    hint: "SETTINGS.DND5E.PERMISSIONS.AllowAbilityRerolls.Hint",
+    scope: "world",
+    config: true,
+    default: false,
+    type: Boolean
+  });
+
   // Allow Player use of Damage Application Tray
   game.settings.register("dnd5e", "allowPlayerDamageTray", {
     name: "SETTINGS.DND5E.PERMISSIONS.AllowDamage.Name",

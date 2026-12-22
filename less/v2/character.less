@@ -1454,6 +1454,20 @@
     gap: var(--dnd5e-spacer-4);
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
   }
+  .scores {
+    label {
+      display: flex;
+      font-size: var(--font-size-18);
+
+      &:has(> :checked) { font-weight: bold; }
+      &.chosen:not(:has(> :checked)) { color: var(--color-text-secondary); }
+
+      span {
+        flex: 1;
+        text-align: center;
+      }
+    }
+  }
 
   [data-application-part=methods] {
     ul {
@@ -1501,6 +1515,13 @@
     .point-costs {
       table-layout: fixed;
       td { text-align: center; }
+    }
+  }
+
+  [data-application-part=random] {
+    fieldset > [data-action=rollScores] {
+      align-self: center;
+      inline-size: 50%;
     }
   }
 }

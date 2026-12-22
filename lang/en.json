@@ -99,12 +99,16 @@
 "DND5E.ABILITY": {
   "Assignment": {
     "Action": {
+      "Assign": "Assign Ability Scores",
       "ChooseAnotherMethod": "Choose Another Method",
       "DecreaseScore": "Decrease Score",
       "FinalizeScores": "Finalize Scores",
       "IncreaseScore": "Increase Score",
+      "RerollScores": "Reroll Scores",
+      "RollScores": "Roll Ability Scores",
       "SelectMethod": "Select {method}"
     },
+    "NoScores": "No Scores",
     "PointCost": {
       "Hint": "You have {points} points to spend on your ability scores.",
       "Label": "Point Cost",
@@ -7316,6 +7320,10 @@
     "Name": "Piety Score"
   },
   "PERMISSIONS": {
+    "AllowAbilityRerolls": {
+      "Hint": "Allow players to reroll their ability scores when using the Random Generation method of ability assignment.",
+      "Name": "Allow Ability Rerolls"
+    },
     "AllowDamage": {
       "Hint": "Allow players to apply damage to tokens they own.",
       "Name": "Allow Player Damage Application"

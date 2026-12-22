@@ -1,4 +1,5 @@
 import { formatNumber, getPluralLocalizationKey } from "../../../utils.mjs";
+import AdvancementManager from "../../advancement/advancement-manager.mjs";
 import DocumentSheet5e from "../../api/document-sheet.mjs";
 
 /**
@@ -10,6 +11,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
     actions: {
       decreaseScore: AbilityAssignmentDialog.#onBuyScore,
       increaseScore: AbilityAssignmentDialog.#onBuyScore,
+      rollScores: AbilityAssignmentDialog.#onRollScores,
       selectMethod: AbilityAssignmentDialog.#onSelectMethod
     },
     classes: ["ability-assignment"],
@@ -127,14 +129,16 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
    * @protected
    */
   async _prepareArrayContext(context, options) {
-    const assignments = context.source.advancement.abilities.assignments;
+    const { assignments } = context.source.advancement.abilities;
     const abilities = Object.entries(CONFIG.DND5E.abilities);
     const scores = this.effectiveScores;
+    const chosen = new Set(Object.values(assignments));
     context.scores = abilities.map(([key, config]) => ({
       ...config, key,
       values: scores.map((a, index) => ({
         index,
         checked: index === assignments[key],
+        chosen: chosen.has(index),
         number: formatNumber(a)
       }))
     }));
@@ -151,10 +155,12 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
    * @protected
    */
   async _prepareFooterContext(context, options) {
-    context.buttons = this.document.system.advancement.abilities.method ? [{
+    const { method, rolls } = this.document.system.advancement.abilities;
+    context.buttons = method ? [{
       label: "DND5E.ABILITY.Assignment.Action.ChooseAnotherMethod",
       type: "reset"
     }, {
+      disabled: (method === "random") && !rolls.length,
       label: "DND5E.ABILITY.Assignment.Action.FinalizeScores",
       type: "submit"
     }] : [];
@@ -195,7 +201,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
    * @protected
    */
   async _preparePointsContext(context, options) {
-    const assignments = context.source.advancement.abilities.assignments;
+    const { assignments } = context.source.advancement.abilities;
     const config = CONFIG.DND5E.abilityAssignment.points;
     const sortedKeys = Object.keys(config.costs).map(k => Number(k)).sort((lhs, rhs) => lhs - rhs);
     const minScore = sortedKeys.shift();
@@ -235,8 +241,8 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
    * @protected
    */
   async _prepareRandomContext(context, options) {
-    const abilities = context.source.advancement.abilities;
-    context.rolls = abilities.rolls.map((r, index) => {
+    const { assignments, rolls } = context.source.advancement.abilities;
+    context.rolls = rolls.map((r, index) => {
       let roll;
       try {
         roll = CONFIG.Dice.BasicRoll.fromData(JSON.parse(r));
@@ -251,14 +257,20 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
     });
 
     const sortedRolls = context.rolls.toSorted((lhs, rhs) => (rhs?.roll.total ?? 0) - (lhs?.roll.total ?? 0));
+    const chosen = new Set(Object.values(assignments));
     context.scores = Object.entries(CONFIG.DND5E.abilities).map(([key, config]) => ({
       ...config, key,
       values: sortedRolls.map(r => r ? {
-        checked: r.index === abilities.assignments[key],
+        checked: r.index === assignments[key],
+        chosen: chosen.has(r.index),
         index: r.index,
         number: formatNumber(r.roll.total)
       } : null)
     }));
+
+    context.allowReroll = game.user.isGM || dnd5e.settings.allowAbilityRerolls;
+    context.rollRequired = context.rolls.length < context.scores.length;
+
     return context;
   }
 
@@ -350,6 +362,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
           return;
       }
       await this.document.update(updates);
+      if ( !dnd5e.settings.disableAdvancements ) this.#runASIAdvancement();
       this.close();
     }
 
@@ -357,11 +370,35 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
   }
 
   /* -------------------------------------------- */
+
+  /**
+   * Rerun any ASI advancement on Background or Species if player added those first.
+   */
+  #runASIAdvancement() {
+    const background = this.document.itemTypes.background[0];
+    const species = this.document.itemTypes.race[0];
+    if ( !background && !species ) return;
+
+    const manager = new AdvancementManager(this.document, { automaticApplication: true });
+    const addSteps = item => manager.steps.push(
+      ...AdvancementManager.flowsForLevel(manager.clone.items.get(item.id), 0)
+        .filter(flow => flow.advancement.type === "AbilityScoreImprovement")
+        .map(flow => {
+          flow.advancement.updateSource({ value: { assignments: null, type: null } });
+          return { flow, type: "forward" };
+        })
+    );
+    if ( background ) addSteps(background);
+    if ( species ) addSteps(species);
+    if ( manager.steps.length ) manager.render(true);
+  }
+
+  /* -------------------------------------------- */
   /*  Event Listeners and Handlers                */
   /* -------------------------------------------- */
 
   /**
-   * Handle increasing or decreasing an ability score when using point costs method.
+   * Handle increasing or decreasing an ability score when using Point Costs method.
    * @this {AbilityAssignmentDialog}
    * @type {ApplicationClickAction}
    */
@@ -375,20 +412,23 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
   /* -------------------------------------------- */
 
   /**
-   * Handle selecting a specific assignment method.
+   * Handle rolling ability scores when using Random Generation method.
    * @this {AbilityAssignmentDialog}
    * @type {ApplicationClickAction}
    */
-  static async #onSelectMethod(event, target) {
-    const update = { method: target.closest("[data-method]")?.dataset?.method };
+  static async #onRollScores(event, target) {
+    const { rolls } = this.document.system.advancement.abilities;
+    const abilityCount = Object.keys(CONFIG.DND5E.abilities).length;
+    const isReroll = (rolls.length >= abilityCount) && (game.user.isGM || dnd5e.settings.allowAbilityRerolls);
+    const rollCount = abilityCount - rolls.length;
+    if ( !rollCount && !isReroll ) return;
 
-    // If selected method is random and no saved rolls, perform the rolls
-    const abilities = this.document.system.advancement.abilities;
-    if ( (update.method === "random") && !abilities.rolls.length ) {
-      update.rolls = await CONFIG.Dice.BasicRoll.build({
+    target.disabled = true;
+    try {
+      const newRolls = await CONFIG.Dice.BasicRoll.build({
         event,
         hookNames: ["abilityGeneration"],
-        rolls: Object.entries(CONFIG.DND5E.abilities)
+        rolls: Array.fromRange(isReroll ? abilityCount : rollCount)
           .map(() => ({ parts: [CONFIG.DND5E.abilityAssignment.random.formula] })),
         subject: this.document
       }, {
@@ -399,9 +439,29 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
           flavor: _loc("DND5E.ABILITY.Assignment.RandomGeneration.MessageFlavor")
         }
       });
-      if ( !update.rolls ) return;
-    }
+      if ( !newRolls.length ) return;
 
-    this.document.update({ "system.advancement.abilities": update });
+      const updateData = {
+        rolls: (isReroll || !rolls.length) ? newRolls
+          : [...this.document.system.toObject().advancement.abilities.rolls, ...newRolls]
+      };
+      if ( isReroll ) updateData.assignments = _replace({});
+      this.document.update({ "system.advancement.abilities": updateData });
+    } finally {
+      target.disabled = false;
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Handle selecting a specific assignment method.
+   * @this {AbilityAssignmentDialog}
+   * @type {ApplicationClickAction}
+   */
+  static async #onSelectMethod(event, target) {
+    this.document.update({
+      "system.advancement.abilities.method": target.closest("[data-method]")?.dataset?.method
+    });
   }
 }

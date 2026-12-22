@@ -46,6 +46,13 @@
         {{!-- Background & Saving Throws --}}
         <div class="top flexrow">
 
+            {{!-- Ability Assignment --}}
+            {{#if requireAbilityAssignment}}
+            <div class="pill-lg empty roboto-upper" data-action="assignAbilities">
+                {{ localize "DND5E.ABILITY.Assignment.Action.Assign" }}
+            </div>
+            {{/if}}
+
             {{!-- Saving Throws --}}
             <filigree-box class="saves">
                 <h3>
