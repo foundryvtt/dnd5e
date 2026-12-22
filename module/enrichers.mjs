@@ -774,7 +774,8 @@ export async function enrichSave(config, label, options) {
   config = parseSaveConfig(config, options);
 
   const activity = config.activity ? options.relativeTo?.system?.activities?.get(config.activity)
-    : !config.ability.length ? options.relativeTo?.system?.activities?.getByType("save")[0] : null;
+    : !config.ability.length && !(config._isConcentration && config.dc)
+      ? options.relativeTo?.system?.activities?.getByType("save")[0] : null;
 
   if ( activity ) {
     if ( !activity.isLike("save") ) {
