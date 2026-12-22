@@ -132,8 +132,9 @@
 
 /**
  * @typedef {Omit<ActivityData, "duration"|"effects"|"range"|"target">} ForwardActivityData
- * @property {object} activity
- * @property {string} activity.id  ID of the activity to forward to.
+ * @property {object} forward
+ * @property {string} forward.item      ID, UUID, or identifier of the item containing the target activity.
+ * @property {string} forward.activity  ID or UUID of the activity to forward to.
  */
 
 /* -------------------------------------------- */
@@ -163,7 +164,7 @@
  * @property {DamageData[]} damage.parts            Parts of damage to inflict.
  * @property {SaveEffectApplicationData[]} effects  Linked effects that can be applied.
  * @property {object} save
- * @property {Set<string>} save.ability             Ability IDs or "concentration" used for the saving throw.
+ * @property {Set<string>} save.ability             Make the saving throw with one of these abilities.
  * @property {string} save.bonus                    Bonus added to all saves made through this activity.
  * @property {object} save.dc
  * @property {string} save.dc.calculation           Method or ability used to calculate the difficulty class.

@@ -29,12 +29,18 @@ system:
       _id: dnd5eactivity000
       type: utility
       activation:
-        type: special
+        type: shortRest
         value: null
         condition: ''
         override: false
       consumption:
-        targets: []
+        targets:
+          - type: itemUses
+            target: feat:font-of-magic
+            value: '-4'
+            scaling:
+              mode: ''
+              formula: ''
         scaling:
           allowed: false
           max: ''

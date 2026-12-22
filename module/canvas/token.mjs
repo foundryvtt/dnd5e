@@ -114,7 +114,7 @@ export default class Token5e extends foundry.canvas.placeables.Token {
         const occupiedGridSpaces = this.document.getOccupiedGridSpaceOffsets(waypoint);
         const elevationOffset = Math.floor((waypoint.elevation / canvas.grid.distance) + 1e-8);
         if ( occupiedGridSpaces.some(space =>
-          this.layer.isOccupiedGridSpaceBlocking({...space, k: elevationOffset}, this, {preview}))
+          this.layer.isOccupiedGridSpaceBlocking({ ...space, k: elevationOffset }, this, { preview }))
         ) {
           blockedIndex = i;
           break;
@@ -185,7 +185,7 @@ export default class Token5e extends foundry.canvas.placeables.Token {
   _drawHPBar(number, bar, data) {
 
     // Extract health data
-    let {value, max, effectiveMax, temp, tempmax} = this.document.actor.system.attributes.hp;
+    let { value, max, effectiveMax, temp, tempmax } = this.document.actor.system.attributes.hp;
     temp = Number(temp || 0);
     tempmax = Number(tempmax || 0);
 
@@ -244,7 +244,7 @@ export default class Token5e extends foundry.canvas.placeables.Token {
   _onApplyStatusEffect(statusId, active) {
     const applicableEffects = [CONFIG.specialStatusEffects.DEFEATED, CONFIG.specialStatusEffects.INVISIBLE];
     if ( applicableEffects.includes(statusId) && this.hasDynamicRing ) {
-      this.renderFlags.set({refreshRingVisuals: true});
+      this.renderFlags.set({ refreshRingVisuals: true });
     }
     super._onApplyStatusEffect(statusId, active);
   }

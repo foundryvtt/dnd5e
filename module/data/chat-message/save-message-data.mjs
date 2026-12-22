@@ -124,9 +124,12 @@ export default class SaveMessageData extends RollMessageData {
       };
       context.deltas = ActorDeltasField.processDeltas.call(deltas, actor, this.parent.rolls);
     }
-    if ( context.death && this.outcome ) context.outcome = _loc(`DND5E.DEATH.Outcome.${this.outcome}`, {
-      name: actor?.name ?? ""
-    });
+    if ( context.death && this.outcome ) {
+      const threshold = actor?.system.attributes?.death?.threshold;
+      context.outcome = _loc(`DND5E.DEATH.Outcome.${this.outcome}`, {
+        failures: threshold?.failure ?? 3, name: actor?.name ?? "", successes: threshold?.success ?? 3
+      });
+    }
     const item = this.parent.getAssociatedItem();
     const isPrivate = !this.parent.isContentVisible;
     if ( !isPrivate && item ) context.header = {
@@ -138,12 +141,18 @@ export default class SaveMessageData extends RollMessageData {
     if ( !resisted && canResist ) buttons.resist = { entries: [{
       action: "resistSave",
       icon: "fa-solid fa-dragon",
-      label: "DND5E.LegendaryResistance.Action.Resist"
+      label: {
+        short: "DND5E.LegendaryResistance.Action.Resist.Short",
+        value: "DND5E.LegendaryResistance.Action.Resist.Full"
+      }
     }] };
     if ( !concentrationBroken && canBreakConcentration ) buttons.concentration = { entries: [{
       action: "breakConcentration",
       icon: "fa-solid fa-ban",
-      label: "DND5E.CONCENTRATION.Action.Break"
+      label: {
+        short: "DND5E.CONCENTRATION.Action.Break.Short",
+        value: "DND5E.CONCENTRATION.Action.Break.Full"
+      }
     }] };
     if ( !foundry.utils.isEmpty(buttons) ) context.buttonGroups = buttons;
     return context;

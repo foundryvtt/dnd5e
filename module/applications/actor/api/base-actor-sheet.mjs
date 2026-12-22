@@ -17,7 +17,7 @@ import AdvancementManager from "../../advancement/advancement-manager.mjs";
 import ApplicationV2Mixin from "../../api/application-v2-mixin.mjs";
 import PrimarySheetMixin from "../../api/primary-sheet-mixin.mjs";
 import EffectsElement from "../../components/effects.mjs";
-import {createCheckboxInput} from "../../fields.mjs";
+import { createCheckboxInput } from "../../fields.mjs";
 import CreatureTypeConfig from "../../shared/creature-type-config.mjs";
 import MovementSensesConfig from "../../shared/movement-senses-config.mjs";
 import SourceConfig from "../../shared/source-config.mjs";
@@ -261,14 +261,16 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       const id = staticID(`dnd5e${k}`);
       conditionIds.add(id);
       const existing = this.actor.effects.get(id);
-      const { disabled } = existing ?? {};
       const condition = {
         name, reference,
         id: k,
         img: existing?.img ?? img,
-        disabled: existing ? disabled : true
+        disabled: !this.actor.statuses.has(k)
       };
-      if ( ConditionData.hasLevels(k) ) condition.level = this.actor.system.conditions?.[k] ?? 0;
+      if ( ConditionData.hasLevels(k) ) {
+        condition.level = this.actor.system.conditions?.[k] ?? 0;
+        condition.disabled = !condition.level;
+      }
       arr.push(condition);
       return arr;
     }, []);
@@ -277,7 +279,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     for ( const category of Object.values(context.effects) ) {
       category.columns = columns;
       category.effects = await category.effects.reduce(async (arr, effect) => {
-        if ( conditionIds.has(effect.id) && !effect.duration.remaining ) return arr;
+        if ( conditionIds.has(effect.id) && !effect.isTemporary ) return arr;
         const toggleable = !this._concentration?.effects.has(effect);
         const isExpanded = this.expandedSections.get(`effects.${effect.id}`) === true;
         const ctx = {
@@ -425,7 +427,10 @@ export default class BaseActorSheet extends PrimarySheetMixin(
 
     // Character Flags
     for ( const [key, config] of Object.entries(CONFIG.DND5E.characterFlags) ) {
-      const flag = { ...config, name: `flags.dnd5e.${key}`, value: foundry.utils.getProperty(flags.data, key) };
+      const flag = {
+        ...config, disabled: flags.disabled,
+        name: `flags.dnd5e.${key}`, value: foundry.utils.getProperty(flags.data, key)
+      };
       const fieldOptions = { label: config.name, hint: config.hint };
       if ( config.type === Boolean ) {
         flag.field = new BooleanField(fieldOptions);
@@ -445,7 +450,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     const addBonus = (field, checkName=false) => {
       if ( field instanceof SchemaField ) Object.values(field.fields).forEach(f => addBonus(f, checkName));
       else if ( !checkName || (field.name === "bonus") ) globals.push({
-        field, disabled: context.flags.disabled, localize: true, name: field.fieldPath,
+        field, disabled: flags.disabled, localize: true, name: field.fieldPath,
         value: foundry.utils.getProperty(source, field.fieldPath)
       });
     };
@@ -725,28 +730,31 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     for ( const [trait, config] of Object.entries(CONFIG.DND5E.traits) ) {
       const key = config.actorKeyPath ?? `system.traits.${trait}`;
       const data = foundry.utils.deepClone(foundry.utils.getProperty(this.actor, key));
-      if ( ["dm", "languages"].includes(trait) || !data ) continue;
+      if ( ["dm", "hm", "languages"].includes(trait) || !data ) continue;
 
       let values = data.value;
       if ( !values ) values = [];
       else if ( values instanceof Set ) values = Array.from(values);
       else if ( !Array.isArray(values) ) values = [values];
+      const isDamageTrait = ["dr", "dv", "di", "hr", "hv", "hi"].includes(trait);
+      const color = isDamageTrait ? ["dr", "di", "hv"].includes(trait) ? "green" : "maroon"
+        : trait === "ci" ? "green" : undefined;
       values = values.map(key => {
-        const value = { key, label: Trait.keyLabel(key, { trait }) ?? key };
+        const value = { color, key, label: Trait.keyLabel(key, { trait }) ?? key };
         const icons = value.icons = [];
         if ( data.bypasses?.size && CONFIG.DND5E.damageTypes[key]?.isPhysical ) icons.push(...data.bypasses.map(p => {
           const type = CONFIG.DND5E.itemProperties[p]?.label;
-          return { icon: p, label: _loc("DND5E.DAMAGE.PhysicalBypass.DescriptionShort", { type }) };
+          return { color, icon: p, label: _loc("DND5E.DAMAGE.PhysicalBypass.DescriptionShort", { type }) };
         }));
         return value;
       });
-      if ( data.custom ) splitSemicolons(data.custom).forEach(label => values.push({ label }));
+      if ( data.custom ) splitSemicolons(data.custom).forEach(label => values.push({ color, label }));
       if ( values.length ) traits[trait] = values;
     }
 
     // If petrified, display "All Damage" instead of all damage types separately
     if ( this.document.hasConditionEffect("petrification") ) {
-      traits.dr = [{ label: _loc("DND5E.DAMAGE.All") }];
+      traits.dr = [{ color: "green", label: _loc("DND5E.DAMAGE.All") }];
     }
 
     // Combine damage & condition immunities in play mode.
@@ -757,24 +765,34 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     }
 
     // Prepare damage modifications
-    const dm = this.actor.system.traits?.dm;
-    if ( dm ) {
-      const rollData = this.actor.getRollData({ deterministic: true });
-      const values = Object.entries(dm.amount).map(([k, v]) => {
-        const total = simplifyBonus(v, rollData);
-        if ( !total ) return null;
-        const value = {
-          label: `${Trait.keyLabel(k, { trait: "dm" })} ${formatNumber(total, { signDisplay: "always" })}`,
-          color: total > 0 ? "maroon" : "green"
-        };
-        const icons = value.icons = [];
-        if ( dm.bypasses.size && CONFIG.DND5E.damageTypes[k]?.isPhysical ) icons.push(...dm.bypasses.map(p => {
-          const type = CONFIG.DND5E.itemProperties[p]?.label;
-          return { icon: p, label: _loc("DND5E.DAMAGE.PhysicalBypass.DescriptionShort", { type }) };
-        }));
-        return value;
-      }).filter(f => f);
-      if ( values.length ) traits.dm = values;
+    const rollData = this.actor.getRollData({ deterministic: true });
+    for ( const trait of ["dm", "hm"] ) {
+      const data = this.actor.system.traits?.[trait];
+      if ( data ) {
+        const values = Object.entries(data.amount).map(([k, v]) => {
+          const total = simplifyBonus(v, rollData);
+          if ( !total ) return null;
+          const value = {
+            label: `${Trait.keyLabel(k, { trait })} ${formatNumber(total, { signDisplay: "always" })}`,
+            color: ((total > 0) && (trait === "dm")) || ((total < 0) && (trait === "hm")) ? "maroon" : "green"
+          };
+          const icons = value.icons = [];
+          if ( data.bypasses?.size && CONFIG.DND5E.damageTypes[k]?.isPhysical ) icons.push(...data.bypasses.map(p => {
+            const type = CONFIG.DND5E.itemProperties[p]?.label;
+            return { icon: p, label: _loc("DND5E.DAMAGE.PhysicalBypass.DescriptionShort", { type }) };
+          }));
+          return value;
+        }).filter(f => f);
+        if ( values.length ) traits[trait] = values;
+      }
+    }
+
+    // Merge healing traits into damage traits
+    for ( const trait of ["r", "v", "i", "m"] ) {
+      if ( !traits[`h${trait}`] ) continue;
+      traits[`d${trait}`] ??= [];
+      traits[`d${trait}`].push(...traits[`h${trait}`]);
+      delete traits[`h${trait}`];
     }
 
     // Prepare languages
@@ -1091,20 +1109,15 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /* -------------------------------------------- */
 
   /**
-   * Render a button for creating items in the inventory tab.
+   * Move the inventory's encumbrance bar into the sheet footer.
    * @protected
    */
-  _renderCreateInventory() {
-    const button = document.createElement("button");
-    Object.assign(button, {
-      type: "button", className: "create-child gold-button",
-      ariaLabel: _loc("SIDEBAR.Create", { type: _loc("DOCUMENT.Item") })
-    });
-    button.dataset.action = "addDocument";
-    button.insertAdjacentHTML("beforeend", '<i class="fa-solid fa-plus" inert></i>');
+  _renderInventoryFooter() {
     const bottom = this.element.querySelector('[data-application-part="inventory"] .bottom');
-    bottom.classList.add("with-child");
-    bottom.append(button);
+    if ( !bottom ) return;
+    const footer = this.element.querySelector(".sheet-footer");
+    footer.querySelector(":scope > .bottom")?.remove();
+    footer.prepend(bottom);
   }
 
   /* -------------------------------------------- */
@@ -1137,7 +1150,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       const slots = document.createElement("div");
       slots.classList.add("pips");
       slots.dataset.prop = `system.spells.${slot}.value`;
-      pips.forEach(({ classes, n, tooltip, label, filled}) => {
+      pips.forEach(({ classes, n, tooltip, label, filled }) => {
         const button = document.createElement("button");
         Object.assign(button, { type: "button", className: classes, ariaLabel: label, ariaPressed: filled });
         Object.assign(button.dataset, { n, tooltip, action: "togglePip" });
@@ -1168,8 +1181,9 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /* -------------------------------------------- */
 
   /** @inheritDoc */
-  _onFirstRender(context, options) {
-    super._onFirstRender(context, options);
+  _replaceHTML(result, content, options) {
+    super._replaceHTML(result, content, options);
+    if ( !options.isFirstRender ) return;
 
     let mainContent = this.element.querySelector(".main-content");
     if ( !mainContent && this.element.querySelector(".tab-body") ) {
@@ -1757,6 +1771,18 @@ export default class BaseActorSheet extends PrimarySheetMixin(
 
   /* -------------------------------------------- */
 
+  /** @inheritDoc */
+  async _onDropActiveEffect(event, effect) {
+    if ( !this.actor.isOwner || !this.isEditable ) return null;
+    if ( effect.actor === this.actor ) {
+      const result = await EffectsElement.sortActiveEffect(event, effect);
+      return result?.length ? effect : null;
+    }
+    return super._onDropActiveEffect(event, effect);
+  }
+
+  /* -------------------------------------------- */
+
   /** @override */
   async _onDropActor(event, actor) {
     const canPolymorph = game.user.isGM || (this.actor.isOwner && game.settings.get("dnd5e", "allowPolymorphing"));
@@ -1824,12 +1850,13 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     }
 
     // Transform physical items from NPCs to their gear versions
+    let gear = item;
     if ( item.actor?.system.isNPC && (item.actor !== this.actor) && item.system.asGear ) {
-      item = await item.system.asGear();
+      gear = await item.system.asGear();
     }
 
     // Otherwise, create a new copy inside the container
-    const toCreate = await Item5e.createWithContents([item], {
+    const toCreate = await Item5e.createWithContents([gear], {
       container,
       transformFirst: itemData => {
         const options = { container: container.id };
@@ -1910,12 +1937,12 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     items = items.filter(i => !containers.has(i.system.container));
 
     // Transform physical items from NPCs to their gear versions
-    items = await Promise.all(items.map(i =>
+    const gear = await Promise.all(items.map(i =>
       i.actor?.system.isNPC && (i.actor !== this.actor) && i.system.asGear ? i.system.asGear() : i
     ));
 
     // Create the owned items & contents as normal
-    const toCreate = await Item5e.createWithContents(items, {
+    const toCreate = await Item5e.createWithContents(gear, {
       transformFirst: item => {
         const options = {};
         if ( item.pack ) options.compendiumUuid = item.uuid;
@@ -2061,7 +2088,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     }
 
     // Perform the sort
-    const sortUpdates = foundry.utils.performIntegerSort(source, {target, siblings});
+    const sortUpdates = foundry.utils.performIntegerSort(source, { target, siblings });
     const updateData = sortUpdates.map(u => {
       const update = u.update;
       update._id = u.target._id;

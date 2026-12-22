@@ -1,6 +1,4 @@
 import Actor5e from "../../documents/actor/actor.mjs";
-import ConditionData from "../../data/active-effect/condition.mjs";
-import {staticID} from "../../utils.mjs";
 import ContextMenu5e from "../context-menu.mjs";
 
 /**
@@ -99,6 +97,8 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
           event.preventDefault();
           this._onAction(event.currentTarget, event.currentTarget.dataset.action, { event });
         });
+        control.addEventListener("pointerenter", this._onHoverCondition.bind(this));
+        control.addEventListener("pointerleave", this._onHoverCondition.bind(this));
       }
     }
 
@@ -177,7 +177,6 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
     // Iterate over active effects, classifying them into categories
     for ( const e of effects ) {
       if ( e.isConcealed ) continue;
-      if ( ( e.type === "condition" ) && !e.statuses.has(CONFIG.specialStatusEffects.CONCENTRATING) ) continue;
       if ( e.isAppliedEnchantment ) {
         if ( e.disabled || e.duration.expired ) categories.enchantmentInactive.effects.push(e);
         else categories.enchantmentActive.effects.push(e);
@@ -241,7 +240,7 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
         onClick: (event, target) => this._onAction(target, "toggle", { event })
       },
       {
-        label: "DND5E.CONCENTRATION.Action.Break",
+        label: "DND5E.CONCENTRATION.Action.Break.Full",
         icon: '<dnd5e-icon src="systems/dnd5e/icons/svg/break-concentration.svg"></dnd5e-icon>',
         group: "state",
         visible: () => isConcentrationEffect,
@@ -323,6 +322,23 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
   /* -------------------------------------------- */
 
   /**
+   * Highlight the sources of a given condition when hovering.
+   * @param {PointerEvent} event  The hover event.
+   * @protected
+   */
+  _onHoverCondition({ currentTarget, type }) {
+    this.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+    if ( type === "pointerleave" ) return;
+    for ( const effect of this.document.getStatusSources(currentTarget.dataset.conditionId) ) {
+      const row = this.querySelector(`[data-uuid="${effect.uuid}"]`)
+        ?? this.querySelector(`[data-condition-id="${effect.system.type}"]`);
+      if ( row !== currentTarget ) row?.classList.add("highlighted");
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Handle toggling a condition.
    * @param {string} conditionId            The condition identifier.
    * @param {object} [options]
@@ -331,16 +347,9 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
    * @protected
    */
   async _onToggleCondition(conditionId, { event }={}) {
-    // Leveled conditions increment/decrement.
-    if ( ConditionData.hasLevels(conditionId) ) {
-      return this.document.toggleStatusEffect(conditionId, { levels: event?.type === "contextmenu" ? -1 : 1 });
-    }
-
-    // Other conditions toggle on and off.
-    const existing = this.document.effects.get(staticID(`dnd5e${conditionId}`));
-    if ( existing ) return existing.delete();
-    const effect = await ActiveEffect.implementation.fromStatusEffect(conditionId);
-    return ActiveEffect.implementation.create(effect, { parent: this.document, keepId: true });
+    const options = { sheet: this.app };
+    if ( ActiveEffect.implementation._manageCondition(event, this.document, conditionId, options) ) return;
+    return this.document.toggleStatusEffect(conditionId, { levels: event?.type === "contextmenu" ? -1 : 1 });
   }
 
   /* -------------------------------------------- */
@@ -441,5 +450,46 @@ export default class EffectsElement extends (foundry.applications.elements.Adopt
   getEffect({ effectId, parentId }={}) {
     if ( !parentId ) return this.document.effects.get(effectId);
     return this.document.items.get(parentId).effects.get(effectId);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Handle a drop event for an existing embedded Active Effect to sort that Active Effect relative to its siblings.
+   * @param {DragEvent} event        The initiating drop event.
+   * @param {ActiveEffect5e} effect  The dropped Active Effect document.
+   * @returns {Promise<ActiveEffect5e[]>|void}
+   */
+  static sortActiveEffect(event, effect) {
+    const effects = effect.item ? effect.item.effects : effect.actor?.effects;
+    if ( !effects ) return;
+    const source = effects.get(effect.id);
+
+    // Confirm the drop target
+    const dropTarget = event.target.closest("[data-effect-id]");
+    if ( !dropTarget ) return;
+    const target = effects.get(dropTarget.dataset.effectId);
+    if ( !target || (source.id === target.id) ) return;
+
+    // Identify sibling items based on adjacent HTML elements
+    const siblings = [];
+    const onItem = event.target.closest(".item.sheet");
+    for ( const element of dropTarget.parentElement.children ) {
+      const { effectId: siblingId, parentId } = element.dataset;
+      if ( siblingId && (siblingId !== source.id) && (onItem || (parentId === effect.item?.id)) ) {
+        siblings.push(effects.get(siblingId));
+      }
+    }
+
+    // Perform the sort
+    const sortUpdates = foundry.utils.performIntegerSort(source, { target, siblings });
+    const updateData = sortUpdates.map(u => {
+      const update = u.update;
+      update._id = u.target._id;
+      return update;
+    });
+
+    // Perform the update
+    return effect.parent.updateEmbeddedDocuments("ActiveEffect", updateData);
   }
 }

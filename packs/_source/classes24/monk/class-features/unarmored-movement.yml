@@ -83,7 +83,7 @@ effects:
         effect: null
         item: null
         message: null
-      conditions: '{}'
+      conditions: '[{"k":"attributes.ac.equippedArmor","o":"empty"},{"k":"attributes.ac.equippedShield","o":"empty"}]'
       magical: false
     sort: 0
     start: null

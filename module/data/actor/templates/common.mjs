@@ -32,7 +32,7 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
     return this.mergeSchema(super.defineSchema(), {
       abilities: new MappingField(new SchemaField({
         value: new NumberField({
-          required: true, nullable: false, integer: true, min: 0, initial: 10, label: "DND5E.AbilityScore",
+          required: true, integer: true, min: 0, label: "DND5E.AbilityScore",
           labelFormatter: "DND5E.ABILITY.Formatter.Score"
         }),
         proficient: new NumberField({
@@ -201,13 +201,13 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
       foundry.utils.setProperty(source, updated, value);
     }
     if ( paths ) return;
-    for ( const value of Object.values(source.abilities ?? {}) ) {
+    for ( const value of foundry.utils.objectValues(source.abilities ?? {}) ) {
       CommonTemplate.#migrateBonusData(value, CommonTemplate.#ABILITY_BONUS_FIELD_PATHS);
     }
-    for ( const value of Object.values(source.skills ?? {}) ) {
+    for ( const value of foundry.utils.objectValues(source.skills ?? {}) ) {
       CommonTemplate.#migrateBonusData(value, CommonTemplate.#SKILL_TOOL_BONUS_FIELD_PATHS);
     }
-    for ( const value of Object.values(source.tools ?? {}) ) {
+    for ( const value of foundry.utils.objectValues(source.tools ?? {}) ) {
       CommonTemplate.#migrateBonusData(value, CommonTemplate.#SKILL_TOOL_BONUS_FIELD_PATHS);
     }
   }
@@ -255,13 +255,13 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
       });
     }
     if ( paths ) return;
-    for ( const [key, value] of Object.entries(this.abilities ?? {}) ) {
+    for ( const [key, value] of foundry.utils.objectEntries(this.abilities ?? {}) ) {
       this.shimBonusData(value, CommonTemplate.#ABILITY_BONUS_FIELD_PATHS, `abilities.${key}.`);
     }
-    for ( const [key, value] of Object.entries(this.skills ?? {}) ) {
+    for ( const [key, value] of foundry.utils.objectEntries(this.skills ?? {}) ) {
       this.shimBonusData(value, CommonTemplate.#SKILL_TOOL_BONUS_FIELD_PATHS, `skills.${key}.`);
     }
-    for ( const [key, value] of Object.entries(this.tools ?? {}) ) {
+    for ( const [key, value] of foundry.utils.objectEntries(this.tools ?? {}) ) {
       this.shimBonusData(value, CommonTemplate.#SKILL_TOOL_BONUS_FIELD_PATHS, `tools.${key}.`);
     }
   }
@@ -305,22 +305,40 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
   /* -------------------------------------------- */
 
   /**
+   * Set the validity of each ability score.
+   */
+  prepareBaseAbilities() {
+    foundry.utils.objectValues(this.abilities).forEach(a => a.valid = a.value !== null);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Prepare modifiers and other values for abilities.
    * @param {object} [options={}]
    * @param {ActorRollData} [options.rollData={}]  Roll data used to calculate bonuses.
    * @param {object} [options.originalSaves]       Original ability data for transformed actors.
    */
   prepareAbilities({ rollData={}, originalSaves }={}) {
+    for ( const abl of foundry.utils.objectValues(this.abilities) ) {
+      if ( !abl.valid ) abl.value = null;
+      abl.mod = abl.valid ? Math.floor((abl.value - 10) / 2) : 0;
+    }
+
     const flags = this.parent.flags.dnd5e ?? {};
-    const { prof = 0, ac } = this.attributes ?? {};
-    Object.values(this.abilities).forEach(a => a.mod = Math.floor((a.value - 10) / 2));
+    const { prof=0, ac } = this.attributes ?? {};
     const checkBonus = simplifyBonus(this.rolls?.ability?.check?.bonus, rollData);
     const saveBonus = simplifyBonus(this.rolls?.ability?.save?.bonus, rollData);
     const dcBonus = simplifyBonus(this.bonuses?.spell?.dc, rollData);
     const attackBonus = simplifyBonus(this.rolls?.attack?.bonus, rollData);
     const rollReduction = this.parent.conditionRollReduction;
 
-    for ( const [id, abl] of Object.entries(this.abilities) ) {
+    // Adjust attack rolling mode
+    if ( this.parent.hasConditionEffect("attackDisadvantage") && this.rolls?.attack ) {
+      AdvantageModeField.setMode(this, "rolls.attack.mode", -1);
+    }
+
+    for ( const [id, abl] of foundry.utils.objectEntries(this.abilities) ) {
       if ( flags.diamondSoul ) abl.proficient = 1;  // Diamond Soul is proficient in all saves
       abl.proficient = Math.max(abl.proficient, this.rolls?.ability?.save?.proficiency ?? -Infinity);
       const originalAbility = originalSaves?.[id];
@@ -369,6 +387,9 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
 
       // Adjust rolling mode
       const isPhysicalAbility = CONFIG.DND5E.abilities[id]?.type === "physical";
+      if ( isPhysicalAbility && this.parent.hasConditionEffect("physicalAttackDisadvantage") ) {
+        AdvantageModeField.setMode(this, `abilities.${id}.attack.roll.mode`, -1);
+      }
       if ( this.parent.hasConditionEffect("abilityCheckDisadvantage")
         || (isPhysicalAbility && this.parent.hasConditionEffect("physicalCheckDisadvantage")) ) {
         AdvantageModeField.setMode(this, `abilities.${id}.check.roll.mode`, -1);

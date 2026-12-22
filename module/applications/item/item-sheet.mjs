@@ -423,7 +423,8 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
     const riders = [];
     const riderIds = new Set(this.item.getFlag("dnd5e", "riders.effect") ?? []);
     context.tab = context.tabs.effects;
-    context.effects = EffectsElement.prepareCategories(this.item.effects, { parent: this.item });
+    const effects = Array.from(this.item.effects).sort((lhs, rhs) => lhs.sort - rhs.sort);
+    context.effects = EffectsElement.prepareCategories(effects, { parent: this.item });
     const columns = [EffectsElement.COLUMNS.detail, EffectsElement.COLUMNS.controls];
     let origins = {};
     for ( const category of Object.values(context.effects) ) {
@@ -520,8 +521,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
           icon: a.img,
           classRestriction: a.classRestriction,
           configured: false,
-          tags: this._getAdvancementTags(a),
-          classes: [a.img?.endsWith(".svg") ? "svg" : ""].filterJoin(" ")
+          tags: this._getAdvancementTags(a)
         })),
         configured: "partial"
       };
@@ -540,8 +540,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
         summary: await advancement.summaryForLevel(level, { configMode, legacyDisplay }),
         configured: advancement.configuredForLevel(level),
         tags: this._getAdvancementTags(advancement),
-        value: advancement.displayValueForLevel?.(level),
-        classes: [advancement.img?.endsWith(".svg") ? "svg" : ""].filterJoin(" ")
+        value: advancement.displayValueForLevel?.(level)
       })));
       if ( !items.length ) continue;
       advancement[level] = {
@@ -1023,11 +1022,14 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
    */
   async _onDropActiveEffect(event, data) {
     const effect = await ActiveEffect.implementation.fromDropData(data);
-    if ( !this.item.isOwner || !effect
-      || (this.item.uuid === effect.parent?.uuid)
-      || effect.matchesOrigin(this.item.uuid) ) return false;
+    if ( !this.item.isOwner || !effect ) return false;
     const effectData = effect.toObject();
     const options = { parent: this.item, keepOrigin: false };
+
+    if ( (event._behavior === "move") && (this.item.uuid === effect.parent?.uuid) ) {
+      const result = await EffectsElement.sortActiveEffect(event, effect);
+      return result?.length ? effect : null;
+    }
 
     if ( effect.type === "enchantment" ) {
       if ( event._behavior === "link" ) {

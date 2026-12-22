@@ -18,9 +18,9 @@ export default class TokenHUD5e extends foundry.applications.hud.TokenHUD {
   _getStatusEffectChoices() {
     const choices = super._getStatusEffectChoices();
     for ( const status of Object.values(choices) ) {
-      if ( status.isActive || !this.actor?.statuses.has(status.id) ) continue;
-      status.isActive = true;
-      status.cssClass = ["active", status.cssClass].filterJoin(" ");
+      status.isActive = this.actor?.statuses.has(status.id) ?? false;
+      status.isOverlay &&= status.isActive;
+      status.cssClass = [status.isActive ? "active" : null, status.isOverlay ? "overlay" : null].filterJoin(" ");
     }
     return choices;
   }

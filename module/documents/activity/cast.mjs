@@ -60,7 +60,7 @@ export default class CastActivity extends ActivityMixin(BaseCastActivityData) {
    * @type {boolean}
    */
   get displayInSpellbook() {
-    return this.canUse && (this.item.system.magicAvailable !== false) && this.spell.spellbook;
+    return !this.isHidden && (this.item.system.magicAvailable !== false) && this.spell.spellbook;
   }
 
   /* -------------------------------------------- */
@@ -161,6 +161,9 @@ export default class CastActivity extends ActivityMixin(BaseCastActivityData) {
       const data = source[type];
       delete data.override;
       changes.push({ key: `system.${type}`, type: "override", value: JSON.stringify(data) });
+      if ( type === "duration" ) changes.push({
+        key: "system.properties", type: data.concentration ? "add" : "subtract", value: "concentration"
+      });
     }
 
     // Set the casting ability

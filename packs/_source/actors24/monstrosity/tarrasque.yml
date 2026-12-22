@@ -493,8 +493,8 @@ prototypeToken:
     anchorX: 0.5
     anchorY: 0.5
     fit: contain
-    scaleX: 2
-    scaleY: 2
+    scaleX: 1
+    scaleY: 1
     tint: '#ffffff'
     alphaThreshold: 0.75
   lockRotation: false
@@ -1635,7 +1635,7 @@ items:
         spent: 0
         recovery:
           - period: recharge
-            formula: '6'
+            formula: '5'
             type: recoverAll
         max: '1'
       description:

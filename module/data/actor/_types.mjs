@@ -11,15 +11,15 @@
 
 /**
  * @typedef CharacterActorSystemData
+ * @property {object} advancement
+ * @property {CharacterAbilityAssignmentData} advancement.abilities  Information on how abilities were assigned.
  * @property {Union<AttributesCommonData, AttributesCreatureData>} attributes
  * @property {HitPointsData} attributes.hp
  * @property {number} attributes.hp.bloodied              HP percentage at or below which the creature is bloodied.
  * @property {object} attributes.hp.bonuses
  * @property {string} attributes.hp.bonuses.level         Bonus formula applied for each class level.
  * @property {string} attributes.hp.bonuses.overall       Bonus formula applied to total HP.
- * @property {Omit<RollConfigData, "ability">} attributes.death
- * @property {number} attributes.death.success            Number of successful death saves.
- * @property {number} attributes.death.failure            Number of failed death saves.
+ * @property {DeathSaveData} attributes.death
  * @property {number} attributes.inspiration              Does this character have inspiration?
  * @property {object} attributes.piety
  * @property {number} attributes.piety.value              The creature's piety score.
@@ -68,12 +68,35 @@
  */
 
 /**
+ * @typedef CharacterAbilityAssignmentData
+ * @property {Record<string, number>} assignments         Object mapping an ability's ID to data used to determine its
+ *                                                        score. For `array` this value is the index within the standard
+ *                                                        array, for `random` it is the index within the array of rolls,
+ *                                                        and for `points` it is the steps of increase above the minimum
+ *                                                        ability score.
+ * @property {"array"|"manual"|"points"|"random"} method  Method used to assign initial ability scores.
+ * @property {string[]} rolls                             Serialized JSON for rolls performed for ability assignment.
+ */
+
+/**
  * @typedef ResourceData
  * @property {number} value  Available uses of this resource.
  * @property {number} max    Maximum allowed uses of this resource.
  * @property {boolean} sr    Does this resource recover on a short rest?
  * @property {boolean} lr    Does this resource recover on a long rest?
  * @property {string} label  Displayed name.
+ */
+
+/**
+ * @typedef {Omit<RollConfigData, "ability">} DeathSaveData
+ * @property {number} success                     Number of successful death saves.
+ * @property {number} failure                     Number of failed death saves.
+ * @property {object} threshold                   Death save thresholds.
+ * @property {number} threshold.success           Successes required to stabilize.
+ * @property {number} threshold.failure           Failures required to die.
+ * @property {object} threshold.critical          Death save critical thresholds.
+ * @property {number} threshold.critical.success  Minimum d20 result that counts as a critical success.
+ * @property {number} threshold.critical.failure  Maximum d20 result that counts as a critical failure.
  */
 
 /* -------------------------------------------- */
@@ -160,9 +183,7 @@
  * @property {HitPointsData} attributes.hp
  * @property {number} attributes.hp.bloodied     HP percentage at or below which the creature is bloodied.
  * @property {string} attributes.hp.formula      Formula used to determine hit points.
- * @property {Omit<RollConfigData, "ability">} attributes.death
- * @property {number} attributes.death.success        Number of successful death saves.
- * @property {number} attributes.death.failure        Number of failed death saves.
+ * @property {DeathSaveData} attributes.death
  * @property {object} attributes.price
  * @property {number|null} attributes.price.value     The creature's value in the specified denomination.
  * @property {string} attributes.price.denomination   The currency denomination.

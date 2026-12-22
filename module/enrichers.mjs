@@ -1026,7 +1026,7 @@ export async function enrichDamage(configs, label, options) {
     const damageConfig = activity.getDamageConfig({ attackMode: config.attackMode });
     for ( const { data, options, parts } of damageConfig.rolls ) {
       const type = options.types?.length === 1 ? options.types[0] : null;
-      const roll = new CONFIG.Dice.DamageRoll(parts.join(" + "), data, { ...options, type });
+      const roll = CONFIG.Dice.DamageRoll.fromConfig({ data, parts, options: { ...options, type } }, damageConfig);
       for ( const part of aggregateDamageRolls([roll]) ) {
         part.simplify();
         config.formulas.push(simplifyRollFormula(part.formula));
@@ -1633,7 +1633,7 @@ export function createRollLabel(config) {
       label = _loc(`EDITOR.DND5E.Inline.Save${longSuffix}`, { save: label });
       break;
     case "endConcentration":
-      label = _loc("DND5E.CONCENTRATION.Action.Break");
+      label = _loc("DND5E.CONCENTRATION.Action.Break.Full");
       break;
     default:
       return "";

@@ -19,9 +19,9 @@ import { preLocalize } from "./utils.mjs";
 
 /**
  * @import {
- *   AbilityConfiguration, ActiveEffectChangeTypeConfig5e, ActivityActivationTypeConfiguration,
- *   ActivityConsumptionTargetConfiguration, ActivityTypeConfiguration, ActorSizeConfiguration,
- *   AdvancementTypeConfiguration, AdventureConfiguration, AdventureImportAction,
+ *   AbilityAssignmentConfig, AbilityConfiguration, ActiveEffectChangeTypeConfig5e,
+ *   ActivityActivationTypeConfiguration, ActivityConsumptionTargetConfiguration, ActivityTypeConfiguration,
+ *   ActorSizeConfiguration, AdvancementTypeConfiguration, AdventureConfiguration, AdventureImportAction,
  *   AreaTargetDefinition, CalendarHUDConfiguration, CharacterFlagConfiguration, ConditionConfiguration,
  *   CraftingConfiguration, CreatureTypeConfiguration, CurrencyConfiguration, DamageTypeConfiguration,
  *   EncumbranceConfiguration, FacilityConfiguration, HabitatConfiguration5e,
@@ -92,8 +92,7 @@ DND5E.abilities = {
     type: "mental",
     fullKey: "intelligence",
     reference: "Compendium.dnd5e.content24.JournalEntry.phbAppendixDRule.JournalEntryPage.WzWWcTIppki35YvF",
-    icon: "systems/dnd5e/icons/svg/abilities/intelligence.svg",
-    defaults: { vehicle: 0 }
+    icon: "systems/dnd5e/icons/svg/abilities/intelligence.svg"
   },
   wis: {
     label: "DND5E.AbilityWis",
@@ -101,8 +100,7 @@ DND5E.abilities = {
     type: "mental",
     fullKey: "wisdom",
     reference: "Compendium.dnd5e.content24.JournalEntry.phbAppendixDRule.JournalEntryPage.v3IPyTtqvXqN934s",
-    icon: "systems/dnd5e/icons/svg/abilities/wisdom.svg",
-    defaults: { vehicle: 0 }
+    icon: "systems/dnd5e/icons/svg/abilities/wisdom.svg"
   },
   cha: {
     label: "DND5E.AbilityCha",
@@ -110,15 +108,14 @@ DND5E.abilities = {
     type: "mental",
     fullKey: "charisma",
     reference: "Compendium.dnd5e.content24.JournalEntry.phbAppendixDRule.JournalEntryPage.9FyghudYFV5QJOuG",
-    icon: "systems/dnd5e/icons/svg/abilities/charisma.svg",
-    defaults: { vehicle: 0 }
+    icon: "systems/dnd5e/icons/svg/abilities/charisma.svg"
   },
   hon: {
     label: "DND5E.AbilityHon",
     abbreviation: "DND5E.AbilityHonAbbr",
     type: "mental",
     fullKey: "honor",
-    defaults: { npc: "cha", vehicle: 0 },
+    defaults: { npc: "cha" },
     improvement: false
   },
   san: {
@@ -126,8 +123,7 @@ DND5E.abilities = {
     abbreviation: "DND5E.AbilitySanAbbr",
     type: "mental",
     fullKey: "sanity",
-    defaults: { npc: "wis", vehicle: 0 },
-    improvement: false
+    defaults: { npc: "wis" }
   }
 };
 preLocalize("abilities", { keys: ["label", "abbreviation"] });
@@ -155,6 +151,37 @@ DND5E.defaultAbilities = {
  * @type {number}
  */
 DND5E.maxAbilityScore = 20;
+
+/* -------------------------------------------- */
+
+/**
+ * Methods used to determine initial ability scores.
+ * @enum {AbilityAssignmentConfig}
+ */
+DND5E.abilityAssignment = {
+  array: {
+    label: "DND5E.ABILITY.Assignment.StandardArray.Label",
+    hint: "DND5E.ABILITY.Assignment.StandardArray.Hint",
+    icon: "systems/dnd5e/icons/svg/character-creation/ability-assignment-array.svg",
+    additionalScore: 11,
+    scores: [15, 14, 13, 12, 10, 8]
+  },
+  random: {
+    label: "DND5E.ABILITY.Assignment.RandomGeneration.Label",
+    hint: "DND5E.ABILITY.Assignment.RandomGeneration.Hint",
+    icon: "systems/dnd5e/icons/svg/character-creation/ability-assignment-random.svg",
+    formula: "4d6dl"
+  },
+  points: {
+    label: "DND5E.ABILITY.Assignment.PointCost.Label",
+    hint: "DND5E.ABILITY.Assignment.PointCost.Hint",
+    icon: "systems/dnd5e/icons/svg/character-creation/ability-assignment-points.svg",
+    additionalPoints: 3,
+    costs: { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 },
+    points: 27
+  }
+};
+preLocalize("abilityAssignment", { key: "label" });
 
 /* -------------------------------------------- */
 /*  Skills                                      */
@@ -1040,6 +1067,11 @@ DND5E.activityActivationTypes = {
     group: "DND5E.ACTIVATION.Category.Rest",
     passive: true
   },
+  anyRest: {
+    label: "DND5E.ACTIVATION.Type.AnyRest.Label",
+    group: "DND5E.ACTIVATION.Category.Rest",
+    passive: true
+  },
   encounter: {
     label: "DND5E.ACTIVATION.Type.Encounter.Label",
     group: "DND5E.ACTIVATION.Category.Combat",
@@ -1686,7 +1718,8 @@ DND5E.armorClasses = {
   unarmoredBard: {
     label: "DND5E.ARMORCLASS.Calculation.UnarmoredBard",
     formula: "10 + @abilities.dex.mod + @abilities.cha.mod",
-    armored: false
+    armored: false,
+    shielded: false
   }
 };
 preLocalize("armorClasses", { key: "label" });
@@ -1966,6 +1999,9 @@ DND5E.itemProperties = {
   hvy: {
     label: "DND5E.ITEM.Property.Heavy"
   },
+  hydrating: {
+    label: "DND5E.ITEM.Property.Hydrating"
+  },
   lgt: {
     label: "DND5E.ITEM.Property.Light"
   },
@@ -1981,6 +2017,9 @@ DND5E.itemProperties = {
     label: "DND5E.ITEM.Property.Magical",
     icon: "systems/dnd5e/icons/svg/properties/magical.svg",
     isPhysical: true
+  },
+  nutritious: {
+    label: "DND5E.ITEM.Property.Nutritious"
   },
   rch: {
     label: "DND5E.ITEM.Property.Reach"
@@ -2106,6 +2145,7 @@ DND5E.validProperties = {
 };
 
 DND5E.validProperties.consumable.ammo = new Set(["ret"]);
+DND5E.validProperties.consumable.food = new Set(["hydrating", "nutritious"]);
 
 /* -------------------------------------------- */
 
@@ -2407,6 +2447,14 @@ DND5E.aggregateDamageDisplay = true;
 /* -------------------------------------------- */
 
 /**
+ * The damage type that is by default used by unarmed strikes.
+ * @type {string}
+ */
+DND5E.defaultUnarmedDamageType = "bludgeoning";
+
+/* -------------------------------------------- */
+
+/**
  * Different types of healing that can be applied using abilities.
  * @enum {DamageTypeConfiguration}
  */
@@ -2443,9 +2491,32 @@ DND5E.damageResistanceTypes = {
     label: "DND5E.DAMAGE.Resistance.Falling",
     icon: "systems/dnd5e/icons/svg/statuses/falling.svg",
     filter: new Filter({ k: "properties", o: "has", v: "falling" })
+  },
+  magical: {
+    label: "DND5E.DAMAGE.Resistance.Magical",
+    icon: "systems/dnd5e/icons/svg/action/magic.svg",
+    filter: new Filter({ k: "properties", o: "has", v: "mgc" })
+  },
+  spells: {
+    label: "DND5E.DAMAGE.Resistance.Spells",
+    icon: "systems/dnd5e/icons/svg/items/spell.svg",
+    filter: new Filter({ k: "properties", o: "has", v: "spell" })
+  },
+  maximum: {
+    label: "DND5E.HEAL.Type.Maximum",
+    icon: "systems/dnd5e/icons/svg/damage/maxhp.svg"
   }
 };
 preLocalize("damageResistanceTypes", { key: "label" });
+
+/* -------------------------------------------- */
+
+/**
+ * Additional special types of healing resistance, immunity, or vulnerability available for actors.
+ * @enum {DamageResistanceConfiguration}
+ */
+DND5E.healingResistanceTypes = {};
+preLocalize("healingResistanceTypes", { key: "label" });
 
 /* -------------------------------------------- */
 /*  Movement                                    */
@@ -3004,7 +3075,7 @@ DND5E.restTypes = {
     label: "DND5E.REST.Short.Label",
     icon: "fa-solid fa-utensils",
     dialogClass: ShortRestDialog,
-    activationPeriods: ["shortRest"],
+    activationPeriods: ["anyRest", "shortRest"],
     expiryEvents: ["shortRest"],
     recoverPeriods: ["sr"],
     recoverSpellSlotTypes: new Set(["pact"])
@@ -3020,7 +3091,7 @@ DND5E.restTypes = {
     icon: "fa-solid fa-campground",
     dialogClass: LongRestDialog,
     newDay: true,
-    activationPeriods: ["longRest"],
+    activationPeriods: ["anyRest", "longRest"],
     expiryEvents: ["longRest", "shortRest"],
     recoverHitDice: true,
     recoverHitPoints: true,
@@ -3574,9 +3645,9 @@ DND5E.transformation = {
         effects: new Set(["otherOrigin", "origin", "feat", "spell", "class", "background"]),
         keep: new Set(["bio", "class", "feats", "hp", "languages", "mental", "tempHP", "type"]),
         merge: new Set(["saves", "skills"]),
-        minimumAC: "(13 + @abilities.wis.mod) * sign(@subclasses.moon.levels)",
-        spellLists: new Set(["subclass:moon"]),
-        tempFormula: "max(@classes.druid.levels, @subclasses.moon.levels * 3)"
+        minimumAC: "(13 + @abilities.wis.mod) * sign(@subclasses.circle-moon.levels)",
+        spellLists: new Set(["subclass:circle-moon"]),
+        tempFormula: "max(@classes.druid.levels, @subclasses.circle-moon.levels * 3)"
       }
     },
     polymorph: {
@@ -3834,7 +3905,7 @@ DND5E.conditionEffects = {
   abilitySaveDisadvantage: new Set(),
   physicalSaveDisadvantage: new Set(["heavilyEncumbered"]),
   physicalAttackDisadvantage: new Set(["heavilyEncumbered"]),
-  attackDisadvantage: new Set(["poisoned"]),
+  attackDisadvantage: new Set(["blinded", "poisoned", "prone", "restrained"]),
   dexteritySaveDisadvantage: new Set(["restrained"]),
   dexteritySaveAdvantage: new Set(["dodging"]),
   initiativeAdvantage: new Set(["invisible"]),
@@ -3985,7 +4056,11 @@ const DAMAGE_ROLLS = Object.freeze([
   { value: "healing", label: "DND5E.EFFECT.Change.Key.Healing" }
 ]);
 
-const ALL_ROLLS = Object.freeze([...D20_ROLLS, { rule: true }, ...DAMAGE_ROLLS]);
+const HIT_DIE_ROLLS = Object.freeze([
+  { value: "hitDie", label: "DND5E.EFFECT.Change.Key.HitPointDice" }
+]);
+
+const ALL_ROLLS = Object.freeze([...D20_ROLLS, { rule: true }, ...DAMAGE_ROLLS, { rule: true }, ...HIT_DIE_ROLLS]);
 
 /**
  * System provided active effect change types.
@@ -3994,6 +4069,7 @@ const ALL_ROLLS = Object.freeze([...D20_ROLLS, { rule: true }, ...DAMAGE_ROLLS])
 DND5E.activeEffectChangeTypes = Object.freeze({
   "dnd5e.advantage": {
     label: "DND5E.EFFECT.Change.Type.Advantage.Label",
+    hint: "DND5E.EFFECT.Change.Type.Advantage.Hint",
     defaultPriority: 100,
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.Rules",
@@ -4002,6 +4078,7 @@ DND5E.activeEffectChangeTypes = Object.freeze({
   },
   "dnd5e.bonus": {
     label: "DND5E.EFFECT.Change.Type.Bonus.Label",
+    hint: "DND5E.EFFECT.Change.Type.Bonus.Hint",
     defaultPriority: 100,
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.Rules",
@@ -4010,6 +4087,7 @@ DND5E.activeEffectChangeTypes = Object.freeze({
   },
   "dnd5e.maximum": {
     label: "DND5E.EFFECT.Change.Type.Maximum.Label",
+    hint: "DND5E.EFFECT.Change.Type.Maximum.Hint",
     defaultPriority: 100,
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.Rules",
@@ -4018,14 +4096,25 @@ DND5E.activeEffectChangeTypes = Object.freeze({
   },
   "dnd5e.minimum": {
     label: "DND5E.EFFECT.Change.Type.Minimum.Label",
+    hint: "DND5E.EFFECT.Change.Type.Minimum.Hint",
     defaultPriority: 100,
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.Rules",
     keyOptions: D20_ROLLS,
     skipConditions: true
   },
+  "dnd5e.modifier": {
+    label: "DND5E.EFFECT.Change.Type.Modifier.Label",
+    hint: "DND5E.EFFECT.Change.Type.Modifier.Hint",
+    defaultPriority: 100,
+    handler: ActiveEffect5e._applyChangeRule,
+    group: "DND5E.EFFECT.Change.Group.Rules",
+    keyOptions: ALL_ROLLS,
+    skipConditions: true
+  },
   "dnd5e.damage.downgrade": {
     label: "DND5E.EFFECT.Change.Type.DowngradeImmunityResistance.Label",
+    hint: "DND5E.EFFECT.Change.Type.DowngradeImmunityResistance.Hint",
     defaultPriority: 100,
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.DamageApplicationOptions",
@@ -4034,6 +4123,7 @@ DND5E.activeEffectChangeTypes = Object.freeze({
   },
   "dnd5e.damage.ignore.immunity": {
     label: "DND5E.EFFECT.Change.Type.IgnoreImmunity.Label",
+    hint: "DND5E.EFFECT.Change.Type.IgnoreImmunity.Hint",
     defaultPriority: 100,
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.DamageApplicationOptions",
@@ -4042,6 +4132,7 @@ DND5E.activeEffectChangeTypes = Object.freeze({
   },
   "dnd5e.damage.ignore.resistance": {
     label: "DND5E.EFFECT.Change.Type.IgnoreResistance.Label",
+    hint: "DND5E.EFFECT.Change.Type.IgnoreResistance.Hint",
     defaultPriority: 100,
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.DamageApplicationOptions",
@@ -4050,6 +4141,7 @@ DND5E.activeEffectChangeTypes = Object.freeze({
   },
   "dnd5e.damage.ignore.vulnerability": {
     label: "DND5E.EFFECT.Change.Type.IgnoreVulnerability.Label",
+    hint: "DND5E.EFFECT.Change.Type.IgnoreVulnerability.Hint",
     defaultPriority: 100,
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.DamageApplicationOptions",
@@ -4399,6 +4491,58 @@ DND5E.traits = {
     configKey: "damageTypes",
     special: {
       configKey: "damageResistanceTypes",
+      label: "DND5E.DAMAGE.Resistance.UniqueCategory"
+    },
+    dataType: Number
+  },
+  hi: {
+    labels: {
+      title: "DND5E.TRAIT.Healing.Immunity.title",
+      localization: "DND5E.TRAIT.Healing.Immunity",
+      all: "DND5E.HEAL.All"
+    },
+    icon: "systems/dnd5e/icons/svg/trait-damage-immunities.svg",
+    configKey: "healingTypes",
+    special: {
+      configKey: "healingResistanceTypes",
+      label: "DND5E.DAMAGE.Resistance.UniqueCategory"
+    }
+  },
+  hr: {
+    labels: {
+      title: "DND5E.TRAIT.Healing.Resistance.title",
+      localization: "DND5E.TRAIT.Healing.Resistance",
+      all: "DND5E.HEAL.All"
+    },
+    icon: "systems/dnd5e/icons/svg/trait-damage-resistances.svg",
+    configKey: "healingTypes",
+    special: {
+      configKey: "healingResistanceTypes",
+      label: "DND5E.DAMAGE.Resistance.UniqueCategory"
+    }
+  },
+  hv: {
+    labels: {
+      title: "DND5E.TRAIT.Healing.Vulnerability.title",
+      localization: "DND5E.TRAIT.Healing.Vulnerability",
+      all: "DND5E.HEAL.All"
+    },
+    icon: "systems/dnd5e/icons/svg/trait-damage-vulnerabilities.svg",
+    configKey: "healingTypes",
+    special: {
+      configKey: "healingResistanceTypes",
+      label: "DND5E.DAMAGE.Resistance.UniqueCategory"
+    }
+  },
+  hm: {
+    labels: {
+      title: "DND5E.TRAIT.Healing.Modification.title",
+      localization: "DND5E.TRAIT.Healing.Modification",
+      all: "DND5E.HEAL.All"
+    },
+    configKey: "healingTypes",
+    special: {
+      configKey: "healingResistanceTypes",
       label: "DND5E.DAMAGE.Resistance.UniqueCategory"
     },
     dataType: Number
@@ -5228,7 +5372,7 @@ function patchConfig(key, fallbackKey, options) {
 
   Object.values(DND5E[key]).forEach(o => {
     if ( foundry.utils.getType(o) !== "Object" ) return;
-    Object.defineProperty(o, "toString", {value: toString});
+    Object.defineProperty(o, "toString", { value: toString });
   });
 }
 

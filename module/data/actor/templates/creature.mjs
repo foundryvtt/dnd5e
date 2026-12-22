@@ -6,11 +6,12 @@ import FormulaField from "../../fields/formula-field.mjs";
 import MappingField from "../../fields/mapping-field.mjs";
 import D20RollModificationField from "../../shared/d20-roll-modification-field.mjs";
 import DamageRollModificationField from "../../shared/damage-roll-modification-field.mjs";
+import { UnarmedStrikeDamageData } from "../../shared/damage-field.mjs";
 import RollConfigField from "../../shared/roll-config-field.mjs";
 import SensesField from "../../shared/senses-field.mjs";
 import CommonTemplate from "./common.mjs";
 
-const { NumberField, SchemaField } = foundry.data.fields;
+const { EmbeddedDataField, NumberField, SchemaField } = foundry.data.fields;
 
 /**
  * @import { ActorRollData } from "../../../documents/_types.mjs";
@@ -62,7 +63,7 @@ export default class CreatureTemplate extends CommonTemplate {
               label: "DND5E.ROLL.FIELDS.rolls.ability.tool.proficiency.label"
             })
           }, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.ability.tool." })
-        }, { required: false }),
+        }),
         attack: new D20RollModificationField({
           msak: new D20RollModificationField({}, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.attack.msak." }),
           mwak: new D20RollModificationField({}, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.attack.mwak." }),
@@ -74,8 +75,16 @@ export default class CreatureTemplate extends CommonTemplate {
           mwak: new DamageRollModificationField({}, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.damage.mwak." }),
           rsak: new DamageRollModificationField({}, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.damage.rsak." }),
           rwak: new DamageRollModificationField({}, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.damage.rwak." })
-        }, { required: false })
+        })
       }),
+      combat: new SchemaField({
+        attacks: new SchemaField({
+          amount: new NumberField({ initial: 1, integer: true, nullable: false, min: 0 })
+        }),
+        unarmed: new SchemaField({
+          damage: new EmbeddedDataField(UnarmedStrikeDamageData)
+        })
+      }, { persisted: false }),
       skills: new MappingField(new RollConfigField({
         ability: "dex",
         bonuses: new SchemaField({
@@ -215,7 +224,7 @@ export default class CreatureTemplate extends CommonTemplate {
       source.tools[prof] = {
         value: 1,
         ability: "int",
-        bonuses: {check: ""}
+        bonuses: { check: "" }
       };
     }
   }
@@ -277,6 +286,7 @@ export default class CreatureTemplate extends CommonTemplate {
     ability ??= skillData.ability;
     const abilityData = this.abilities[ability];
     skillData.ability = ability;
+    skillData.valid = abilityData?.valid ?? false;
     const originalSkill = originalSkills?.[skillId];
     if ( originalSkill?.value >= 1 ) {
       skillData.merged = true;
@@ -348,6 +358,7 @@ export default class CreatureTemplate extends CommonTemplate {
     for ( const [id, tool] of Object.entries(this.tools) ) {
       const ability = this.abilities[tool.ability];
       tool.prof = this.calculateToolProficiency(tool.value, tool.ability);
+      tool.valid = ability?.valid ?? false;
 
       // Complete roll data
       rollData = { ...rollData };
@@ -377,7 +388,7 @@ export default class CreatureTemplate extends CommonTemplate {
     data.classes = {};
     data.subclasses = {};
     for ( const [identifier, cls] of Object.entries(this.parent.classes) ) {
-      data.classes[identifier] = {...cls.system};
+      data.classes[identifier] = { ...cls.system };
       data.classes[identifier].hitDice = cls.system.hd.denomination; // Backwards compatibility
       if ( cls.subclass ) {
         data.classes[identifier].subclass = cls.subclass.system;

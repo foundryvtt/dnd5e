@@ -3,6 +3,32 @@
  */
 
 /**
+ * @typedef {EffectChangeData} EffectChangeData5e
+ * @property {string} _id                        Unique ID for the change.
+ * @property {Filter} conditions                 Conditions that determine whether this change will be applied.
+ * @property {""|"origin"|"target"} replacement  Method used to handle formula data replacement for change.
+ */
+
+/**
+ * @typedef EffectOriginData5e
+ * @property {string} [activity]  UUID of an Activity.
+ * @property {string} [actor]     UUID of an Actor.
+ * @property {string} [behavior]  Non-relative UUID of a Region Behavior.
+ * @property {string} [effect]    UUID of an Active Effect.
+ * @property {string} [item]      UUID of an Item.
+ * @property {string} [message]   Non-relative UUID of a Chat Message.
+ * @property {string} [profile]   ID of a application profile on an Activity.
+ */
+
+/**
+ * @typedef SharedActiveEffectSystemData
+ * @property {EffectChangeData5e[]} changes  Changes to apply.
+ * @property {EffectOriginData5e} origin     Origin of the AE.
+ */
+
+/* -------------------------------------------- */
+
+/**
  * @typedef {SystemDataModelMetadata} ActorDataModelMetadata
  * @property {boolean} supportsAdvancement  Can advancement be performed for this actor type?
  */

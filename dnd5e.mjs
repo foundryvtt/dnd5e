@@ -12,7 +12,7 @@
 // Import Configuration
 import DND5E from "./module/config.mjs";
 import {
-  applyLegacyRules, disableExhaustionAutomation, registerDeferredSettings, registerSystemKeybindings,
+  applyLegacyRules, disableConditionAutomation, registerDeferredSettings, registerSystemKeybindings,
   registerSystemSettings
 } from "./module/settings.mjs";
 
@@ -140,8 +140,8 @@ Hooks.once("init", function() {
   // Legacy rules.
   if ( dnd5e.settings.rulesVersion === "legacy" ) applyLegacyRules();
 
-  // Remove exhaustion automation if disabled. Must run after legacy rules are applied.
-  if ( dnd5e.settings.disableExhaustion ) disableExhaustionAutomation();
+  // Remove condition automation if disabled. Must run after legacy rules are applied.
+  if ( dnd5e.settings.disableConditions ) disableConditionAutomation();
 
   // Register system
   DND5E.SPELL_LISTS.forEach(uuid => dnd5e.registry.spellLists.register(uuid));
@@ -452,7 +452,7 @@ function _configureFonts() {
  */
 function _configureStatusEffects() {
   const statusEffects = {};
-  const addEffect = ({special, ...data}) => {
+  const addEffect = ({ special, ...data }) => {
     data = foundry.utils.deepClone(data);
     data._id = utils.staticID(`dnd5e${data.id}`);
     data.order ??= Infinity;
@@ -717,6 +717,7 @@ Hooks.on("applyCompendiumArt", (documentClass, ...args) => documentClass.applyCo
 Hooks.on("renderChatInput", () => applications.ChatLog5e.applyTheme());
 Hooks.on("renderChatPopout", documents.ChatMessage5e.onRenderChatPopout);
 Hooks.on("renderChatPopout", () => applications.ChatLog5e.applyTheme());
+Hooks.on("openDetachedWindow", (id, win) => documents.ChatMessage5e.activateListeners(win));
 Hooks.on("getChatMessageContextOptions", documents.ChatMessage5e.addChatMessageContextOptions);
 
 Hooks.on("renderChatLog", (app, html, data) => {
@@ -735,6 +736,7 @@ Hooks.on("renderActorDirectory", (app, html, data) => documents.Actor5e.onRender
 
 Hooks.on("getActorContextOptions", documents.Actor5e.addDirectoryContextOptions);
 Hooks.on("getItemContextOptions", documents.Item5e.addDirectoryContextOptions);
+Hooks.on("getFolderContextOptions", applications.journal.TableOfContentsFolder.addFolderContextOptions);
 
 Hooks.on("preImportAdventure", (adventure, options, toCreate, toUpdate) => {
   for ( const scene of toUpdate.Scene ?? [] ) {

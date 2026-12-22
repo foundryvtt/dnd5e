@@ -101,7 +101,7 @@ export default class VehicleActorSheet extends BaseActorSheet {
     { tab: "inventory", label: "DND5E.VEHICLE.Tabs.Cargo", svg: "systems/dnd5e/icons/svg/backpack.svg" },
     { tab: "crew", label: "DND5E.VEHICLE.Tabs.CrewPassengers", icon: "fa-solid fa-users",
       condition: this.vehicleHasCrew },
-    { tab: "effects", label: "DND5E.Effects", icon: "fas fa-bolt" },
+    { tab: "effects", label: "DND5E.EFFECT.Tab", icon: "fas fa-bolt" },
     { tab: "description", label: "DND5E.Description", icon: "fas fa-feather" }
   ];
 
@@ -412,9 +412,8 @@ export default class VehicleActorSheet extends BaseActorSheet {
 
   /** @inheritDoc */
   async _onRender(context, options) {
-    this._renderContainers(context, options);
     await super._onRender(context, options);
-    if ( !this.actor.limited ) this._renderCreateInventory();
+    if ( !this.actor.limited ) this._renderInventoryFooter();
     for ( const input of this.element.querySelectorAll('[data-action="toggleEditInline"] input[hidden]') ) {
       input.addEventListener("blur", event => VehicleActorSheet.#onToggleEditInline.call(this, event, input));
     }

@@ -68,16 +68,6 @@ export default class AbilityScoreImprovementFlow extends AdvancementFlow {
   /* -------------------------------------------- */
 
   /** @inheritDoc */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      dragDrop: [{ dropSelector: "form" }],
-      template: "systems/dnd5e/templates/advancement/ability-score-improvement-flow.hbs"
-    });
-  }
-
-  /* -------------------------------------------- */
-
-  /** @inheritDoc */
   async _prepareContentContext(context, options) {
     const { actor, configuration, value } = this.advancement;
 
@@ -107,12 +97,12 @@ export default class AbilityScoreImprovementFlow extends AdvancementFlow {
         initial: sourceValue + fixed,
         delta: (sourceValue - initial) ? formatter.format(sourceValue - initial) : null,
         showDelta: true,
-        isDisabled: context.lockImprovement,
+        isDisabled: context.lockImprovement || !ability.valid,
         isFixed: !!locked || (sourceValue >= abilityMax),
         isLocked: locked,
         canIncrease: (sourceValue < max) && (assignment < context.points.cap) && !locked
-          && !context.lockImprovement,
-        canDecrease: (sourceValue > (initial + fixed)) && !locked && !context.lockImprovement,
+          && !context.lockImprovement && ability.valid,
+        canDecrease: (sourceValue > (initial + fixed)) && !locked && !context.lockImprovement && ability.valid,
         effectedValue: actor.overrides.system?.abilities?.[key]?.value !== undefined ? ability.value : null
       };
       return obj;

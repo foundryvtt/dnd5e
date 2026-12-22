@@ -1,118 +1,97 @@
-/* ---------------------------------- */
-/*  Scrollbars                        */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Scrollbars                                  */
+/* -------------------------------------------- */
 
 .scrollbar(@color: var(--dnd5e-color-scrollbar)) {
-  scrollbar-width: thin;
   scrollbar-color: @color transparent;
+  scrollbar-width: thin;
 }
 
 .scroll-gutter(@gap) {
   --dnd5e-scroll-inset: max(0px, calc((@gap - var(--dnd5e-scrollbar-width)) / 2));
   --dnd5e-scroll-margin: min(var(--dnd5e-scrollbar-width), var(--dnd5e-scroll-inset));
   --dnd5e-scroll-pad: calc(var(--dnd5e-scroll-inset) * 2 - var(--dnd5e-scroll-margin));
-  scrollbar-gutter: stable;
   margin-inline-end: var(--dnd5e-scroll-margin);
   padding-inline-end: var(--dnd5e-scroll-pad);
+  scrollbar-gutter: stable;
 }
 
-/* ---------------------------------- */
-/*  All DnD5e Apps                    */
-/* ---------------------------------- */
+.sheet-scroll(@color: var(--dnd5e-color-scrollbar)) {
+  overflow: hidden auto;
+  .scrollbar(@color);
+  .scroll-gutter(var(--dnd5e-sheet-gutter));
+}
+
+/* -------------------------------------------- */
+/*  All DnD5e Apps                              */
+/* -------------------------------------------- */
 
 .dnd5e2 {
 
-  /* ---------------------------------- */
-  /*  Frame Styling                     */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Frame Styling                               */
+  /* -------------------------------------------- */
 
   .window-header {
-    border: none;
     align-items: center;
+    border: none;
 
     > * { max-block-size: 100%; }
-
-    .header-button, .pseudo-header-button {
-      border-radius: 100%;
-      background: var(--dnd5e-background-25);
-      width: 18px;
-      height: 18px;
-      aspect-ratio: 1;
-      line-height: unset;
-      place-content: center;
-      margin-top: 4px;
-
-      &:not([hidden]) { display: grid; }
-      > i { margin: 0 }
-    }
-  }
-
-  &.window-app.minimized .window-header {
-    .window-title {
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-
-    .document-id-link {
-      display: grid;
-      margin-top: 0;
-    }
   }
 
   .window-content {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+    background: var(--dnd5e-color-parchment);
+    border-radius: 5px;
     font-family: var(--dnd5e-font-roboto);
     font-size: var(--font-size-13);
-    border-radius: 5px;
-    padding: 0;
-    background: var(--dnd5e-color-parchment);
     overflow: visible;
+    padding: 0;
   }
 
-  /* ---------------------------------- */
-  /*  Navigation                        */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Navigation                                  */
+  /* -------------------------------------------- */
 
   &.vertical-tabs {
     box-shadow: none;
     overflow: visible;
 
     &::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-      inset: 0;
       border: var(--dnd5e-border-gold);
-      box-shadow: 0 0 20px var(--color-shadow-dark);
       border-radius: 5px;
+      box-shadow: 0 0 20px var(--color-shadow-dark);
+      content: "";
+      inset: 0;
+      pointer-events: none;
+      position: absolute;
     }
 
     nav.tabs {
       --tab-full-width: 41px;
-      width: var(--tab-full-width); /* back compat */
-      position: absolute;
-      display: flex;
-      flex-direction: column;
       align-items: stretch;
-      gap: 0;
-      z-index: -1;
       background: var(--dnd5e-color-black);
       border: 1px solid var(--dnd5e-color-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      inline-size: var(--tab-full-width); /* back compat */
+      position: absolute;
+      z-index: -1;
 
       &:empty { display: none; }
 
       > .item {
         --icon-size: 14px;
         align-items: center;
-        justify-content: center;
-        color: var(--dnd5e-color-gold);
-        --icon-fill: var(--dnd5e-color-gold);
-        flex: 0 0 30px;
-        transition: all 250ms ease;
-        margin: 5px;
         border-radius: 4px;
+        color: var(--dnd5e-color-gold);
+        flex: 0 0 30px;
+        justify-content: center;
+        margin: 5px;
+        transition: all 250ms ease;
+        --icon-fill: var(--dnd5e-color-gold);
 
         &:not([hidden]) { display: flex; }
 
@@ -122,32 +101,32 @@
         }
 
         &.active, &:hover {
-          text-shadow: none;
           background: var(--dnd5e-color-gold);
           color: var(--dnd5e-color-black);
+          text-shadow: none;
           --icon-fill: var(--dnd5e-color-black);
         }
       }
 
       &.tabs-left {
-        contain: content;
-        right: 100%;
-        border-right: none;
+        border-inline-end: none;
         border-radius: 6px 0 0 6px;
+        contain: content;
+        inset-inline-end: 100%;
       }
 
       &.tabs-right {
-        contain: content;
-        left: 100%;
-        border-left: none;
+        border-inline-start: none;
         border-radius: 0 6px 6px 0;
+        contain: content;
+        inset-inline-start: 100%;
       }
     }
   }
 
-  /* ---------------------------------- */
-  /*  Common App Components             */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Common App Components                       */
+  /* -------------------------------------------- */
 
   .roboto-upper {
     font-family: var(--dnd5e-font-roboto);
@@ -162,16 +141,16 @@
   }
 
   .card {
-    border-radius: 4px;
     background: var(--dnd5e-background-card);
-    box-shadow: 0 0 6px var(--dnd5e-shadow-45);
     border: var(--dnd5e-border-gold);
+    border-radius: 4px;
+    box-shadow: 0 0 6px var(--dnd5e-shadow-45);
 
     .header {
       background: linear-gradient(to right, var(--dnd5e-card-header-1), var(--dnd5e-card-header-2));
-      color: white;
+      border-block-end: var(--dnd5e-border-gold);
       border-radius: 3px 3px 0 0;
-      border-bottom: var(--dnd5e-border-gold);
+      color: white;
 
       &.disabled {
         background: linear-gradient(to right, var(--dnd5e-card-header-disabled-1), var(--dnd5e-card-header-disabled-2));
@@ -180,19 +159,19 @@
 
       h3, h4 {
         border: none;
-        margin: 0;
-        padding: .5rem;
         color: inherit;
         font-family: var(--dnd5e-font-roboto-slab);
         font-size: var(--font-size-13);
         font-weight: bold;
         line-height: 1;
+        margin: 0;
+        padding: var(--dnd5e-spacer-8);
       }
 
       button, button:hover:not(:disabled) { color: currentcolor; }
       .radio-button {
         background: var(--dnd5e-background-alt-1);
-        &[aria-pressed="true"]::before { background: var(--dnd5e-color-gold); }
+        &[aria-pressed=true]::before { background: var(--dnd5e-color-gold); }
       }
 
       .subtitle {
@@ -201,51 +180,49 @@
       }
 
       .config-button {
-        flex: none;
-        display: grid;
-        place-content: center;
         color: inherit;
+        display: grid;
+        flex: none;
+        place-content: center;
       }
 
       select {
-        width: unset;
-        border: none;
         background: none;
+        border: none;
+        inline-size: unset;
 
         option { color: var(--color-text-primary); }
       }
 
-      .form-group .form-fields > span {
-        padding-inline-start: 6px;
-      }
+      .form-group .form-fields > span { padding-inline-start: var(--dnd5e-spacer-6); }
     }
 
     .info {
-      display: flex;
       align-items: stretch;
-      padding: .5rem 0;
+      display: flex;
+      padding: var(--dnd5e-spacer-8) 0;
 
       > div {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
         align-items: center;
-        padding: 0 .5rem;
-        border-right: var(--dnd5e-border-separator-faint);
+        border-inline-end: var(--dnd5e-border-separator-faint);
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 0 var(--dnd5e-spacer-8);
 
         &:last-child { border: none; }
 
         .label {
+          color: var(--color-text-secondary);
           font-family: var(--dnd5e-font-roboto-condensed);
           font-size: var(--font-size-10);
-          color: var(--color-text-secondary);
           text-transform: uppercase;
         }
 
         .value {
           font-family: var(--dnd5e-font-roboto-slab);
-          font-weight: bold;
           font-size: var(--font-size-16);
+          font-weight: bold;
         }
 
         .sign { color: var(--color-text-tertiary); }
@@ -254,21 +231,21 @@
   }
 
   .drag-bar {
-    position: absolute;
-    display: flex;
     align-items: center;
-    justify-content: center;
+    color: var(--dnd5e-color-faint);
+    cursor: var(--cursor-grab);
+    display: flex;
+    inline-size: 16px;
     inset-block: 0;
     inset-inline-end: 0;
-    inline-size: 16px;
-    cursor: var(--cursor-grab);
-    color: var(--dnd5e-color-faint);
+    justify-content: center;
+    position: absolute;
   }
 
   .unlist {
     list-style: none;
-    padding: 0;
     margin: 0;
+    padding: 0;
 
     li { margin: 0; }
   }
@@ -283,23 +260,23 @@
   h2 { font-size: 1.4em; }
 
   h3 {
-    padding-bottom: 4px;
-    margin-bottom: 6px;
-    border-bottom: var(--dnd5e-border-heading-3);
+    border-block-end: var(--dnd5e-border-heading-3);
     color: var(--dnd5e-heading-3-color);
+    margin-block-end: var(--dnd5e-spacer-6);
+    padding-block-end: var(--dnd5e-spacer-4);
 
     &.icon {
-      display: flex;
       align-items: center;
-      gap: .25rem;
+      display: flex;
+      gap: var(--dnd5e-spacer-4);
 
       > i { font-size: var(--font-size-14); }
       > span {
         font-size: var(--font-size-13);
 
         &.counter, &.text {
-          margin-left: auto;
           line-height: 1;
+          margin-inline-start: auto;
         }
 
         &.text {
@@ -314,28 +291,28 @@
       }
 
       > a, > button {
-        margin-left: auto;
-        font-size: var(--font-size-12);
         color: var(--color-text-tertiary);
+        font-size: var(--font-size-12);
+        margin-inline-start: auto;
       }
     }
 
     &.sabers {
-      padding: 0;
-      margin: 0;
+      align-items: center;
       border: none;
       color: var(--dnd5e-color-gold);
       display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
       font-size: var(--font-size-13);
+      gap: var(--dnd5e-spacer-8);
+      justify-content: center;
+      margin: 0;
+      padding: 0;
       white-space: nowrap;
 
       &::before, &::after {
+        block-size: 1px;
         content: "";
         flex-basis: 50%;
-        height: 1px;
       }
 
       &::before { background: linear-gradient(to left, var(--dnd5e-color-gold), transparent); }
@@ -344,8 +321,8 @@
   }
 
   proficiency-cycle {
-    width: 15px;
-    height: 15px;
+    block-size: 15px;
+    inline-size: 15px;
   }
 
   .pills-group {
@@ -359,33 +336,33 @@
     }
 
     .form-fields {
-      margin-top: 8px;
+      margin-block-start: var(--dnd5e-spacer-8);
       input, select { flex: 1; }
       .separator { flex: none; }
     }
   }
 
   .pill-lg {
+    align-items: center;
     background: var(--dnd5e-background-card);
+    block-size: 50px;
     border: var(--dnd5e-border-gold);
     border-radius: 5px;
     box-shadow: 0 0 12px var(--dnd5e-shadow-15);
     display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px;
-    height: 50px;
-    max-width: 280px;
+    gap: var(--dnd5e-spacer-8);
+    max-inline-size: 280px;
+    padding: var(--dnd5e-spacer-8);
     position: relative;
     transition: box-shadow 250ms ease, opacity 250ms ease;
 
     &.empty {
       border: var(--pill-empty-border);
-      color: var(--pill-empty-text-color);
       border-radius: 4px;
+      color: var(--pill-empty-text-color);
       display: grid;
-      place-content: center;
       opacity: .25;
+      place-content: center;
 
       &[data-action]:not(.disabled) {
         cursor: var(--cursor-pointer);
@@ -411,71 +388,72 @@
   }
 
   .pills {
-    list-style: none;
-    padding: 0;
-    margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem;
+    gap: var(--dnd5e-spacer-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
   .pill {
-    font-family: var(--dnd5e-font-roboto-condensed);
-    font-weight: 400;
-    font-size: var(--font-size-11);
-    line-height: 1;
-    text-transform: none;
+    background: var(--dnd5e-background-card);
     border: var(--pill-border);
     border-radius: 3px;
-    background: var(--dnd5e-background-card);
-    padding: 2px 5px;
     display: flex;
-    gap: .25rem;
+    font-family: var(--dnd5e-font-roboto-condensed);
+    font-size: var(--font-size-11);
+    font-weight: 400;
+    gap: var(--dnd5e-spacer-4);
+    line-height: 1;
     margin: 0;
+    padding: var(--dnd5e-spacer-2) 5px;
+    text-transform: none;
 
     &.green, &.maroon {
-      color: var(--pill-colored-text-color);
       border: var(--pill-colored-border);
+      color: var(--pill-colored-text-color);
     }
 
     &.green { background-color: var(--pill-background-green); }
     &.maroon { background-color: var(--pill-background-maroon); }
 
     &.transparent {
-      color: var(--pill-transparent-color);
-      border: var(--pill-border-dotted);
       background-color: transparent;
+      border: var(--pill-border-dotted);
+      color: var(--pill-transparent-color);
     }
 
     > .separator { color: var(--color-text-tertiary); }
   }
 
   .gold-button, &.standard-form button.gold-button {
-    position: relative;
+    --button-size: 30px;
+    background: var(--dnd5e-color-black);
+    block-size: var(--button-size);
     border: none;
     border-radius: 4px;
-    background: var(--dnd5e-color-black);
-    color: var(--dnd5e-color-gold);
-    width: 30px;
-    height: 30px;
-    margin: 0;
     box-shadow: 0 0 6px var(--dnd5e-shadow-45);
-    font-size: var(--font-size-14);
+    color: var(--dnd5e-color-gold);
     display: grid;
-    place-content: center;
+    font-size: var(--font-size-14);
+    inline-size: var(--button-size);
     line-height: normal;
+    margin: 0;
+    place-content: center;
+    position: relative;
 
     &::after {
-      content: "";
-      position: absolute;
-      inset: 3px;
       border: 1px solid var(--dnd5e-color-gold);
       border-radius: 3px;
+      content: "";
+      inset: 3px;
+      position: absolute;
     }
 
     &:not(:disabled):is(:hover, :focus) {
-      box-shadow: 0 0 6px var(--dnd5e-color-gold);
       background: var(--dnd5e-color-black);
+      box-shadow: 0 0 6px var(--dnd5e-color-gold);
       color: var(--dnd5e-color-gold);
     }
 
@@ -485,13 +463,13 @@
   .gold-icon {
     --gold-icon-size: 32px;
     --icon-size: var(--gold-icon-size);
-    block-size: var(--gold-icon-size);
-    inline-size: var(--gold-icon-size);
-    flex: 0 0 var(--gold-icon-size);
-    border: 1px solid var(--dnd5e-color-gold);
-    box-shadow: 0 0 4px var(--dnd5e-shadow-45);
-    border-radius: 4px;
     background-color: var(--dnd5e-gold-icon-background);
+    block-size: var(--gold-icon-size);
+    border: 1px solid var(--dnd5e-color-gold);
+    border-radius: 4px;
+    box-shadow: 0 0 4px var(--dnd5e-shadow-45);
+    flex: 0 0 var(--gold-icon-size);
+    inline-size: var(--gold-icon-size);
     object-fit: cover;
     object-position: top;
   }
@@ -507,26 +485,26 @@
     }
 
     .subtitle {
+      color: var(--color-text-secondary);
       font-family: var(--dnd5e-font-roboto);
       font-size: var(--font-size-10);
-      color: var(--color-text-secondary);
     }
   }
 
   filigree-box {
     > h3 {
-      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: .5rem;
-      padding: .75rem 1rem .375rem;
       border: none;
+      display: flex;
       font-size: var(--font-size-13);
+      gap: var(--dnd5e-spacer-8);
+      justify-content: center;
       margin: 0;
+      padding: var(--dnd5e-spacer-12) var(--dnd5e-spacer-16) var(--dnd5e-spacer-6);
 
       > i {
-        font-size: var(--font-size-11);
         color: var(--color-text-secondary);
+        font-size: var(--font-size-11);
       }
 
       > span { color: var(--color-text-title); }
@@ -534,13 +512,13 @@
   }
 
   a.deletion-control, button.deletion-control {
-    width: 32px;
-    height: 32px;
+    align-items: flex-start;
+    block-size: 32px;
     color: var(--dnd5e-color-red);
     display: flex;
-    align-items: flex-start;
-    justify-content: flex-end;
     font-size: var(--font-size-11);
+    inline-size: 32px;
+    justify-content: flex-end;
   }
   button.deletion-control {
     padding: 0;
@@ -554,23 +532,23 @@
   }
 
   hr {
-    height: 1px;
-    margin-block: 5px;
-    border: none;
     background: linear-gradient(to right, transparent, var(--dnd5e-color-gold), transparent);
+    block-size: 1px;
+    border: none;
+    margin-block: 5px;
   }
 
   hr.ampersand {
-    position: relative;
-    height: 20px;
     background: url("ui/official/ampersand-gold.svg") no-repeat center / contain;
+    block-size: 20px;
     margin: 0;
+    position: relative;
 
     &::before, &::after {
       content: "";
-      position: absolute;
       inset-block: 9.5px;
       inset-inline: 0;
+      position: absolute;
     }
 
     &::before {
@@ -585,8 +563,8 @@
   }
 
   .spell-block {
-    text-align: left;
     font-size: var(--font-size-12);
+    text-align: start;
 
     &.full-width {
       display: flex;
@@ -595,20 +573,20 @@
 
       li:not(.paragraph) {
         display: flex;
-        gap: 4px;
+        gap: var(--dnd5e-spacer-4);
 
         strong { flex: none; }
 
         .value {
-          flex: 1;
           display: flex;
-          gap: 4px;
+          flex: 1;
+          gap: var(--dnd5e-spacer-4);
 
           &::before {
+            block-size: 11px;
+            border-block-end: 1px dotted var(--dnd5e-color-gold);
             content: "";
             flex: 1;
-            height: 11px;
-            border-bottom: 1px dotted var(--dnd5e-color-gold);
           }
         }
       }
@@ -617,27 +595,32 @@
     }
 
     .materials, .condition {
-      font-size: var(--font-size-11);
       color: var(--color-text-secondary);
+      font-size: var(--font-size-11);
     }
   }
 
   .control-hint {
-    display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 4px;
-    padding: 6px 0 0;
-    margin-bottom: -4px;
-    font-size: var(--font-size-10);
     color: var(--color-text-secondary);
+    display: flex;
+    font-size: var(--font-size-10);
+    gap: var(--dnd5e-spacer-4);
+    justify-content: center;
+    margin-block-end: calc(var(--dnd5e-spacer-4) * -1);
+    padding: var(--dnd5e-spacer-6) 0 0;
+
+    a {
+      text-decoration: underline dotted;
+      &:hover { color: var(--color-text-hyperlink); }
+    }
 
     img {
-      height: 1em;
       aspect-ratio: 1;
+      block-size: 1em;
       border: none;
-      transform: scale(1.35);
       opacity: .6;
+      transform: scale(1.35);
     }
 
     kbd {
@@ -646,11 +629,11 @@
       box-shadow: 0 1px 1px rgb(0 0 0 / 20%), 0 2px 0 0 rgb(255 255 255 / 70%) inset;
       color: #333;
       display: inline-block;
+      font-family: var(--dnd5e-font-roboto);
+      font-variant: all-small-caps;
       font-weight: bold;
       line-height: 1;
-      padding: 1px 4px;
-      font-variant: all-small-caps;
-      font-family: var(--dnd5e-font-roboto);
+      padding: 1px var(--dnd5e-spacer-4);
     }
   }
 
@@ -666,15 +649,15 @@
         grid-template-columns: subgrid;
       }
       .header {
-        margin-inline: -10px;
-        padding-block: 3px 2px;
-        padding-inline: 10px;
         border-radius: 0;
+        margin-inline: calc(var(--dnd5e-spacer-10) * -1);
+        padding-block: 3px var(--dnd5e-spacer-2);
+        padding-inline: var(--dnd5e-spacer-10);
       }
 
       .items-list, .levels-list > li {
         margin: 0 -.75em;
-        padding: 6px .75em;
+        padding: var(--dnd5e-spacer-6) .75em;
 
         &:nth-child(odd) { background: var(--dnd5e-color-table-row-odd); }
         &:nth-child(even) { background: var(--dnd5e-color-table-row-even); }
@@ -689,7 +672,7 @@
 
         > li {
           margin: 0 -.75em;
-          padding: 6px .75em;
+          padding: var(--dnd5e-spacer-6) .75em;
           position: relative;
 
           &:nth-child(odd) { background: var(--dnd5e-color-table-row-odd); }
@@ -700,20 +683,20 @@
       .item-name { grid-column: name; }
 
       .item-controls {
-        grid-column: controls;
-        font-size: var(--font-size-11);
-        text-align: right;
         flex-wrap: nowrap;
-        gap: 4px;
-        &:has(> .drag-bar) { margin-inline-end: 8px; }
+        font-size: var(--font-size-11);
+        gap: var(--dnd5e-spacer-4);
+        grid-column: controls;
+        text-align: end;
+        &:has(> .drag-bar) { margin-inline-end: var(--dnd5e-spacer-8); }
       }
 
-      .name-header { padding-inline-start: 16px; }
+      .name-header { padding-inline-start: var(--dnd5e-spacer-16); }
     }
 
     &.levels {
+      gap: var(--dnd5e-spacer-4) var(--dnd5e-spacer-6);
       grid-template-columns: [level] max-content [count] 1fr;
-      gap: 4px 6px;
       .header > span { text-align: center; }
       .level-header, .level-level { grid-column: level; }
       .count-header, .level-count { grid-column: count; }
@@ -733,64 +716,64 @@
       font-size: inherit;
       font-style: normal;
       opacity: .5;
-      padding-block: 16px;
+      padding-block: var(--dnd5e-spacer-16);
     }
 
     &.interactive {
+      cursor: var(--cursor-pointer);
       opacity: .25;
       transition: opacity 250ms ease;
-      cursor: var(--cursor-pointer);
 
       &:hover { opacity: .5; }
     }
   }
 
-  /* ---------------------------------- */
-  /*  Meters                            */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Meters                                      */
+  /* -------------------------------------------- */
 
   .meter-group {
     display: flex;
     flex-direction: column;
-    gap: .125rem;
+    gap: var(--dnd5e-spacer-2);
 
-    + .meter-group { margin-block-start: .5rem; }
+    + .meter-group { margin-block-start: var(--dnd5e-spacer-8); }
   }
 
-  /* ---------------------------------- */
-  /*  Slots                             */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Slots                                       */
+  /* -------------------------------------------- */
 
   .slots {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: var(--dnd5e-spacer-4);
 
     .slot {
       --slot-size: 32px;
-      flex: 0 0 var(--slot-size);
-      height: var(--slot-size);
-      width: var(--slot-size);
+      background: var(--dnd5e-background-card);
+      block-size: var(--slot-size);
       border: var(--dnd5e-slot-border);
       border-radius: 3px;
+      flex: 0 0 var(--slot-size);
+      inline-size: var(--slot-size);
       overflow: hidden;
-      background: var(--dnd5e-background-card);
       position: relative;
 
       &.empty { box-shadow: inset 0 0 3px var(--dnd5e-shadow-45); }
 
       .deletion-control {
-        width: unset;
-        height: unset;
+        block-size: unset;
         cursor: var(--cursor-pointer);
-        position: absolute;
+        inline-size: unset;
         inset: -3px -3px 0 0;
+        position: absolute;
       }
     }
 
     .occupant-slot {
-      overflow: visible;
       cursor: var(--cursor-pointer);
+      overflow: visible;
 
       &.empty, &.pending {
         display: inline-grid;
@@ -803,8 +786,8 @@
       }
 
       &.pending::before {
-        content: "\f51e";
         color: var(--dnd5e-color-gold);
+        content: "\f51e";
       }
 
       &.empty::before { opacity: .15; }
@@ -814,52 +797,52 @@
     }
 
     :is(.item-slot, .occupant-slot) img {
+      background: var(--dnd5e-background-alt-2);
+      block-size: 100%;
       border: none;
       border-radius: 3px;
-      width: 100%;
-      height: 100%;
-      max-width: unset;
+      inline-size: 100%;
+      max-inline-size: unset;
       object-fit: cover;
-      background: var(--dnd5e-background-alt-2);
     }
   }
 
-  /* ---------------------------------- */
-  /*  Lists                             */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Lists                                       */
+  /* -------------------------------------------- */
 
   .separated-list, &.separated-list {
-    padding: 0;
+    gap: var(--dnd5e-spacer-12);
     list-style: none;
-    gap: 12px;
+    padding: 0;
 
     > li:not(.empty) {
-      position: relative;
-      padding: 8px;
       background: var(--separated-list-item-background-color);
       border: 1px solid var(--separated-list-item-border-color);
       border-radius: 4px;
       box-shadow: 0 0 4px var(--dnd5e-shadow-45);
+      padding: var(--dnd5e-spacer-8);
+      position: relative;
 
       .details {
-        gap: 4px;
-        input { height: unset; }
+        gap: var(--dnd5e-spacer-4);
+        input { block-size: unset; }
         input::placeholder { opacity: .5; }
         .sep {
-          flex: 0;
           align-self: center;
+          flex: 0;
         }
       }
       .list-controls {
         flex: 0;
         flex-wrap: nowrap;
-        justify-content: flex-end;
         gap: inherit;
+        justify-content: flex-end;
 
         button {
           --size: 26px;
-          flex: 0 0 var(--size);
           block-size: var(--size);
+          flex: 0 0 var(--size);
           inline-size: var(--size);
         }
       }
@@ -868,9 +851,9 @@
     &.single-item {
       margin-block: 0;
       > li {
-        padding: 6px;
         border: var(--dnd5e-border-gold);
         box-shadow: 0 0 6px var(--dnd5e-shadow-15);
+        padding: var(--dnd5e-spacer-6);
         .details { align-items: center; }
         .control-button { --size: 24px; }
       }
@@ -879,92 +862,85 @@
         input { font-size: var(--font-size-11); }
       }
       .gold-icon {
-        flex: 0 0 24px;
-        height: 24px;
+        block-size: 24px;
         border-width: 1px;
+        flex: 0 0 24px;
       }
     }
   }
 
-  /* ---------------------------------- */
-  /*  System Badge                      */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  System Badge                                */
+  /* -------------------------------------------- */
 
   &.sidebar-info {
+    margin-block-end: calc(var(--dnd5e-spacer-8) * -1);
+
     h4 { color: var(--sidebar-info-heading-color); }
+    .system-badge { margin-block-start: var(--dnd5e-spacer-8); }
+
+    .notification-pip {
+      color: var(--color-text-accent);
+      font-size: var(--font-size-12);
+      inset-block-start: 4px;
+      inset-inline-end: -14px;
+    }
 
     ul.links {
+      color: var(--sidebar-info-link-color);
+      display: flex;
       flex: 1;
+      font-size: var(--font-size-11);
+      gap: 0;
+      justify-content: center;
       list-style: none;
       margin: 0;
+      margin-block-start: var(--dnd5e-spacer-6);
       padding: 0;
-      display: flex;
-      gap: .5rem;
       text-transform: uppercase;
-      font-size: var(--font-size-11);
-      justify-content: center;
-      color: var(--sidebar-info-link-color);
       a { color: inherit; }
+
+      li:not(:last-child)::after {
+        content: " • ";
+        font-weight: bold;
+        margin-inline: 3px;
+      }
     }
   }
 
   .system-badge {
+    align-items: center;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: .5rem;
-    padding: .25rem;
+    gap: var(--dnd5e-spacer-8);
+    padding: var(--dnd5e-spacer-4);
 
     > img {
-      height: 32px;
+      block-size: 32px;
       border: none;
       object-fit: contain;
     }
 
     .system-info {
-      position: relative;
       font-size: var(--font-size-16);
+      position: relative;
       i {
-        padding-inline-start: 2px;
         font-size: var(--font-size-12);
+        padding-inline-start: var(--dnd5e-spacer-2);
       }
     }
   }
 
-  &.sidebar-info {
-    margin-bottom: -.5rem;
-
-    .system-badge { margin-top: .5rem; }
-
-    .notification-pip {
-      color: var(--color-text-accent);
-      font-size: var(--font-size-12);
-      top: 4px;
-      right: -14px;
-    }
-
-    ul.links {
-      gap: 0;
-      margin-top: 6px;
-
-      li:not(:last-child)::after {
-        content: " • ";
-        margin-inline: 3px;
-        font-weight: bold;
-      }
-    }
-  }
-
-  /* ---------------------------------- */
-  /*  ProseMirror                       */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  ProseMirror                                 */
+  /* -------------------------------------------- */
 
   .editor.prosemirror {
     &.slim {
       --menu-height: 32px;
       gap: 0;
-      menu { padding: 0 2px; }
-      .editor-content { padding-inline: 8px; }
+      menu { padding: 0 var(--dnd5e-spacer-2); }
+      .editor-content { padding-inline: var(--dnd5e-spacer-8); }
     }
 
     .editor-content {
@@ -980,12 +956,12 @@
     &[placeholder] {
       --placeholder: attr(placeholder);
       .editor-container:not(:focus-within):has(.editor-content > p:only-child > br:only-child)::after {
-        content: var(--placeholder, "");
-        position: absolute;
-        inset: 8px;
-        pointer-events: none;
-        font-style: italic;
         color: var(--color-text-secondary);
+        content: var(--placeholder, "");
+        font-style: italic;
+        inset: var(--dnd5e-spacer-8);
+        pointer-events: none;
+        position: absolute;
       }
     }
   }
@@ -996,19 +972,19 @@
 
   code-mirror:focus-within::after { content: unset; }
 
-  /* ---------------------------------- */
-  /*  Bastions                          */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Bastions                                    */
+  /* -------------------------------------------- */
 
   &#bastion-turn {
-    pointer-events: all;
-    margin: 0 0 -8px;
-    color: var(--color-text-light-highlight);
-    width: var(--players-width, 200px);
     background: rgb(0 0 0 / 80%);
+    block-size: 40px;
     border: 1px solid var(--color-border-dark);
+    color: var(--color-text-light-highlight);
     cursor: var(--cursor-pointer);
-    height: 40px;
+    inline-size: var(--players-width, 200px);
+    margin: 0 0 calc(var(--dnd5e-spacer-8) * -1);
+    pointer-events: all;
 
     &:hover {
       border-color: var(--color-border-highlight-alt);
@@ -1016,38 +992,38 @@
     }
   }
 
-  /* ---------------------------------- */
-  /*  Pause                             */
-  /* ---------------------------------- */
+  /* -------------------------------------------- */
+  /*  Pause                                       */
+  /* -------------------------------------------- */
 
   &#pause {
     &.paused { display: block; }
     animation: none;
 
     > div {
-      position: absolute;
+      animation: pulsate 3s infinite ease-in-out;
       inset: 0;
       justify-content: center;
-      animation: pulsate 3s infinite ease-in-out;
+      position: absolute;
     }
 
     img {
+      block-size: 145px;
+      inline-size: 100%;
       opacity: .75;
       position: absolute;
-      width: 100%;
-      height: 145px;
     }
 
     figcaption {
       color: var(--color-text-light-0);
-      font-size: var(--font-size-46);
-      text-shadow: 2px 2px 2px var(--color-shadow-dark);
       font-family: var(--dnd5e-font-modesto);
+      font-size: var(--font-size-46);
       font-weight: bold;
       letter-spacing: 2px;
-      padding: 0;
       margin: 0;
+      padding: 0;
       position: relative;
+      text-shadow: 2px 2px 2px var(--color-shadow-dark);
     }
   }
 
@@ -1062,20 +1038,20 @@
   }
 }
 
-/* ---------------------------------- */
-/*  Currency                          */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Currency                                    */
+/* -------------------------------------------- */
 
 :is(.dnd5e2, .dnd5e2-journal) :is(i, span).currency {
-  width: 1em;
-  height: 1em;
-  display: inline-block;
   background: transparent no-repeat center / contain;
+  block-size: 1em;
+  display: inline-block;
+  inline-size: 1em;
 }
 
-/* ---------------------------------- */
-/*  App V2                            */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  App V2                                      */
+/* -------------------------------------------- */
 
 .dnd5e2.application {
   --color-scrollbar: var(--dnd5e-color-scrollbar);
@@ -1087,31 +1063,31 @@
   .window-resize-handle { filter: var(--window-resize-handle-filter, none); }
 
   &:not(.minimized) .window-header {
-    position: relative;
-    overflow: visible;
     justify-content: flex-end;
     margin-block-end: calc(var(--font-size-24) + 6px);
+    overflow: visible;
+    position: relative;
     --color-header-background: none;
 
     &:has(h2:not(:empty)) { margin-block-end: calc(var(--font-size-24) + 12px); }
 
     h1, h2 {
-      position: absolute;
-      inset-inline: 0;
       color: var(--color-text-primary);
       font-family: var(--dnd5e-font-roboto-slab);
       font-weight: bold;
+      inset-inline: 0;
+      position: absolute;
       text-align: center;
       z-index: -1;
     }
     h1 {
-      inset-block-start: calc(var(--header-height) - 20px);
       font-size: calc(var(--font-size-24) * var(--font-size-scale, 1));
+      inset-block-start: calc(var(--header-height) - 20px);
     }
     h2 {
+      font-size: var(--font-size-16);
       inset-block-start: calc(var(--header-height) + var(--font-size-16));
       margin: 0;
-      font-size: var(--font-size-16);
       text-shadow: none;
     }
 
@@ -1120,16 +1096,16 @@
     .window-icon {
       --icon-size: 20px;
       --icon-fill: var(--color-text-secondary);
-      margin-right: auto;
       color: var(--icon-fill);
       font-size: calc(var(--icon-size) * .75);
+      margin-inline-end: auto;
     }
-    dnd5e-icon.window-icon { margin-block-start: 2px; }
+    dnd5e-icon.window-icon { margin-block-start: var(--dnd5e-spacer-2); }
     img.window-icon {
       block-size: calc(var(--icon-size) + 2px);
-      inline-size: calc(var(--icon-size) + 2px);
       border: var(--dnd5e-border-gold);
       border-radius: 4px;
+      inline-size: calc(var(--icon-size) + 2px);
     }
   }
 
@@ -1170,51 +1146,49 @@
     margin-block-end: unset;
 
     .window-title {
-      position: unset;
-      inset: unset;
-      text-align: unset;
       font-size: var(--font-size-13);
       font-weight: normal;
+      inset: unset;
+      position: unset;
+      text-align: unset;
     }
   }
 
-  &.hidden-title:not(.minimized) .window-header .window-title {
-    visibility: hidden;
-  }
+  &.hidden-title:not(.minimized) .window-header .window-title { visibility: hidden; }
 
   .window-content {
     background: transparent;
-    padding-block-start: 8px;
+    overflow-block: auto;
     padding-block-end: 14px;
+    padding-block-start: var(--dnd5e-spacer-8);
     padding-inline: 14px;
-    overflow-y: auto;
 
     > :is(section, fieldset) > .note {
       --note-color: var(--dnd5e-color-note-info);
-      position: relative;
-      margin-block-end: 0;
-      border-radius: 4px;
-      border: 1px solid var(--note-color);
-      padding-block: 8px;
-      padding-inline-start: 14px;
-      padding-inline-end: 10px;
       background: color-mix(in oklab, var(--note-color), transparent 80%);
+      border: 1px solid var(--note-color);
+      border-radius: 4px;
       font-size: var(--font-size-12);
+      margin-block-end: 0;
+      padding-block: var(--dnd5e-spacer-8);
+      padding-inline-end: var(--dnd5e-spacer-10);
+      padding-inline-start: 14px;
+      position: relative;
 
       &::before {
         --marker-size: 14px;
-        position: absolute;
-        width: var(--marker-size);
-        height: var(--marker-size);
-        border-radius: 100%;
-        inset-block: calc(50% - var(--marker-size) / 2);
-        inset-inline-start: calc(-1 * var(--marker-size) / 2);
         align-content: center;
         background: var(--note-color);
+        block-size: var(--marker-size);
+        border-radius: 100%;
         color: var(--dnd5e-color-parchment);
         font-family: var(--font-awesome);
         font-size: calc(var(--marker-size) * .75);
         font-weight: bold;
+        inline-size: var(--marker-size);
+        inset-block: calc(50% - var(--marker-size) / 2);
+        inset-inline-start: calc(-1 * var(--marker-size) / 2);
+        position: absolute;
         text-align: center;
       }
       &.info::before { content: "\f129"; }
@@ -1228,46 +1202,46 @@
   &:where(:not(.minimized)) .window-content, .window-content > .column-container {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
   }
 
-  &:not(.titlebar) .window-content { margin-block-start: -8px; }
+  &:not(.titlebar) .window-content { margin-block-start: calc(var(--dnd5e-spacer-8) * -1); }
 
   /* Tabs */
   .sheet-tabs {
+    align-items: start;
+    border: none;
     font-family: var(--dnd5e-font-roboto);
     font-size: var(--font-size-13);
     font-weight: bold;
+    margin: 0 0 var(--dnd5e-spacer-8);
     text-transform: uppercase;
-    align-items: start;
-    border: none;
-    margin: 0 0 8px;
 
     [data-tab] {
-      flex: 1;
-      padding: 0;
-      line-height: 1;
       color: var(--color-text-secondary);
+      flex: 1;
+      line-height: 1;
+      padding: 0;
 
-      label { padding-bottom: 1px; }
+      label { padding-block-end: 1px; }
 
       &.active {
         color: var(--color-text-primary);
         text-shadow: none;
-        label, span { border-bottom: 3px solid var(--dnd5e-color-gold); }
+        label, span { border-block-end: 3px solid var(--dnd5e-color-gold); }
       }
     }
 
     &.nested-tabs {
+      margin-block-end: 17px;
       position: relative;
-      margin-bottom: 17px;
 
       &::after {
-        content: "";
-        position: absolute;
-        inset: auto 0 -14px 0;
-        height: 1px;
         background: linear-gradient(to right, transparent, var(--dnd5e-color-gold), transparent);
+        block-size: 1px;
+        content: "";
+        inset: auto 0 -14px 0;
+        position: absolute;
       }
     }
   }
@@ -1275,18 +1249,21 @@
   .tab[data-tab] {
     &.active { display: flex; }
     flex-direction: column;
-    gap: 8px;
+    gap: var(--dnd5e-spacer-8);
   }
 }
 
-/* ---------------------------------- */
-/*  Dialogs                           */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Dialogs                                     */
+/* -------------------------------------------- */
 
 dialog.dnd5e2 {
   &.application {
+    // height: fit-content (from dialog UA) + flex: 1 on children behaves badly in Safari.
+    block-size: auto;
     margin: 0;
     padding: 0;
+    &:modal { inset-block-end: auto; } // Unset UA modal styles. Required if we have height: true.
   }
 
   &.dialog > .window-header .window-title { visibility: hidden; }
@@ -1299,71 +1276,65 @@ dialog.dnd5e2 {
   }
 }
 
-// height: fit-content (from dialog UA) + flex: 1 on children behaves badly in Safari.
-dialog.dnd5e2.application {
-  height: auto;
-  &:modal { inset-block-end: auto; } // Unset UA modal styles. Required if we have height: true.
-}
-
-/* ---------------------------------- */
-/*  Skill Configuration Dialog        */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Skill Configuration Dialog                  */
+/* -------------------------------------------- */
 
 .dnd5e2.config-sheet.skills {
-  [data-application-part="traits"].card {
+  [data-application-part=traits].card {
     display: block;
-    padding: 6px 10px;
+    padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-10);
   }
 
   .skills-list {
     --skill-rows: 9;
-    gap: 0;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1px), 0 calc(100% - 1px));
+    gap: 0;
     grid-auto-flow: column;
     grid-template-rows: repeat(var(--skill-rows), auto);
   }
 
   .skill-row {
-    display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px;
-    margin-bottom: 0;
-    border-bottom: var(--dnd5e-border-dotted);
+    border-block-end: var(--dnd5e-border-dotted);
+    display: flex;
+    gap: var(--dnd5e-spacer-8);
+    margin-block-end: 0;
+    padding: var(--dnd5e-spacer-6);
 
     .name {
-      font-size: var(--font-size-14);
-      font-family: var(--dnd5e-font-roboto-condensed);
       flex: 1;
+      font-family: var(--dnd5e-font-roboto-condensed);
+      font-size: var(--font-size-14);
     }
 
     .bonus {
-      width: 20px;
-      text-align: center;
       font-size: var(--font-size-14);
       font-weight: bold;
+      inline-size: 20px;
+      text-align: center;
     }
 
     .sign { color: var(--color-text-tertiary); }
   }
 }
 
-/* ---------------------------------- */
-/*  Roll Configuration Dialog         */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Roll Configuration Dialog                   */
+/* -------------------------------------------- */
 
 .dnd5e2.application.roll-configuration {
   .rolls {
     .dice {
-      margin-top: 6px;
       display: flex;
+      gap: var(--dnd5e-spacer-8);
       justify-content: center;
-      gap: 8px;
+      margin-block-start: var(--dnd5e-spacer-6);
 
       li {
+        align-items: center;
         display: flex;
         flex-direction: column;
-        align-items: center;
       }
 
       dnd5e-icon {
@@ -1372,25 +1343,25 @@ dialog.dnd5e2.application {
       }
 
       .label {
-        display: block;
-        width: 50%;
-        text-align: center;
-        margin-top: -6px;
-        color: var(--dnd5e-color-gold);
-        padding: 2px 0;
         background: var(--dnd5e-color-black);
         border-radius: 3px;
+        color: var(--dnd5e-color-gold);
+        display: block;
+        inline-size: 50%;
+        margin-block-start: calc(var(--dnd5e-spacer-6) * -1);
+        padding: var(--dnd5e-spacer-2) 0;
+        text-align: center;
       }
     }
 
     .formulas {
-      padding: 6px;
+      padding: var(--dnd5e-spacer-6);
 
       li {
         .formula-line {
+          align-items: center;
           display: flex;
           justify-content: space-between;
-          align-items: center;
         }
       }
 
@@ -1402,53 +1373,51 @@ dialog.dnd5e2.application {
       .label {
         --icon-size: 20px;
         --icon-fill: var(--activity-icon-color);
+        align-items: center;
+        color: var(--color-text-secondary);
 
         display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--color-text-secondary);
-        font-style: italic;
         font-size: var(--font-size-12);
+        font-style: italic;
+        gap: var(--dnd5e-spacer-8);
       }
     }
   }
 
-  .dialog-buttons {
-    gap: 6px;
-  }
+  .dialog-buttons { gap: var(--dnd5e-spacer-6); }
 }
 
-/* ---------------------------------- */
-/*  Config Sheets                     */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Config Sheets                               */
+/* -------------------------------------------- */
 
 .dnd5e2.config-sheet {
   .window-content {
-    > section:is(.flexcol, .flexrow) { gap: 12px; }
+    > section:is(.flexcol, .flexrow) { gap: var(--dnd5e-spacer-12); }
     .final-value {
       font-size: var(--font-size-32);
       text-align: center;
     }
     .form-group {
-      .plusSign, .minusSign {
+      .plus-sign, .minus-sign {
         flex: 0 0 1.5em;
         font-size: var(--font-size-16);
         text-align: center;
       }
-      .integer { padding-inline-start: 4px; }
+      .integer { padding-inline-start: var(--dnd5e-spacer-4); }
     }
   }
   fieldset > .header {
-    margin-inline: -10px;
-    padding-block: 3px 2px;
-    padding-inline: 10px;
     border-radius: 0;
+    margin-inline: calc(var(--dnd5e-spacer-10) * -1);
+    padding-block: 3px var(--dnd5e-spacer-2);
+    padding-inline: var(--dnd5e-spacer-10);
   }
 }
 
-/* ---------------------------------- */
-/*  Armor Class Config Sheet          */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Armor Class Config Sheet                    */
+/* -------------------------------------------- */
 
 .dnd5e2.armor-class.config-sheet {
   .equipped {
@@ -1467,14 +1436,14 @@ dialog.dnd5e2.application {
       &:nth-child(odd) { background: var(--dnd5e-color-table-row-odd); }
     }
     .name {
-      grid-column: name;
-      display: flex;
       align-items: center;
-      gap: 6px;
+      display: flex;
+      gap: var(--dnd5e-spacer-6);
+      grid-column: name;
       .gold-icon {
+        block-size: 32px;
         flex: 0 0 32px;
-        width: 32px;
-        height: 32px;
+        inline-size: 32px;
       }
       .content-link > i { display: none; }
     }
@@ -1486,58 +1455,58 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Creature Type Config Sheet        */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Creature Type Config Sheet                  */
+/* -------------------------------------------- */
 
 .dnd5e2.creature-type.config-sheet {
-  .card { padding: 6px 10px; }
+  .card { padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-10); }
   .final-value { font-size: var(--font-size-24); }
 
   .types-list {
     --type-rows: 8;
-    gap: 0;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1px), 0 calc(100% - 1px));
+    gap: 0;
     grid-auto-flow: column;
     grid-template-rows: repeat(var(--type-rows), auto);
   }
 
   .type-row {
-    display: flex;
     align-items: center;
-    gap: 8px;
-    margin-block-end: 0;
     border-block-end: var(--dnd5e-border-dotted);
+    display: flex;
+    gap: var(--dnd5e-spacer-8);
+    margin-block-end: 0;
     padding: 0;
     label {
       display: flex;
       justify-content: space-between;
-      padding: 6px 10px;
+      padding: var(--dnd5e-spacer-6) var(--dnd5e-spacer-10);
       &:hover {
-        cursor: var(--cursor-pointer);
         background: var(--radio-list-hover);
+        cursor: var(--cursor-pointer);
       }
     }
     &.custom label {
       padding-block: 0;
-      padding-inline: 6px 10px;
+      padding-inline: var(--dnd5e-spacer-6) var(--dnd5e-spacer-10);
     }
-    label, input[type="text"] {
-      font-size: var(--font-size-14);
-      font-family: var(--dnd5e-font-roboto-condensed);
+    label, input[type=text] {
       flex: 1;
+      font-family: var(--dnd5e-font-roboto-condensed);
+      font-size: var(--font-size-14);
     }
-    input[type="radio"] { margin-block-end: 4px; }
-    input[type="text"] { padding: 6px; }
+    input[type=radio] { margin-block-end: var(--dnd5e-spacer-4); }
+    input[type=text] { padding: var(--dnd5e-spacer-6); }
   }
 }
 
-/* ---------------------------------- */
-/*  Hit Dice Config Sheet             */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Hit Dice Config Sheet                       */
+/* -------------------------------------------- */
 
 .dnd5e2.hit-dice.config-sheet {
-  fieldset { padding-block: 8px; }
+  fieldset { padding-block: var(--dnd5e-spacer-8); }
   .form-group {
     .separator { flex: 0; }
     .max {
@@ -1546,15 +1515,15 @@ dialog.dnd5e2.application {
     }
     &:not(:last-of-type) {
       border-block-end: var(--dnd5e-border-dotted);
-      padding-block-end: 4px;
+      padding-block-end: var(--dnd5e-spacer-4);
     }
   }
   input:invalid { outline: 1px solid var(--dnd5e-color-failure); }
 }
 
-/* ---------------------------------- */
-/*  Hit Points Config Sheet           */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Hit Points Config Sheet                     */
+/* -------------------------------------------- */
 
 .dnd5e2.hit-points.config-sheet {
   .multiplier {
@@ -1568,53 +1537,53 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Habitat Config Sheet              */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Habitat Config Sheet                        */
+/* -------------------------------------------- */
 
 .dnd5e2.habitat-config {
   .form-grid {
     --rows: 7;
-    gap: 0;
     clip-path: polygon(0 1px, 100% 1px, 100% 100%, 0 100%);
+    gap: 0;
     grid-auto-flow: column;
     grid-template-rows: repeat(var(--rows), auto);
 
     li {
+      border-block-start: var(--dnd5e-border-dotted);
       margin: 0;
-      border-top: var(--dnd5e-border-dotted);
-      padding-left: 10px;
+      padding-inline-start: var(--dnd5e-spacer-10);
 
       &.subtypes {
         border: none;
+        margin-block-start: -1px;
+        padding-inline-start: 28px;
         position: relative;
-        padding-left: 28px;
-        margin-top: -1px;
 
         &::before {
+          color: var(--color-text-secondary);
           content: "┗";
-          position: absolute;
-          top: 8px;
-          left: 10px;
           font-size: var(--font-size-10);
           font-weight: bold;
-          color: var(--color-text-secondary);
+          inset-block-start: 8px;
+          inset-inline-start: 10px;
+          position: absolute;
         }
       }
 
       input {
-        font-size: var(--font-size-13);
         font-family: var(--dnd5e-font-roboto-condensed);
-        padding: 4px;
+        font-size: var(--font-size-13);
+        padding: var(--dnd5e-spacer-4);
       }
     }
   }
 
   label.checkbox {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
+    display: flex;
     font-size: var(--font-size-13);
+    justify-content: space-between;
 
     > span { line-height: 2; }
   }
@@ -1622,9 +1591,9 @@ dialog.dnd5e2.application {
   fieldset > input { flex-shrink: 0; }
 }
 
-/* ---------------------------------- */
-/*  Transform Dialog                  */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Transform Dialog                            */
+/* -------------------------------------------- */
 
 .dnd5e2.transformation {
   --section-gap: 8px;
@@ -1633,50 +1602,50 @@ dialog.dnd5e2.application {
     display: grid;
     gap: var(--section-gap);
   }
-  [data-application-part="details"] {
-    display: flex;
-    gap: 12px;
+  [data-application-part=details] {
     align-items: center;
-    justify-content: center;
+    display: flex;
     font-size: var(--font-size-18);
+    gap: var(--dnd5e-spacer-12);
+    justify-content: center;
     --icon-fill: var(--activity-icon-color);
 
     > div {
-      display: flex;
-      gap: 12px;
       align-items: center;
+      display: flex;
+      gap: var(--dnd5e-spacer-12);
 
       &.source { flex-direction: row-reverse; }
       img {
         block-size: 48px;
-        inline-size: 48px;
         border: none;
+        inline-size: 48px;
       }
     }
   }
-  [data-container-id="settings-area"] {
+  [data-container-id=settings-area] {
     display: grid;
-    grid-template-columns: [presets] 200px [settings] auto;
     gap: var(--section-gap);
+    grid-template-columns: [presets] 200px [settings] auto;
   }
-  [data-application-part="presets"] {
+  [data-application-part=presets] {
     button {
       display: grid;
       grid-template-columns: 30px 1fr;
       span { text-align: start; }
-      &[aria-pressed="true"] {
+      &[aria-pressed=true] {
         --button-background-color: var(--button-toggle-depressed-color);
         box-shadow: inset 0 0 8px var(--dnd5e-shadow-15);
       }
     }
   }
-  [data-application-part="settings"] {
+  [data-application-part=settings] {
     display: grid;
+    gap: var(--section-gap);
     grid-template-areas:
       "keep merge"
       "keep effects"
       "keep others";
-    gap: var(--section-gap);
     .category-effects { grid-area: effects; }
     .category-keep { grid-area: keep; }
     .category-merge { grid-area: merge; }
@@ -1684,15 +1653,15 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Treasure Config Sheet             */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Treasure Config Sheet                       */
+/* -------------------------------------------- */
 
 .dnd5e2.treasure-config {
   label.checkbox {
-    font-size: var(--font-size-13);
-    display: flex;
     align-items: center;
+    display: flex;
+    font-size: var(--font-size-13);
     justify-content: space-between;
 
     > span { line-height: 2; }
@@ -1700,30 +1669,30 @@ dialog.dnd5e2.application {
 
   li {
     margin: 0;
-    &:not(:last-child) { border-bottom: var(--dnd5e-border-dotted); }
+    &:not(:last-child) { border-block-end: var(--dnd5e-border-dotted); }
   }
 }
 
-/* ---------------------------------- */
-/*  Traits Config Sheet               */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Traits Config Sheet                         */
+/* -------------------------------------------- */
 
 .dnd5e2.trait-selector {
-  [data-application-part="traits"] { gap: 12px; }
-  &:not(.trait-columns) [data-application-part="traits"] {
+  [data-application-part=traits] { gap: var(--dnd5e-spacer-12); }
+  &:not(.trait-columns) [data-application-part=traits] {
+    align-items: flex-start;
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
     fieldset.traits { flex: 1 1 40%; }
     fieldset:not(.traits) { flex: 1 0 100%; }
   }
-  &.trait-columns [data-application-part="traits"] {
+  &.trait-columns [data-application-part=traits] {
     column-count: 2;
-    .traits:not(:last-of-type) { margin-block-end: 12px; }
+    .traits:not(:last-of-type) { margin-block-end: var(--dnd5e-spacer-12); }
   }
 
   @supports (display: grid-lanes) {
-    &:not(.trait-columns) [data-application-part="traits"] {
+    &:not(.trait-columns) [data-application-part=traits] {
       display: grid-lanes;
       grid-template-columns: 1fr 1fr;
       fieldset:not(.traits) { grid-column: 1 / -1; }
@@ -1732,10 +1701,10 @@ dialog.dnd5e2.application {
 
   .traits {
     --checkbox-size: 16px;
+    break-inside: avoid-column;
     display: inline-grid;
     grid-template-columns: [name] 2fr [proficiency] 1fr;
-    width: 100%;
-    break-inside: avoid-column;
+    inline-size: 100%;
 
     > .hint { grid-column: 1 / -1; }
     .header, ol, li {
@@ -1745,69 +1714,69 @@ dialog.dnd5e2.application {
     }
     .name { grid-column: name; }
     .trait-list {
-      gap: 4px;
-      li ol.trait-list { margin-left: 1.5em; }
+      gap: var(--dnd5e-spacer-4);
+      li ol.trait-list { margin-inline-start: 1.5em; }
       .category > label { font-weight: bold; }
     }
     .proficiency {
-      grid-column: proficiency;
-      display: flex;
-      justify-content: end;
       align-items: center;
+      display: flex;
+      grid-column: proficiency;
+      justify-content: end;
     }
     li {
       align-items: center;
       &:not(:last-of-type) {
-        border-bottom: var(--dnd5e-border-dotted);
-        padding-bottom: 4px;
+        border-block-end: var(--dnd5e-border-dotted);
+        padding-block-end: var(--dnd5e-spacer-4);
       }
-      &.category { gap: 4px; }
+      &.category { gap: var(--dnd5e-spacer-4); }
       li {
+        margin: 0 0 var(--dnd5e-spacer-4) 0;
         position: relative;
-        margin: 0 0 4px 0;
         &::before {
+          color: var(--color-text-secondary);
           content: "┗";
-          position: absolute;
-          left: -1.8em;
           font-size: var(--font-size-10);
           font-weight: bold;
-          top: 3px;
-          color: var(--color-text-secondary);
+          inset-block-start: 3px;
+          inset-inline-start: -1.8em;
+          position: absolute;
         }
       }
     }
   }
 }
 
-/* ---------------------------------- */
+/* -------------------------------------------- */
 
 .dnd5e2.tools.trait-selector {
   .traits {
     grid-template-columns: [proficiency] 15px [name] 1fr [bonus] 20px [config] 20px;
     li {
       padding-block-start: 1px;
-      &:not(:last-of-type) { padding-block-end: 4px; }
+      &:not(:last-of-type) { padding-block-end: var(--dnd5e-spacer-4); }
     }
     .bonus { grid-column: bonus; }
   }
 }
 
-/* ---------------------------------- */
+/* -------------------------------------------- */
 
 .dnd5e2.weapons.trait-selector {
   .traits {
     grid-template-columns: [name] 2fr [proficiency] 1fr [mastery] 1fr;
-    .header .proficiency i { margin-right: 2px; }
+    .header .proficiency i { margin-inline-end: var(--dnd5e-spacer-2); }
     .mastery {
-      grid-column: mastery;
-      display: flex;
-      justify-content: center;
       align-items: center;
+      display: flex;
+      grid-column: mastery;
+      justify-content: center;
     }
   }
 }
 
-/* ---------------------------------- */
+/* -------------------------------------------- */
 
 .dnd5e2.damages-config.trait-selector {
   .traits {
@@ -1820,8 +1789,8 @@ dialog.dnd5e2.application {
 
       > i {
         font-family: var(--font-awesome);
-        font-weight: bold;
         font-style: normal;
+        font-weight: bold;
 
         &.ada::before { content: "\f132"; }
         &.mgc::before { content: "\f72b"; }
@@ -1834,37 +1803,37 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Request Dialog                    */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Request Dialog                              */
+/* -------------------------------------------- */
 
 .party-request {
-  .recipients { gap: 4px; }
+  .recipients { gap: var(--dnd5e-spacer-4); }
   .recipient {
     align-items: center;
-    gap: 4px;
+    gap: var(--dnd5e-spacer-4);
 
     label { display: contents; }
     .name { flex: 2; }
   }
 }
 
-/* ---------------------------------- */
-/*  Rest Dialogs                      */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Rest Dialogs                                */
+/* -------------------------------------------- */
 
 .rest.application {
-  .window-content > section.flexcol { gap: 12px; }
-  [data-action="rollHitDie"] { flex: 0; }
+  .window-content > section.flexcol { gap: var(--dnd5e-spacer-12); }
+  [data-action=rollHitDie] { flex: 0; }
 
   .bar.hit-points {
-    margin: 4px 0 0 -4px;
+    margin: var(--dnd5e-spacer-4) 0 0 calc(var(--dnd5e-spacer-4) * -1);
 
     .meter:not(.full)::before { border-radius: 2px 0 0 2px; }
 
     .progress-potential-min, .progress-potential-max {
-      position: absolute;
       inset-block: 1px;
+      position: absolute;
     }
 
     .progress-potential-min { background: var(--dnd5e-color-hp-2); }
@@ -1872,33 +1841,42 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Create Document Dialog            */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Effect Source Dialog                        */
+/* -------------------------------------------- */
+
+.effect-source-dialog {
+  fieldset ul { margin: 0; }
+  .window-content > section.flexcol { gap: var(--dnd5e-spacer-12); }
+}
+
+/* -------------------------------------------- */
+/*  Create Document Dialog                      */
+/* -------------------------------------------- */
 
 .dnd5e2.create-document {
   &:not(.minimized) .window-header {
     margin-block-end: 0;
     .window-title { display: none; }
   }
-  .window-content header { padding: 0 .5rem; }
-  [data-application-part="content"] { display: contents; }
+  .window-content header { padding: 0 var(--dnd5e-spacer-8); }
+  [data-application-part=content] { display: contents; }
 
   .document-name {
-    font-family: var(--dnd5e-font-roboto-slab);
-    font-weight: bold;
-    font-size: var(--font-size-24);
-    text-align: center;
     background: none;
+    font-family: var(--dnd5e-font-roboto-slab);
+    font-size: var(--font-size-24);
+    font-weight: bold;
+    text-align: center;
 
     &:enabled:is(:hover, :focus, :focus-visible) { box-shadow: none; }
   }
 
   ol {
-    padding: .25rem .5rem;
+    padding: var(--dnd5e-spacer-4) var(--dnd5e-spacer-8);
 
     li {
-      border-bottom: var(--dnd5e-border-dotted);
+      border-block-end: var(--dnd5e-border-dotted);
 
       &:has(input:enabled):hover { background: var(--radio-list-hover); }
       &:has(input:disabled) { opacity: .5; }
@@ -1906,39 +1884,39 @@ dialog.dnd5e2.application {
     }
 
     label {
-      padding: 4px 8px;
-      display: flex;
       align-items: center;
-      gap: 1rem;
       cursor: var(--cursor-pointer);
+      display: flex;
+      gap: var(--dnd5e-spacer-16);
+      padding: var(--dnd5e-spacer-4) var(--dnd5e-spacer-8);
 
       > span {
         flex: 1;
         font-family: var(--dnd5e-font-roboto-slab);
-        font-weight: bold;
         font-size: var(--font-size-14);
+        font-weight: bold;
       }
     }
 
     dnd5e-icon, img {
       --icon-fill: var(--color-text-primary);
       --icon-size: 32px;
-      width: 32px;
-      height: 32px;
+      block-size: 32px;
       display: block;
+      inline-size: 32px;
     }
     img {
+      border: none;
       object-fit: contain;
       object-position: center;
-      border: none;
     }
   }
 
   select {
-    border: 1px solid var(--color-border-light-2);
     background: var(--dnd5e-background-10);
-    padding: 0 .5rem;
+    border: 1px solid var(--color-border-light-2);
     flex: none;
+    padding: 0 var(--dnd5e-spacer-8);
   }
 
   .form-footer {
@@ -1947,21 +1925,19 @@ dialog.dnd5e2.application {
       flex: 1;
       min-block-size: 28px;
     }
-    button {
-      flex: 1 0 50%;
-    }
+    button { flex: 1 0 50%; }
   }
 }
 
-/* ---------------------------------- */
-/*  Active Effects Pane               */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Active Effects Pane                         */
+/* -------------------------------------------- */
 
 .dnd5e2 .effects-element {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  overflow-y: unset;
+  gap: var(--dnd5e-sheet-section-gap);
+  overflow-block: unset;
 
   .effects-list { flex-grow: 1; }
 
@@ -1971,22 +1947,22 @@ dialog.dnd5e2.application {
   }
 
   .conditions-list {
+    clip-path: polygon(0 0, calc(100% - 1px) 0, calc(100% - 1px) calc(100% - 1px), 0 calc(100% - 1px));
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-    clip-path: polygon(0 0, calc(100% - 1px) 0, calc(100% - 1px) calc(100% - 1px), 0 calc(100% - 1px));
     --icon-size: 18px;
 
     .condition {
-      display: flex;
-      gap: .5rem;
-      padding: .5625rem .75rem;
       align-items: center;
-      cursor: var(--cursor-pointer);
-      border: none;
-      border-bottom: var(--border-style);
-      border-right: var(--border-style);
-      color: var(--color-text-tertiary);
       background: unset;
+      border: none;
+      border-block-end: var(--border-style);
+      border-inline-end: var(--border-style);
+      color: var(--color-text-tertiary);
+      cursor: var(--cursor-pointer);
+      display: flex;
+      gap: var(--dnd5e-spacer-8);
+      padding: .5625rem var(--dnd5e-spacer-12);
       --icon-fill: var(--color-text-tertiary);
       --icon-stroke: var(--dnd5e-color-card);
 
@@ -2001,8 +1977,8 @@ dialog.dnd5e2.application {
       > i {
         --content-link-icon-color: currentcolor;
         font-size: unset;
-        margin: 0;
         line-height: normal;
+        margin: 0;
       }
 
       .name-stacked {
@@ -2019,11 +1995,20 @@ dialog.dnd5e2.application {
       }
     }
   }
+
+  .condition, .item {
+    transition: background 250ms ease, box-shadow 250ms ease;
+
+    &.highlighted {
+      background: var(--dnd5e-condition-hover);
+      box-shadow: inset 3px 0 var(--dnd5e-color-gold);
+    }
+  }
 }
 
-/* ---------------------------------- */
-/*  Collapsible Content               */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Collapsible Content                         */
+/* -------------------------------------------- */
 
 .dnd5e2 .collapsible, .collapsible.dnd5e2-collapsible {
   .fa-caret-down { transition: transform 250ms ease; }
@@ -2050,9 +2035,9 @@ dialog.dnd5e2.application {
   }
 }
 
-/* ---------------------------------- */
-/*  Combat Tracker                    */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Combat Tracker                              */
+/* -------------------------------------------- */
 
 .combat-sidebar {
   .combatant-group {
@@ -2067,8 +2052,8 @@ dialog.dnd5e2.application {
     .group-children { padding: 0; }
     .group-header { cursor: var(--cursor-pointer); }
     .group-numbers {
-      flex: 0 0 20px;
       color: var(--color-text-light-5);
+      flex: 0 0 20px;
       font-size: var(--font-size-12);
       line-height: 20px;
     }
@@ -2080,31 +2065,24 @@ dialog.dnd5e2.application {
 
 .dnd5e2 .context { pointer-events: none; }
 
-/* ---------------------------------- */
-/*  ProseMirror                       */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  ProseMirror                                 */
+/* -------------------------------------------- */
 
 #prosemirror-dropdown {
-  --dropdown-background: var(--dnd5e-color-card);
+  --dropdown-background: light-dark(var(--dnd5e-color-card), var(--dnd5e-color-blue-gray-2));
   --dropdown-border: transparent;
-  --color-control-hover: var(--dnd5e-color-parchment);
+  --color-control-hover: light-dark(var(--dnd5e-color-parchment), var(--dnd5e-color-blue-gray-3));
 
   ul { box-shadow: 0 3px 6px var(--dnd5e-shadow-45); }
-  li.divider { border-color: #ddd; }
+  li.divider { border-color: light-dark(#ddd, var(--dnd5e-color-blue-gray-3)); }
 
-  ul:has(> li[data-action^="dnd5e-"]):not(:has(> li > ul)) {
-    max-height: 50vh;
+  ul:has(> li[data-action^=dnd5e-]):not(:has(> li > ul)) {
+    max-block-size: 50vb;
     overflow: hidden auto;
   }
 
-  &.theme-dark {
-    --dropdown-background: var(--dnd5e-color-blue-gray-2);
-    --dropdown-border: transparent;
-    --color-control-hover: var(--dnd5e-color-blue-gray-3);
-    color: var(--color-text-light-6);
-
-    li.divider { border-color: var(--dnd5e-color-blue-gray-3); }
-  }
+  &.theme-dark { color: var(--color-text-light-6); }
 }
 
 :is(.dnd5e2, .dnd5e2-journal) .prosemirror menu {
@@ -2114,46 +2092,44 @@ dialog.dnd5e2.application {
   }
 
   button {
-    text-transform: unset;
-    width: unset;
+    background: transparent;
+    block-size: ~"min(var(--menu-height), var(--menu-button-height, 100px))";
+    border: none;
     box-shadow: none;
     font-family: var(--font-primary);
     font-size: var(--font-size-14);
     font-weight: normal;
-    height: ~"min(var(--menu-height), var(--menu-button-height, 100px))";
+    gap: var(--dnd5e-spacer-8);
+    inline-size: unset;
     line-height: ~"min(var(--menu-height), var(--menu-button-height, 100px))";
-    min-height: unset;
-    background: transparent;
-    border: none;
-    padding: 0 5px;
     margin: 0;
-    gap: 8px;
+    min-block-size: unset;
+    padding: 0 5px;
+    text-transform: unset;
 
     &:hover, &.active {
-      box-shadow: none;
       background: var(--color-hover-bg);
+      box-shadow: none;
       color: var(--color-form-label-hover);
     }
   }
 }
 
-/* ---------------------------------- */
-/*  Keybindings                       */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Keybindings                                 */
+/* -------------------------------------------- */
 
-#keybindings [data-tab="system"] .control.conflicts { display: none; }
+#keybindings [data-tab=system] .control.conflicts { display: none; }
 
-/* ---------------------------------- */
-/*  Token HUD                         */
-/* ---------------------------------- */
+/* -------------------------------------------- */
+/*  Token HUD                                   */
+/* -------------------------------------------- */
 
 #token-hud .status-effects {
-  width: max-content;
   grid-template-columns: repeat(5, 25px);
+  inline-size: max-content;
 
-  .effect-control.active:not(.overlay) {
-    border: 1px solid green;
-  }
+  .effect-control.active:not(.overlay) { border: 1px solid green; }
 }
 
 /* -------------------------------------------- */
@@ -2161,7 +2137,7 @@ dialog.dnd5e2.application {
 /* -------------------------------------------- */
 
 .token-config .sense-sync-notice a {
+  cursor: var(--cursor-pointer);
   text-decoration: underline currentcolor;
   text-underline-offset: 2px;
-  cursor: var(--cursor-pointer);
 }

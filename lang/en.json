@@ -97,6 +97,43 @@
 "DND5E.AbbreviationSR": "SR",
 
 "DND5E.ABILITY": {
+  "Assignment": {
+    "Action": {
+      "ChooseAnotherMethod": "Choose Another Method",
+      "DecreaseScore": "Decrease Score",
+      "FinalizeScores": "Finalize Scores",
+      "IncreaseScore": "Increase Score",
+      "SelectMethod": "Select {method}"
+    },
+    "PointCost": {
+      "Hint": "You have {points} points to spend on your ability scores.",
+      "Label": "Point Cost",
+      "Maximum": "Maximum",
+      "Points": {
+        "one": "{number} point",
+        "other": "{number} points"
+      },
+      "Table": {
+        "Caption": "Ability Score Point Costs",
+        "Cost": "Cost",
+        "Score": "Score"
+      }
+    },
+    "RandomGeneration": {
+      "Hint": "Roll {formula} and record the total {count} times.",
+      "Label": "Random Generation",
+      "MessageFlavor": "Ability Score Rolls"
+    },
+    "ScoringMethods": {
+      "Hint": "Determine your ability scores by using one of the following three methods. Your DM might prefer you to use a particular one.",
+      "Title": "Scoring Methods"
+    },
+    "StandardArray": {
+      "Hint": "Use the following {count} scores for your abilities: {array}.",
+      "Label": "Standard Array"
+    },
+    "Title": "Determine Ability Scores"
+  },
   "Configure": {
     "AttackLabel": "{ability} Attack",
     "CheckLabel": "{ability} Check",
@@ -261,6 +298,9 @@
     "Action": {
       "Header": "Actions",
       "Label": "Action"
+    },
+    "AnyRest": {
+      "Label": "End of a Short or Long Rest"
     },
     "BonusAction": {
       "Header": "Bonus Actions",
@@ -1700,9 +1740,16 @@
   "LeftClick": "Left Click",
   "LockHint": "Middle-click to lock",
   "MiddleClick": "Middle Click",
+  "MoreControls": "More controls",
   "Name": "Enable Control Hints",
+  "SkipDialogsHint": "Hold <kbd>{key}</kbd> to skip dialogs",
   "Activity": {
-    "FastForwardHint": "<kbd>Shift</kbd> + <left-click> the item to skip this dialog"
+    "FastForwardHint": "<kbd>{key}</kbd> + <left-click> the activity to skip dialogs"
+  },
+  "Key": {
+    "Alt": "Alt",
+    "Control": "Control",
+    "Shift": "Shift"
   }
 },
 "DND5E.Challenge": "Challenge",
@@ -1744,11 +1791,26 @@
   },
   "Activities": "Activities",
   "Button": {
-    "rollAttack": "Attack",
-    "rollCheck": "Ability Check",
-    "rollDamage": "Damage",
-    "rollFormula": "Roll",
-    "rollSave": "Saving Throw"
+    "rollAttack": {
+      "Full": "Attack",
+      "Short": "Attack"
+    },
+    "rollCheck": {
+      "Full": "Ability Check",
+      "Short": "Check"
+    },
+    "rollDamage": {
+      "Full": "Damage",
+      "Short": "Damage"
+    },
+    "rollFormula": {
+      "Full": "Roll",
+      "Short": "Roll"
+    },
+    "rollSave": {
+      "Full": "Saving Throw",
+      "Short": "Save"
+    }
   },
   "Deltas": {
     "Created": "Item Created",
@@ -1767,6 +1829,7 @@
   },
   "Row": {
     "Actions": "Item actions",
+    "Additional": "Additional actions",
     "Items": "Items",
     "Properties": "Item properties",
     "Roll": "Die roll",
@@ -1982,7 +2045,10 @@
 "DND5E.CONCENTRATION": {
   "Abbreviation": "C",
   "Action": {
-    "Break": "Break Concentration",
+    "Break": {
+      "Full": "Break Concentration",
+      "Short": "Break"
+    },
     "End": "End Concentration"
   },
   "Description": "You are maintaining concentration on the effects of the '{name}' {type}.",
@@ -2203,10 +2269,16 @@
     }
   },
   "Action": {
-    "ConsumeResource": "Consume Resource",
+    "ConsumeResource": {
+      "Full": "Consume Resource",
+      "Short": "Consume"
+    },
     "Create": "Create Consumption Target",
     "Delete": "Delete Consumption Target",
-    "RefundResource": "Refund Resource"
+    "RefundResource": {
+      "Full": "Refund Resource",
+      "Short": "Refund"
+    }
   },
   "Empty": "No associated consumption. Use the <i class=\"fas fa-plus\"></i> button above to add consumption targets.",
   "Scaling": {
@@ -2469,6 +2541,8 @@
   },
   "Resistance": {
     "Falling": "Falling",
+    "Magical": "Magical",
+    "Spells": "Spells",
     "UniqueCategory": "Unique Types"
   },
   "Scaling": {
@@ -2493,7 +2567,8 @@
     "Radiant": "Radiant",
     "Slashing": "Slashing",
     "Thunder": "Thunder"
-  }
+  },
+  "Types": "Damage Types"
 },
 
 "DND5E.Damage": "Damage",
@@ -2529,7 +2604,6 @@
 "DND5E.DamageRoll": "Damage Roll",
 "DND5E.DamageThreshold": "Damage Threshold",
 "DND5E.DamageType": "Damage Type",
-"DND5E.DamageTypes": "Damage Types",
 
 "DND5E.Dawn": "Dawn",
 "DND5E.Day": "Day",
@@ -2549,7 +2623,7 @@
 "DND5E.DeathSaveFailures": "Failures",
 "DND5E.DeathSaveRoll": "Roll a Death Saving Throw",
 "DND5E.DeathSavingThrow": "Death Saving Throw",
-"DND5E.DeathSaveUnnecessary": "You do not need to roll death saves because you have a positive number of hit points or have already reached 3 successes or failures.",
+"DND5E.DeathSaveUnnecessary": "You do not need to roll death saves because you have a positive number of hit points or have already reached the required successes or failures.",
 
 "DND5E.DEATH": {
   "FIELDS": {
@@ -2565,9 +2639,9 @@
     }
   },
   "Outcome": {
-    "death": "{name} has died with 3 death save failures!",
+    "death": "{name} has died with {failures} death save failures!",
     "revive": "{name} critically succeeded on a death saving throw and has regained 1 Hit Point!",
-    "stable": "{name} has survived with 3 death save successes and is now stable!"
+    "stable": "{name} has survived with {successes} death save successes and is now stable!"
   }
 },
 
@@ -2733,34 +2807,47 @@
       "D20": "D20 Tests",
       "Damage": "Damage Rolls",
       "Healing": "Healing Rolls",
+      "HitPointDice": "Hit Point Dice Rolls",
       "Save": "Saving Throws"
     },
     "Label": "Change",
     "Title": "{effect} Change #{number}",
     "Type": {
       "Advantage": {
+        "Hint": "Add a source of advantage or disadvantage for a d20 roll.",
         "Label": "Advantage Mode"
       },
       "Bonus": {
+        "Hint": "Add a bonus to a roll.",
         "Label": "Bonus"
       },
       "DowngradeImmunityResistance": {
+        "Hint": "When applying damage, treat the target's immunity as resistance and ignore the target's resistance to a damage type.",
         "Label": "Downgrade Immunity & Resistance"
       },
       "IgnoreImmunity": {
+        "Hint": "When applying damage, ignore the target's immunity to a damage type.",
         "Label": "Ignore Immunity"
       },
       "IgnoreResistance": {
+        "Hint": "When applying damage, ignore the target's resistance to a damage type.",
         "Label": "Ignore Resistance"
       },
       "IgnoreVulnerability": {
+        "Hint": "When applying damage, ignore the target's vulnerability to a damage type.",
         "Label": "Ignore Vulnerability"
       },
       "Maximum": {
+        "Hint": "Set the maximum value that can be rolled by the main die.",
         "Label": "Roll Maximum"
       },
       "Minimum": {
+        "Hint": "Set the minimum value that can be rolled by the main die.",
         "Label": "Roll Minimum"
+      },
+      "Modifier": {
+        "Hint": "Add modifiers to the main dice of a roll such as 'xo' or 'rr'.",
+        "Label": "Roll Modifier"
       }
     }
   },
@@ -2820,8 +2907,11 @@
     "ChangeActive": "Change Active",
     "ChangeInactive": "Change Inactive",
     "DeleteDialog": {
-      "hint": "You are under the effects of this condition from more than one source. Pick which effect to end.",
-      "title": "Remove Effect"
+      "choice": "{name} (also {statuses})",
+      "hint": "Pick which effect to end. Ending an effect with multiple conditions will end all conditions it imposes.",
+      "itemsWarning": "Effects from items cannot be ended here.",
+      "title": "Remove Effect",
+      "unknownItem": "Unknown Item"
     },
     "Inactive": "Inactive",
     "Passive": "Passive",
@@ -3474,13 +3564,28 @@
 
 "DND5E.FORWARD": {
   "FIELDS": {
-    "activity": {
-      "label": "Triggered Activity"
+    "forward": {
+      "label": "Forward Target",
+      "item": {
+        "label": "Target Item",
+        "hint": "Item identifier, type-prefixed identifier, or UUID of the item containing the activity, linked automatically to the matching item on the actor. Leave blank to use this item."
+      },
+      "activity": {
+        "label": "Target Activity",
+        "hint": "Activity ID on the target item. If left blank when targeting another item, the activity will be chosen when used."
+      }
     }
   },
-  "Hint": "Trigger another activity on this item with different consumption & scaling details.",
+  "Target": {
+    "Activity": {
+      "Placeholder": "Activity ID"
+    }
+  },
+  "Hint": "Trigger another activity from this item or another item you possess, with different consumption and scaling details.",
   "Title": "Forward",
   "Warning": {
+    "InvalidActivity": "{activity} on {item} targets an unavailable activity ({targetActivity}) on {targetItem}.",
+    "ItemNotFound": "Target item {target} was not found on this actor.",
     "NoActivity": "Linked activity must be configured before Forward activity can be used."
   }
 },
@@ -3671,6 +3776,7 @@
 "DND5E.HalfProficient": "Half Proficient",
 
 "DND5E.HEAL": {
+  "All": "All Healing",
   "FIELDS": {
     "healing": {
       "label": "Healing",
@@ -3718,7 +3824,10 @@
       }
     }
   },
-  "HealingButton": "Healing",
+  "HealingButton": {
+    "Full": "Healing",
+    "Short": "Heal"
+  },
   "HealingRoll": "Healing Roll",
   "Hint": "Heal a creature",
   "Title": "Heal",
@@ -3729,7 +3838,14 @@
     "MaximumShort": "Max HP",
     "Temporary": "Temporary Hit Points",
     "TemporaryShort": "Temp HP"
-  }
+  },
+  "Types": "Healing Types"
+},
+
+"DND5E.HealingModification": {
+  "Label": "Healing Modification",
+  "Hint": "Formulas for amounts that will be added to typed healing applied to this actor. Negative values will reduce the healing given.",
+  "Formatter": "{name} Healing Modification"
 },
 
 "DND5E.Height": "Height",
@@ -3913,10 +4029,12 @@
     "Focus": "Focus",
     "Gear": "Gear",
     "Heavy": "Heavy",
+    "Hydrating": "Hydrating",
     "Light": "Light",
     "Loading": "Loading",
     "Material": "Material",
     "Magical": "Magical",
+    "Nutritious": "Nutritious",
     "Reach": "Reach",
     "Reload": "Reload",
     "Returning": "Returning",
@@ -4045,7 +4163,10 @@
 
 "DND5E.LegendaryResistance": {
   "Action": {
-    "Resist": "Legendary Resistance"
+    "Resist": {
+      "Full": "Legendary Resistance",
+      "Short": "Resist"
+    }
   },
   "Label": "Legendary Resistance",
   "LabelPl": "Legendary Resistances",
@@ -5396,7 +5517,10 @@
 
 "DND5E.TARGET": {
   "Action": {
-    "PlaceTemplate": "Place Measured Template"
+    "PlaceTemplate": {
+      "Full": "Place Measured Template",
+      "Short": "Area"
+    }
   },
   "Count": {
     "Any": "Any",
@@ -5858,6 +5982,28 @@
     "one": "Trait",
     "other": "Traits",
     "title": "Traits"
+  },
+  "Healing": {
+    "Immunity": {
+      "one": "Healing Nullification",
+      "other": "Healing Nullifications",
+      "title": "Healing Nullification"
+    },
+    "Modification": {
+      "one": "Healing Modification",
+      "other": "Healing Modifications",
+      "title": "Healing Modification"
+    },
+    "Resistance": {
+      "one": "Healing Halving",
+      "other": "Healing Halvings",
+      "title": "Healing Halving"
+    },
+    "Vulnerability": {
+      "one": "Healing Doubling",
+      "other": "Healing Doublings",
+      "title": "Healing Doubling"
+    }
   },
   "Language": {
     "one": "Language",
@@ -7017,8 +7163,8 @@
 "SETTINGS.5eNoAdvancementsL": "Do not prompt for level-up or character creation choices.",
 "SETTINGS.5eNoConcentrationN": "Disable concentration tracking",
 "SETTINGS.5eNoConcentrationL": "Disable the system's automated tracking of concentration.",
-"SETTINGS.5eNoExhaustionN": "Disable exhaustion automation",
-"SETTINGS.5eNoExhaustionL": "Disable the system's automation of exhaustion effects.",
+"SETTINGS.5eNoConditionsN": "Disable condition automation",
+"SETTINGS.5eNoConditionsL": "Disable the system's automation of condition effects.",
 "SETTINGS.5eGridAlignedSquareTemplatesL": "When square templates are created as the result of casting a spell or using an item, they will be locked to the grid alignment and unable to be rotated.",
 "SETTINGS.5eGridAlignedSquareTemplatesN": "Grid-Aligned Square Templates",
 "SETTINGS.DND5E": {

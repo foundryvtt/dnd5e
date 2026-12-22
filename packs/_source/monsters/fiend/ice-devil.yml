@@ -736,8 +736,11 @@ items:
         rules: '2014'
         revision: 1
       uses:
-        max: ''
-        recovery: []
+        max: '1'
+        recovery:
+          - period: recharge
+            formula: '6'
+            type: recoverAll
         spent: 0
       type:
         value: monster
@@ -754,7 +757,11 @@ items:
             condition: a solid surface it can see within 60 ft.
             override: false
           consumption:
-            targets: []
+            targets:
+              - type: itemUses
+                value: '1'
+                target: ''
+                scaling: {}
             scaling:
               allowed: false
               max: ''
@@ -921,7 +928,11 @@ items:
             condition: a solid surface it can see within 60 ft.
             override: false
           consumption:
-            targets: []
+            targets:
+              - type: itemUses
+                value: '1'
+                target: ''
+                scaling: {}
             scaling:
               allowed: false
               max: ''

@@ -18,7 +18,7 @@ export default class DetailsField {
       biography: new SchemaField({
         value: new HTMLField({ label: "DND5E.Biography" }),
         public: new HTMLField({ label: "DND5E.BiographyPublic" })
-      }, {label: "DND5E.Biography"})
+      }, { label: "DND5E.Biography" })
     };
   }
 

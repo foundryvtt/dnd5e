@@ -144,22 +144,22 @@
         {{/if}}
 
         {{!-- Resistances --}}
-        {{> "dnd5e.actor-trait-pills" values=traits.dr key="dr" color="green" icon="fas fa-shield-halved"
+        {{> "dnd5e.actor-trait-pills" values=traits.dr key="dr" icon="fas fa-shield-halved"
             label="DND5E.Resistances" }}
 
         {{!-- Immunities --}}
         {{#if editable}}
-            {{> "dnd5e.actor-trait-pills" values=traits.di key="di" color="green" icon="fas fa-shield"
+            {{> "dnd5e.actor-trait-pills" values=traits.di key="di" icon="fas fa-shield"
                 label="DND5E.TRAIT.Damage.Immunity.title" }}
         {{else}}
-            {{> "dnd5e.actor-trait-pills" values=traits.di key="di" color="green" icon="fas fa-shield"
+            {{> "dnd5e.actor-trait-pills" values=traits.di key="di" icon="fas fa-shield"
                 label="DND5E.Immunities" }}
         {{/if}}
-        {{> "dnd5e.actor-trait-pills" values=traits.ci key="ci" color="green" svg="rosa-shield"
+        {{> "dnd5e.actor-trait-pills" values=traits.ci key="ci" svg="rosa-shield"
             label="DND5E.TRAIT.Condition.Immunity.title" }}
 
         {{!-- Vulnerabilities --}}
-        {{> "dnd5e.actor-trait-pills" values=traits.dv key="dv" color="maroon" icon="fas fa-heart-crack"
+        {{> "dnd5e.actor-trait-pills" values=traits.dv key="dv" icon="fas fa-heart-crack"
             label="DND5E.Vulnerabilities" }}
 
         {{!-- Damage Modification --}}
@@ -195,14 +195,14 @@
     <a class="draggable name {{ @root.rollableClass }} {{ roll }}" data-action="roll" data-type="{{ type }}">
         {{ label }}
     </a>
-    <div class="bonus">{{ dnd5e-formatModifier total }}</div>
+    <div class="bonus">{{ifThen valid (dnd5e-formatModifier total) "—" }}</div>
     {{#if @root.editable}}
     <button type="button" class="config-button unbutton" data-action="showConfiguration" data-config="{{ type }}"
             data-tooltip="{{ config }}" aria-label="{{ localize config }}">
         <i class="fas fa-cog" inert></i>
     </button>
     {{else if hasPassive}}
-    <div class="passive">{{ passive }}</div>
+    <div class="passive">{{ ifThen valid passive "—" }}</div>
     {{/if}}
 </li>
 {{/inline}}
@@ -218,7 +218,7 @@
     {{/if}}
     <a class="name saving-throw full {{ @root.rollableClass }}" data-action="roll" data-type="ability">{{ label }}</a>
     <a class="name saving-throw abbr {{ @root.rollableClass }}" data-action="roll" data-type="ability">{{ abbr }}</a>
-    <div class="bonus">{{ dnd5e-formatModifier save.value }}</div>
+    <div class="bonus">{{ ifThen valid (dnd5e-formatModifier save.value) "—" }}</div>
     {{#if @root.editable}}
     <button type="button" class="config-button unbutton" data-action="showConfiguration" data-config="ability"
             data-tooltip aria-label="{{ config }}">

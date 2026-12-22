@@ -74,7 +74,7 @@ system:
         override: false
       damage:
         critical:
-          allow: false
+          allow: true
           bonus: ''
         parts:
           - number: 2
@@ -138,13 +138,14 @@ system:
         override: false
       damage:
         critical:
-          allow: false
+          allow: true
           bonus: ''
         parts:
           - number: 1
             denomination: 8
             bonus: ''
-            types: []
+            types:
+              - radiant
             custom:
               enabled: false
               formula: ''

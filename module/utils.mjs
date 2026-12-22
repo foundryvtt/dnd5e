@@ -99,7 +99,21 @@ export async function bulkFromUuid(uuids, { relative }={}) {
 
   await Promise.all(fetches);
 
-  return (await Promise.all(uuids.map(uuid => fromUuid(uuid, { relative })))).reduce((map, doc) => {
+  const _fromUuid = async uuid => {
+    let doc = await fromUuid(uuid, { relative });
+    if ( !doc && relative?.parent && uuid.startsWith(".") ) {
+      const resolved = foundry.utils.parseUuid(uuid, { relative }).uuid;
+      const embedded = resolved.slice(relative.parent.uuid.length + 1).split(".");
+      doc = relative.parent;
+      while ( doc && (embedded.length > 1) ) {
+        const [embeddedName, embeddedId] = embedded.splice(0, 2);
+        doc = doc.getEmbeddedDocument(embeddedName, embeddedId);
+      }
+    }
+    return doc;
+  };
+
+  return (await Promise.all(uuids.map(uuid => _fromUuid(uuid)))).reduce((map, doc) => {
     if ( doc ) map.set(redirected.get(doc.uuid), doc);
     return map;
   }, new Map());
@@ -511,7 +525,7 @@ export function prepareFormulaValue(model, keyPath, label, rollData) {
   const item = model.item ?? model.parent;
   const property = _loc(label);
   try {
-    const formula = replaceFormulaData(value, rollData, { item, property });
+    const formula = replaceFormulaData(value, rollData, { item, property, warn: !model.isRider });
     const roll = new Roll(formula);
     foundry.utils.setProperty(model, keyPath, roll.evaluateSync().total);
   } catch ( err ) {
@@ -537,13 +551,15 @@ const MISSING = Symbol("missingReferences");
  * @param {Actor5e} [options.actor]            Actor for which the value is being prepared.
  * @param {Item5e} [options.item]              Item for which the value is being prepared.
  * @param {string|null} [options.missing="0"]  Value to use when replacing missing references, or `null` to not replace.
+ * @param {boolean} [options.warn=true]        Add preparation warning to actor if references are missing.
  * @param {string} [options.property]          Name of the property to which this formula belongs.
  * @param {boolean} [options.recursive=true]   Recursively replace data references.
  * @returns {string}                 Formula with replaced data.
  */
 export function replaceFormulaData(formula, data, options={}) {
   let {
-    actor, item, missing="0", property, recursive=true, [DEPTH]: depth=0, [MISSING]: missingReferences=new Set()
+    actor, item, missing="0", property, recursive=true, warn=true,
+    [DEPTH]: depth=0, [MISSING]: missingReferences=new Set()
   } = options;
   const dataRgx = new RegExp(/@([a-z.0-9_-]+)/gi);
   formula = String(formula).replace(dataRgx, (match, term) => {
@@ -565,7 +581,7 @@ export function replaceFormulaData(formula, data, options={}) {
     }
   });
   actor ??= item?.parent;
-  if ( (depth < 1) && (missingReferences.size > 0) && actor && property ) {
+  if ( warn && (depth < 1) && (missingReferences.size > 0) && actor && property ) {
     const listFormatter = new Intl.ListFormat(game.i18n.lang, { style: "long", type: "conjunction" });
     const message = _loc("DND5E.FormulaMissingReferenceWarn", {
       property, name: item?.name ?? actor.name, references: listFormatter.format(missingReferences)
@@ -653,6 +669,22 @@ export function areKeysPressed(event, action) {
     if ( b.modifiers.length ) return false;
     return activeModifiers[b.key];
   });
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Localized name for the first key provided by a keybinding.
+ * @param {string} name  Name of the key binding within the `dnd5e` namespace.
+ * @returns {string|null}
+ */
+export function localizedKeybinding(name) {
+  const keybinding = game.keybindings.get("dnd5e", name)[0];
+  if ( !keybinding ) return null;
+  const keyName = `DND5E.Controls.Key.${keybinding.key.replace(/(?:Left|Right)$/, "")}`;
+  return game.i18n.has(keyName)
+    ? _loc(keyName)
+    : foundry.helpers.interaction.KeyboardManager.getKeycodeDisplayString(keybinding.key);
 }
 
 /* -------------------------------------------- */
@@ -774,10 +806,10 @@ export function linkForUuid(uuid, { tooltip, renderBroken }={}) {
     return "";
   }
   if ( uuid.startsWith("Compendium.") && !(doc instanceof foundry.abstract.Document) ) {
-    const {collection} = foundry.utils.parseUuid(uuid);
+    const { collection } = foundry.utils.parseUuid(uuid);
     const cls = collection.documentClass;
     // Minimal "shell" of a document using index data
-    doc = new cls(foundry.utils.deepClone(doc), {pack: collection.metadata.id});
+    doc = new cls(foundry.utils.deepClone(doc), { pack: collection.metadata.id });
   }
   const a = doc.toAnchor();
   if ( tooltip ) a.dataset.tooltip = tooltip;
@@ -1136,7 +1168,6 @@ export async function preloadHandlebarsTemplates() {
     "systems/dnd5e/templates/chat/parts/card-rolls.hbs",
     "systems/dnd5e/templates/chat/parts/card-rows.hbs",
     "systems/dnd5e/templates/chat/parts/damage-breakdown.hbs",
-    "systems/dnd5e/templates/chat/parts/roll.hbs",
 
     // Item Sheet Partials
     "systems/dnd5e/templates/items/details/details-background.hbs",
@@ -1699,9 +1730,9 @@ export function getHumanReadableAttributeLabel(attr, { actor, item, prefixItemNa
   }
 
   // Traits
-  else if ( attr.startsWith("traits.dm.amount.") ) {
+  else if ( attr.startsWith("traits.dm.amount.") || attr.startsWith("traits.hm.amount.") ) {
     const key = attr.slice(17);
-    const mapping = dnd5e.dataModels.actor.CharacterData.schema.getField("traits.dm.amount");
+    const mapping = dnd5e.dataModels.actor.CharacterData.schema.getField(attr.slice(0, 16));
     label = mapping.getFieldLabel(key);
   }
   else if ( attr.startsWith("traits.languages.communication.") ) {
@@ -1769,21 +1800,21 @@ export async function synchronizeActorSpells(actorPack, spellsPack) {
   }, {});
 
   // Unlock the pack
-  await actorPack.configure({locked: false});
+  await actorPack.configure({ locked: false });
 
   // Iterate over actors
-  SceneNavigation.displayProgressBar({label: "Synchronizing Spell Data", pct: 0});
+  SceneNavigation.displayProgressBar({ label: "Synchronizing Spell Data", pct: 0 });
   for ( const [i, actor] of actors.entries() ) {
-    const {toDelete, toCreate} = _synchronizeActorSpells(actor, spellsMap);
+    const { toDelete, toCreate } = _synchronizeActorSpells(actor, spellsMap);
     if ( toDelete.length ) await actor.deleteEmbeddedDocuments("Item", toDelete);
-    if ( toCreate.length ) await actor.createEmbeddedDocuments("Item", toCreate, {keepId: true});
+    if ( toCreate.length ) await actor.createEmbeddedDocuments("Item", toCreate, { keepId: true });
     console.debug(`${actor.name} | Synchronized ${toCreate.length} spells`);
-    SceneNavigation.displayProgressBar({label: actor.name, pct: ((i / actors.length) * 100).toFixed(0)});
+    SceneNavigation.displayProgressBar({ label: actor.name, pct: ((i / actors.length) * 100).toFixed(0) });
   }
 
   // Re-lock the pack
-  await actorPack.configure({locked: true});
-  SceneNavigation.displayProgressBar({label: "Synchronizing Spell Data", pct: 100});
+  await actorPack.configure({ locked: true });
+  SceneNavigation.displayProgressBar({ label: "Synchronizing Spell Data", pct: 100 });
 }
 
 /* -------------------------------------------- */
@@ -1799,7 +1830,7 @@ function _synchronizeActorSpells(actor, spellsMap) {
   const spells = actor.itemTypes.spell;
   const toDelete = [];
   const toCreate = [];
-  if ( !spells.length ) return {toDelete, toCreate};
+  if ( !spells.length ) return { toDelete, toCreate };
 
   for ( const spell of spells ) {
     const source = spellsMap[spell.name];
@@ -1810,8 +1841,8 @@ function _synchronizeActorSpells(actor, spellsMap) {
 
     // Combine source data with the preparation and uses data from the actor
     const spellData = source.toObject();
-    const {preparation, uses, save} = spell.toObject().system;
-    Object.assign(spellData.system, {preparation, uses});
+    const { preparation, uses, save } = spell.toObject().system;
+    Object.assign(spellData.system, { preparation, uses });
     spellData.system.save.dc = save.dc;
     foundry.utils.setProperty(spellData, "_stats.compendiumSource", source.uuid);
 
@@ -1819,5 +1850,5 @@ function _synchronizeActorSpells(actor, spellsMap) {
     toDelete.push(spell.id);
     toCreate.push(spellData);
   }
-  return {toDelete, toCreate};
+  return { toDelete, toCreate };
 }

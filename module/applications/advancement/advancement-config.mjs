@@ -232,9 +232,9 @@ export default class AdvancementConfig extends FormApplication {
       return null;
     }
 
-    await this.advancement.update({[`configuration.${this.options.dropKeyPath}`]: [
+    await this.advancement.update({ [`configuration.${this.options.dropKeyPath}`]: [
       ...existingItems, { uuid: item.uuid }
-    ]});
+    ] });
   }
 
   /* -------------------------------------------- */

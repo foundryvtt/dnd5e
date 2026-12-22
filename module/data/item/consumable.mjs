@@ -74,7 +74,7 @@ export default class ConsumableData extends ItemDataModel.mixin(
   static metadata = Object.freeze(foundry.utils.mergeObject(super.metadata, {
     hasEffects: true,
     enchantable: true
-  }, {inplace: false}));
+  }, { inplace: false }));
 
   /* -------------------------------------------- */
 
@@ -110,6 +110,14 @@ export default class ConsumableData extends ItemDataModel.mixin(
       columns: ["price", "weight", "quantity", "charges", "controls"]
     };
   }
+
+  /* -------------------------------------------- */
+
+  /**
+   * The consumable categories that can be equipped, and must be equipped for attunement purposes.
+   * @type {Set<string>}
+   */
+  static EQUIPPABLE = new Set(["rod", "trinket", "wand"]);
 
   /* -------------------------------------------- */
   /*  Properties                                  */

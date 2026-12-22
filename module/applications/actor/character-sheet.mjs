@@ -42,11 +42,11 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /** @override */
   static PARTS = {
     header: {
-      template: "systems/dnd5e/templates/actors/character-header.hbs"
+      template: "systems/dnd5e/templates/actors/character/header.hbs"
     },
     sidebar: {
       container: { classes: ["main-content"], id: "main" },
-      template: "systems/dnd5e/templates/actors/character-sidebar.hbs"
+      template: "systems/dnd5e/templates/actors/character/sidebar.hbs"
     },
     details: {
       classes: ["col-2"],
@@ -103,7 +103,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
       scrollable: [""]
     },
     abilityScores: {
-      template: "systems/dnd5e/templates/actors/character-ability-scores.hbs"
+      template: "systems/dnd5e/templates/actors/character/ability-scores.hbs"
     },
     warnings: {
       template: "systems/dnd5e/templates/shared/sheet-warnings-dialog.hbs"
@@ -358,7 +358,8 @@ export default class CharacterActorSheet extends BaseActorSheet {
         class: "colspan concentration",
         label: _loc("DND5E.Concentration"),
         abbr: _loc("DND5E.Concentration"),
-        save: { value: context.system.attributes.concentration.save }
+        save: { value: context.system.attributes.concentration.save },
+        valid: true
       };
     }
 
@@ -539,9 +540,10 @@ export default class CharacterActorSheet extends BaseActorSheet {
       open: this._deathTrayOpen
     };
     for ( const deathSave of ["success", "failure"] ) {
+      const max = attributes.death.threshold[deathSave];
       context.death[deathSave] = [];
-      for ( let i = 1; i < 4; i++ ) {
-        const n = deathSave === "failure" ? i : 4 - i;
+      for ( let i = 1; i <= max; i++ ) {
+        const n = deathSave === "failure" ? i : max + 1 - i;
         const i18nKey = `DND5E.DeathSave${deathSave.titleCase()}Label`;
         const filled = attributes.death[deathSave] >= n;
         const classes = ["pip"];

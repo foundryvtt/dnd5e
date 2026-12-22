@@ -48,7 +48,8 @@ export default class UtilityActivity extends ActivityMixin(BaseUtilityActivityDa
     const button = {
       action: "rollFormula",
       icon: "fa-solid fa-dice",
-      label: { value: this.roll.name || "DND5E.Roll" }
+      label: { short: "DND5E.Roll", value: this.roll.name || "DND5E.Roll" },
+      skippable: this.roll.prompt
     };
     if ( this.roll.visible ) button.visibility = "all";
     return [button, ...super._usageChatButtons(message)];
@@ -77,7 +78,6 @@ export default class UtilityActivity extends ActivityMixin(BaseUtilityActivityDa
     rollConfig.subject = this;
 
     const dialogConfig = foundry.utils.mergeObject({
-      configure: this.roll.prompt,
       options: {
         window: {
           title: this.item.name,
@@ -86,11 +86,12 @@ export default class UtilityActivity extends ActivityMixin(BaseUtilityActivityDa
         }
       }
     }, dialog);
+    if ( !this.roll.prompt ) dialogConfig.configure ??= false;
 
     const messageConfig = foundry.utils.mergeObject({
       create: true,
       data: {
-        flavor: `${this.item.name} - ${this.roll.label || _loc("DND5E.OtherFormula")}`,
+        flavor: `${this.item.name} - ${this.roll.name || _loc("DND5E.OtherFormula")}`,
         type: "generic",
         system: { ...this.messageSources, targets: TargetsField.getDescriptors() }
       }

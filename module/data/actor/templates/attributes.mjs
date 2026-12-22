@@ -17,6 +17,7 @@ const { NumberField, SchemaField, SetField, StringField } = foundry.data.fields;
 
 /**
  * @import { ActorRollData, DeathSaveOutcome } from "../../../documents/_types.mjs";
+ * @import { DeathSaveData } from "../_types.mjs";
  * @import { ArmorClassData, AttributesCommonData, AttributesCreatureData, HitPointsData } from "./_types.mjs";
  */
 
@@ -41,7 +42,7 @@ export default class AttributesFields {
       }),
       calc: new StringField({ persisted: false, label: "DND5E.ARMORCLASS.FIELDS.attributes.ac.calc.label" }),
       calcs: new SetField(new StringField(), {
-        initial: ["unarmored", "armored"], label: "DND5E.ARMORCLASS.FIELDS.attributes.ac.calcs.label",
+        initial: () => ["unarmored", "armored"], label: "DND5E.ARMORCLASS.FIELDS.attributes.ac.calcs.label",
         hint: "DND5E.ARMORCLASS.FIELDS.attributes.ac.calcs.hint"
       }),
       cover: new NumberField({
@@ -192,19 +193,17 @@ export default class AttributesFields {
     if ( !ac.calc ) return;
     switch ( ac.calc ) {
       case "custom":
-        ac.formulas ??= [];
-        ac.formulas.push({ formula: ac.formula });
+        ac.formulas ??= [{ formula: ac.formula }];
         break;
       case "flat":
-        ac.override = ac.flat;
+        if ( !("override" in ac) ) ac.override = ac.flat;
         break;
       case "default": break;
       case "natural":
-        ac.calcs = ["natural"];
+        ac.calcs ??= ["natural"];
         break;
       default:
-        ac.calcs ??= ["unarmored", "armored"];
-        ac.calcs.push(ac.calc);
+        ac.calcs ??= ["unarmored", "armored", ac.calc];
         break;
     }
     delete ac.calc;
@@ -234,7 +233,24 @@ export default class AttributesFields {
    * Initialize derived AC fields for Active Effects to target.
    * @this {CharacterData|NPCData|VehicleData}
    */
-  static prepareBaseArmorClass() {}
+  static prepareBaseArmorClass() {
+    const { armors, shields } = this.parent.itemTypes.equipment.reduce((obj, equip) => {
+      if ( !equip.system.equipped || !(equip.system.type.value in CONFIG.DND5E.armorTypes) ) return obj;
+      if ( equip.system.type.value === "shield" ) obj.shields.push(equip);
+      else obj.armors.push(equip);
+      return obj;
+    }, { armors: [], shields: [] });
+
+    this.attributes.ac.equippedArmor = armors[0] ?? null;
+    this.attributes.ac.equippedShield = shields[0] ?? null;
+
+    if ( armors.length > 1 ) this.parent._preparationWarnings.push({
+      message: _loc("DND5E.WarnMultipleArmor"), type: "warning"
+    });
+    if ( shields.length > 1 ) this.parent._preparationWarnings.push({
+      message: _loc("DND5E.WarnMultipleShields"), type: "warning"
+    });
+  }
 
   /* -------------------------------------------- */
 
@@ -269,21 +285,14 @@ export default class AttributesFields {
       .map(([id, data]) => ({ ...data, id, type: "base" }));
     ac.formulas.unshift(...baseFormulas);
 
-    // Identify Equipped Items
-    const { armors, shields } = this.parent.itemTypes.equipment.reduce((obj, equip) => {
-      if ( !equip.system.equipped || !(equip.system.type.value in CONFIG.DND5E.armorTypes) ) return obj;
-      if ( equip.system.type.value === "shield" ) obj.shields.push(equip);
-      else obj.armors.push(equip);
-      return obj;
-    }, { armors: [], shields: [] });
+    const armorValue = item => {
+      const { magicAvailable, armor: { magicalBonus, value } } = item.system;
+      return value + (magicAvailable ? simplifyBonus(magicalBonus, rollData) : 0);
+    };
 
     // Equipped Armor
-    if ( armors.length ) {
-      if ( armors.length > 1 ) this.parent._preparationWarnings.push({
-        message: _loc("DND5E.WarnMultipleArmor"), type: "warning"
-      });
-      ac.equippedArmor = armors[0];
-      ac.armor = ac.equippedArmor.system.armor.value ?? ac.armor;
+    if ( ac.equippedArmor ) {
+      ac.armor = armorValue(ac.equippedArmor);
       if ( ac.equippedArmor.system.properties.has("stealthDisadvantage")
         && ("ste" in CONFIG.DND5E.skills)
         && this.skills ) {
@@ -292,13 +301,7 @@ export default class AttributesFields {
     }
 
     // Equipped Shield
-    if ( shields.length ) {
-      if ( shields.length > 1 ) this.parent._preparationWarnings.push({
-        message: _loc("DND5E.WarnMultipleShields"), type: "warning"
-      });
-      ac.equippedShield = shields[0];
-      ac.shield = ac.equippedShield.system.armor.value ?? 0;
-    }
+    if ( ac.equippedShield ) ac.shield = armorValue(ac.equippedShield);
 
     // If armor is equipped, prepare clamped abilities
     const isHeavy = ac.equippedArmor?.system.type.value === "heavy";
@@ -721,14 +724,15 @@ export default class AttributesFields {
   /* -------------------------------------------- */
 
   /**
-   * Trigger auto-downed logic if failed three death saves.
+   * Trigger auto-downed logic if the failed death save threshold is reached.
    * @this {CharacterData|NPCData}
    * @param {object} changed  The differential data that was changed relative to the document's prior values.
    * @param {object} options  Additional options which modify the update request.
    * @param {string} userId   The id of the User requesting the document update.
    */
   static async onUpdateDeathSaves(changed, options, userId) {
-    if ( changed.system?.attributes?.death?.failure !== 3 ) return;
+    const failure = changed.system?.attributes?.death?.failure;
+    if ( (failure === undefined) || (failure < this.attributes.death.threshold.failure) ) return;
 
     // If hp update is included, updateDowned will be called in onUpdateHP, so exit early
     if ( changed.system.attributes.hp ) return;
@@ -741,14 +745,15 @@ export default class AttributesFields {
 
   /**
    * Determine the actor updates and terminal outcome resulting from a death saving throw.
-   * @param {{ success: number, failure: number }} death  Current death save success/failure counts.
+   * @param {DeathSaveData} death          Current death save data.
    * @param {object} result
-   * @param {boolean} result.isSuccess                    Whether the save succeeded.
-   * @param {boolean} [result.isCritical]                 Whether the save was a natural 20.
-   * @param {boolean} [result.isFumble]                   Whether the save was a natural 1.
+   * @param {boolean} result.isSuccess     Whether the save succeeded.
+   * @param {boolean} [result.isCritical]  Whether the save was a critical success.
+   * @param {boolean} [result.isFumble]    Whether the save was a critical failure.
    * @returns {{ outcome: DeathSaveOutcome, updates: object }}
    */
   static applyDeathSaveResult(death, { isSuccess, isCritical=false, isFumble=false }) {
+    const { failure: failureThreshold=3, success: successThreshold=3 } = death.threshold ?? {};
     const updates = {};
     let outcome = null;
     if ( isSuccess ) {
@@ -764,8 +769,8 @@ export default class AttributesFields {
         outcome = "revive";
       }
 
-      // Normal success - stabilize on the third.
-      else if ( successes >= 3 ) {
+      // Normal success - stabilize when the success threshold is reached.
+      else if ( successes >= successThreshold ) {
         Object.assign(updates, {
           "system.attributes.death.success": 0,
           "system.attributes.death.failure": 0
@@ -773,13 +778,13 @@ export default class AttributesFields {
         outcome = "stable";
       }
 
-      else updates["system.attributes.death.success"] = Math.clamp(successes, 0, 3);
+      else updates["system.attributes.death.success"] = Math.clamp(successes, 0, successThreshold);
     }
 
     else {
-      const failures = Math.clamp((death.failure || 0) + (isFumble ? 2 : 1), 0, 3);
+      const failures = Math.clamp((death.failure || 0) + (isFumble ? 2 : 1), 0, failureThreshold);
       updates["system.attributes.death.failure"] = failures;
-      if ( failures >= 3 ) outcome = "death";
+      if ( failures >= failureThreshold ) outcome = "death";
     }
 
     return { outcome, updates };

@@ -84,7 +84,7 @@ effects:
         effect: null
         item: null
         message: null
-      conditions: '{}'
+      conditions: '{"o":"NOT","v":{"k":"attributes.ac.equippedArmor.system.type.value","v":"heavy"}}'
       magical: false
     sort: 0
     start: null
