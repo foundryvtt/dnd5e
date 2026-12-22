@@ -1672,6 +1672,12 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
   async rollSavingThrow(config={}, dialog={}, message={}) {
     if ( (typeof this.system.rollSavingThrow === "function")
       && (await this.system.rollSavingThrow(config, dialog, message) === false) ) return null;
+    if ( config.ability === "concentration" ) {
+      if ( !this.system.attributes?.concentration ) return null;
+      const concentrationConfig = { ...config };
+      delete concentrationConfig.ability;
+      return this.rollConcentration(concentrationConfig, dialog, message);
+    }
     if ( !this.system.abilities ) return null;
     if ( config.ability === "spellcasting" ) config = { ...config, ability: this.spellcastingAbility };
     const abilityLabel = CONFIG.DND5E.abilities[config.ability]?.label ?? "";

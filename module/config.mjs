@@ -5322,6 +5322,11 @@ Object.defineProperty(DND5E, "enrichmentLookup", {
         key: "spellcasting",
         label: _loc("DND5E.Spellcasting")
       };
+      _enrichmentLookup.abilities.concentration = {
+        abbreviation: _loc("DND5E.CONCENTRATION.Abbreviation"),
+        key: "concentration",
+        label: _loc("DND5E.Concentration")
+      };
     }
     return _enrichmentLookup;
   },
