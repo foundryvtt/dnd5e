@@ -1,12 +1,16 @@
 import ApplicationV2Mixin from "../api/application-v2-mixin.mjs";
+import DragDropApplicationMixin from "../api/drag-drop-mixin.mjs";
 import EffectChangeConfig from "./effect-change-config.mjs";
 
 const { ActiveEffectConfig } = foundry.applications.sheets;
+const TextEditor = foundry.applications.ux.TextEditor.implementation;
 
 /**
  * Extension of the default active effect sheet to add conditional fields & dnd5e styling.
  */
-export default class ActiveEffectSheet5e extends ApplicationV2Mixin(ActiveEffectConfig, { handlebars: false }) {
+export default class ActiveEffectSheet5e extends DragDropApplicationMixin(
+  ApplicationV2Mixin(ActiveEffectConfig, { handlebars: false })
+) {
 
   /** @override */
   static DEFAULT_OPTIONS = {
@@ -84,9 +88,9 @@ export default class ActiveEffectSheet5e extends ApplicationV2Mixin(ActiveEffect
    * @protected
    */
   async _prepareChangesContext(context, options) {
-    context.changes = await Promise.all(
+    context.changes = (await Promise.all(
       context.document.system.changes.map(c => this.document.getSheetChangeContext(c))
-    );
+    )).sort((lhs, rhs) => (lhs.priority - rhs.priority) || lhs.key.localeCompare(rhs.key, "en"));
     return context;
   }
 
@@ -185,6 +189,17 @@ export default class ActiveEffectSheet5e extends ApplicationV2Mixin(ActiveEffect
     this.element.querySelectorAll("[data-context-menu]").forEach(control =>
       control.addEventListener("click", dnd5e.applications.ContextMenu5e.triggerEvent)
     );
+
+    new CONFIG.ux.DragDrop({
+      dragSelector: "[data-change-id]",
+      dropSelector: null,
+      callbacks: {
+        dragstart: this._onDragStart.bind(this),
+        dragover: this._onDragOver.bind(this),
+        drop: this._onDrop.bind(this)
+      },
+      permissions: { drop: this._canDragDrop.bind(this) }
+    }).bind(this.element);
   }
 
   /* -------------------------------------------- */
@@ -323,5 +338,97 @@ export default class ActiveEffectSheet5e extends ApplicationV2Mixin(ActiveEffect
    */
   static async #onEditChange(event, target) {
     this._onAction(target, "edit", { event });
+  }
+
+  /* -------------------------------------------- */
+  /*  Drag & Drop                                 */
+  /* -------------------------------------------- */
+
+  /** @override */
+  _allowedDropBehaviors(event, data) {
+    return new Set(["copy", "link", "move"]);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Define whether a user is able to conclude a drag-and-drop workflow for a given drop selector.
+   * @param {string} selector       The candidate HTML selector for the drop target.
+   * @returns {boolean}             Can the current user drop on this selector?
+   * @protected
+   */
+  _canDragDrop(selector) {
+    return this.isEditable;
+  }
+
+  /* -------------------------------------------- */
+
+  /** @override */
+  _defaultDropBehavior(event, data) {
+    return data.parent === this.document.uuid ? "move" : "copy";
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Handle beginning drag events on the sheet.
+   * @param {DragEvent} event  The initiating drag start event.
+   * @protected
+   */
+  _onDragStart(event) {
+    const li = event.currentTarget;
+    if ( event.target.classList.contains("content-link") ) return;
+
+    const change = this.document.system._source.changes.find(c => c._id === li.dataset.changeId);
+    if ( !change ) return;
+
+    const dragData = {
+      type: "ActiveEffectChange",
+      data: change,
+      parent: this.document.uuid
+    };
+
+    // Set data transfer
+    event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
+    if ( !this.document.isOwner || this.document.compendium?.locked ) {
+      event.dataTransfer.effectAllowed = "copyLink";
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Handle dropping items onto the sheet.
+   * @param {DragEvent} event  The concluding drag event.
+   * @returns {any}
+   * @protected
+   */
+  async _onDrop(event) {
+    event._behavior = this._dropBehavior(event);
+    const data = TextEditor.getDragEventData(event);
+    if ( data.type !== "ActiveEffectChange" ) return;
+
+    // Skip move operations when dropping onto the same effect document
+    if ( (event._behavior === "move") && (data.parent === this.document.uuid) ) return;
+
+    // Create new change
+    const change = { ...data.data, _id: foundry.utils.randomID() };
+    await this.submit({
+      updateData: {
+        system: {
+          changes: [...this.document.system.toObject().changes, change]
+        }
+      }
+    });
+
+    // Delete old change if moved
+    if ( event._behavior === "move" ) {
+      const parent = await fromUuid(data.parent);
+      const changes = parent.system.toObject().changes;
+      changes.findSplice(c => c._id === data.data._id);
+      parent.update({ system: { changes } });
+    }
+
+    return this.document;
   }
 }
