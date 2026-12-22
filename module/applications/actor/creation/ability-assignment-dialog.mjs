@@ -155,10 +155,12 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
    * @protected
    */
   async _prepareFooterContext(context, options) {
-    context.buttons = this.document.system.advancement.abilities.method ? [{
+    const { method, rolls } = this.document.system.advancement.abilities;
+    context.buttons = method ? [{
       label: "DND5E.ABILITY.Assignment.Action.ChooseAnotherMethod",
       type: "reset"
     }, {
+      disabled: (method === "random") && !rolls.length,
       label: "DND5E.ABILITY.Assignment.Action.FinalizeScores",
       type: "submit"
     }] : [];
@@ -360,7 +362,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
           return;
       }
       await this.document.update(updates);
-      this.#runASIAdvancement();
+      if ( !dnd5e.settings.disableAdvancements ) this.#runASIAdvancement();
       this.close();
     }
 
@@ -381,7 +383,10 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
     const addSteps = item => manager.steps.push(
       ...AdvancementManager.flowsForLevel(manager.clone.items.get(item.id), 0)
         .filter(flow => flow.advancement.type === "AbilityScoreImprovement")
-        .map(flow => ({ flow, type: "forward" }))
+        .map(flow => {
+          flow.advancement.updateSource({ value: { assignments: null, type: null } });
+          return { flow, type: "forward" };
+        })
     );
     if ( background ) addSteps(background);
     if ( species ) addSteps(species);
@@ -418,24 +423,32 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
     const rollCount = abilityCount - rolls.length;
     if ( !rollCount && !isReroll ) return;
 
-    const newRolls = await CONFIG.Dice.BasicRoll.build({
-      event,
-      hookNames: ["abilityGeneration"],
-      rolls: Array.fromRange(isReroll ? abilityCount : rollCount)
-        .map(() => ({ parts: [CONFIG.DND5E.abilityAssignment.random.formula] })),
-      subject: this.document
-    }, {
-      configure: false
-    }, {
-      data: {
-        speaker: ChatMessage.implementation.getSpeaker({ actor: this.document }),
-        flavor: _loc("DND5E.ABILITY.Assignment.RandomGeneration.MessageFlavor")
-      }
-    });
+    target.disabled = true;
+    try {
+      const newRolls = await CONFIG.Dice.BasicRoll.build({
+        event,
+        hookNames: ["abilityGeneration"],
+        rolls: Array.fromRange(isReroll ? abilityCount : rollCount)
+          .map(() => ({ parts: [CONFIG.DND5E.abilityAssignment.random.formula] })),
+        subject: this.document
+      }, {
+        configure: false
+      }, {
+        data: {
+          speaker: ChatMessage.implementation.getSpeaker({ actor: this.document }),
+          flavor: _loc("DND5E.ABILITY.Assignment.RandomGeneration.MessageFlavor")
+        }
+      });
 
-    const updateData = (isReroll || !rolls.length) ? newRolls
-      : [...this.document.system.toObject().advancement.abilities.rolls, ...newRolls];
-    this.document.update({ "system.advancement.abilities.rolls": updateData });
+      const updateData = {
+        rolls: (isReroll || !rolls.length) ? newRolls
+          : [...this.document.system.toObject().advancement.abilities.rolls, ...newRolls]
+      };
+      if ( isReroll ) updateData.assignments = _replace({});
+      this.document.update({ "system.advancement.abilities": updateData });
+    } finally {
+      target.disabled = false;
+    }
   }
 
   /* -------------------------------------------- */

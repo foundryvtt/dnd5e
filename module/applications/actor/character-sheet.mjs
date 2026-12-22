@@ -364,7 +364,8 @@ export default class CharacterActorSheet extends BaseActorSheet {
         valid: true
       };
     }
-    context.requireAbilityAssignment = Object.values(this.actor.system.abilities).every(a => !a.valid);
+    context.requireAbilityAssignment = this.isEditable
+      && Object.values(this.actor.system.abilities).every(a => !a.valid);
 
     // Senses
     context.senses = this._prepareSenses(context);
@@ -935,7 +936,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /* -------------------------------------------- */
 
   /**
-   * Handle toggling the death saves tray.
+   * Handle opening the ability assignment dialog.
    * @this {CharacterActorSheet}
    * @type {ApplicationClickAction}
    */
