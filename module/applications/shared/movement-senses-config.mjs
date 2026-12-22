@@ -1,4 +1,4 @@
-import { defaultUnits } from "../../utils.mjs";
+import { defaultUnits, formatNumber } from "../../utils.mjs";
 import BaseConfigSheet from "../actor/api/base-config-sheet.mjs";
 
 /**
@@ -103,11 +103,15 @@ export default class MovementSensesConfig extends BaseConfigSheet {
         value: this.subPath ? context.data[this.subPath][key] : context.data[key],
         placeholder: placeholderData?.[key] ?? ""
       }));
-      if ( context.fields.custom ) context.custom = (context.data.custom ?? []).map((data, index) => ({
-        data,
-        fields: context.fields.custom.element.fields,
-        prefix: `system.${this.keyPath}.custom.${index}`
-      }));
+      if ( context.fields.custom ) {
+        context.custom = (context.data.custom ?? []).map((data, index) => ({
+          data,
+          fields: context.fields.custom.element.fields,
+          placeholder: _loc(`DND5E.MOVEMENT.FIELDS.custom.placeholder-${index + 1}`),
+          prefix: `system.${this.keyPath}.custom.${index}`
+        }));
+        context.showAddCustomButton = context.custom.length < 4;
+      }
 
       context.unitsOptions = Object.entries(CONFIG.DND5E.movementUnits).map(([value, { label }]) => ({ value, label }));
       context.unitsOptions.blank = false;

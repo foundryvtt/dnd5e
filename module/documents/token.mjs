@@ -234,7 +234,7 @@ export default class TokenDocument5e extends SystemFlagsMixin(foundry.documents.
       if ( !actionConfig ) continue;
       actionConfig.getAnimationOptions = token => {
         const actorMovement = token?.actor?.system.attributes?.movement ?? {};
-        if ( !(type in actorMovement) || actorMovement[type] ) return {};
+        if ( !(type in actorMovement) || actorMovement.speeds[type] ) return {};
         return { movementSpeed: CONFIG.Token.movement.defaultSpeed / 2 };
       };
       actionConfig.getCostFunction = (...args) => this.getMovementActionCostFunction(type, ...args);
@@ -264,6 +264,18 @@ export default class TokenDocument5e extends SystemFlagsMixin(foundry.documents.
       terrainAction: null,
       visualize: true
     };
+
+    const highestOrder = Object.values(CONFIG.Token.movement.actions)
+      .reduce((max, { order=0 }) => Math.max(max, order), 0);
+    for ( const index of Array.fromRange(4) ) {
+      CONFIG.Token.movement.actions[`custom-${index + 1}`] = {
+        canSelect: token => token?.actor?.system.attributes?.movement?.custom?.[index]?.value !== undefined,
+        getCostFunction: (...args) => this.getMovementActionCostFunction(index, ...args),
+        icon: `fa-solid fa-${index + 1}`,
+        label: _loc(`DND5E.MOVEMENT.FIELDS.custom.placeholder-${index + 1}`),
+        order: highestOrder + index + 1
+      };
+    }
   }
 
   /* -------------------------------------------- */
@@ -281,7 +293,7 @@ export default class TokenDocument5e extends SystemFlagsMixin(foundry.documents.
     const actorMovement = actor?.system.attributes?.movement;
     const walkFallback = CONFIG.DND5E.movementTypes[type]?.walkFallback;
     const hasMovement = actorMovement !== undefined;
-    const speed = actorMovement?.[type];
+    const speed = Number.isNumeric(type) ? actorMovement?.custom?.[type] : actorMovement?.[type];
     return noAutomation || !actor?.system.isCreature || !hasMovement || speed || (!speed && !walkFallback)
       ? cost => cost
       : (cost, _from, _to, distance) => cost + distance;

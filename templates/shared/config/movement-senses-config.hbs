@@ -26,7 +26,7 @@
         {{#each custom}}
         <div class="form-group" data-index="{{ @index }}">
             <div class="form-label-field">
-                {{ formInput fields.label name=(concat prefix ".label") value=data.label }}
+                {{ formInput fields.label name=(concat prefix ".label") value=data.label placeholder=placeholder }}
             </div>
             <div class="form-fields">
                 {{ formInput fields.value name=(concat prefix ".value") value=data.value }}
@@ -37,10 +37,12 @@
             </div>
         </div>
         {{/each}}
+        {{#if showAddCustomButton}}
         <button type="button" class="gold-button" data-action="addCustom" data-tooltip
                 aria-label="{{ localize 'DND5E.MOVEMENT.Action.AddCustom' }}">
             <i class="fa-solid fa-plus" inert></i>
         </button>
+        {{/if}}
         {{/if}}
 
         {{#if (or fields.units extras.length)}}<hr>{{/if}}
