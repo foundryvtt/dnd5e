@@ -108,7 +108,7 @@
 /**
  * @typedef CustomMovementData
  * @property {string} label  Label for custom movement.
- * @property {number} value  Movement speed.
+ * @property {string} value  Movement speed.
  */
 
 /* -------------------------------------------- */

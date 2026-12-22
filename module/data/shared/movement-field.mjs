@@ -17,7 +17,7 @@ export default class MovementField extends foundry.data.fields.SchemaField {
       bonus: new FormulaField({ deterministic: true, label: "DND5E.MOVEMENT.FIELDS.bonus.label" }),
       custom: new ArrayField(new SchemaField({
         label: new StringField(),
-        value: new NumberField({ required: true, nullable: true, min: 0, step: 0.1, initial: null })
+        value: new FormulaField({ deterministic: true })
       })),
       multiplier: new NumberField({
         min: 0, initial: 1, persisted: false, label: "DND5E.MOVEMENT.FIELDS.multiplier.label"
