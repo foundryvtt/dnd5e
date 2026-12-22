@@ -181,7 +181,7 @@ export default class AdvancementConfig extends PseudoDocumentSheet {
   /* -------------------------------------------- */
 
   /**
-   * Handle dropping items onto the sheet.
+   * Handle dropping items or folders of items onto the sheet.
    * @param {DragEvent} event  The concluding drag event.
    * @protected
    */
@@ -191,33 +191,50 @@ export default class AdvancementConfig extends PseudoDocumentSheet {
     // Try to extract the data
     const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
 
-    if ( data?.type !== "Item" ) return;
-    const item = await Item.implementation.fromDropData(data);
-
-    try {
-      this._validateDroppedItem(event, item);
-    } catch ( err ) {
-      ui.notifications.error(err.message);
-      return;
+    let items;
+    if ( data?.type === "Item" ) items = [await Item.implementation.fromDropData(data)];
+    else if ( data?.type === "Folder" ) {
+      const folder = await Folder.implementation.fromDropData(data);
+      if ( folder.type !== "Item" ) return;
+      items = await Promise.all(folder.contents.map(async item => {
+        if ( !(item instanceof Item) ) item = await fromUuid(item.uuid);
+        return item;
+      }));
+      items = items.filter(i => i && !i.system.container);
     }
+    else return;
 
     const existingItems = foundry.utils.getProperty(this.advancement.configuration, this.options.dropKeyPath);
+    const existingUuids = new Set(existingItems.map(i => i.uuid));
+    const toAdd = [];
+    const errors = new Set();
+    let duplicateWarning = false;
+    for ( const item of items ) {
+      try {
+        this._validateDroppedItem(event, item);
+      } catch ( err ) {
+        errors.add(err.message);
+        continue;
+      }
 
-    // Abort if this uuid is the parent item
-    if ( item.uuid === this.item.uuid ) {
-      ui.notifications.error("DND5E.ADVANCEMENT.ItemGrant.Warning.Recursive", { localize: true });
-      return;
+      // Skip if this uuid is the parent item
+      if ( item.uuid === this.item.uuid ) errors.add("DND5E.ADVANCEMENT.ItemGrant.Warning.Recursive");
+
+      // Skip if this uuid exists already
+      else if ( existingUuids.has(item.uuid) ) duplicateWarning = true;
+
+      else toAdd.push({ uuid: item.uuid });
     }
 
-    // Abort if this uuid exists already
-    if ( existingItems.find(i => i.uuid === item.uuid) ) {
+    for ( const error of errors ) ui.notifications.error(error, { localize: true });
+    if ( duplicateWarning ) {
       ui.notifications.warn("DND5E.ADVANCEMENT.ItemGrant.Warning.Duplicate", { localize: true });
-      return;
     }
+    if ( !toAdd.length ) return;
 
     await this.submit({
       updateData: {
-        [`configuration.${this.options.dropKeyPath}`]: [...existingItems, { uuid: item.uuid }]
+        [`configuration.${this.options.dropKeyPath}`]: [...existingItems, ...toAdd]
       }
     });
   }
