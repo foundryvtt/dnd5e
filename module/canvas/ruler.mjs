@@ -90,14 +90,15 @@ export default class TokenRuler5e extends foundry.canvas.placeables.tokens.Token
       || CONFIG.Token.movement.actions[waypoint.action]?.teleport ) return style;
 
     // Get actor's movement speed for currently selected token movement action
-    const movement = this.token.actor?.system.attributes?.movement?.speeds;
+    const movement = this.token.actor?.system.attributes?.movement;
     if ( !movement || !this.token.actor?.system.isCreature ) return style;
-    let currActionSpeed = movement[waypoint.action] ?? 0;
+    let currActionSpeed = waypoint.action.startsWith("custom-")
+      ? movement.custom?.[parseInt(waypoint.action.slice(7)) - 1]?.value : movement[waypoint.action] ?? 0;
 
     // If current action can fall back to walk, treat "max" speed as maximum between current & walk
     if ( CONFIG.DND5E.movementTypes[waypoint.action]?.walkFallback
       || !CONFIG.DND5E.movementTypes[waypoint.action] ) {
-      currActionSpeed = Math.max(currActionSpeed, movement.walk);
+      currActionSpeed = Math.max(currActionSpeed, movement.speeds.walk);
     }
 
     // Color `normal` if <= max speed, else `double` if <= double max speed, else `triple`

@@ -12,6 +12,17 @@ export default class TokenHUD5e extends foundry.applications.hud.TokenHUD {
     }
   };
 
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  _getMovementActionChoices() {
+    const choices = super._getMovementActionChoices();
+    for ( const [index, { label }] of (this.document.actor?.system.attributes?.movement?.custom ?? []).entries() ) {
+      if ( choices[`custom-${index + 1}`] && label ) choices[`custom-${index + 1}`].label = label;
+    }
+    return choices;
+  }
+
   /* -------------------------------------------------- */
 
   /** @inheritDoc */
