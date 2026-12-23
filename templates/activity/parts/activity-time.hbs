@@ -29,7 +29,7 @@
         </legend>
         {{> "dnd5e.field-duration" duration=activity.duration fields=fields.duration.fields data=data.duration
             durationUnits=durationUnits expiryOptions=expiryOptions inputs=inputs }}
-        {{ formField fields.duration.fields.concentration value=data.duration.concentration
+        {{ formField fields.duration.fields.concentration.fields.required value=data.duration.concentration.required
            input=inputs.createCheckboxInput rootId=partId }}
     </fieldset>
 </section>

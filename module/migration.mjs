@@ -650,6 +650,15 @@ export function migrateItemData(item, itemData, migrationData, flags={}) {
     updateData["system.advancement"] = _replace(itemData.system.advancement);
   }
 
+  // Migrate concentration duration schema on activities.
+  if ( foundry.utils.isNewerVersion("6.2.0", itemData._stats?.systemVersion) || flags.bypassVersionCheck ) {
+    for ( const [id, { duration }] of foundry.utils.objectEntries(itemData.system?.activities ?? {}) ) {
+      if ( duration?.concentration ) {
+        updateData[`system.activities.${id}.duration.concentration`] = _replace(duration.concentration);
+      }
+    }
+  }
+
   // Migrate properties
   const migratedProperties = foundry.utils.getProperty(itemData, "flags.dnd5e.migratedProperties");
   if ( migratedProperties?.length ) {

@@ -73,7 +73,10 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
         value: new HTMLField()
       }),
       duration: new DurationField({
-        concentration: new BooleanField(),
+        concentration: new SchemaField({
+          ignoreDamage: new BooleanField(),
+          required: new BooleanField()
+        }),
         override: new BooleanField()
       }),
       effects: new ArrayField(new AppliedEffectField()),
@@ -248,7 +251,7 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
    * @type {boolean}
    */
   get requiresConcentration() {
-    return this.duration.concentration;
+    return this.duration.concentration.required;
   }
 
   /* -------------------------------------------- */
@@ -307,6 +310,16 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
     }, options);
     foundry.utils.setProperty(source, `system.activities.${activityData._id}`, activityData);
     foundry.utils.setProperty(source, "flags.dnd5e.persistSourceMigration", true);
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  static migrateData(source) {
+    source = super.migrateData(source);
+    const concentration = source.duration?.concentration;
+    if ( typeof concentration === "boolean" ) source.duration.concentration = { required: concentration };
+    return source;
   }
 
   /* -------------------------------------------- */
@@ -452,7 +465,7 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
     if ( foundry.data.operators.DataFieldOperator.get(source.type) === "spell" ) return {};
     const concentration = !!source.system.properties?.findSplice(p => p === "concentration");
     return {
-      concentration,
+      concentration: { required: concentration },
       value: source.system.duration?.value ?? null,
       units: source.system.duration?.units ?? "inst",
       special: ""

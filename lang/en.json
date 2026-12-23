@@ -2685,8 +2685,14 @@
     "duration": {
       "label": "Duration",
       "concentration": {
-        "label": "Concentration",
-        "hint": "Creature must maintain concentration while active."
+        "ignoreDamage": {
+          "label": "Damage Cannot Break Concentration",
+          "hint": "Damage taken while concentrating on this spell or feature does not require a concentration saving throw."
+        },
+        "required": {
+          "label": "Concentration",
+          "hint": "Creature must maintain concentration while active."
+        }
       },
       "expiry": {
         "label": "Expiry Event",

@@ -363,7 +363,7 @@ export default class Item5e extends SystemDocumentMixin(foundry.documents.Item) 
    */
   get requiresConcentration() {
     if ( this.system.validProperties.has("concentration") && this.system.properties.has("concentration") ) return true;
-    return this.system.activities?.contents[0]?.duration.concentration ?? false;
+    return this.system.activities?.contents[0]?.duration.concentration.required ?? false;
   }
 
   /* -------------------------------------------- */
@@ -1499,7 +1499,7 @@ export default class Item5e extends SystemDocumentMixin(foundry.documents.Item) 
         if ( activity[key]?.override !== false ) continue;
         activity[key].override = true;
         foundry.utils.mergeObject(activity[key], itemData.system[key]);
-        if ( key === "duration" ) activity.duration.concentration = properties.includes("concentration");
+        if ( key === "duration" ) activity.duration.concentration.required = properties.includes("concentration");
       }
       activity.consumption.targets.push({ type: "itemUses", target: "", value: "1" });
       if ( dnd5e.documents.activity.UtilityActivity.isLike(activity.type, "attack") ) {

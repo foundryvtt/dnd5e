@@ -71,6 +71,8 @@
  * @property {string} units             Units that are used for the duration.
  * @property {string} expiry            Active effect expiry event.
  * @property {string} special           Description of any special duration details.
+ * @property {object} [concentration]
+ * @property {boolean} [concentration.ignoreDamage]  Whether to ignore concentration saves caused by damage.
  */
 
 /**

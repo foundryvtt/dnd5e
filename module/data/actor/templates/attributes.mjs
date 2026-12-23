@@ -704,7 +704,8 @@ export default class AttributesFields {
     this.parent._displayTokenEffect(changes);
     if ( !game.settings.get("dnd5e", "disableConcentration") && (userId === game.userId)
       && (options.dnd5e?.concentrationCheck !== false)
-      && (changes.total < 0) && ((changes.temp < 0) || (curr.value < curr.effectiveMax)) ) {
+      && (changes.total < 0) && ((changes.temp < 0) || (curr.value < curr.effectiveMax))
+      && this.parent.concentration.effects.some(e => !e.getFlag("dnd5e", "ignoreDamageConcentration")) ) {
       this.parent.challengeConcentration({ dc: this.parent.getConcentrationDC(-changes.total) });
     }
 
