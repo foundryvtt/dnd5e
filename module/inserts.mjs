@@ -186,6 +186,12 @@ export async function registerProseMirrorInserts() {
             title: "DND5E.ExperiencePoints.Label",
             inline: true,
             html: "[[/award 50xp]]"
+          },
+          {
+            action: "dnd5e-enricher-award-inspiration",
+            title: "DND5E.Inspiration",
+            inline: true,
+            html: "[[/award inspiration]]"
           }
         ]
       },

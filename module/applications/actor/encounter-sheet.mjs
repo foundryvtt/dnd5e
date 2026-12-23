@@ -226,7 +226,7 @@ export default class EncounterActorSheet extends MultiActorSheet {
   /* -------------------------------------------- */
 
   /**
-   * Handle distributing XP & currency.
+   * Handle distributing XP, currency, & inspiration.
    * @this {EncounterActorSheet}
    */
   static async #onAward() {
