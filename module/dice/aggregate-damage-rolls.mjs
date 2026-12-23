@@ -90,6 +90,19 @@ export function aggregateDamageTerms(roll) {
     if ( term instanceof NumericTerm ) aggregate.constant += value * multiplier;
   }
   if ( hasMultiplication ) aggregate.constant = null;
+  if ( roll.terms.some(term => term.options.attribution) ) {
+    const sources = new Map();
+    for ( const { terms, negative } of chunkTerms(roll.terms, roll.options.type) ) {
+      const labels = new Set(terms.filter(term => !(term instanceof OperatorTerm))
+        .map(term => term.options.attribution));
+      if ( labels.size !== 1 ) continue;
+      const [label] = labels;
+      if ( !label || !terms.every(term => term._evaluated) ) continue;
+      const total = Roll.fromTerms(terms).total;
+      if ( Number.isFinite(total) ) sources.set(label, (sources.get(label) ?? 0) + (negative ? -total : total));
+    }
+    aggregate.sources = Array.from(sources, ([label, total]) => ({ label, total }));
+  }
   return aggregate;
 }
 

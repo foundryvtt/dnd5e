@@ -54,12 +54,14 @@ export default class D20RollModificationField extends SchemaField {
    * @param {string[]} keyPaths                        Paths to the individual fields to combine within the model.
    * @param {Partial<AdvantageModeData>} [options={}]  External sources of advantage or disadvantage.
    * @param {RulesDetails} [options.rules]             Data used to fetch rules.
+   * @param {boolean} [options.labelBonuses=false]     Include source labels in the bonus formula.
    * @returns {{
    *   advantage: boolean, disadvantage: boolean, bonus: string,
-   *   maximum: number, minimum: number, [modifiers]: Set<string>
+   *   maximum: number, minimum: number, [modifiers]: Set<string>,
+   *   [bonusSources]: {formula: string, label?: string}[]
    * }}
    */
-  static combineFields(model, keyPaths, { rules={}, ...options }={}) {
+  static combineFields(model, keyPaths, { rules={}, labelBonuses=false, ...options }={}) {
     let maximum = Infinity;
     let minimum = -Infinity;
     const parts = [];
@@ -73,11 +75,14 @@ export default class D20RollModificationField extends SchemaField {
       model, keyPaths.map(kp => `${kp}.mode`), rules.actor
         ? D20RollModificationField.#makeRulesIterator("advantage", rules).toAdvantageCounts(options) : options
     );
+    const bonusRules = rules.actor ? D20RollModificationField.#makeRulesIterator("bonus", rules) : null;
+    const bonusSources = labelBonuses ? (bonusRules?.toBonusSources() ?? []).concat(
+      parts.map(formula => ({ formula, label: _loc("DND5E.ROLL.Bonus") }))
+    ) : undefined;
     return {
       advantage, disadvantage,
-      bonus: rules.actor
-        ? D20RollModificationField.#makeRulesIterator("bonus", rules).toFormula(parts)
-        : parts.join(" + "),
+      bonus: bonusSources?.map(source => source.formula).join(" + ") ?? bonusRules?.toFormula(parts) ?? parts.join(" + "),
+      ...(bonusSources ? { bonusSources } : {}),
       maximum: rules.actor
         ? D20RollModificationField.#makeRulesIterator("maximum", rules).resolve(rules.rollData).toSmallest(maximum)
         : maximum,

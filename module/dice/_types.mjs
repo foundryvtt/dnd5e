@@ -20,7 +20,7 @@
  * Configuration data for an individual roll.
  *
  * @typedef BasicRollConfiguration
- * @property {string[]} [parts=[]]         Parts used to construct the roll formula.
+ * @property {string[]} [parts=[]]         Standalone formulas joined to construct the roll formula.
  * @property {object} [data={}]            Data used to resolve placeholders in the formula.
  * @property {boolean} [situational=true]  Whether the situational bonus can be added to this roll in the prompt.
  * @property {BasicRollOptions} [options]  Additional options passed through to the created roll.
@@ -59,6 +59,9 @@
  * Options that describe a d20 roll.
  *
  * @typedef {BasicRollOptions} D20RollOptions
+ * @property {object} [attribution]      Labels for contributions to the roll.
+ * @property {{part?: number, formula: string, label: string}[]} [attribution.bonuses]  Labeled bonus formulas.
+ * @property {{formula: string, label?: string}[]} [attribution.ruleBonuses]  Sources combined in the rule bonus.
  * @property {boolean} [advantage]       Does this roll potentially have advantage?
  * @property {boolean} [disadvantage]    Does this roll potentially have disadvantage?
  * @property {D20Roll.ADV_MODE} [advantageMode]  Final advantage mode.
@@ -128,6 +131,11 @@
  * Options that describe a damage roll.
  *
  * @typedef {BasicRollOptions} DamageRollOptions
+ * @property {object} [attribution]                    Source labels for the configured formula.
+ * @property {string} [attribution.base]                Label for the first formula part.
+ * @property {string} [attribution.baseFormula]         First formula part before dice modifiers are applied.
+ * @property {{part?: number, formula: string, label: string}[]} [attribution.bonuses]  Labeled formula parts.
+ * @property {{formula: string, label?: string}[]} [attribution.ruleBonuses]  Sources combined in the rule bonus.
  * @property {boolean} [isCritical]                    Should critical damage be calculated for this roll?
  * @property {CriticalDamageConfiguration} [critical]  Critical configuration for this roll.
  * @property {Set<string>} [modifiers]                 Additional modifiers to apply to the damage dice.
@@ -146,6 +154,7 @@
  * @property {string|null} method                          Localization key for the method used to produce the dice.
  * @property {number} total                                Total damage.
  * @property {string} [type]                               Type of damage represented.
+ * @property {{label: string, total: number}[]} [sources]   Evaluated contributions by source.
  */
 
 /**

@@ -2,7 +2,7 @@
 <div class="dice-tooltip-collapser">
     <div class="dice-tooltip">
         {{#each parts}}
-        <section class="tooltip-part">
+        <section class="tooltip-part{{#if flavor}} flavored-term{{/if}}">
             <div class="dice">
                 {{#if icon}}
                 <span class="part-method" data-tooltip aria-label="{{ localize method }}">
