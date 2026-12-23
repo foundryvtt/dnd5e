@@ -2051,7 +2051,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     }
 
     await this.rollInitiative({
-      createCombatants: !game.combat?.combatants.some(c => c.actor === this),
+      createCombatants: !this.inCombat,
       initiativeOptions: { messageMode: messageOptions.rollMode }
     });
   }
