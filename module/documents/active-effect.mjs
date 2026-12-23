@@ -80,6 +80,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(
    * @type {Record<string, { key: string, [type]: string, [value]: any, [warning]: object }>}
    */
   static SHIM_FIELDS = {
+    "duration.concentration": { key: "duration.concentration.required" },
     "flags.dnd5e.initiativeAdv": { key: "system.attributes.init.roll.mode", type: "add", value: 1 },
     "system.attributes.concentration.bonuses.save": { key: "system.attributes.concentration.roll.bonus" },
     "system.attributes.death.bonuses.save": { key: "system.attributes.death.roll.bonus" },
@@ -962,7 +963,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(
    */
   static createConcentrationEffectData(activity, data={}) {
     const item = activity?.item;
-    if ( !item?.isEmbedded || !activity.duration.concentration ) {
+    if ( !item?.isEmbedded || !activity.duration.concentration.required ) {
       throw new Error("You may not begin concentrating on this item!");
     }
 
@@ -983,7 +984,7 @@ export default class ActiveEffect5e extends DependentDocumentMixin(
           type: item.type, id: item.id, uuid: item.uuid,
           data: !item.actor.items.has(item.id) ? item.toObject() : undefined
         },
-        ignoreDamageConcentration: activity.duration.ignoreDamageConcentration === true
+        ignoreDamageConcentration: activity.duration.concentration.ignoreDamage === true
       },
       origin: item.uuid,
       statuses: [statusEffect.id].concat(statusEffect.statuses ?? []),

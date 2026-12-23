@@ -170,8 +170,12 @@ export default class SaveMessageData extends RollMessageData {
    */
   static async #breakConcentration(event, target) {
     target.disabled = true;
-    const ended = await this.parent.getAssociatedActor()?.endConcentration();
-    if ( ended?.length ) await this.parent.update({ "system.outcome": "broken" });
+    const actor = this.parent.getAssociatedActor();
+    const effects = actor?.concentration.effects ?? new Set();
+    const breakable = effects.filter(e => !e.getFlag("dnd5e", "ignoreDamageConcentration"));
+    const ended = [];
+    for ( const effect of breakable.size ? breakable : effects ) ended.push(...await actor.endConcentration(effect));
+    if ( ended.length ) await this.parent.update({ "system.outcome": "broken" });
     else target.disabled = false;
   }
 

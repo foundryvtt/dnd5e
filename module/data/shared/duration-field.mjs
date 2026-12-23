@@ -43,7 +43,7 @@ export default class DurationField extends SchemaField {
     } else {
       labels.simple = CONFIG.DND5E.timePeriods[duration.units] ?? "";
     }
-    labels.concentration = duration.concentration || properties?.has?.("concentration") ? _loc(
+    labels.concentration = duration.concentration?.required || properties?.has?.("concentration") ? _loc(
       `DND5E.CONCENTRATION.Duration.${isScalar ? "Scalar" : "Special"}`,
       { duration: labels.simple, durationLc: labels.simple.toLowerCase() }
     ) : labels.simple;
