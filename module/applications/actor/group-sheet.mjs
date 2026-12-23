@@ -376,7 +376,7 @@ export default class GroupActorSheet extends MultiActorSheet {
   /* -------------------------------------------- */
 
   /**
-   * Handle distributing XP & currency.
+   * Handle distributing XP, currency, & inspiration.
    * @this {GroupActorSheet}
    */
   static #onAward() {

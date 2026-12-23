@@ -6,7 +6,7 @@ import Application5e from "./api/application.mjs";
  */
 
 /**
- * Application for awarding XP and currency to players.
+ * Application for awarding XP, currency, and inspiration to players.
  */
 export default class Award extends Application5e {
 
@@ -15,6 +15,7 @@ export default class Award extends Application5e {
     award: {
       currency: null,
       each: false,
+      inspiration: false,
       savedDestinations: new Set(),
       xp: null
     },
@@ -66,7 +67,7 @@ export default class Award extends Application5e {
   /* -------------------------------------------- */
 
   /**
-   * Destinations to which XP & currency can be awarded.
+   * Destinations to which XP, currency, & inspiration can be awarded.
    * @type {Actor5e[]}
    */
   get transferDestinations() {
@@ -296,17 +297,19 @@ export default class Award extends Application5e {
     const characters = new Set(destinations
       .flatMap(d => d.system.isGroup ? d.system.transferDestinations : d)
       .filter(d => d.system.isCharacter));
+    const updates = [];
     for ( const destination of characters ) {
-      await destination.update({ "system.attributes.inspiration": true });
+      updates.push({ _id: destination.id, "system.attributes.inspiration": true });
       if ( !results.has(destination) ) results.set(destination, {});
       results.get(destination).inspiration = true;
     }
+    await foundry.documents.modifyBatch([{ action: "update", documentName: "Actor", updates }]);
   }
 
   /* -------------------------------------------- */
 
   /**
-   * Display chat messages for awarded currency and XP.
+   * Display chat messages for awarded currency, XP, and inspiration.
    * @param {Map<Actor5e|Item5e, object>} results  Results of any award operations.
    */
   static async displayAwardMessages(results) {
@@ -389,7 +392,7 @@ export default class Award extends Application5e {
     }
 
     try {
-      const { currency, xp, party, each } = this.parseAwardCommand(message);
+      const { currency, inspiration, xp, party, each } = this.parseAwardCommand(message);
 
       for ( const [key, formula] of Object.entries(currency) ) {
         const roll = new Roll(formula);
@@ -399,18 +402,19 @@ export default class Award extends Application5e {
 
       // If the party command is set, a primary party is set, and the award isn't empty, skip the UI
       const primaryParty = game.actors.party;
-      if ( party && primaryParty && (xp || filteredKeys(currency).length) ) {
+      if ( party && primaryParty && (xp || inspiration || filteredKeys(currency).length) ) {
         const destinations = each ? primaryParty.system.playerCharacters : [primaryParty];
         const results = new Map();
         await this.awardCurrency(currency, destinations, { each, results });
         await this.awardXP(xp, destinations, { each, results });
+        await this.awardInspiration(inspiration, destinations, { results });
         this.displayAwardMessages(results);
       }
 
       // Otherwise show the UI with defaults
       else {
         const savedDestinations = game.user.getFlag("dnd5e", "awardDestinations");
-        const app = new Award({ award: { currency, xp, each, savedDestinations } });
+        const app = new Award({ award: { currency, inspiration, xp, each, savedDestinations } });
         app.render({ force: true });
       }
     } catch ( err ) {
@@ -423,13 +427,14 @@ export default class Award extends Application5e {
   /**
    * Parse the award command.
    * @param {string} message  Award command typed in chat.
-   * @returns {{currency: Record<string, number>, xp: number, party: boolean}}
+   * @returns {{currency: Record<string, number>, inspiration: boolean, xp: number, party: boolean}}
    */
   static parseAwardCommand(message) {
     const command = message.replace(/^<p>|<\/p>$/gi, "").replace(this.COMMAND_PATTERN, "").toLowerCase();
 
     const currency = {};
     let each = false;
+    let inspiration = false;
     let party = false;
     let xp;
     const unrecognized = [];
@@ -442,6 +447,7 @@ export default class Award extends Application5e {
         if ( label in CONFIG.DND5E.currencies ) currency[label] = amount;
         else if ( label === "xp" ) xp = Number(amount);
         else if ( part === "each" ) each = true;
+        else if ( part === "inspiration" ) inspiration = true;
         else if ( part === "party" ) party = true;
         else throw new Error();
       } catch {
@@ -454,6 +460,6 @@ export default class Award extends Application5e {
       commands: game.i18n.getListFormatter().format(unrecognized.map(u => `"${u}"`))
     }));
 
-    return { currency, xp, each, party };
+    return { currency, inspiration, xp, each, party };
   }
 }

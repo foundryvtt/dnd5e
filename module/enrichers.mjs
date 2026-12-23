@@ -374,6 +374,7 @@ export async function enrichAward(config, label, options) {
   if ( parsed.xp ) entries.push(
     `<span class="award-entry">${formatNumber(parsed.xp)} ${_loc("DND5E.ExperiencePoints.Abbreviation")}</span>`
   );
+  if ( parsed.inspiration ) entries.push(`<span class="award-entry">${_loc("DND5E.Inspiration")}</span>`);
 
   let award = game.i18n.getListFormatter({ type: "unit" }).format(entries);
   if ( parsed.each ) award = _loc("EDITOR.DND5E.Inline.AwardEach", { award });

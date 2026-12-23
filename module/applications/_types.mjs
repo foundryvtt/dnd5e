@@ -8,6 +8,7 @@
  * @property {Record<string, number>|null} currency  Amount of each currency to award.
  * @property {boolean} each                          Distribute full award to each destination, rather than dividing it
  *                                                   among the destinations.
+ * @property {boolean} inspiration                   Whether to award inspiration.
  * @property {Set<string>} savedDestinations         Set of IDs for previously selected destinations.
  * @property {number|null} xp                        Amount of experience points to award.
  */

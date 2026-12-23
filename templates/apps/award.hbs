@@ -1,4 +1,8 @@
 <section>
+    <label class="inspiration">
+        <dnd5e-checkbox name="inspiration" {{ checked inspiration }}></dnd5e-checkbox>
+        <span class="roboto-upper">{{ localize "DND5E.Inspiration" }}</span>
+    </label>
     <div class="distribution">
         <span>{{ localize "DND5E.Award.Distribution.Split" }}</span>
         <slide-toggle name="each" {{ checked each }}></slide-toggle>
@@ -18,10 +22,6 @@
         </label>
         {{/each}}
     </section>
-    <label class="inspiration">
-        <dnd5e-checkbox name="inspiration" {{ checked inspiration }}></dnd5e-checkbox>
-        <span class="roboto-upper">{{ localize "DND5E.Inspiration" }}</span>
-    </label>
     <div class="destinations">
         {{#if noPrimaryParty}}
         <p class="no-primary-party">{{ localize "DND5E.Award.NoPrimaryParty" }}</p>
