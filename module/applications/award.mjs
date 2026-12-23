@@ -265,15 +265,17 @@ export default class Award extends Application5e {
    * @param {Map<Actor5e|Item5e, object>} [config.results]  Results of the award operation.
    */
   static async awardXP(amount, destinations, { each=false, origin, results=new Map() }={}) {
-    destinations = destinations.filter(d => d.system.isCharacter || d.system.isGroup);
-    if ( !amount || !destinations.length ) return;
+    const recipients = destinations.filter(d => d.system.isCharacter || d.system.isGroup);
+    if ( !amount || !recipients.length ) return;
 
+    let shares = recipients.length;
     const xp = origin?.system.details?.xp;
     let originUpdate = origin ? (xp?.value ?? 0) : Infinity;
-    if ( each ) amount = amount * destinations.length;
-    const perDestination = Math.floor(Math.min(amount, originUpdate) / destinations.length);
+    if ( each ) amount = amount * shares;
+    else shares += destinations.filter(d => d.system.isNPC).length;
+    const perDestination = Math.floor(Math.min(amount, originUpdate) / shares);
     originUpdate -= amount;
-    for ( const destination of destinations ) {
+    for ( const destination of recipients ) {
       await destination.update({ "system.details.xp.value": destination.system.details.xp.value + perDestination });
       if ( !results.has(destination) ) results.set(destination, {});
       const result = results.get(destination);
