@@ -2,6 +2,7 @@ import ItemSheet5e from "./item-sheet.mjs";
 import Item5e from "../../documents/item.mjs";
 import ItemListControlsElement from "../components/item-list-controls.mjs";
 import ContainerData from "../../data/item/container.mjs";
+import { bulkFromUuid } from "../../utils.mjs";
 
 /**
  * Extended version of item sheet to handle containers.
@@ -196,17 +197,16 @@ export default class ContainerSheet extends ItemSheet5e {
     const parentContainers = await this.item.system.allContainers();
     const containers = new Set();
 
-    let items = await Promise.all(folder.contents.map(async item => {
-      if ( !(item instanceof Item) ) item = await fromUuid(item.uuid);
-      if ( item.system.container === this.item.id ) return;
+    let items = (await bulkFromUuid(folder.contents.map(i => i.uuid))).values().filter(item => {
+      if ( item.system.container === this.item.id ) return false;
       if ( (this.item.uuid === item.uuid) || parentContainers.includes(item) ) {
         recursiveWarning = true;
-        return;
+        return false;
       }
       if ( item.type === "container" ) containers.add(item.id);
-      return item;
-    }));
-    items = items.filter(i => i && !containers.has(i.system.container));
+      return true;
+    }).toArray();
+    items = items.filter(i => !containers.has(i.system.container));
 
     // Display recursive warning, but continue with any remaining items
     if ( recursiveWarning ) ui.notifications.warn("DND5E.ContainerRecursiveError", { localize: true });
