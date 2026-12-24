@@ -2,6 +2,7 @@ import * as Trait from "../../../documents/actor/trait.mjs";
 import ConditionData from "../../../data/active-effect/condition.mjs";
 import Item5e from "../../../documents/item.mjs";
 import {
+  bulkFromUuid,
   formatLength,
   formatNumber,
   getPluralLocalizationKey,
@@ -1882,11 +1883,8 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     const folder = await Folder.implementation.fromDropData(data);
     if ( !this.actor.isOwner || (event._behavior === "none") || (folder.type !== "Item") ) return;
 
-    const items = await Promise.all(folder.contents.map(async item => {
-      if ( !(item instanceof Item) ) item = await fromUuid(item.uuid);
-      return item;
-    }));
-    return this._onDropCreateItems(event, items);
+    const items = await bulkFromUuid(folder.contents.map(i => i.uuid));
+    return this._onDropCreateItems(event, items.values().toArray());
   }
 
   /* -------------------------------------------- */

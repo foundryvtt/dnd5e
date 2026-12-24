@@ -1,3 +1,4 @@
+import { bulkFromUuid } from "../../utils.mjs";
 import PseudoDocumentSheet from "../api/pseudo-document-sheet.mjs";
 
 /**
@@ -196,11 +197,12 @@ export default class AdvancementConfig extends PseudoDocumentSheet {
     else if ( data?.type === "Folder" ) {
       const folder = await Folder.implementation.fromDropData(data);
       if ( folder.type !== "Item" ) return;
-      items = await Promise.all(folder.contents.map(async item => {
-        if ( !(item instanceof Item) ) item = await fromUuid(item.uuid);
-        return item;
-      }));
-      items = items.filter(i => i && !i.system.container);
+      const contents = folder.contents
+        .filter(i => !folder.documentCollection.has(i.system?.container))
+        .sort((lhs, rhs) => folder.sorting === "m"
+          ? lhs.sort - rhs.sort
+          : lhs.name.localeCompare(rhs.name, game.i18n.lang));
+      items = (await bulkFromUuid(contents.map(i => i.uuid))).values().toArray();
     }
     else return;
 
@@ -208,7 +210,7 @@ export default class AdvancementConfig extends PseudoDocumentSheet {
     const existingUuids = new Set(existingItems.map(i => i.uuid));
     const toAdd = [];
     const errors = new Set();
-    let duplicateWarning = false;
+    const warnings = new Set();
     for ( const item of items ) {
       try {
         this._validateDroppedItem(event, item);
@@ -221,15 +223,13 @@ export default class AdvancementConfig extends PseudoDocumentSheet {
       if ( item.uuid === this.item.uuid ) errors.add("DND5E.ADVANCEMENT.ItemGrant.Warning.Recursive");
 
       // Skip if this uuid exists already
-      else if ( existingUuids.has(item.uuid) ) duplicateWarning = true;
+      else if ( existingUuids.has(item.uuid) ) warnings.add("DND5E.ADVANCEMENT.ItemGrant.Warning.Duplicate");
 
       else toAdd.push({ uuid: item.uuid });
     }
 
     for ( const error of errors ) ui.notifications.error(error, { localize: true });
-    if ( duplicateWarning ) {
-      ui.notifications.warn("DND5E.ADVANCEMENT.ItemGrant.Warning.Duplicate", { localize: true });
-    }
+    for ( const warning of warnings ) ui.notifications.warn(warning, { localize: true });
     if ( !toAdd.length ) return;
 
     await this.submit({
