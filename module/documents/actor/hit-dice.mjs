@@ -17,6 +17,8 @@ export default class HitDice {
       this.classes.add(item);
       this.sizes.add(parseInt(item.system.hd.denomination.slice(1)));
     }
+
+    if ( actor.system.attributes?.hd ) Object.assign(this, actor.system.attributes.hd);
   }
 
   /* -------------------------------------------- */
@@ -186,7 +188,13 @@ export default class HitDice {
    * @param {RestResult} [result={}]        Rest result being constructed.
    */
   createHitDiceUpdates({ maxHitDice, fraction=0.5, largest=true, ...config }={}, result={}) {
-    if ( !Number.isInteger(maxHitDice) ) maxHitDice = Math.max(Math.floor(this.max * fraction), 1);
+    const toRecover = fraction === 0 ? 0 : Math.clamp(
+      Math.max(fraction > 0 ? 1 : -Infinity, Math.trunc(this.max * fraction)),
+      -this.value,
+      Math.min(this.max - this.value, maxHitDice ?? Infinity)
+    );
+    if ( !toRecover ) return;
+
     const classes = Array.from(this.classes).sort((lhs, rhs) => {
       const sort = lhs.system.hd.denomination.localeCompare(rhs.system.hd.denomination, "en", { numeric: true });
       return largest ? sort * -1 : sort;
@@ -194,12 +202,12 @@ export default class HitDice {
     const updateItems = [];
     let recovered = 0;
     for ( const item of classes ) {
-      const used = item.system.hd.spent;
-      if ( (recovered < maxHitDice) && (used > 0) ) {
-        const delta = Math.min(used, maxHitDice - recovered);
+      const delta = Math.clamp(toRecover, item.system.hd.spent - item.system.levels, item.system.hd.spent);
+      if ( delta !== 0 ) {
         recovered += delta;
-        updateItems.push({ _id: item.id, "system.hd.spent": used - delta });
+        updateItems.push({ _id: item.id, "system.hd.spent": item.system.hd.spent - delta });
       }
+      if ( toRecover === recovered ) break;
     }
     foundry.utils.mergeObject(result, {
       deltas: {
