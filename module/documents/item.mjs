@@ -258,6 +258,18 @@ export default class Item5e extends SystemDocumentMixin(foundry.documents.Item) 
   /* --------------------------------------------- */
 
   /**
+   * Whether an item is inside an unequipped container.
+   * @type {boolean}
+   * */
+  get inUnequippedContainer() {
+    const container = this.isEmbedded ? this.container : null;
+    if ( !container ) return false;
+    return (container.system.equipped === false) || container.inUnequippedContainer;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Is this Item an activatable item?
    * @type {boolean}
    */
@@ -501,6 +513,7 @@ export default class Item5e extends SystemDocumentMixin(foundry.documents.Item) 
     const requireEquipped = (this.type !== "consumable")
       || ConsumableData.EQUIPPABLE.has(this.system.type.value);
     if ( requireEquipped && (this.system.equipped === false) ) return true;
+    if ( this.inUnequippedContainer ) return true;
     if ( this.parent?.system?.isGroup ) return true;
     return !this.system.attuned && (this.system.attunement === "required");
   }

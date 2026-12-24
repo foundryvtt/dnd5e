@@ -123,6 +123,7 @@ export default class EquippableItemTemplate extends SystemDataModel {
    * tracks attunement, increase that actor's attunement count.
    */
   prepareFinalEquippableData() {
+    if ( this.parent.inUnequippedContainer ) this.equipped = false;
     if ( this.validProperties.has("mgc") && !this.properties.has("mgc") ) this.attunement = "";
     if ( !this.attunement ) this.attuned = false;
     if ( this.attuned && this.parent.actor?.system.attributes?.attunement ) {

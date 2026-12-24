@@ -476,17 +476,29 @@
         max-inline-size: 78px;
         position: relative;
 
-        .equipped {
+        .equip-badge {
+          --badge-color: var(--color-text-dark-5);
           background: var(--dnd5e-color-black);
-          border: 1px solid var(--dnd5e-color-gold);
+          block-size: 20px;
+          border: 1px solid var(--badge-color);
           border-radius: 50%;
           box-shadow: 0 0 8px var(--dnd5e-shadow-15);
-          color: var(--dnd5e-color-gold);
+          color: var(--badge-color);
           font-size: var(--font-size-14);
+          inline-size: 20px;
           inset: auto -3px -3px auto;
-          padding: var(--dnd5e-spacer-2);
+          min-block-size: unset;
+          padding: 0;
           position: absolute;
+
+          &:enabled:is(:hover, :focus-visible) {
+            box-shadow: 0 0 6px var(--dnd5e-color-gold);
+            filter: brightness(1.4);
+          }
         }
+
+        &.equipped .equip-badge { --badge-color: var(--dnd5e-color-gold); }
+        &:not(.equipped) img { filter: grayscale(.75) brightness(.6); }
 
         a {
           block-size: 100%;

@@ -1,6 +1,7 @@
 <ul class="containers unlist">
     {{#each containers}}
-    <li class="container draggable" data-item-id="{{ id }}" data-uuid="{{ uuid }}">
+    <li class="container draggable {{#if system.equipped}}equipped{{/if}}" data-item-id="{{ id }}"
+        data-uuid="{{ uuid }}">
         <a class="item-action" data-action="showDocument" data-tooltip aria-label="{{ name }}">
             {{#dnd5e-itemContext this as |ctx|}}
             {{#with ctx.capacity}}
@@ -12,10 +13,11 @@
             {{/with}}
             {{/dnd5e-itemContext}}
             <img src="{{ img }}" alt="{{ name }}" draggable="false">
-            {{#if system.equipped}}
-            <i class="equipped fa-solid fa-shield-halved" data-tooltip aria-label="{{ localize "DND5E.Equipped" }}"></i>
-            {{/if}}
         </a>
+        <button type="button" class="unbutton equip-badge" data-action="toggleEquipped" data-tooltip
+                aria-label="{{ localize (ifThen system.equipped "DND5E.Equipped" "DND5E.Unequipped") }}">
+            <i class="fa-solid fa-shield-halved" inert></i>
+        </button>
     </li>
     {{/each}}
 </ul>
