@@ -404,7 +404,7 @@ export default class BasicRoll extends Roll {
     else if ( (this.terms[0]?.number === 0) && (this.terms[1]?.operator === "-") ) this.terms.splice(0, 2);
 
     // Starting numeric terms should be directly inverted
-    if ( this.terms[0] instanceof foundry.dice.terms.NumericTerm ) this.terms[0].number *= -1;
+    else if ( this.terms[0] instanceof foundry.dice.terms.NumericTerm ) this.terms[0].number *= -1;
 
     // Invert all addition & subtraction operators
     this.terms = this.terms.map((term, index) => {

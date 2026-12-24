@@ -694,7 +694,6 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
     this.labels.damage = this.labels.damages = rolls.map(roll => {
       let formula;
       try {
-        roll.simplify();
         formula = simplifyRollFormula(roll.formula, { preserveFlavor: false });
       } catch ( err ) {
         console.warn(`Unable to simplify formula "${roll.formula}" for ${this.name} in item ${this.item.name}${

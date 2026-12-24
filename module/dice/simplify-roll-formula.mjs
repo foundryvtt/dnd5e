@@ -1,10 +1,29 @@
-const {
-  Coin, DiceTerm, Die, FunctionTerm, NumericTerm, OperatorTerm, ParentheticalTerm, RollTerm
-} = foundry.dice.terms;
+const { DiceTerm, FunctionTerm, NumericTerm, ParentheticalTerm, RollTerm } = foundry.dice.terms;
+
+/**
+ * @import { FormulaOperand } from "./_types.mjs";
+ */
+
+/**
+ * Multiplicative operators and their functions.
+ * @type {Record<string, function(number, number): number>}
+ */
+const MULTIPLICATIVE_OPERATORS = {
+  "*": (a, b) => a * b,
+  "/": (a, b) => a / b,
+  "%": (a, b) => a % b
+};
+
+/**
+ * Modifiers that operate on a single die and can be combined.
+ * @type {RegExp}
+ */
+const PER_DIE_MODIFIER = /^(min|max|rr?|xo?|cs|cf|df|sf|even|odd)([<>=]*\d+)?$/i;
+
+/* -------------------------------------------- */
 
 /**
  * A standardized helper function for simplifying the constant parts of a multipart roll formula.
- *
  * @param {string} formula                          The original roll formula.
  * @param {object} [options]                        Formatting options.
  * @param {boolean} [options.preserveFlavor=false]  Preserve flavor text in the simplified formula.
@@ -12,228 +31,175 @@ const {
  *
  * @returns {string}  The resulting simplified formula.
  */
-export default function simplifyRollFormula(formula, { preserveFlavor=false, deterministic=false } = {}) {
-  // Create a new roll and verify that the formula is valid before attempting simplification.
-  let roll;
-  try { roll = new Roll(formula); }
-  catch ( err ) { console.warn(`Unable to simplify formula '${formula}': ${err}`); }
-  Roll.validate(roll.formula);
+export default function simplifyRollFormula(formula="", { preserveFlavor=false, deterministic=false } = {}) {
+  if ( !preserveFlavor ) formula = formula.replace(RollTerm.FLAVOR_REGEXP, "");
+  const terms = Roll.parse(formula);
+  if ( !terms.length ) return "";
+  return _format(_expandTerms(terms).filter(operand => operand.deterministic || !deterministic));
+}
 
-  // Optionally strip flavor annotations.
-  if ( !preserveFlavor ) roll.terms = Roll.parse(roll.formula.replace(RollTerm.FLAVOR_REGEXP, ""));
+/* -------------------------------------------- */
 
-  if ( deterministic ) {
-    // Perform arithmetic simplification to simplify parsing through the terms.
-    roll.terms = _simplifyOperatorTerms(roll.terms);
+/**
+ * Combine operands that count the same thing, drop any that combine to zero, and move constants to the end.
+ * @param {FormulaOperand[]} operands  The operands to combine.
+ * @returns {FormulaOperand[]}         The combined operands. Returns a single zero operand if everything canceled out.
+ */
+function _combine(operands) {
+  const combined = new Map();
+  for ( const operand of operands ) {
+    const { amount, flavor, unit } = operand;
+    const key = (unit === undefined) || flavor ? operand : unit && `${amount < 0}|${unit}`;
+    if ( combined.has(key) ) combined.get(key).amount += amount;
+    else combined.set(key, { ...operand });
+  }
+  const all = Array.from(combined.values());
+  const nonZero = all.filter(({ amount, flavor }) => amount || flavor);
+  return nonZero.length ? nonZero.partition(({ unit }) => unit === "").flat() : all.slice(0, 1);
+}
 
-    // Remove non-deterministic terms, their preceding operators, and dependent operators/terms.
-    const terms = [];
-    let temp = [];
-    let multiplicative = false;
-    let determ;
+/* -------------------------------------------- */
 
-    for ( let i = roll.terms.length - 1; i >= 0; ) {
-      let paren;
-      let term = roll.terms[i];
-      if ( term instanceof ParentheticalTerm ) {
-        paren = simplifyRollFormula(term.term, { preserveFlavor, deterministic });
-      }
-      if ( Number.isNumeric(paren) ) {
-        const termData = { number: paren };
-        if ( preserveFlavor ) termData.options = { flavor: term.flavor };
-        term = new NumericTerm(termData);
-      }
-      determ = term.isDeterministic && (!multiplicative || determ);
-      if ( determ ) temp.unshift(term);
-      else temp = [];
-      term = roll.terms[--i];
-      while ( term instanceof OperatorTerm ) {
-        if ( determ ) temp.unshift(term);
-        if ( (term.operator === "*") || (term.operator === "/") || (term.operator === "%") ) multiplicative = true;
-        else {
-          multiplicative = false;
-          while ( temp.length ) terms.unshift(temp.pop());
-        }
-        term = roll.terms[--i];
-      }
-    }
-    if ( determ ) {
-      while ( temp.length ) terms.unshift(temp.pop());
-    }
-    roll.terms = terms;
+/**
+ * Evaluate a deterministic formula.
+ * @param {string} formula  The formula to evaluate.
+ * @returns {number|null}   The result, or null if the formula is non-deterministic, invalid, or not a finite number.
+ */
+function _evaluate(formula) {
+  try {
+    const roll = new Roll(formula);
+    if ( !roll.isDeterministic ) return null;
+    const { product } = roll.evaluateSync();
+    return Number.isFinite(product) ? product : null;
+  } catch {
+    return null;
+  }
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Recursively flatten an AST node into the operands it contributes to the overall sum.
+ * @param {RollParseNode|RollTerm} node  An operator node, or the term at a leaf of the tree.
+ * @returns {FormulaOperand[]}
+ */
+function _expand(node) {
+  if ( node.class === "Node" ) {
+    const [left, right] = node.operands.map(_expand);
+    if ( node.operator === "+" ) return [...left, ...right];
+    if ( node.operator === "-" ) return [...left, ..._negate(right)];
+    return _multiply(left, right, node.operator);
   }
 
-  // Perform arithmetic simplification on the existing roll terms.
-  roll.terms = _simplifyOperatorTerms(roll.terms);
+  let operands;
+  if ( node instanceof ParentheticalTerm ) operands = _expandTerms(Roll.parse(node.term));
+  else if ( node instanceof NumericTerm ) operands = [{ amount: node.number, unit: "" }];
+  else if ( node instanceof DiceTerm ) operands = [_expandDice(node)];
+  else if ( node instanceof FunctionTerm ) operands = [_expandFunction(node)];
+  else operands = [{ amount: 1, formula: node.expression }];
+  const { isDeterministic: deterministic } = node;
+  return operands.map(operand => ({ deterministic, ...operand, flavor: operand.flavor || node.flavor }));
+}
 
-  // If the formula contains multiplication or division we cannot easily simplify
-  if ( /[*/]/.test(roll.formula) ) {
-    if ( roll.isDeterministic && !/d\(/.test(roll.formula) && (!/\[/.test(roll.formula) || !preserveFlavor) ) {
-      return String(new Roll(roll.formula).evaluateSync().total);
-    }
-    else return roll.constructor.getFormula(roll.terms);
+/* -------------------------------------------- */
+
+/**
+ * Convert a dice term into an operand, resolving its number and faces if they are constant expressions.
+ * @param {DiceTerm} term     The dice term.
+ * @returns {FormulaOperand}  An operand with a unit if the dice can be combined with others, otherwise with a formula.
+ */
+function _expandDice(term) {
+  const [number, faces] = [term._number, term._faces].map(v => v instanceof Roll ? _evaluate(v.formula) : v);
+  if ( !Number.isInteger(number) || !Number.isFinite(faces) ) return { amount: 1, formula: term.expression };
+  const { DENOMINATION } = term.constructor;
+  const unit = `d${DENOMINATION === "d" ? faces : DENOMINATION}${term.modifiers.join("")}`;
+  if ( term.modifiers.every(m => PER_DIE_MODIFIER.test(m)) ) return { unit, amount: number };
+  return { amount: 1, formula: `${number}${unit}` };
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Convert a function term into an operand, evaluating it if it is constant and simplifying its arguments otherwise.
+ * @param {FunctionTerm} term  The function term.
+ * @returns {FormulaOperand}
+ */
+function _expandFunction(term) {
+  const value = _evaluate(term.expression);
+  if ( value !== null ) return { amount: value, unit: "" };
+  const args = term.terms.map(arg => simplifyRollFormula(arg, { preserveFlavor: true }));
+  return { amount: 1, formula: `${term.fn}(${args.join(", ")})` };
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Convert a list of terms into combined operands.
+ * @param {RollTerm[]} terms  The terms.
+ * @returns {FormulaOperand[]}
+ */
+function _expandTerms(terms) {
+  return _combine(_expand(CONFIG.Dice.parser.toAST(terms)));
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Format operands as a formula.
+ * @param {FormulaOperand[]} operands  The operands to format.
+ * @returns {string}                   The formula, or "0" if there are no operands.
+ */
+function _format(operands) {
+  return operands.map(({ amount, multiplicative, flavor, formula, unit }, i) => {
+    if ( multiplicative && flavor ) formula = `(${formula})`;
+    const sign = i ? (amount < 0 ? " - " : " + ") : (amount < 0 ? "-" : "");
+    return `${sign}${formula ?? `${Math.abs(amount)}${unit}`}${flavor ? `[${flavor}]` : ""}`;
+  }).join("") || "0";
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Apply a multiplicative operator to two sets of operands, each representing one side of the operator.
+ * @param {FormulaOperand[]} left   The left operands.
+ * @param {FormulaOperand[]} right  The right operands.
+ * @param {"*"|"/"|"%"} operator    The operator.
+ * @returns {FormulaOperand[]}      The result if both sides are constant, otherwise a formula describing the product.
+ */
+function _multiply(left, right, operator) {
+  const isConstant = ([a, ...rest]) => !rest.length && (a.unit === "") && !a.flavor;
+  if ( isConstant(left) && isConstant(right) ) {
+    const amount = MULTIPLICATIVE_OPERATORS[operator](left[0].amount, right[0].amount);
+    if ( Number.isFinite(amount) ) return [{ amount, deterministic: true, unit: "" }];
   }
 
-  // Flatten the roll formula and eliminate string terms.
-  roll.terms = _expandParentheticalTerms(roll.terms);
-  roll.terms = Roll.simplifyTerms(roll.terms);
+  if ( (operator === "*") && isConstant(right) && (right[0].amount === -1) ) return _negate(left);
 
-  // Group terms by type and perform simplifications on various types of roll term.
-  let { poolTerms, diceTerms, mathTerms, numericTerms } = _groupTermsByType(roll.terms);
-  numericTerms = _simplifyNumericTerms(numericTerms ?? []);
-  diceTerms = _simplifyDiceTerms(diceTerms ?? []);
-
-  // Recombine the terms into a single term array and remove an initial + operator if present.
-  const simplifiedTerms = [diceTerms, poolTerms, mathTerms, numericTerms].flat().filter(Boolean);
-  if ( simplifiedTerms[0]?.operator === "+" ) simplifiedTerms.shift();
-  return roll.constructor.getFormula(simplifiedTerms);
-}
-
-/* -------------------------------------------- */
-
-/**
- * A helper function to perform arithmetic simplification and remove redundant operator terms.
- * @param {RollTerm[]} terms  An array of roll terms.
- * @returns {RollTerm[]}      A new array of roll terms with redundant operators removed.
- */
-function _simplifyOperatorTerms(terms) {
-  return terms.reduce((acc, term) => {
-    const prior = acc[acc.length - 1];
-    const ops = new Set([prior?.operator, term.operator]);
-
-    // If one of the terms is not an operator, add the current term as is.
-    if ( ops.has(undefined) ) acc.push(term);
-
-    // Replace consecutive "+ -" operators with a "-" operator.
-    else if ( (ops.has("+")) && (ops.has("-")) ) acc.splice(-1, 1, new OperatorTerm({ operator: "-" }));
-
-    // Replace double "-" operators with a "+" operator.
-    else if ( (ops.has("-")) && (ops.size === 1) ) acc.splice(-1, 1, new OperatorTerm({ operator: "+" }));
-
-    // Don't include "+" operators that directly follow "+", "*", or "/". Otherwise, add the term as is.
-    else if ( !ops.has("+") ) acc.push(term);
-
-    return acc;
-  }, []);
-}
-
-/* -------------------------------------------- */
-
-/**
- * A helper function for combining unannotated numeric terms in an array into a single numeric term.
- * @param {object[]} terms  An array of roll terms.
- * @returns {object[]}      A new array of terms with unannotated numeric terms combined into one.
- */
-function _simplifyNumericTerms(terms) {
-  const simplified = [];
-  const { annotated, unannotated } = _separateAnnotatedTerms(terms);
-
-  // Combine the unannotated numerical bonuses into a single new NumericTerm.
-  if ( unannotated.length ) {
-    const staticBonus = Roll.safeEval(Roll.getFormula(unannotated));
-    if ( staticBonus === 0 ) return [...annotated];
-
-    // If the staticBonus is greater than 0, add a "+" operator so the formula remains valid.
-    simplified.push(new OperatorTerm({ operator: staticBonus < 0 ? "-" : "+" }));
-    simplified.push(new NumericTerm({ number: Math.abs(staticBonus) }));
+  let sign = 1;
+  if ( (left.length === 1) && (left[0].amount < 0) ) {
+    left = _negate(left);
+    sign *= -1;
   }
-  return [...simplified, ...annotated];
+  if ( (right.length === 1) && (right[0].amount < 0) && (operator !== "%") ) {
+    right = _negate(right);
+    sign *= -1;
+  }
+
+  const wrap = (operands, multiplicative) => {
+    return (operands.length > 1) || multiplicative ? `(${_format(operands)})` : _format(operands);
+  };
+  const formula = `${wrap(left)} ${operator} ${wrap(right, right[0].multiplicative)}`;
+  const deterministic = [...left, ...right].every(operand => operand.deterministic);
+  return [{ deterministic, formula, amount: sign, multiplicative: true }];
 }
 
 /* -------------------------------------------- */
 
 /**
- * A helper function to group dice of the same size and sign into single dice terms.
- * @param {object[]} terms  An array of DiceTerms and associated OperatorTerms.
- * @returns {object[]}      A new array of simplified dice terms.
+ * Invert the sign of each operand.
+ * @param {FormulaOperand[]} operands  The operands to negate.
+ * @returns {FormulaOperand[]}         New operands with the opposite signs.
  */
-function _simplifyDiceTerms(terms) {
-  const { annotated, unannotated } = _separateAnnotatedTerms(terms);
-
-  // Split the unannotated terms into different die sizes and signs
-  const diceQuantities = unannotated.reduce((obj, curr, i) => {
-    if ( curr instanceof OperatorTerm ) return obj;
-    const isCoin = curr.constructor?.name === "Coin";
-    const face = isCoin ? "c" : curr.faces;
-    const modifiers = isCoin ? "" : curr.modifiers.filterJoin("");
-    const key = `${unannotated[i - 1].operator}${face}${modifiers}`;
-    obj[key] ??= {};
-    if ( (curr._number instanceof Roll) && (curr._number.isDeterministic) ) curr._number.evaluateSync();
-    obj[key].number = (obj[key].number ?? 0) + curr.number;
-    if ( !isCoin ) obj[key].modifiers = (obj[key].modifiers ?? []).concat(curr.modifiers);
-    return obj;
-  }, {});
-
-  // Add new die and operator terms to simplified for each die size and sign
-  const simplified = Object.entries(diceQuantities).flatMap(([key, { number, modifiers }]) => ([
-    new OperatorTerm({ operator: key.charAt(0) }),
-    key.slice(1) === "c"
-      ? new Coin({ number: number })
-      : new Die({ number, faces: parseInt(key.slice(1)), modifiers: [...new Set(modifiers)] })
-  ]));
-  return [...simplified, ...annotated];
-}
-
-/* -------------------------------------------- */
-
-/**
- * A helper function to extract the contents of parenthetical terms into their own terms.
- * @param {object[]} terms  An array of roll terms.
- * @returns {object[]}      A new array of terms with no parenthetical terms.
- */
-function _expandParentheticalTerms(terms) {
-  terms = terms.reduce((acc, term) => {
-    if ( term instanceof ParentheticalTerm ) {
-      if ( term.isDeterministic ) {
-        const roll = new Roll(term.term);
-        term = new NumericTerm({ number: roll.evaluateSync().total });
-      } else {
-        const subterms = new Roll(term.term).terms;
-        term = _expandParentheticalTerms(subterms);
-      }
-    }
-    acc.push(term);
-    return acc;
-  }, []);
-  return _simplifyOperatorTerms(terms.flat());
-}
-
-/* -------------------------------------------- */
-
-/**
- * A helper function to group terms into PoolTerms, DiceTerms, FunctionTerms, and NumericTerms.
- * FunctionTerms are included as NumericTerms if they are deterministic.
- * @param {RollTerm[]} terms  An array of roll terms.
- * @returns {object}          An object mapping term types to arrays containing roll terms of that type.
- */
-function _groupTermsByType(terms) {
-  // Add an initial operator so that terms can be rearranged arbitrarily.
-  if ( !(terms[0] instanceof OperatorTerm) ) terms.unshift(new OperatorTerm({ operator: "+" }));
-
-  return terms.reduce((obj, term, i) => {
-    let type;
-    if ( term instanceof DiceTerm ) type = DiceTerm;
-    else if ( (term instanceof FunctionTerm) && (term.isDeterministic) ) type = NumericTerm;
-    else type = term.constructor;
-    const key = `${type.name.charAt(0).toLowerCase()}${type.name.substring(1)}s`;
-
-    // Push the term and the preceding OperatorTerm.
-    (obj[key] = obj[key] ?? []).push(terms[i - 1], term);
-    return obj;
-  }, {});
-}
-
-/* -------------------------------------------- */
-
-/**
- * A helper function to separate annotated terms from unannotated terms.
- * @param {object[]} terms     An array of DiceTerms and associated OperatorTerms.
- * @returns {Array | Array[]}  A pair of term arrays, one containing annotated terms.
- */
-function _separateAnnotatedTerms(terms) {
-  return terms.reduce((obj, curr, i) => {
-    if ( curr instanceof OperatorTerm ) return obj;
-    obj[curr.flavor ? "annotated" : "unannotated"].push(terms[i - 1], curr);
-    return obj;
-  }, { annotated: [], unannotated: [] });
+function _negate(operands) {
+  return operands.map(operand => ({ ...operand, amount: -operand.amount }));
 }
