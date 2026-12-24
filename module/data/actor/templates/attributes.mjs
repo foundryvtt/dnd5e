@@ -235,7 +235,8 @@ export default class AttributesFields {
    */
   static prepareBaseArmorClass() {
     const { armors, shields } = this.parent.itemTypes.equipment.reduce((obj, equip) => {
-      if ( !equip.system.equipped || !(equip.system.type.value in CONFIG.DND5E.armorTypes) ) return obj;
+      if ( !equip.system.equipped || equip.inUnequippedContainer
+        || !(equip.system.type.value in CONFIG.DND5E.armorTypes) ) return obj;
       if ( equip.system.type.value === "shield" ) obj.shields.push(equip);
       else obj.armors.push(equip);
       return obj;
@@ -388,7 +389,7 @@ export default class AttributesFields {
     let weight = this.parent.items
       .filter(item => {
         if ( item.container || !(validateItem?.(item) ?? true) ) return false;
-        return ( item.type !== "container" ) || item.system.equipped;
+        return (item.type !== "container") || item.system.equipped;
       })
       .reduce((weight, item) => weight + (item.system.totalWeightIn?.(baseUnits[unitSystem]) ?? 0), 0);
 

@@ -568,6 +568,9 @@ export function migrateActorData(actor, actorData, migrationData, flags={}, { ac
     if ( actorData.type === "npc" ) {
       if ( foundry.utils.getProperty(itemData.system, "prepared") === false ) itemUpdate["system.prepared"] = 1;
       if ( foundry.utils.getProperty(itemData.system, "equipped") === false ) itemUpdate["system.equipped"] = true;
+    } else if ( (itemData.type === "container") && !itemData.system?.equipped
+      && (flags.bypassVersionCheck || foundry.utils.isNewerVersion("6.2.0", itemData._stats?.systemVersion)) ) {
+      itemUpdate["system.equipped"] = true;
     }
 
     // Update the Owned Item

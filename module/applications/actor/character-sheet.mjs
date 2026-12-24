@@ -28,6 +28,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
       findItem: CharacterActorSheet.#findItem,
       setSpellcastingAbility: CharacterActorSheet.#setSpellcastingAbility,
       toggleDeathTray: CharacterActorSheet.#toggleDeathTray,
+      toggleEquipped: CharacterActorSheet.#toggleEquipped,
       toggleInspiration: CharacterActorSheet.#toggleInspiration,
       useFacility: CharacterActorSheet.#useFacility,
       useFavorite: CharacterActorSheet.#useFavorite
@@ -1076,6 +1077,19 @@ export default class CharacterActorSheet extends BaseActorSheet {
     tray.classList.toggle("open", open);
     this._deathTrayOpen = tray.classList.contains("open");
     tab.setAttribute("aria-label", _loc(`DND5E.DeathSave${this._deathTrayOpen ? "Hide" : "Show"}`));
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Toggle the equipped status of something outside an inventory element.
+   * @this {CharacterActorSheet}
+   * @param {PointerEvent} event  The triggering event.
+   * @param {HTMLElement} target  The action target.
+   */
+  static #toggleEquipped(event, target) {
+    const inventory = this.element.querySelector(`[data-tab="inventory"] ${this.options.elements.inventory}`);
+    inventory?._onAction(target, "equip", { event });
   }
 
   /* -------------------------------------------- */
