@@ -240,3 +240,16 @@
  * @property {string} [rollMode]         The roll mode to apply to this message from `CONFIG.ChatMessage.modes`.
  * @property {object} [data={}]          Additional data used when creating the message.
  */
+
+/* -------------------------------------------- */
+
+/**
+ * @typedef FormulaOperand
+ * @property {number} amount             The number of units. Negative if the operand is subtracted.
+ * @property {boolean} [deterministic]   Whether the operand has no random component.
+ * @property {boolean} [multiplicative]  Whether the formula is a product that may need to be wrapped in parentheses.
+ * @property {string} [flavor]           Flavor text. Operands with flavor are never combined.
+ * @property {string} [formula]          The display formula.
+ * @property {string} [unit]             What is being counted, e.g. "d6" or "d6min3" for dice, or "" for constants.
+ *                                       Constants can always be combined, as can dice with the same sign.
+ */
