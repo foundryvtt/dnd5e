@@ -1,4 +1,4 @@
-import { formatNumber, getPluralLocalizationKey, simplifyBonus, splitSemicolons } from "../../utils.mjs";
+import { formatLength, formatNumber, getPluralLocalizationKey, simplifyBonus, splitSemicolons } from "../../utils.mjs";
 import { createCheckboxInput } from "../fields.mjs";
 import BaseActorSheet from "./api/base-actor-sheet.mjs";
 import HabitatConfig from "./config/habitat-config.mjs";
@@ -369,14 +369,20 @@ export default class NPCActorSheet extends BaseActorSheet {
     context.tools = this._prepareSkillsTools(context, "tools");
 
     // Speed
+    const { speeds: movementSource } = this.actor._source.system.attributes.movement;
     context.speed = [
       ...Object.entries(CONFIG.DND5E.movementTypes).filter(([, m]) => !m.hidden).map(([k, { label }]) => {
         const value = attributes.movement.speeds[k];
-        if ( !value ) return null;
+        const base = simplifyBonus(attributes.movement.fromSpecies?.[k] || movementSource[k], context.rollData);
+        if ( !value && !base ) return null;
         const data = { label, value };
         if ( (k === "fly") && attributes.movement.hover ) data.icons = [{
           icon: "fas fa-cloud", label: _loc("DND5E.MOVEMENT.Hover")
         }];
+        if ( !value ) {
+          data.displayZero = true;
+          data.tooltip = _loc("DND5E.MOVEMENT.Reduced", { speed: formatLength(base, attributes.movement.units) });
+        }
         return data;
       }),
       ...splitSemicolons(attributes.movement.special).map(label => ({ label }))
