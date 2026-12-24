@@ -204,6 +204,19 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /* -------------------------------------------- */
 
   /** @inheritDoc */
+  _getFrameButtons(options) {
+    const buttons = super._getFrameButtons(options);
+    buttons.unshift({
+      action: "restoreTransformation",
+      icon: "fa-solid fa-backward",
+      label: "DND5E.TRANSFORM.Action.Restore"
+    });
+    return buttons;
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
   async _prepareContext(options) {
     const context = {
       ...await super._prepareContext(options),
@@ -1097,22 +1110,6 @@ export default class BaseActorSheet extends PrimarySheetMixin(
 
   /* -------------------------------------------- */
 
-  /** @inheritDoc */
-  async _renderFrame(options) {
-    const html = await super._renderFrame(options);
-    const restore = document.createElement("button");
-    restore.type = "button";
-    restore.classList.add("header-control", "restore-transformation", "icon", "fa-solid", "fa-backward");
-    Object.assign(restore.dataset, {
-      action: "restoreTransformation", tooltip: "DND5E.TRANSFORM.Action.Restore", tooltipDirection: "DOWN"
-    });
-    restore.setAttribute("aria-label", _loc("DND5E.TRANSFORM.Action.Restore"));
-    this.window.subtitle?.after(restore);
-    return html;
-  }
-
-  /* -------------------------------------------- */
-
   /**
    * Move the inventory's encumbrance bar into the sheet footer.
    * @protected
@@ -1239,7 +1236,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       if ( v.paused ) v.play();
     });
 
-    this.element.querySelector(".window-header .restore-transformation")
+    this.element.querySelector(".window-header [data-action=restoreTransformation]")
       ?.toggleAttribute("hidden", !BaseActorSheet.#canRestoreTransformation.call(this));
 
     if ( this.isEditable ) {
