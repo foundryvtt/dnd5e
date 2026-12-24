@@ -175,12 +175,22 @@ function _multiply(left, right, operator) {
 
   if ( (operator === "*") && isConstant(right) && (right[0].amount === -1) ) return _negate(left);
 
+  let sign = 1;
+  if ( (left.length === 1) && (left[0].amount < 0) ) {
+    left = _negate(left);
+    sign *= -1;
+  }
+  if ( (right.length === 1) && (right[0].amount < 0) && (operator !== "%") ) {
+    right = _negate(right);
+    sign *= -1;
+  }
+
   const wrap = (operands, multiplicative) => {
     return (operands.length > 1) || multiplicative ? `(${_format(operands)})` : _format(operands);
   };
   const formula = `${wrap(left)} ${operator} ${wrap(right, right[0].multiplicative)}`;
   const deterministic = [...left, ...right].every(operand => operand.deterministic);
-  return [{ deterministic, formula, amount: 1, multiplicative: true }];
+  return [{ deterministic, formula, amount: sign, multiplicative: true }];
 }
 
 /* -------------------------------------------- */
