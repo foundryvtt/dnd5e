@@ -89,15 +89,6 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       submitOnChange: true
     },
     window: {
-      controls: [
-        {
-          action: "restoreTransformation",
-          icon: "fa-solid fa-backward",
-          label: "DND5E.TRANSFORM.Action.Restore",
-          ownership: "OWNER",
-          visible: BaseActorSheet.#canRestoreTransformation
-        }
-      ],
       resizable: true
     }
   };
@@ -209,6 +200,19 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       parts.effects.templates.push(...customElements.get(this.options.elements.effects).templates);
     }
     return parts;
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  _getFrameButtons(options) {
+    const buttons = super._getFrameButtons(options);
+    buttons.unshift({
+      action: "restoreTransformation",
+      icon: "fa-solid fa-backward",
+      label: "DND5E.TRANSFORM.Action.Restore"
+    });
+    return buttons;
   }
 
   /* -------------------------------------------- */
@@ -1232,6 +1236,9 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     this.element.querySelectorAll("video").forEach(v => {
       if ( v.paused ) v.play();
     });
+
+    this.element.querySelector(".window-header [data-action=restoreTransformation]")
+      ?.toggleAttribute("hidden", !BaseActorSheet.#canRestoreTransformation.call(this));
 
     if ( this.isEditable ) {
       // Class level changes
