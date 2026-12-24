@@ -52,6 +52,13 @@ export default class BaseSaveActivityData extends BaseActivityData {
   }
 
   /* -------------------------------------------- */
+
+  /** @override */
+  get _usesSpellcastingModifier() {
+    return !this.save.dc.calculation || (this.save.dc.calculation === "spellcasting");
+  }
+
+  /* -------------------------------------------- */
   /*  Data Migration                              */
   /* -------------------------------------------- */
 
@@ -112,6 +119,9 @@ export default class BaseSaveActivityData extends BaseActivityData {
     let ability;
     if ( this.save.dc.calculation ) ability = this.ability;
     else this.save.dc.value = simplifyBonus(this.save.dc.formula, rollData);
+    if ( (this.save.dc.calculation === "spellcasting") && this.item.system.abilityModifier ) {
+      this.save.dc.value ??= this.actor?.system.calculateAbilityDC?.(ability, { mod: rollData.mod });
+    }
     this.save.dc.value ??= this.actor?.system.abilities?.[ability]?.dc
       ?? 8 + (this.actor?.system.attributes?.prof ?? 0);
     this.save.dc.value += bonus;

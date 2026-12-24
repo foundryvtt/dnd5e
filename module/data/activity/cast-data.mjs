@@ -25,6 +25,7 @@ export default class BaseCastActivityData extends BaseActivityData {
         challenge: new SchemaField({
           attack: new FormulaField({ deterministic: true }),
           save: new FormulaField({ deterministic: true }),
+          modifier: new FormulaField({ deterministic: true }),
           override: new BooleanField()
         }),
         level: new NumberField(),

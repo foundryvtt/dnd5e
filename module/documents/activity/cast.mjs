@@ -188,6 +188,9 @@ export default class CastActivity extends ActivityMixin(BaseCastActivityData) {
       { key: "activities[save].save.dc.formula", type: "override", value: challenge.save },
       { key: "activities[summon].flat.save", type: "override", value: challenge.save }
     );
+    if ( challenge.override && challenge.modifier ) changes.push(
+      { key: "system.abilityModifier", type: "override", value: challenge.modifier }
+    );
 
     return changes;
   }

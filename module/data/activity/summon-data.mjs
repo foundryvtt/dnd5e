@@ -100,6 +100,13 @@ export default class BaseSummonActivityData extends BaseActivityData {
   }
 
   /* -------------------------------------------- */
+
+  /** @override */
+  get _usesSpellcastingModifier() {
+    return !this.match.ability;
+  }
+
+  /* -------------------------------------------- */
   /*  Data Migration                              */
   /* -------------------------------------------- */
 
