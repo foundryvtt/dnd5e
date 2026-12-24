@@ -227,7 +227,7 @@ export async function enrichAttack(config, label, options) {
   config.type = "attack";
   if ( label ) return createRollLink(label, config, { classes: "roll-link-group roll-link" });
 
-  let displayFormula = simplifyRollFormula(config.formula)?.trim() || "+0";
+  let displayFormula = simplifyRollFormula(config.formula) || "+0";
   if ( !displayFormula.startsWith("+") && !displayFormula.startsWith("-") ) displayFormula = `+${displayFormula}`;
 
   const span = document.createElement("span");
@@ -1032,7 +1032,6 @@ export async function enrichDamage(configs, label, options) {
       const type = options.types?.length === 1 ? options.types[0] : null;
       const roll = CONFIG.Dice.DamageRoll.fromConfig({ data, parts, options: { ...options, type } }, damageConfig);
       for ( const part of aggregateDamageRolls([roll]) ) {
-        part.simplify();
         config.formulas.push(simplifyRollFormula(part.formula));
         config.damageTypes.push(part.options.type ?? options.types?.join("|"));
       }

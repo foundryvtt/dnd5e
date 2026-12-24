@@ -583,7 +583,7 @@ export class ConsumptionTargetData extends foundry.abstract.DataModel {
     const costRoll = this.resolveCost({ config, evaluate: false });
     let cost = costRoll.isDeterministic
       ? String(costRoll.evaluateSync().total)
-      : simplifyRollFormula(costRoll.formula).trim();
+      : simplifyRollFormula(costRoll.formula);
     const simplifiedCost = simplifyBonus(cost);
     const isNegative = cost.startsWith("-");
     if ( isNegative ) {

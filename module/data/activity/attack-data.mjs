@@ -225,8 +225,8 @@ export default class BaseAttackActivityData extends BaseActivityData {
 
     const { data, parts } = this.getAttackData();
     const roll = Roll.create(parts.join("+"), data);
-    this.labels.modifier = simplifyRollFormula(roll.formula, { deterministic: true }).replaceAll(" ", "") || "0";
-    const formula = simplifyRollFormula(roll.formula).trim() || "0";
+    this.labels.modifier = simplifyRollFormula(roll.formula, { deterministic: true }) || "0";
+    const formula = simplifyRollFormula(roll.formula) || "0";
     this.labels.toHit = !/^[+-]/.test(formula) ? `+${formula}` : formula;
   }
 
