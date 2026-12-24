@@ -22,9 +22,11 @@
             <i class="{{ icon }}" data-tooltip="{{ label }}" aria-label="{{ label }}"></i>
             {{/each}}
             <span class="label">{{ label }}</span>
-            {{#if (or value displayZero)}}
+            {{#if value}}
             <span class="separator">&vert;</span>
             <span class="value">{{ dnd5e-numberFormat value signDisplay=../signDisplay }}</span>
+            {{else if displayZero}}
+            <span class="value">&mdash;</span>
             {{/if}}
             {{#if link}}</a>{{/if}}
         </li>

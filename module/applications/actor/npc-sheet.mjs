@@ -381,10 +381,7 @@ export default class NPCActorSheet extends BaseActorSheet {
         }];
         if ( !value ) {
           data.displayZero = true;
-          const sources = this.#movementReducers(k);
-          data.tooltip = sources.length
-            ? _loc("DND5E.MOVEMENT.ReducedBy", { effect: game.i18n.getListFormatter().format(sources) })
-            : _loc("DND5E.MOVEMENT.Reduced", { speed: formatLength(base, attributes.movement.units) });
+          data.tooltip = _loc("DND5E.MOVEMENT.Reduced", { speed: formatLength(base, attributes.movement.units) });
         }
         return data;
       }),
@@ -493,25 +490,6 @@ export default class NPCActorSheet extends BaseActorSheet {
     });
 
     return context;
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Identify the active effects currently reducing a movement type to zero.
-   * @param {string} key  The movement type key.
-   * @returns {string[]}  Names of the responsible effects.
-   */
-  #movementReducers(key) {
-    const statuses = new Set(CONFIG.DND5E.conditionEffects.noMovement);
-    if ( key !== "walk" ) CONFIG.DND5E.conditionEffects.crawl.forEach(s => statuses.add(s));
-    const path = `system.attributes.movement.speeds.${key}`;
-    const names = new Set();
-    for ( const effect of this.actor.appliedEffects ) {
-      // Conditions zero movement in code (keyed off statuses); custom effects may override the field directly.
-      if ( effect.statuses.intersects(statuses) || effect.changes.some(c => c.key === path) ) names.add(effect.name);
-    }
-    return Array.from(names);
   }
 
   /* -------------------------------------------- */
