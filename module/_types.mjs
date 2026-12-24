@@ -37,7 +37,15 @@
  * @typedef {ActiveEffectChangeTypeConfig} ActiveEffectChangeTypeConfig5e
  * @property {string} [group]                   Localized group this type will be displayed in.
  * @property {FormSelectOption[]} [keyOptions]  Valid keys when this type is selected.
+ * @property {ActiveEffectChangeTypeValueFieldCreator} [makeValueFields]  Method used to create one or more fields for
+ *                                              inputing the value of the change.
  * @property {boolean} [skipConditions]         Don't evaluate conditions when this change is applied.
+ */
+
+/**
+ * @callback ActiveEffectChangeTypeValueFieldCreator
+ * @param {ApplicationRenderContext} context  Context used when rendering the AE change config sheet.
+ * @returns {FormListOption[]}
  */
 
 /* -------------------------------------------- */
@@ -407,6 +415,43 @@
  * @property {string} k        Key on the data object to check.
  * @property {any} v           Value to compare.
  * @property {string} [o="_"]  Operator or comparison function to use.
+ */
+
+/* -------------------------------------------- */
+
+/**
+ * @typedef {FormListOptionNormal|FormListOptionSplitGroup|FormListOptionTemplate} FormListOption
+ */
+
+/**
+ * @typedef FormListOptionNormal
+ * @property {DataField} field                   Data field converted to a form field.
+ * @property {Record<string, string>} [choices]  Object containing a field's choices.
+ * @property {string} [classes]                  Space-separated list of CSS classes to apply to the field.
+ * @property {boolean} [disabled]                Should this field be disabled?
+ * @property {string} [hint]                     Field's hint.
+ * @property {Function} [input]                  Method for creating the form input.
+ * @property {string} [label]                    Field's label.
+ * @property {boolean} [localize]                Localize the field's label and options.
+ * @property {string} [name]                     Name for the form field.
+ * @property {FormSelectOption[]} [options]      Array of options for the field's choices.
+ * @property {string} [placeholder]              Placeholder used for <input> fields.
+ * @property {any} [value]                       Field's value.
+ * @property {boolean} [visible=true]            Should this field be visible?
+ */
+
+/**
+ * @typedef FormListOptionSplitGroup
+ * @property {FormListOption[]} fields  List of fields to include in the split group.
+ * @property {object} [group]
+ * @property {string} [group.classes]  Space-separated list of CSS classes to apply to the group as a whole.
+ * @property {string} [group.hint]     Localizable hint for the group as a whole.
+ * @property {string} [group.label]    Localizable label for the group as a whole.
+ */
+
+/**
+ * @typedef FormListOptionTemplate
+ * @property {string} template  File path to pre-registered template or name of partial to display.
  */
 
 /* -------------------------------------------- */

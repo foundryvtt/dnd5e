@@ -1,6 +1,8 @@
 import { formatNumber } from "../../utils.mjs";
 import DocumentSheet5e from "../api/document-sheet.mjs";
 
+const { StringField } = foundry.data.fields;
+
 const INTERNAL_RENDER = Symbol("internalRender");
 
 /**
@@ -120,6 +122,7 @@ export default class EffectChangeConfig extends DocumentSheet5e {
 
     const changeTypeConfig = CONFIG.ActiveEffect.changeTypes[context.source.type];
     context.keyOptions = changeTypeConfig?.keyOptions;
+    if ( changeTypeConfig?.makeValueFields ) context.valueFields = changeTypeConfig.makeValueFields(context);
 
     context.hintText = _loc("DND5E.EFFECT.AttributeKeyTooltip", {
       url: this.effect.type === "enchantment"
@@ -189,5 +192,59 @@ export default class EffectChangeConfig extends DocumentSheet5e {
       if ( typeof change.value === "string" ) change.value &&= JSON.parse(change.value);
     } catch {}
     this.effect.update({ "system.changes": changes });
+  }
+
+  /* -------------------------------------------- */
+  /*  Helpers                                     */
+  /* -------------------------------------------- */
+
+  /**
+   * Create the value fields for the Advantage Mode change type.
+   * @type {ActiveEffectChangeTypeValueFieldCreator}
+   */
+  static makeAdvantageModeFields(context) {
+    return [{
+      field: new StringField({ blank: false, required: true }),
+      label: context.fields.value.label,
+      name: "value",
+      options: [
+        { value: "+1", label: _loc("DND5E.EFFECT.Change.Type.Advantage.Value.Advantage") },
+        { value: "-1", label: _loc("DND5E.EFFECT.Change.Type.Advantage.Value.Disadvantage") },
+        { value: "=+1", label: _loc("DND5E.EFFECT.Change.Type.Advantage.Value.ForceAdvantage") },
+        { value: "=-1", label: _loc("DND5E.EFFECT.Change.Type.Advantage.Value.ForceDisadvantage") },
+        { value: ">=0", label: _loc("DND5E.EFFECT.Change.Type.Advantage.Value.PreventAdvantage") },
+        { value: "<=0", label: _loc("DND5E.EFFECT.Change.Type.Advantage.Value.PreventDisadvantage") }
+      ],
+      value: context.source.value
+    }];
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Create the value fields for the Damage Application Options change types.
+   * @type {ActiveEffectChangeTypeValueFieldCreator}
+   */
+  static makeDamageApplicationOptionsFields(context) {
+    let options;
+    if ( context.source.key === "healing" ) options = [
+      ...Object.entries(CONFIG.DND5E.healingTypes).map(([value, { label }]) => ({ value, label })),
+      { rule: true },
+      ...Object.entries(CONFIG.DND5E.healingResistanceTypes).map(([value, { label }]) => ({ value, label }))
+    ];
+    else options = [
+      ...Object.entries(CONFIG.DND5E.damageTypes).map(([value, { label }]) => ({ value, label })),
+      { rule: true },
+      ...Object.entries(CONFIG.DND5E.damageResistanceTypes).map(([value, { label }]) => ({ value, label }))
+    ];
+
+    return [{
+      field: new StringField({ blank: false, required: true }),
+      label: context.fields.value.label,
+      localize: true,
+      name: "value",
+      options,
+      value: context.source.value
+    }];
   }
 }

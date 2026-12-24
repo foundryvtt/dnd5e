@@ -1,0 +1,5 @@
+<fieldset {{ disabled disabled }}>
+    {{#if legend}}<legend>{{ localize legend }}</legend>{{/if}}
+    {{#if message}}<p class="note {{ message.level }}">{{ message.text }}</p>{{/if}}
+    {{> "dnd5e.fieldlist" fields }}
+</fieldset>
