@@ -1,7 +1,7 @@
 import { getHumanReadableAttributeLabel, staticID } from "../../utils.mjs";
 import FiltersField from "../fields/filters-field.mjs";
 
-const { DocumentIdField, DocumentUUIDField, SchemaField, StringField } = foundry.data.fields;
+const { DocumentIdField, DocumentUUIDField, SchemaField, SetField, StringField } = foundry.data.fields;
 
 /**
  * @import { SharedActiveEffectSystemData } from "./_types.mjs";
@@ -27,6 +27,7 @@ export default class ActiveEffectDataModel extends foundry.data.ActiveEffectType
   static defineSchema() {
     const schema = {
       ...super.defineSchema(),
+      earlyExpiry: new SetField(new StringField()),
       origin: new SchemaField({
         activity: new StringField({ required: false }),
         actor: new DocumentUUIDField({ relative: true, required: false, type: "Actor" }),

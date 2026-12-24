@@ -23,6 +23,7 @@
 /**
  * @typedef SharedActiveEffectSystemData
  * @property {EffectChangeData5e[]} changes  Changes to apply.
+ * @property {Set<string>} earlyExpiry       Events that trigger an early expiry of the AE.
  * @property {EffectOriginData5e} origin     Origin of the AE.
  */
 
