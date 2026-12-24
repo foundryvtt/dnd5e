@@ -4799,11 +4799,20 @@
 
 "DND5E.MOVEMENT": {
   "Action": {
+    "AddCustom": "Add Custom Movement",
+    "DeleteCustom": "Delete Custom Movement",
     "Configure": "Configure Movement Speed"
   },
   "FIELDS": {
     "bonus": {
       "label": "Movement Bonus"
+    },
+    "custom": {
+      "label": "Custom Movement Speeds",
+      "placeholder-1": "Custom #1",
+      "placeholder-2": "Custom #2",
+      "placeholder-3": "Custom #3",
+      "placeholder-4": "Custom #4"
     },
     "ignoredDifficultTerrain": {
       "label": "Ignored Difficult Terrain"

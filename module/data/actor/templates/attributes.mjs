@@ -540,11 +540,15 @@ export default class AttributesFields {
     const statuses = this.parent.statuses;
     const noMovement = this.parent.hasConditionEffect("noMovement");
     const crawl = this.parent.hasConditionEffect("crawl");
-    const speeds = this.attributes.movement.speeds;
-    for ( const type of Object.keys(CONFIG.DND5E.movementTypes) ) {
+    const { custom, speeds } = this.attributes.movement;
+    for ( const type of foundry.utils.objectKeys(CONFIG.DND5E.movementTypes) ) {
       if ( noMovement || (crawl && (type !== "walk")) ) speeds[type] = 0;
       else speeds[type] = Math.max(0, simplifyBonus(speeds[type], rollData));
       if ( type === "walk" ) this.attributes.movement.speed = speeds.walk;
+    }
+    for ( const data of foundry.utils.objectValues(custom) ) {
+      if ( noMovement ) data.value = 0;
+      else data.value = Math.max(0, simplifyBonus(data.value, rollData));
     }
 
     const halfMovement = this.parent.hasConditionEffect("halfMovement");
@@ -571,8 +575,9 @@ export default class AttributesFields {
     const bonus = simplifyBonus(this.attributes.movement.bonus, rollData);
     const multiplier = this.attributes.movement.multiplier * (halfMovement ? 0.5 : 1);
     this.attributes.movement.max = 0;
-    for ( const type of Object.keys(CONFIG.DND5E.movementTypes) ) {
-      let speed = Math.max(0, speeds[type] - reduction);
+
+    const prepareSpeed = value => {
+      let speed = Math.max(0, value - reduction);
       if ( (speed * multiplier) > 0 ) {
         speed = Math.max(0, speed + bonus) * multiplier;
         if ( heavilyEncumbered ) {
@@ -583,13 +588,20 @@ export default class AttributesFields {
         if ( exceedingCarryingCapacity ) {
           speed = Math.min(speed, CONFIG.DND5E.encumbrance.speedReduction.exceedingCarryingCapacity[units] ?? 0);
         }
-        speeds[type] = speed;
       } else {
-        speeds[type] = 0;
+        speed = 0;
       }
-      this.attributes.movement.max = Math.max(speeds[type], this.attributes.movement.max);
+      this.attributes.movement.max = Math.max(speed, this.attributes.movement.max);
+      return speed;
+    };
+    for ( const type of foundry.utils.objectKeys(CONFIG.DND5E.movementTypes) ) {
+      speeds[type] = prepareSpeed(speeds[type]);
       if ( type === "walk" ) this.attributes.movement.speed = speeds[type];
     }
+    for ( const data of foundry.utils.objectValues(custom) ) {
+      data.value = prepareSpeed(data.value);
+    }
+
     const baseSpeed = this._source.attributes.movement.speeds.walk || this.attributes.movement.fromSpecies?.walk;
     this.attributes.movement.slowed = speeds.walk <= (simplifyBonus(baseSpeed, rollData) / 2);
     this.attributes.movement.speeds.jump = (this.abilities?.str.value ?? 0) / 2;

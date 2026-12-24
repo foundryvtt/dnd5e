@@ -1,4 +1,4 @@
-import { defaultUnits } from "../../utils.mjs";
+import { defaultUnits, formatNumber } from "../../utils.mjs";
 import BaseConfigSheet from "../actor/api/base-config-sheet.mjs";
 
 /**
@@ -7,11 +7,15 @@ import BaseConfigSheet from "../actor/api/base-config-sheet.mjs";
 export default class MovementSensesConfig extends BaseConfigSheet {
   /** @override */
   static DEFAULT_OPTIONS = {
-    type: null,
+    actions: {
+      addCustom: MovementSensesConfig.#addCustom,
+      deleteCustom: MovementSensesConfig.#deleteCustom
+    },
     keyPath: null,
     position: {
       width: 420
-    }
+    },
+    type: null
   };
 
   /* -------------------------------------------- */
@@ -99,6 +103,15 @@ export default class MovementSensesConfig extends BaseConfigSheet {
         value: this.subPath ? context.data[this.subPath][key] : context.data[key],
         placeholder: placeholderData?.[key] ?? ""
       }));
+      if ( context.fields.custom ) {
+        context.custom = (context.data.custom ?? []).map((data, index) => ({
+          data,
+          fields: context.fields.custom.element.fields,
+          placeholder: _loc(`DND5E.MOVEMENT.FIELDS.custom.placeholder-${index + 1}`),
+          prefix: `system.${this.keyPath}.custom.${index}`
+        }));
+        context.showAddCustomButton = context.custom.length < 4;
+      }
 
       context.unitsOptions = Object.entries(CONFIG.DND5E.movementUnits).map(([value, { label }]) => ({ value, label }));
       context.unitsOptions.blank = false;
@@ -199,4 +212,37 @@ export default class MovementSensesConfig extends BaseConfigSheet {
     });
     if ( context.fields ) context.legend = _loc("DND5E.MOVEMENT.Speed");
   }
+
+  /* -------------------------------------------- */
+  /*  Event Listeners and Handlers                */
+  /* -------------------------------------------- */
+  /**
+   * Handle adding a new custom entry.
+   * @this {MovementSensesConfig}
+   * @param {Event} event         Triggering click event.
+   * @param {HTMLElement} target  Button that was clicked.
+   */
+  static #addCustom(event, target) {
+    const custom = foundry.utils.getProperty(this.document.system.toObject(), `${this.keyPath}.custom`) ?? [];
+    this.submit({ updateData: {
+      [`system.${this.keyPath}.custom`]: [...custom, {}]
+    } });
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Handle removing a custom entry.
+   * @this {MovementSensesConfig}
+   * @param {Event} event         Triggering click event.
+   * @param {HTMLElement} target  Button that was clicked.
+   */
+  static #deleteCustom(event, target) {
+    const custom = foundry.utils.getProperty(this.document.system.toObject(), `${this.keyPath}.custom`) ?? [];
+    custom.splice(target.closest("[data-index]").dataset.index, 1);
+    this.submit({ updateData: {
+      [`system.${this.keyPath}.custom`]: custom
+    } });
+  }
+
 }

@@ -2823,19 +2823,29 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       unit ? formatLength(value ?? 0, unit, { parts: true })
         : `${value ?? 0} <span class="units">${units}</span>`
     }</span>`;
-    return Object.entries(CONFIG.DND5E.movementTypes).reduce((html, [k, { hidden, label }]) => {
+    let html = Object.entries(CONFIG.DND5E.movementTypes).reduce((html, [k, { hidden, label }]) => {
       if ( hidden ) return html;
       const value = movement.speeds[k];
       if ( (k === "fly") && movement.hover ) label = _loc("DND5E.MOVEMENT.HoverSpeed", { speed: label });
       if ( value || (k === "walk") ) html += `
         <div class="row">
           <i class="fas ${k}"></i>
-          ${formatValue(value)}
+          ${formatValue(movement[k])}
           <span class="label">${label}</span>
         </div>
       `;
       return html;
     }, "");
+    for ( const { label, value } of movement.custom ) {
+      html += `
+        <div class="row">
+          <i class="fas"></i>
+          ${formatValue(value)}
+          <span class="label">${label}</span>
+        </div>
+      `;
+    }
+    return html;
   }
 
   /* -------------------------------------------- */
