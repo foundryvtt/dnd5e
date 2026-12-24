@@ -82,7 +82,7 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
         config: {
           keyPath: "system.level",
           min: 0,
-          max: Object.keys(CONFIG.DND5E.spellLevels).length - 1
+          max: CONFIG.DND5E.spellLevels.max
         }
       }],
       ["school", {
@@ -213,7 +213,7 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
    */
   get chatProperties() {
     return [
-      { type: "level", level: this.level },
+      { type: "level", level: this.level, empowered: this.parent.getFlag("dnd5e", "empowered") },
       { type: "components", materials: this.properties.has("material") ? this.materials.value : "" },
       ...this.tagProperties
     ];
@@ -530,7 +530,7 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
       CONFIG.DND5E.spellLevels[context.level], CONFIG.DND5E.spellSchools[this.school]?.label
     ].filter(_ => _);
     context.properties = [
-      { type: "level", level: context.level, identity: true },
+      { type: "level", level: context.level, empowered: this.parent.getFlag("dnd5e", "empowered"), identity: true },
       { type: "school", school: this.school, identity: true },
       ...context.properties.filter(p => !p.identity)
     ];

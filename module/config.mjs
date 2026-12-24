@@ -3389,6 +3389,23 @@ DND5E.spellLevels = {
 };
 preLocalize("spellLevels");
 
+// Calculate maximum spell level on first access
+Object.defineProperty(DND5E.spellLevels, "max", {
+  configurable: true,
+  enumerable: false,
+  get() {
+    const value = Object.keys(DND5E.spellLevels)
+      .map(k => Number(k))
+      .sort((lhs, rhs) => rhs - lhs)[0];
+    Object.defineProperty(DND5E.spellLevels, "max", {
+      configurable: false,
+      enumerable: false,
+      value
+    });
+    return value;
+  }
+});
+
 /* -------------------------------------------- */
 
 /**

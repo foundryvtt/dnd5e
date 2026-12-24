@@ -48,8 +48,11 @@
  * @property {Event} event                         The browser event which triggered the item usage, if any.
  * @property {boolean|number} scaling              Number of steps above baseline to scale this usage, or `false` if
  *                                                 scaling is not allowed.
- * @property {object} spell
- * @property {number} spell.slot                   The spell slot to consume.
+ * @property {object} [spell]
+ * @property {number} [spell.empower]              Number of levels above or below to consumed slot that the spell will
+ *                                                 be cast at. Empowering cannot cause a spell to be cast outside the
+ *                                                 range of available spell levels.
+ * @property {number} [spell.slot]                 The spell slot to consume.
  * @property {boolean} [subsequentActions=true]    Trigger subsequent actions defined by this activity.
  * @property {object} [cause]
  * @property {string} [cause.activity]             Relative UUID to the activity that caused this one to be used.
