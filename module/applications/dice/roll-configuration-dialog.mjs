@@ -1,3 +1,4 @@
+import simplifyRollFormula from "../../dice/simplify-roll-formula.mjs";
 import Dialog5e from "../api/dialog.mjs";
 
 const { DiceTerm } = foundry.dice.terms;
@@ -251,7 +252,10 @@ export default class RollConfigurationDialog extends Dialog5e {
    * @protected
    */
   async _prepareFormulasContext(context, options) {
-    context.rolls = this.rolls.map(roll => ({ roll }));
+    context.rolls = this.rolls.map(roll => ({
+      roll,
+      formula: simplifyRollFormula(roll.formula, { preserveFlavor: true })
+    }));
     context.dice = this._identifyDiceTerms() || [];
     return context;
   }
