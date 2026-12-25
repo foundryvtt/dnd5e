@@ -862,26 +862,13 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
    *                                                 calculation was canceled.
    */
   calculateDamage(damages, options={}) {
-    const originalDamages = foundry.utils.deepClone(damages);
     damages = foundry.utils.deepClone(damages);
-    const summarizeDamage = damages => {
-      damages.amount = 0;
-      damages.temp = 0;
-      damages.tempMax = 0;
-      damages.forEach(d => {
-        if ( d.type === "temphp" ) damages.temp += d.value;
-        else if ( d.type === "maximum" ) damages.tempMax += d.value;
-        else damages.amount += d.value;
-      });
-      if ( damages.tempMax < 0 ) damages.amount += damages.tempMax;
-      damages.amount = Math.trunc(damages.amount);
-    };
+    damages.amount = 0;
+    damages.temp = 0;
+    damages.tempMax = 0;
 
-    const multiplier = options.multiplier ?? 1;
-    const { isHealing } = options.originatingMessage?.system ?? {};
-    const treatAs = isHealing === undefined ? (options.only ?? "damage") : isHealing ? "healing" : "damage";
-    const traits = foundry.utils.deepClone(this.system.traits ?? {});
     const rollData = this.getRollData({ deterministic: true });
+    const traits = structuredClone(this.system.traits ?? {}); // Use structuredClone to clone Sets.
     const modifications = {
       damage: Object.entries(traits.dm?.amount ?? {}).reduce((obj, [type, formula]) => {
         obj[type] = simplifyBonus(formula, rollData);
@@ -892,28 +879,30 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
         return obj;
       }, {})
     };
-    const context = { originalDamages, multiplier, treatAs, traits, rollData, modifications };
+    const context = { modifications, traits };
 
     /**
      * A hook event that fires before damage amount is calculated for an actor.
      * @param {Actor5e} actor                     The actor being damaged.
      * @param {DamageDescription[]} damages       Damage descriptions.
      * @param {DamageApplicationOptions} options  Additional damage application options.
-     * @param {object} context                    Additional calculation context.
-     * @param {DamageDescription[]} context.originalDamages  Damage descriptions before any calculation or mutation.
-     * @param {number} context.multiplier         Amount by which to multiply all damage.
-     * @param {"damage"|"healing"} context.treatAs  Whether to treat maximum changes as damage or healing.
+     * @param {object} context                    Modifiable calculation context.
      * @param {object} context.traits             Actor trait data used for damage calculation.
-     * @param {ActorRollData} context.rollData    Roll data used for deterministic damage modification formulas.
      * @param {object} context.modifications      Mutable resolved damage modification values by damage type.
+     * @param {Record<string, number>} context.modifications.damage   Damage modification types.
+     * @param {Record<string, number>} context.modifications.healing  Healing modification types.
      * @returns {boolean}                         Explicitly return `false` to prevent damage application.
      * @function dnd5e.preCalculateDamage
      * @memberof hookEvents
      */
     if ( Hooks.call("dnd5e.preCalculateDamage", this, damages, options, context) === false ) return false;
 
+    const multiplier = options.multiplier ?? 1;
+    const { isHealing } = options.originatingMessage?.system ?? {};
+    const treatAs = isHealing === undefined ? (options.only ?? "damage") : isHealing ? "healing" : "damage";
+
     const skipped = type => {
-      if ( type === "maximum" ) return options.only ? options.only !== context.treatAs : false;
+      if ( type === "maximum" ) return options.only ? options.only !== treatAs : false;
       if ( options.only === "damage" ) return type in CONFIG.DND5E.healingTypes;
       if ( options.only === "healing" ) return type in CONFIG.DND5E.damageTypes;
       return false;
@@ -956,7 +945,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       d.potential.multiplier ??= 1;
 
       const o = {
-        isHealing: d.type === "maximum" ? context.treatAs === "healing" : (d.type in CONFIG.DND5E.healingTypes),
+        isHealing: d.type === "maximum" ? treatAs === "healing" : (d.type in CONFIG.DND5E.healingTypes),
         traits: context.traits
       };
       recordDamage(d, "immunity", d.potential, o);
@@ -975,8 +964,8 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       // Apply damage modification
       handleModifications(d, applyModification, o);
 
-      let damageMultiplier = context.multiplier;
-      let appliedDamage = d.value * context.multiplier;
+      let damageMultiplier = multiplier;
+      let appliedDamage = d.value * multiplier;
 
       // Apply damage resistance
       if ( recordDamage(d, "resistance", d.active, o) ) {
@@ -992,16 +981,20 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
 
       // Negate healing types
       if ( (options.invertHealing !== false) && ((d.type === "healing")
-        || ((d.type === "maximum") && (context.treatAs === "healing"))) ) {
+        || ((d.type === "maximum") && (treatAs === "healing"))) ) {
         damageMultiplier *= -1;
         appliedDamage *= -1;
       }
 
       d.value = appliedDamage;
       d.active.multiplier = (d.active.multiplier ?? 1) * damageMultiplier;
+      if ( d.type === "temphp" ) damages.temp += d.value;
+      else if ( d.type === "maximum" ) damages.tempMax += d.value;
+      else damages.amount += d.value;
     }
 
-    summarizeDamage(damages);
+    if ( damages.tempMax < 0 ) damages.amount += damages.tempMax;
+    damages.amount = Math.trunc(damages.amount);
 
     // Apply damage threshold
     const dt = this.system.attributes?.hp?.dt ?? -Infinity;
@@ -1022,21 +1015,11 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
      * @param {Actor5e} actor                     The actor being damaged.
      * @param {DamageSummary} damages             Damage descriptions.
      * @param {DamageApplicationOptions} options  Additional damage application options.
-     * @param {object} context                    Additional calculation context.
-     * @param {DamageDescription[]} context.originalDamages  Damage descriptions before any calculation or mutation.
-     * @param {number} context.multiplier         Amount by which to multiply all damage.
-     * @param {"damage"|"healing"} context.treatAs  Whether to treat maximum changes as damage or healing.
-     * @param {object} context.traits             Actor trait data used for damage calculation.
-     * @param {ActorRollData} context.rollData    Roll data used for deterministic damage modification formulas.
-     * @param {object} context.modifications      Mutable resolved damage modification values by damage type.
-     * @param {boolean} [context.recalculate]     Set this to true after mutating damage descriptions to recalculate
-     *                                            summary totals.
      * @returns {boolean}                         Explicitly return `false` to prevent damage application.
      * @function dnd5e.calculateDamage
      * @memberof hookEvents
      */
-    if ( Hooks.call("dnd5e.calculateDamage", this, damages, options, context) === false ) return false;
-    if ( context.recalculate ) summarizeDamage(damages);
+    if ( Hooks.call("dnd5e.calculateDamage", this, damages, options) === false ) return false;
 
     return damages;
   }
