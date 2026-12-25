@@ -235,6 +235,9 @@ export default class ItemDataModel extends SystemDataModel {
     if ( source.activity?.chatFlavor ) {
       source.activity.chatFlavor = await TextEditor.enrichHTML(source.activity.chatFlavor, enrichmentOptions);
     }
+    if ( usage.activation?.condition ) {
+      usage.activation.condition = await TextEditor.enrichHTML(usage.activation.condition, enrichmentOptions);
+    }
 
     let description = source.description ?? "";
     description ||= (identified === false) ? unidentified?.description : (desc.chat || desc.value);
