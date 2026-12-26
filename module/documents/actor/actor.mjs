@@ -879,7 +879,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
         return obj;
       }, {})
     };
-    const context = { modifications, traits };
+    const context = { modifications, traits, deferDamageChanges: new Set() };
 
     /**
      * A hook event that fires before damage amount is calculated for an actor.
@@ -891,6 +891,8 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
      * @param {object} context.modifications      Mutable resolved damage modification values by damage type.
      * @param {Record<string, number>} context.modifications.damage   Damage modification types.
      * @param {Record<string, number>} context.modifications.healing  Healing modification types.
+     * @param {Set<"immunity"|"resistance"|"vulnerability">} context.deferDamageChanges  Add a
+     *   category to apply it after `dnd5e.preSummarizeDamage` for eligible damage parts.
      * @returns {boolean}                         Explicitly return `false` to prevent damage application.
      * @function dnd5e.preCalculateDamage
      * @memberof hookEvents
@@ -900,6 +902,9 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const multiplier = options.multiplier ?? 1;
     const { isHealing } = options.originatingMessage?.system ?? {};
     const treatAs = isHealing === undefined ? (options.only ?? "damage") : isHealing ? "healing" : "damage";
+    const { deferDamageChanges } = context;
+    const damageParts = [];
+    const deferredChanges = [];
 
     const skipped = type => {
       if ( type === "maximum" ) return options.only ? options.only !== treatAs : false;
@@ -954,40 +959,69 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       handleModifications(d, (d, type) => recordModification(d.potential, type), o);
       o.options = options;
 
-      // Skip damage types with immunity
-      if ( skipped(d.type) || recordDamage(d, "immunity", d.active, o) ) {
+      const skip = skipped(d.type);
+      const isDamage = !o.isHealing && (d.type !== "maximum") && (d.value * multiplier > 0);
+      const defer = category => isDamage && deferDamageChanges?.has(category);
+      const immune = !skip && recordDamage(d, "immunity", d.active, o);
+      const preventDamage = () => {
         d.value = 0;
         d.active.multiplier = 0;
+      };
+      if ( skip || (immune && !defer("immunity")) ) {
+        preventDamage();
         continue;
       }
 
-      // Apply damage modification
+      const resistanceDeferred = defer("resistance");
+      const vulnerabilityDeferred = defer("vulnerability");
+      const resist = () => {
+        d.value = Math.trunc(d.value / 2);
+        d.active.multiplier /= 2;
+      };
+      const amplify = () => {
+        d.value *= 2;
+        d.active.multiplier *= 2;
+      };
+
       handleModifications(d, applyModification, o);
+      const resistant = recordDamage(d, "resistance", d.active, o);
+      const vulnerable = recordDamage(d, "vulnerability", d.active, o);
+      const previousMultiplier = d.active.multiplier ?? 1;
+      d.value *= multiplier;
+      d.active.multiplier = multiplier;
+      if ( !resistanceDeferred && resistant ) resist();
+      if ( !vulnerabilityDeferred && vulnerable ) amplify();
 
-      let damageMultiplier = multiplier;
-      let appliedDamage = d.value * multiplier;
-
-      // Apply damage resistance
-      if ( recordDamage(d, "resistance", d.active, o) ) {
-        damageMultiplier /= 2;
-        appliedDamage = Math.trunc(appliedDamage / 2);
-      }
-
-      // Apply damage vulnerability
-      if ( recordDamage(d, "vulnerability", d.active, o) ) {
-        damageMultiplier *= 2;
-        appliedDamage *= 2;
-      }
-
-      // Negate healing types
       if ( (options.invertHealing !== false) && ((d.type === "healing")
         || ((d.type === "maximum") && (treatAs === "healing"))) ) {
-        damageMultiplier *= -1;
-        appliedDamage *= -1;
+        d.value *= -1;
+        d.active.multiplier *= -1;
       }
 
-      d.value = appliedDamage;
-      d.active.multiplier = (d.active.multiplier ?? 1) * damageMultiplier;
+      d.active.multiplier = previousMultiplier * d.active.multiplier;
+      if ( isDamage && (d.value > 0) ) damageParts.push(d);
+      if ( immune ) deferredChanges.push(preventDamage);
+      else {
+        if ( resistanceDeferred && resistant ) deferredChanges.push(resist);
+        if ( vulnerabilityDeferred && vulnerable ) deferredChanges.push(amplify);
+      }
+    }
+
+    /**
+     * A hook event that fires after the multiplier, flat modifiers, and any non deferred immunity, resistance,
+     * and vulnerability have been applied. It fires before deferred trait effects, totals, and the damage threshold.
+     * @param {Actor5e} actor                     The actor being damaged.
+     * @param {DamageDescription[]} damages       Positive damage parts in input order, excluding healing,
+     *                                             temporary HP, and maximum HP changes. Listeners can synchronously
+     *                                             reduce each part's value to a minimum of zero.
+     * @param {DamageApplicationOptions} options  Additional damage application options.
+     * @function dnd5e.preSummarizeDamage
+     * @memberof hookEvents
+     */
+    if ( damageParts.length ) Hooks.callAll("dnd5e.preSummarizeDamage", this, damageParts, options);
+    for ( const applyDeferredChange of deferredChanges ) applyDeferredChange();
+
+    for ( const d of damages ) {
       if ( d.type === "temphp" ) damages.temp += d.value;
       else if ( d.type === "maximum" ) damages.tempMax += d.value;
       else damages.amount += d.value;
