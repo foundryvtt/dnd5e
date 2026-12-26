@@ -10,6 +10,13 @@ import { ActorDeltasField } from "../data/chat-message/fields/deltas-field.mjs";
  * Extend the base Combatant class to implement system-specific logic.
  */
 export default class Combatant5e extends foundry.documents.Combatant {
+  /** @override */
+  get visible() {
+    return super.visible && (this.isOwner || !this.token?.getFlag("dnd5e", "antimagicSuppressed"));
+  }
+
+  /* -------------------------------------------- */
+
   /**
    * Create a chat message representing actor changes and displaying possible actions for this turn.
    * @param {object} [data={}]
