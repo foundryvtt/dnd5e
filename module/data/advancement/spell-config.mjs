@@ -1,3 +1,4 @@
+import CompatibilityStringField from "../fields/compatibility-string-field.mjs";
 import FormulaField from "../fields/formula-field.mjs";
 
 const { BooleanField, NumberField, SchemaField, SetField, StringField } = foundry.data.fields;
@@ -16,7 +17,7 @@ export default class SpellConfigurationData extends foundry.abstract.DataModel {
   static defineSchema() {
     return {
       ability: new SetField(new StringField()),
-      method: new StringField(),
+      method: new CompatibilityStringField(),
       prepared: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
       uses: new SchemaField({
         max: new FormulaField({ deterministic: true }),

@@ -1,6 +1,7 @@
 import { getRulesVersion } from "../../enrichers.mjs";
 import { filteredKeys, formatNumber } from "../../utils.mjs";
 import ItemDataModel from "../abstract/item-data-model.mjs";
+import CompatibilityStringField from "../fields/compatibility-string-field.mjs";
 import IdentifierField from "../fields/identifier-field.mjs";
 import ActivationField from "../shared/activation-field.mjs";
 import DurationField from "../shared/duration-field.mjs";
@@ -51,7 +52,7 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
         cost: new NumberField({ required: true, initial: 0, min: 0, label: "DND5E.SpellMaterialsCost" }),
         supply: new NumberField({ required: true, initial: 0, min: 0, label: "DND5E.SpellMaterialsSupply" })
       }, { label: "DND5E.SpellMaterials" }),
-      method: new StringField({ required: true, initial: "", label: "DND5E.SpellPreparation.Method" }),
+      method: new CompatibilityStringField({ required: true, initial: "", label: "DND5E.SpellPreparation.Method" }),
       prepared: new NumberField({
         required: true, nullable: false, integer: true, min: 0, initial: 0, label: "DND5E.SpellPreparation.Label"
       }),
@@ -681,9 +682,6 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
     context.spellcastingMethods = Object.values(CONFIG.DND5E.spellcasting).map(({ key, label }) => {
       return { label, value: key };
     });
-    if ( this.method && !(this.method in CONFIG.DND5E.spellcasting) ) {
-      context.spellcastingMethods.push({ label: this.method, value: this.method });
-    }
   }
 
   /* -------------------------------------------- */
