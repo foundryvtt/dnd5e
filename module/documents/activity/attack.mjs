@@ -228,6 +228,8 @@ export default class AttackActivity extends ActivityMixin(BaseAttackActivityData
       { _id: ammoUpdate.id, "system.quantity": ammoUpdate.quantity }
     ]);
 
+    await this.actor.triggerEvent("makeAttack");
+
     /**
      * A hook event that fires after an attack has been rolled and ammunition has been consumed.
      * @function dnd5e.postRollAttack

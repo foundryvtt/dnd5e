@@ -2791,6 +2791,10 @@
         "hint": "Conditions that control when the effect will be applied.",
         "label": "Effect Conditions"
       },
+      "earlyExpiry": {
+        "hint": "Events on the Actor containing the Effect that will cause it to expire before its duration is up or before its normal expiry event has triggered.",
+        "label": "Early Expiry Events"
+      },
       "magical": {
         "hint": "This effect is from a magical source and should be disabled when magic isn't available.",
         "label": "Magical"
@@ -2879,6 +2883,7 @@
     },
     "Type": {
       "LongRest": "End of Long Rest",
+      "MakeAttack": "Make an Attack",
       "ShortRest": "End of Short Rest",
       "SourceEnd": "End of Source's Next Turn",
       "SourceStart": "Start of Source's Next Turn",
