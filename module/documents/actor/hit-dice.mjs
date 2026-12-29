@@ -188,8 +188,8 @@ export default class HitDice {
    * @param {RestResult} [result={}]        Rest result being constructed.
    */
   createHitDiceUpdates({ maxHitDice, fraction=0.5, largest=true, ...config }={}, result={}) {
-    const toRecover = fraction === 0 ? 0 : Math.clamp(
-      Math.max(fraction > 0 ? 1 : -Infinity, Math.trunc(this.max * fraction)),
+    const toRecover = (maxHitDice === undefined) && (fraction === 0) ? 0 : Math.clamp(
+      maxHitDice ?? Math.max(fraction > 0 ? 1 : -Infinity, Math.trunc(this.max * fraction)),
       -this.value,
       Math.min(this.max - this.value, maxHitDice ?? Infinity)
     );
@@ -202,7 +202,7 @@ export default class HitDice {
     const updateItems = [];
     let recovered = 0;
     for ( const item of classes ) {
-      const delta = Math.clamp(toRecover, item.system.hd.spent - item.system.levels, item.system.hd.spent);
+      const delta = Math.clamp(toRecover - recovered, -item.system.hd.value, item.system.hd.spent);
       if ( delta !== 0 ) {
         recovered += delta;
         updateItems.push({ _id: item.id, "system.hd.spent": item.system.hd.spent - delta });
