@@ -695,6 +695,20 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       if ( foundry.utils.isEmpty(model.progression) ) model.computeProgression(progression, this);
       this.constructor.prepareSpellcastingSlots(this.system.spells, type, progression, { actor: this });
     }
+
+    // Prepare reference data for spell slots.
+    if ( !this.system.attributes ) return;
+    this.system.attributes.spell ??= {};
+    const slots = this.system.attributes.spell.slots = { largest: 0, largestAvailable: 0 };
+    for ( const { level, max, type, value } of foundry.utils.objectValues(this.system.spells) ) {
+      if ( !type || !max || !level ) continue;
+      const data = slots[type] ??= { largest: 0, largestAvailable: 0 };
+      data.largest = Math.max(data.largest, level);
+      slots.largest = Math.max(slots.largest, level);
+      if ( !value ) continue;
+      data.largestAvailable = Math.max(data.largestAvailable, level);
+      slots.largestAvailable = Math.max(slots.largestAvailable, level);
+    }
   }
 
   /* -------------------------------------------- */
