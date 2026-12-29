@@ -699,17 +699,15 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     // Prepare reference data for spell slots.
     if ( !this.system.attributes ) return;
     this.system.attributes.spell ??= {};
-    const slots = this.system.attributes.spell.slots = {};
-    for ( const spell of foundry.utils.objectValues(this.system.spells) ) {
-      if ( !spell.type || !spell.max || !spell.level ) continue;
-      const data = slots[spell.type] ??= { largest: 0, largestAvailable: 0 };
-      if ( spell.level > data.largest ) {
-        data.largest = spell.level;
-        if ( spell.value ) data.largestAvailable = spell.level;
-      }
-
-      slots.largest = Math.max(slots.largest ?? null, data.largest);
-      slots.largestAvailable = Math.max(slots.largestAvailable ?? null, data.largestAvailable);
+    const slots = this.system.attributes.spell.slots = { largest: 0, largestAvailable: 0 };
+    for ( const { level, max, type, value } of foundry.utils.objectValues(this.system.spells) ) {
+      if ( !type || !max || !level ) continue;
+      const data = slots[type] ??= { largest: 0, largestAvailable: 0 };
+      data.largest = Math.max(data.largest, level);
+      slots.largest = Math.max(slots.largest, level);
+      if ( !value ) continue;
+      data.largestAvailable = Math.max(data.largestAvailable, level);
+      slots.largestAvailable = Math.max(slots.largestAvailable, level);
     }
   }
 
