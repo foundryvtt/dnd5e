@@ -2655,7 +2655,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
     const restConfig = CONFIG.DND5E.restTypes[config.type];
     if ( !this.system.attributes.hd || !restConfig?.recoverHitDice ) return;
     fraction ??= (config.type === "long" ? this.system.attributes.hd.recovery : undefined)
-      ?? restConfig.hitDiceFraction ?? 1;
+      ?? restConfig.hitDiceFraction ?? CONFIG.DND5E.restTypes.long?.hitDiceFraction ?? 1;
 
     // Handle simpler HD recovery for NPCs
     if ( this.system.isNPC ) {
