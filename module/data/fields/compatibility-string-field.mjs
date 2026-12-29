@@ -1,3 +1,7 @@
+/**
+ * A specialized StringField subclass that maintains an existing value even if it is no longer available in the provided
+ * options.
+ */
 export default class CompatibilityStringField extends foundry.data.fields.StringField {
   /** @inheritDoc */
   _toInput(config) {
