@@ -109,7 +109,7 @@ export default class CheckActivity extends ActivityMixin(BaseCheckActivityData) 
     const { ability, dc, skill, tool } = message.system.getButton(target)?.dataset ?? {};
     const rollData = { event, activity: this, item: this.item, target: Number.isFinite(dc) ? dc : this.check.dc.value };
     const ownerData = this.getRollData();
-    if ( this.ability === "spellcasting" ) {
+    if ( (this.ability === "spellcasting") && !this.item.system.abilityModifier ) {
       ownerData.mod = this.actor?.system.abilities?.[this.spellcastingAbility]?.mod ?? 0;
     }
     const bonus = CONFIG.Dice.BasicRoll.replaceFormulaData(this.check.bonus ?? "", ownerData, { missing: 0 });

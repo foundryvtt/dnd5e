@@ -427,6 +427,11 @@ export default class SummonActivity extends ActivityMixin(BaseSummonActivityData
       })).toObject());
     }
 
+    let saveDC = this.flat?.save;
+    if ( this.match.saves && this._usesSpellcastingModifier && this.item.system.abilityModifier ) {
+      saveDC ??= this.actor?.system.calculateAbilityDC?.(this.spellcastingAbility, { mod: rollData.mod });
+    }
+
     for ( const item of actor.items ) {
       if ( !item.system.activities?.size ) continue;
       const changes = [];
@@ -438,7 +443,7 @@ export default class SummonActivity extends ActivityMixin(BaseSummonActivityData
           const actionType = item.system.activities.getByType("attack")[0].actionType;
           const typeMapping = { mwak: "msak", rwak: "rsak" };
           const parts = [
-            rollData.abilities?.[this.ability]?.mod,
+            rollData.mod,
             prof,
             CONFIG.Dice.BasicRoll.replaceFormulaData(
               rollData.rolls?.attack?.[typeMapping[actionType] ?? actionType]?.bonus ?? "", rollData
@@ -462,7 +467,7 @@ export default class SummonActivity extends ActivityMixin(BaseSummonActivityData
         changes.push({
           key: "activities[save].save.dc.formula",
           type: "override",
-          value: this.flat?.save ?? rollData.abilities?.[this.ability]?.dc ?? rollData.attributes.spell.dc
+          value: saveDC ?? rollData.abilities?.[this.ability]?.dc ?? rollData.attributes.spell.dc
         }, {
           key: "activities[save].save.dc.calculation",
           type: "override",

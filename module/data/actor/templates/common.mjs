@@ -382,7 +382,7 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
       abl.save.value = abl.mod + abl.save.bonus + rollReduction;
       if ( Number.isNumeric(abl.save.prof.term) ) abl.save.value += abl.save.prof.flat;
 
-      abl.dc = 8 + abl.mod + prof + dcBonus;
+      abl.dc = this.calculateAbilityDC(id, { bonus: dcBonus });
       if ( !Number.isFinite(abl.max) ) abl.max = CONFIG.DND5E.maxAbilityScore;
 
       // Adjust rolling mode
@@ -409,6 +409,24 @@ export default class CommonTemplate extends ActorDataModel.mixin(CurrencyTemplat
 
   /* -------------------------------------------- */
   /*  Helpers                                     */
+  /* -------------------------------------------- */
+
+  /**
+   * Calculate an ability DC, optionally overriding the ability modifier.
+   * @param {string} ability          ID of the ability.
+   * @param {object} [options={}]
+   * @param {number} [options.mod]    Ability modifier to use.
+   * @param {number} [options.bonus]  Pre-calculated DC bonus.
+   * @returns {number|undefined}
+   */
+  calculateAbilityDC(ability, { mod=this.abilities[ability]?.mod, bonus }={}) {
+    if ( mod == null ) return;
+    if ( (bonus == null) && this.bonuses?.spell?.dc ) {
+      bonus = simplifyBonus(this.bonuses.spell.dc, this.parent.getRollData({ deterministic: true }));
+    }
+    return 8 + mod + (this.attributes?.prof ?? 0) + (bonus ?? 0);
+  }
+
   /* -------------------------------------------- */
 
   /**
