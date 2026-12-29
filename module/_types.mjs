@@ -519,6 +519,7 @@
  * @property {string[]} [activationPeriods]         Activation types that should be displayed in the chat card.
  * @property {string[]} [expiryEvents]              Active effect expiry events fired by the rest.
  * @property {number} [exhaustionDelta]             Delta exhaustion to apply to creatures undergoing the rest.
+ * @property {number} [hitDiceFraction=1]           Fraction of hit dice that are recovered if recovery is enabled.
  * @property {boolean} [recoverHitDice]             Should hit dice be recovered during this rest?
  * @property {boolean} [recoverHitPoints]           Should hit points be recovered during this rest?
  * @property {string[]} [recoverPeriods]            What recovery periods should be applied when this rest is taken. The
