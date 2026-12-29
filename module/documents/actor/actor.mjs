@@ -2830,18 +2830,18 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       if ( value || (k === "walk") ) html += `
         <div class="row">
           <i class="fas ${k}"></i>
-          ${formatValue(movement[k])}
+          ${formatValue(value)}
           <span class="label">${label}</span>
         </div>
       `;
       return html;
     }, "");
-    for ( const { label, value } of foundry.utils.objectValues(movement.custom) ) {
-      html += `
+    for ( const [number, { label, value }] of foundry.utils.objectEntries(movement.custom) ) {
+      if ( value ) html += `
         <div class="row">
-          <i class="fas"></i>
+          <i class="fas fa-${number}"></i>
           ${formatValue(value)}
-          <span class="label">${label}</span>
+          <span class="label">${foundry.utils.escapeHTML(label)}</span>
         </div>
       `;
     }

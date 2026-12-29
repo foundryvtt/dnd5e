@@ -551,7 +551,7 @@ export default class AttributesFields {
       if ( type === "walk" ) this.attributes.movement.speed = speeds.walk;
     }
     for ( const data of foundry.utils.objectValues(custom) ) {
-      if ( noMovement ) data.value = 0;
+      if ( noMovement || crawl ) data.value = 0;
       else data.value = Math.max(0, simplifyBonus(data.value, rollData));
     }
 

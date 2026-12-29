@@ -234,7 +234,7 @@ export default class TokenDocument5e extends SystemFlagsMixin(foundry.documents.
       if ( !actionConfig ) continue;
       actionConfig.getAnimationOptions = token => {
         const actorMovement = token?.actor?.system.attributes?.movement ?? {};
-        if ( !(type in actorMovement) || actorMovement.speeds[type] ) return {};
+        if ( !(type in actorMovement.speeds) || actorMovement.speeds[type] ) return {};
         return { movementSpeed: CONFIG.Token.movement.defaultSpeed / 2 };
       };
       actionConfig.getCostFunction = (...args) => this.getMovementActionCostFunction(type, ...args);
@@ -270,7 +270,8 @@ export default class TokenDocument5e extends SystemFlagsMixin(foundry.documents.
     for ( const number of Array.fromRange(4, 1) ) {
       CONFIG.Token.movement.actions[`custom-${number}`] = {
         canSelect: token => token?.actor?.system.attributes?.movement?.custom?.[number]?.value !== undefined,
-        getCostFunction: (...args) => this.getMovementActionCostFunction(number, ...args),
+        deriveTerrainDifficulty: () => 1,
+        getCostFunction: (...args) => this.getMovementActionCostFunction(`custom-${number}`, ...args),
         icon: `fa-solid fa-${number}`,
         label: _loc(`DND5E.MOVEMENT.FIELDS.custom.placeholder-${number}`),
         order: highestOrder + number
@@ -290,10 +291,10 @@ export default class TokenDocument5e extends SystemFlagsMixin(foundry.documents.
   static getMovementActionCostFunction(type, token, options) {
     const noAutomation = game.settings.get("dnd5e", "movementAutomation") === "none";
     const { actor } = token;
-    const actorMovement = actor?.system.attributes?.movement;
+    const { custom, speeds } = actor?.system.attributes?.movement ?? {};
     const walkFallback = CONFIG.DND5E.movementTypes[type]?.walkFallback;
-    const hasMovement = actorMovement !== undefined;
-    const speed = Number.isNumeric(type) ? actorMovement?.custom?.[type] : actorMovement?.[type];
+    const hasMovement = actor?.system.attributes?.movement !== undefined;
+    const speed = type in CONFIG.DND5E.movementTypes ? speeds?.[type] : custom?.[type.slice(7)]?.value;
     return noAutomation || !actor?.system.isCreature || !hasMovement || speed || (!speed && !walkFallback)
       ? cost => cost
       : (cost, _from, _to, distance) => cost + distance;

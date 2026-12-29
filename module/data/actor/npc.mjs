@@ -677,10 +677,9 @@ export default class NPCData extends CreatureTemplate {
           })
       ]);
       const custom = formatter.format([
-        ...Object.values(this.attributes.movement.custom).map(({ label, value }) => {
-          const prepared = prepareMeasured(value, this.attributes.movement.units);
-          return `${prepared} ${label.toLowerCase()}`;
-        }),
+        ...Object.values(this.attributes.movement.custom).map(({ label, value }) =>
+          prepareMeasured(value, this.attributes.movement.units, label)
+        ),
         ...splitSemicolons(this.attributes.movement.special)
       ]);
       return custom ? `${standard} (${custom})` : standard;
