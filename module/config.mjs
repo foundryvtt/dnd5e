@@ -3093,6 +3093,7 @@ DND5E.restTypes = {
     newDay: true,
     activationPeriods: ["anyRest", "longRest"],
     expiryEvents: ["longRest", "shortRest"],
+    hitDiceFraction: 1,
     recoverHitDice: true,
     recoverHitPoints: true,
     recoverPeriods: ["lr", "sr"],

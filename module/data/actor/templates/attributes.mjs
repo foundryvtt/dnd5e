@@ -78,7 +78,7 @@ export default class AttributesFields {
   static get hitDice() {
     return {
       recovery: new NumberField({
-        min: -1, max: 1, persisted: false, initial: () => dnd5e.settings.rulesVersion === "modern" ? 1 : 0.5,
+        min: -1, max: 1, persisted: false, initial: () => CONFIG.DND5E.restTypes.long?.hitDiceFraction ?? 1,
         label: "DND5E.HITDICE.FIELDS.attributes.hd.recovery.label"
       })
     };

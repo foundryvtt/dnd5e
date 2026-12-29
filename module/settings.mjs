@@ -888,6 +888,9 @@ export function applyLegacyRules() {
   // Incapacitated creatures within 2 size categories still cannot be moved through in legacy
   delete DND5E.conditionTypes.incapacitated.neverBlockMovement;
 
+  // Adjust HD recovery on rest
+  DND5E.restTypes.long.hitDiceFraction = 0.5;
+
   // Adjust references.
   Object.assign(DND5E.rules, LEGACY.RULES);
   for ( const [cat, value] of Object.entries(LEGACY.REFERENCES) ) {
