@@ -2836,7 +2836,7 @@ export default class Actor5e extends SystemDocumentMixin(foundry.documents.Actor
       `;
       return html;
     }, "");
-    for ( const { label, value } of movement.custom ) {
+    for ( const { label, value } of foundry.utils.objectValues(movement.custom) ) {
       html += `
         <div class="row">
           <i class="fas"></i>

@@ -96,7 +96,7 @@
 /**
  * @typedef MovementData
  * @property {string} bonus                         Bonus applied to all movement types that already have a speed.
- * @property {CustomMovementData[]} custom          Custom movement types.
+ * @property {Record<number, CustomMovementData[]>} custom  Custom movement types limited to keys of 1, 2, 3, & 4.
  * @property {number} multiplier                    Multiplier for each movement type.
  * @property {string} special                       Semi-colon separated list of special movement information.
  * @property {Record<string, string>} speeds        Speeds for various movement types.

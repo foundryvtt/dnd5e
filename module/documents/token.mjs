@@ -267,13 +267,13 @@ export default class TokenDocument5e extends SystemFlagsMixin(foundry.documents.
 
     const highestOrder = Object.values(CONFIG.Token.movement.actions)
       .reduce((max, { order=0 }) => Math.max(max, order), 0);
-    for ( const index of Array.fromRange(4) ) {
-      CONFIG.Token.movement.actions[`custom-${index + 1}`] = {
-        canSelect: token => token?.actor?.system.attributes?.movement?.custom?.[index]?.value !== undefined,
-        getCostFunction: (...args) => this.getMovementActionCostFunction(index, ...args),
-        icon: `fa-solid fa-${index + 1}`,
-        label: _loc(`DND5E.MOVEMENT.FIELDS.custom.placeholder-${index + 1}`),
-        order: highestOrder + index + 1
+    for ( const number of Array.fromRange(4, 1) ) {
+      CONFIG.Token.movement.actions[`custom-${number}`] = {
+        canSelect: token => token?.actor?.system.attributes?.movement?.custom?.[number]?.value !== undefined,
+        getCostFunction: (...args) => this.getMovementActionCostFunction(number, ...args),
+        icon: `fa-solid fa-${number}`,
+        label: _loc(`DND5E.MOVEMENT.FIELDS.custom.placeholder-${number}`),
+        order: highestOrder + number
       };
     }
   }

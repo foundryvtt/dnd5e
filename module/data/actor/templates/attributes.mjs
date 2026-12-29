@@ -602,7 +602,8 @@ export default class AttributesFields {
       speeds[type] = prepareSpeed(speeds[type]);
       if ( type === "walk" ) this.attributes.movement.speed = speeds[type];
     }
-    for ( const data of foundry.utils.objectValues(custom) ) {
+    for ( const [number, data] of foundry.utils.objectEntries(custom) ) {
+      data.label ||= _loc(`DND5E.MOVEMENT.FIELDS.custom.placeholder-${number}`);
       data.value = prepareSpeed(data.value);
     }
 
