@@ -24,14 +24,17 @@ const { EmbeddedDataField, NumberField, SchemaField } = foundry.data.fields;
  * @mixes CreatureTemplateData
  */
 export default class CreatureTemplate extends CommonTemplate {
+
+  /* -------------------------------------------- */
+  /*  Model Configuration                         */
+  /* -------------------------------------------- */
+
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [
     ...super.LOCALIZATION_PREFIXES,
     "DND5E.CREATURE"
   ];
 
-  /* -------------------------------------------- */
-  /*  Model Configuration                         */
   /* -------------------------------------------- */
 
   /** @inheritDoc */

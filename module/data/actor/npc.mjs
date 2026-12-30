@@ -35,8 +35,11 @@ export default class NPCData extends CreatureTemplate {
   /*  Model Configuration                         */
   /* -------------------------------------------- */
 
-  /** @override */
-  static LOCALIZATION_PREFIXES = ["DND5E.NPC", "DND5E.BONUSES", "DND5E.ROLL", "DND5E.SOURCE"];
+  /** @inheritDoc */
+  static LOCALIZATION_PREFIXES = [
+    ...super.LOCALIZATION_PREFIXES,
+    "DND5E.NPC", "DND5E.BONUSES", "DND5E.ROLL", "DND5E.SOURCE"
+  ];
 
   /* -------------------------------------------- */
 
