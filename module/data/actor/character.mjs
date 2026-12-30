@@ -33,8 +33,11 @@ export default class CharacterData extends CreatureTemplate {
   /*  Model Configuration                         */
   /* -------------------------------------------- */
 
-  /** @override */
-  static LOCALIZATION_PREFIXES = ["DND5E.BONUSES", "DND5E.ROLL", "DND5E.CHARACTER"];
+  /** @inheritDoc */
+  static LOCALIZATION_PREFIXES = [
+    ...super.LOCALIZATION_PREFIXES,
+    "DND5E.BONUSES", "DND5E.ROLL", "DND5E.CHARACTER"
+  ];
 
   /* -------------------------------------------- */
 

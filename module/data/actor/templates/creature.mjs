@@ -30,6 +30,14 @@ export default class CreatureTemplate extends CommonTemplate {
   /* -------------------------------------------- */
 
   /** @inheritDoc */
+  static LOCALIZATION_PREFIXES = [
+    ...super.LOCALIZATION_PREFIXES,
+    "DND5E.CREATURE"
+  ];
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
   static defineSchema() {
     return this.mergeSchema(super.defineSchema(), {
       bonuses: new SchemaField({
