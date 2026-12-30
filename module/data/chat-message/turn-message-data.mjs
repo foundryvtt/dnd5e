@@ -72,6 +72,13 @@ export default class TurnMessageData extends ChatMessageDataModel {
   }
 
   /* -------------------------------------------- */
+
+  /** @override */
+  get showPrivateRolls() {
+    return false;
+  }
+
+  /* -------------------------------------------- */
   /*  Rendering                                   */
   /* -------------------------------------------- */
 

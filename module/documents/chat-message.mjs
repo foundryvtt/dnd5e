@@ -82,6 +82,16 @@ export default class ChatMessage5e extends foundry.documents.ChatMessage {
 
   /* -------------------------------------------- */
 
+  /** @inheritDoc */
+  get visible() {
+    if ( this.whisper.length && (this.system?.showPrivateRolls === false) ) {
+      return this.isAuthor || this.whisper.includes(game.user.id);
+    }
+    return super.visible;
+  }
+
+  /* -------------------------------------------- */
+
   /**
    * Store the targeting state of the message, if applicable.
    * @type {{ checked: Map<string, boolean>, mode: ""|"selected"|"targeted" }}

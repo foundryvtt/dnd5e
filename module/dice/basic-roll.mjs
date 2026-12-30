@@ -191,7 +191,10 @@ export default class BasicRoll extends Roll {
       message[message.create !== false ? "document" : "data"] = await this.toMessage(
         rolls, message.data, { create: message.create, rollMode: message.rollMode }
       );
-      if ( message.document ) rolls.forEach(r => r.parent = message.document);
+      if ( message.document ) rolls.forEach(r => {
+        r.parent = message.document;
+        r.options.originatingMessage ??= message.document.id;
+      });
     }
 
     return message.document;

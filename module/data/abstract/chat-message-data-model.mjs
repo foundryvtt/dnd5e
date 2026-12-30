@@ -51,6 +51,18 @@ export default class ChatMessageDataModel extends foundry.abstract.TypeDataModel
   /* -------------------------------------------- */
 
   /**
+   * Control whether the message is shown to non-recipients as 'X privately rolled some dice' when it contains rolls. By
+   * default this is true to match core behavior, but messages that should be strictly hidden even when containing rolls
+   * should override this.
+   * @type {boolean}
+   */
+  get showPrivateRolls() {
+    return true;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Template to use when rendering this message as a summary item.
    * @type {string}
    */
