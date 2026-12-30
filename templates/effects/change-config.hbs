@@ -12,10 +12,10 @@
     {{ formField fields.priority name=(concat prefix "priority") value=source.priority
                  placeholder=defaultPriority rootId=partId }}
     {{ formField fields.replacement name=(concat prefix "replacement") value=source.replacement
-                 blank="DND5E.EFFECT.Replacement.NoChange" localize=true rootId=partId }}
-    {{#if fields.evaluateOnApplication}}
-    {{ formField fields.evaluateOnApplication name=(concat prefix "evaluateOnApplication")
-                 value=source.evaluateOnApplication rootId=partId }}
+                 blank=(ifThen source.evaluate false "DND5E.EFFECT.Replacement.NoChange")
+                 localize=true rootId=partId }}
+    {{#if fields.evaluate}}
+    {{ formField fields.evaluate name=(concat prefix "evaluate") value=source.evaluate rootId=partId }}
     {{/if}}
     {{#if fields.conditions}}
     {{ formField fields.conditions name=(concat prefix "conditions") value=source.conditions rootId=partId }}

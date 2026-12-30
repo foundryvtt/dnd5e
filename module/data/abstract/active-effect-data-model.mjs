@@ -34,7 +34,7 @@ export default class ActiveEffectDataModel extends foundry.data.ActiveEffectType
     schema.changes.element.extendFields({
       _id: new DocumentIdField({ initial: () => foundry.utils.randomID() }),
       conditions: new FiltersField(),
-      evaluateOnApplication: new BooleanField({ initial: false }),
+      evaluate: new BooleanField({ initial: false }),
       replacement: new StringField({
         required: true,
         blank: true,

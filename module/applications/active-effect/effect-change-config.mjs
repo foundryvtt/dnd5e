@@ -115,6 +115,7 @@ export default class EffectChangeConfig extends DocumentSheet5e {
    */
   async _prepareConfigContext(context, options) {
     context.source = this.change;
+    if ( context.source.evaluate ) context.source.replacement ||= "target";
     context.defaultPriority = ActiveEffect.CHANGE_TYPES[context.source?.type]?.defaultPriority;
     context.fields = this.effect.system.schema.fields.changes.element.fields;
 
@@ -158,7 +159,7 @@ export default class EffectChangeConfig extends DocumentSheet5e {
   /** @inheritDoc */
   _onChangeForm(formConfig, event) {
     super._onChangeForm(formConfig, event);
-    if ( event.target.name !== "type" ) return;
+    if ( !["evaluate", "type"].includes(event.target.name) ) return;
 
     const form = event.currentTarget;
     const formData = new foundry.applications.ux.FormDataExtended(form);

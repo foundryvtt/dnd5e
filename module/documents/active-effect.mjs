@@ -578,15 +578,13 @@ export default class ActiveEffect5e extends DependentDocumentMixin(foundry.docum
     for ( const change of changes ) {
       // TODO: Evaluate properties in objects, as this may be valid json.
       if ( typeof change.value !== "string" ) continue;
-
       const data = change.replacement === "origin" ? oData : change.replacement === "target" ? tData : null;
       if ( data ) change.value = Roll.replaceFormulaData(change.value, data);
-
-      if ( !change.evaluateOnApplication ) continue;
-      const roll = await new Roll(change.value).evaluate();
+      if ( !change.evaluate ) continue;
+      const roll = await new CONFIG.Dice.BasicRoll(change.value, data ?? tData).evaluate();
       if ( !Number.isFinite(roll.total) ) throw new Error("Expected a finite roll total.");
       change.value = roll.total;
-      change.evaluateOnApplication = false;
+      change.evaluate = false;
     }
 
     return changes;
