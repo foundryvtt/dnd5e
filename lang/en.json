@@ -2384,6 +2384,43 @@
 "DND5E.CoverTotal": "Total",
 "DND5E.Cost": "Cost",
 "DND5E.CostGP": "Cost (GP)",
+
+"DND5E.CREATURE": {
+  "FIELDS": {
+    "combat": {
+      "attacks": {
+        "amount": {
+          "label": "Attacks per Action"
+        }
+      },
+      "unarmed": {
+        "damage": {
+          "bonus": {
+            "label": "Unarmed Damage Bonus"
+          },
+          "custom": {
+            "formula": {
+              "label": "Unarmed Damage Custom Formula"
+            }
+          },
+          "denomination": {
+            "label": "Unarmed Damage Denomination"
+          },
+          "modifiers": {
+            "label": "Unarmed Damage Dice Modifiers"
+          },
+          "number": {
+            "label": "Unarmed Damage Amount"
+          },
+          "types": {
+            "label": "Unarmed Damage Types"
+          }
+        }
+      }
+    }
+  }
+},
+
 "DND5E.CreatureAberration": "Aberration",
 "DND5E.CreatureAberrationPl": "Aberrations",
 "DND5E.CreatureBeast": "Beast",
