@@ -191,10 +191,7 @@ export default class BasicRoll extends Roll {
       message[message.create !== false ? "document" : "data"] = await this.toMessage(
         rolls, message.data, { create: message.create, rollMode: message.rollMode }
       );
-      if ( message.document ) rolls.forEach(r => {
-        r.parent = message.document;
-        r.options.originatingMessage ??= message.document.id;
-      });
+      if ( message.document ) rolls.forEach(r => r.parent = message.document);
     }
 
     return message.document;
@@ -276,6 +273,10 @@ export default class BasicRoll extends Roll {
 
     // Prepare chat data
     messageData = foundry.utils.mergeObject({ sound: CONFIG.sounds.dice }, messageData);
+    if ( create ) {
+      messageData._id = foundry.utils.randomID();
+      rolls.forEach(r => r.options.messageId = messageData._id);
+    }
     this._prepareMessageData(rolls, messageData);
     messageData.rolls = rolls.map(r => this.fromData(r.toJSON()));
 
@@ -284,7 +285,7 @@ export default class BasicRoll extends Roll {
     const msg = new cls(messageData);
 
     // Either create or return the data
-    if ( create ) return cls.create(msg.toObject(), { messageMode: rollMode });
+    if ( create ) return cls.create(msg.toObject(), { keepId: true, messageMode: rollMode });
     else {
       if ( rollMode ) msg.applyMode(rollMode);
       return msg.toObject();
