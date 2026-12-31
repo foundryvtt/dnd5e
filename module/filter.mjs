@@ -54,6 +54,19 @@ export class Filter {
   /* -------------------------------------------- */
 
   /**
+   * Evaluate all individual parts of the filter and track the validity of each part.
+   * Doesn't exit early and making it more expensive than `Filter#check`.
+   * @param {object} data  Arbitrary data object to check.
+   * @returns {{ results: Map<FilterDescription, boolean>, valid: boolean }}
+   */
+  evaluate(data) {
+    const results = new Map();
+    return { results, valid: this.isEmpty || _evaluate(data, this.#definition, results) };
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Create a human-readable label for this filter.
    * @param {AttributeLabelOptions} [options={}]  Options used to generate the appropriate labels.
    * @param {object} [options.data]               Arbitrary data object to check. When provided the label will wrap
@@ -153,6 +166,39 @@ function _check(data, keyPath, value, operation="exact") {
 /* -------------------------------------------- */
 
 /**
+ * Evaluate all filter parts recursively and store the result for each part.
+ * @param {object} data                                   Data to check.
+ * @param {FilterDescription|FilterDescription[]} filter  Filter to examine.
+ * @param {Map<FilterDescription, boolean>} results       Map that stores the final results for each filter part.
+ * @returns {boolean}
+ */
+function _evaluate(data, filter, results) {
+  let valid = false;
+  try {
+    if ( Array.isArray(filter) ) return filter.map(f => _evaluate(data, f, results)).every(_ => _);
+    if ( (filter.o === "AND") || (filter.o === "OR") || (filter.o === "NAND") || (filter.o === "NOR") ) {
+      const parts = filter.v.map(f => _evaluate(data, f, results));
+      valid = filter.o === "AND" ? parts.every(_ => _) : parts.some(_ => _);
+      if ( (filter.o === "NAND") || (filter.o === "NOR") ) valid = !valid;
+    } else if ( filter.o === "XOR" ) {
+      let currentResult = _evaluate(data, filter.v[0], results);
+      for ( let i = 1; i < filter.v.length; i++ ) {
+        currentResult ^= _evaluate(data, filter.v[i], results);
+      }
+      valid = Boolean(currentResult);
+    } else {
+      valid = performCheck(data, filter);
+    }
+  } catch ( err ) {
+    console.error(err);
+  }
+  results.set(filter, valid);
+  return valid;
+}
+
+/* -------------------------------------------- */
+
+/**
  * Generate a label for the provided filter.
  * @param {FilterDescription|FilterDescription[]} [filter=[]]
  * @param {AttributeLabelOptions} [options={}]
@@ -167,7 +213,7 @@ function _label(filter=[], options={}) {
     filter = filter[0];
   }
 
-  const { data: evaluationData, ...labelOptions } = options;
+  const { results, ...labelOptions } = options;
   const { k, o="exact", v, label } = filter;
   let result = "";
 
@@ -175,13 +221,14 @@ function _label(filter=[], options={}) {
 
   else if ( o in OPERATOR_FUNCTIONS ) {
     let data;
+    const childOptions = (o === "AND") || (o === "OR") ? options : labelOptions;
     if ( Array.isArray(v) ) {
-      const values = v.map(value => _label(value, options));
+      const values = v.map(value => _label(value, childOptions));
       data = {
         conjunction: game.i18n.getListFormatter({ type: "conjunction" }).format(values),
         disjunction: game.i18n.getListFormatter({ type: "disjunction" }).format(values)
       };
-    } else data = { value: _label(v, options) };
+    } else data = { value: _label(v, childOptions) };
     result = _loc(`DND5E.FILTER.Description.Operator.${o}`, data);
   }
 
@@ -200,11 +247,8 @@ function _label(filter=[], options={}) {
 
   else throw new Error(_loc("DND5E.FILTER.Warning.InvalidOperator", { operator: o }));
 
-  if ( evaluationData && result ) {
-    result = `<span class="filter-part ${performCheck(evaluationData, filter) ? "valid" : "invalid"}">${result}</span>`;
-  }
-
-  return result;
+  if ( !result || !results?.has(filter) ) return result;
+  return `<span class="filter-part ${results.get(filter) ? "valid" : "invalid"}">${result}</span>`;
 }
 
 /* -------------------------------------------- */

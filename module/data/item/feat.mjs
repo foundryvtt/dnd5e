@@ -440,11 +440,8 @@ export default class FeatData extends ItemDataModel.mixin(
 
     // Check against arbitrary Filter
     if ( !this.prerequisites.filter.isEmpty ) {
-      const data = actor.getRollData();
-      prerequisites.set("filter", {
-        label: this.prerequisites.filter.makeLabel({ data, actor }),
-        valid: this.prerequisites.filter.check(data)
-      });
+      const { results, valid=null } = actor ? this.prerequisites.filter.evaluate(actor.getRollData()) : {};
+      prerequisites.set("filter", { valid, label: this.prerequisites.filter.makeLabel({ actor, results }) });
     }
 
     // Check to ensure the item doesn't already exist on actor if it is not repeatable

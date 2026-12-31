@@ -4411,12 +4411,12 @@
     "prerequisites": {
       "filter": {
         "display": "{requirements}",
-        "hint": "Arbitrary prerequisites to take item checked against an actor's roll data.",
+        "hint": "Arbitrary prerequisites to take this feature, checked against the roll data of whoever is taking it.",
         "label": "Other Requirements"
       },
       "items": {
         "display": "{items}",
-        "hint": "Identifiers for items that the character must have before selecting this item.",
+        "hint": "Identifiers for items that the character must have before taking this feature.",
         "label": "Required Items"
       },
       "label": "Prerequisites",
