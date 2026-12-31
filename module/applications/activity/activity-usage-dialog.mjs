@@ -157,11 +157,15 @@ export default class ActivityUsageDialog extends Dialog5e {
 
   /** @inheritDoc */
   async _prepareContext(options) {
-    if ( "scaling" in this.config ) this.#item = this.#item.scaledClone(this.config.scaling);
+    const linkedActivity = this.config.cause ? this.activity.getLinkedActivity(this.config.cause.activity) : null;
+    if ( "scaling" in this.config ) {
+      const { min: base, step } = (linkedActivity ?? this.activity).consumption?.scaling ?? {};
+      this.#item = this.#item.scaledClone({ base, step, increase: this.config.scaling });
+    }
     return {
       ...await super._prepareContext(options),
-      activity: this.activity,
-      linkedActivity: this.config.cause ? this.activity.getLinkedActivity(this.config.cause.activity) : null
+      linkedActivity,
+      activity: this.activity
     };
   }
 
@@ -376,14 +380,17 @@ export default class ActivityUsageDialog extends Dialog5e {
       return context;
     }
 
-    const scaleSource = (context.linkedActivity ?? this.activity)._source.consumption.scaling;
     const { max, min, step, ...scale } = (context.linkedActivity ?? this.activity).consumption.scaling;
 
     if ( this.activity.requiresSpellSlot && context.linkedActivity && (this.config.scaling !== false) ) {
-      const minimumLevel = context.linkedActivity.spell?.level ?? this.item.system.level ?? 1;
-      const maximumLevel = scale.allowed ? scaleSource.max ? minimumLevel + max - 1 : Infinity : minimumLevel;
+      const minimumLevel = Math.max(
+        context.linkedActivity.spell?.level ?? this.item.system.level ?? 1,
+        scale.allowed ? min : -Infinity
+      );
+      const maximumLevel = scale.allowed ? minimumLevel + max - 1 : minimumLevel;
       const spellSlotOptions = Object.entries(CONFIG.DND5E.spellLevels).map(([level, label]) => {
         if ( (Number(level) < minimumLevel) || (Number(level) > maximumLevel) ) return null;
+        if ( step && ((Number(level) - minimumLevel) % step !== 0) ) return null;
         return { value: `spell${level}`, label };
       }).filter(_ => _);
       context.spellSlots = {
@@ -421,7 +428,7 @@ export default class ActivityUsageDialog extends Dialog5e {
       if ( spellSlotValue && (spellSlotValue !== this.config.spell.slot) ) {
         this.config.spell.slot = spellSlotValue;
         this.config.scaling = Math.max(0, this.actor.system.spells[spellSlotValue].level - this.item.system.level);
-        this.#item = this.#item.scaledClone(this.config.scaling);
+        this.#item = this.#item.scaledClone({ base: min, step, increase: this.config.scaling });
       }
 
       context.spellSlots = {
@@ -523,7 +530,9 @@ export default class ActivityUsageDialog extends Dialog5e {
     } else if ( "scalingValue" in submitData ) {
       const activity = this.config.cause ? this.activity.getLinkedActivity(this.config.cause.activity) : this.activity;
       const { max, min, step } = activity.consumption?.scaling ?? {};
-      submitData.scaling = Math.clamp(Math.floor((submitData.scalingValue - min) / step), 0, Math.floor(max / step));
+      submitData.scaling = Math.clamp(
+        Math.floor((submitData.scalingValue - min) / step), 0, Math.floor((max - min) / step)
+      );
       delete submitData.scalingValue;
     }
     for ( const key of ["consume", "cause"] ) {

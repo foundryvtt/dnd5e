@@ -157,16 +157,6 @@ export default class ItemDataModel extends SystemDataModel {
   /* -------------------------------------------- */
 
   /**
-   * Scaling configuration for this item type.
-   * @type {Omit<ScalingData, "increase">|null}
-   */
-  get scalingConfig() {
-    return null;
-  }
-
-  /* -------------------------------------------- */
-
-  /**
    * Scaling increase for this item type.
    * @type {number|null}
    */

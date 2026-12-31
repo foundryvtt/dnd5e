@@ -25,7 +25,8 @@ const TextEditor = foundry.applications.ux.TextEditor.implementation;
 /**
  * @import { D20RollConfiguration } from "../dice/_types.mjs";
  * @import {
- *  ItemContentsTransformer, ItemRollData, RollDataOptions, SpellcastingDescription, SpellScrollConfiguration
+ *  ItemContentsTransformer, ItemRollData, RollDataOptions, ScalingData,
+ *  SpellcastingDescription, SpellScrollConfiguration
  * } from "./_types.mjs";
  * @import {
  *   ActivityDialogConfiguration, ActivityMessageConfiguration, ActivityUsageResults, ActivityUseConfiguration
@@ -555,7 +556,7 @@ export default class Item5e extends SystemDocumentMixin(foundry.documents.Item) 
 
   /**
    * Create a clone of this item with a certain scaling.
-   * @param {number} scaling       Scaling increase above base level.
+   * @param {ScalingData} scaling  Scaling base, increase, and step.
    * @param {object} [options={}]  Additional options for the clone.
    * @returns {Item5e}
    */

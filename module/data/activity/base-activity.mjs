@@ -67,7 +67,7 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
           dialogHint: new StringField(),
           max: new FormulaField({ deterministic: true }),
           min: new FormulaField({ deterministic: true }),
-          step: new NumberField({ initial: 1 })
+          step: new NumberField({ integer: true, positive: true })
         }),
         spellSlot: new BooleanField({ initial: true }),
         targets: new ConsumptionTargetsField()
@@ -667,6 +667,7 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
         this, "consumption.scaling.min", "DND5E.CONSUMPTION.FIELDS.consumption.scaling.min.label", rollData
       );
       else this.consumption.scaling.min = 1;
+      this.consumption.scaling.step ??= 1;
     }
 
     const actor = this.item.actor;
