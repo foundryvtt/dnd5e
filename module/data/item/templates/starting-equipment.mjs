@@ -1,3 +1,4 @@
+import * as Trait from "../../../documents/actor/trait.mjs";
 import { formatNumber, linkForUuid } from "../../../utils.mjs";
 import SystemDataModel from "../../abstract/system-data-model.mjs";
 import { FormulaField } from "../../fields/_module.mjs";
@@ -39,6 +40,20 @@ export default class StartingEquipmentTemplate extends SystemDataModel {
 
   /* -------------------------------------------- */
   /*  Helpers                                     */
+  /* -------------------------------------------- */
+
+  /**
+   * Determine what equipment should be added based on user selections.
+   * @param {Record<string, string>} selections  Player choices mapped by entry ID.
+   * @param {Map<string, number>} equipment      UUIDs of equipment to grant and quantities for each item.
+   * @param {Map<string, number>} currency       Currency to grant.
+   */
+  getStartingEquipmentCounts(selections, equipment, currency) {
+    for ( const entry of this.startingEquipment.filter(e => !e.group) ) {
+      entry.buildEquipmentCounts(selections, equipment, currency);
+    }
+  }
+
   /* -------------------------------------------- */
 
   /**
@@ -155,7 +170,7 @@ export class EquipmentEntryData extends foundry.abstract.DataModel {
     },
     weapon: {
       label: "TYPES.Item.weapon",
-      config: "weaponProficiencies"
+      config: "weaponTypes"
     }
   };
 
@@ -237,8 +252,12 @@ export class EquipmentEntryData extends foundry.abstract.DataModel {
    * @returns {Record<string, string>}
    */
   get keyOptions() {
-    const config = foundry.utils.deepClone(CONFIG.DND5E[this.constructor.CATEGORIES[this.type]?.config]);
-    if ( this.type === "weapon" ) foundry.utils.mergeObject(config, CONFIG.DND5E.weaponTypes);
+    let config = foundry.utils.deepClone(CONFIG.DND5E[this.constructor.CATEGORIES[this.type]?.config]);
+    if ( this.type === "weapon" ) {
+      config = foundry.utils.mergeObject(CONFIG.DND5E.weaponProficiencies, config, { inplace: false });
+      delete config.natural;
+      delete config.siege;
+    }
     return Object.entries(config).reduce((obj, [k, v]) => {
       obj[k] = foundry.utils.getType(v) === "Object" ? v.label : v;
       return obj;
@@ -247,6 +266,49 @@ export class EquipmentEntryData extends foundry.abstract.DataModel {
 
   /* -------------------------------------------- */
   /*  Helpers                                     */
+  /* -------------------------------------------- */
+
+  /**
+   * Produce mapping of equipment UUIDs to the quantity based on user selections.
+   * @param {Record<string, string>} selections  Player choices mapped by entry ID.
+   * @param {Map<string, number>} equipment      UUIDs of equipment to grant and quantities for each item.
+   * @param {Map<string, number>} currency       Currency to grant.
+   */
+  buildEquipmentCounts(selections, equipment, currency) {
+    const selection = selections[this._id];
+    let uuid;
+    switch ( this.type ) {
+      case "AND":
+        this.children.forEach(p => p.buildEquipmentCounts(selections, equipment, currency));
+        return;
+      case "OR":
+        if ( selection ) this.children
+          .find(p => p._id === selection)?.buildEquipmentCounts(selections, equipment, currency);
+        return;
+      case "currency":
+        currency.set(this.key, currency.getOrInsert(this.key, 0) + (this.count ?? 1));
+        return;
+      case "linked":
+        uuid = this.key;
+        break;
+      case "focus":
+        for ( const { itemIds } of foundry.utils.objectValues(CONFIG.DND5E.focusTypes) ) {
+          if ( !(selection in itemIds) ) continue;
+          uuid = Trait.getBaseItemUUID(itemIds[selection]);
+          break;
+        }
+        break;
+      default:
+        for ( const key of CONFIG.DND5E.traits[this.type]?.subtypes?.ids ?? [] ) {
+          const data = CONFIG.DND5E[key][selection];
+          if ( !data ) continue;
+          uuid = Trait.getBaseItemUUID(data.id ?? data);
+          break;
+        }
+    }
+    if ( uuid ) equipment.set(uuid, equipment.getOrInsert(uuid, 0) + (this.count ?? 1));
+  }
+
   /* -------------------------------------------- */
 
   /**
@@ -296,6 +358,45 @@ export class EquipmentEntryData extends foundry.abstract.DataModel {
       label += ` (${_loc("DND5E.StartingEquipment.IfProficient").toLowerCase()})`;
     }
     return label;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Available options for a category entry.
+   * @returns {FormSelectOption[]|null}
+   */
+  async getOptions() {
+    if ( !this.constructor.CATEGORIES[this.type]?.config || (this.type === "currency") ) return null;
+
+    // Handle special path for focus types
+    if ( this.type === "focus" ) {
+      const getFocusOptions = type => Object.entries(CONFIG.DND5E.focusTypes[type]?.itemIds ?? {})
+        .map(([value, id]) => ({ value, label: Trait.getBaseItem(id, { indexOnly: true })?.name }))
+        .filter(d => d.label)
+        .sort((lhs, rhs) => lhs.label.localeCompare(rhs.label, game.i18n.lang));
+      return this.key ? getFocusOptions(this.key) : Object.entries(CONFIG.DND5E.focusTypes)
+        .flatMap(([type, { label: group }]) => getFocusOptions(type).map(o => ({ ...o, group })));
+    }
+
+    let baseItems = Object.entries(await Trait.getBaseItems(this.type));
+
+    // Filter base items based on type
+    if ( this.key ) {
+      const options = (this.type === "weapon") && (this.key in CONFIG.DND5E.weaponProficiencies)
+        ? new Set(Object.entries(CONFIG.DND5E.weaponProficienciesMap).filter(([, v]) => v === this.key).map(([k]) => k))
+        : new Set([this.key]);
+      baseItems = baseItems.filter(([, index]) => options.has(index.system?.type?.value));
+    }
+
+    // Convert base items into grouped FormSelectOption
+    return baseItems.map(([value, index]) => ({
+      value,
+      group: !this.key || ((this.type === "weapon") && (this.key in CONFIG.DND5E.weaponProficiencies))
+        ? CONFIG.DND5E[this.constructor.CATEGORIES[this.type].config][index.system?.type?.value]
+        : undefined,
+      label: index.name
+    })).sort((lhs, rhs) => lhs.label.localeCompare(rhs.label, game.i18n.lang));
   }
 
   /* -------------------------------------------- */

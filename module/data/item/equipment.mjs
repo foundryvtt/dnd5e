@@ -179,14 +179,7 @@ export default class EquipmentData extends ItemDataModel.mixin(
    */
   get proficiencyMultiplier() {
     if ( Number.isFinite(this.proficient) ) return this.proficient;
-    const actor = this.parent.actor;
-    if ( !actor ) return 0;
-    if ( actor.system.isNPC ) return 1; // NPCs are always considered proficient with any armor in their stat block.
-    const config = CONFIG.DND5E.armorProficienciesMap;
-    const itemProf = config[this.type.value];
-    const actorProfs = actor.system.traits?.armorProf?.value ?? new Set();
-    const isProficient = (itemProf === true) || actorProfs.has(itemProf) || actorProfs.has(this.type.baseItem);
-    return Number(isProficient);
+    return this.constructor.proficiencyMultiplier(this.parent.actor, this.type.value, this.type.baseItem);
   }
 
   /* -------------------------------------------- */
@@ -355,5 +348,27 @@ export default class EquipmentData extends ItemDataModel.mixin(
   async _preUpdate(changed, options, user) {
     if ( (await super._preUpdate(changed, options, user)) === false ) return false;
     await this.preUpdateIdentifiable(changed, options, user);
+  }
+
+  /* -------------------------------------------- */
+  /*  Helpers                                     */
+  /* -------------------------------------------- */
+
+  /**
+   * Determine proficiency multiplier for an item with the provided type and base item on an actor.
+   * @param {Actor5e} [actor]    Actor to check proficiency against.
+   * @param {string} [type]      Item type.
+   * @param {string} [baseItem]  Base item.
+   * @returns {number}
+   */
+  static proficiencyMultiplier(actor, type, baseItem) {
+    if ( !actor ) return 0;
+    if ( actor.system.isNPC ) return 1;
+
+    const config = CONFIG.DND5E.armorProficienciesMap;
+    const itemProf = config[type];
+    const actorProfs = actor.system.traits?.armorProf?.value ?? new Set();
+    const isProficient = (itemProf === true) || actorProfs.has(itemProf) || actorProfs.has(baseItem);
+    return Number(isProficient);
   }
 }

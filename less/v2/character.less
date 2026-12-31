@@ -1525,3 +1525,40 @@
     }
   }
 }
+
+/* -------------------------------------------- */
+/*  Starting Equipment                          */
+/* -------------------------------------------- */
+
+.starting-equipment-dialog.application {
+  ul {
+    display: flex;
+    gap: var(--dnd5e-spacer-8);
+
+    li {
+      align-items: center;
+      display: flex;
+      gap: var(--dnd5e-spacer-8);
+      min-block-size: 38px;
+
+      &:not(:has(ul)) > .select { flex: 0 0 var(--font-size-20); }
+      &:has(ul) > .select:not(:has(input)) { display: none; }
+      .details { flex: 1; }
+    }
+
+    &, ul ul { flex-direction: column; }
+    [data-entry-type=OR] > .details > ul {
+      flex-direction: row;
+      > li { flex: 1 1 50%; }
+    }
+
+    .count::after { content: " ×"; }
+  }
+
+  input { margin: 0; }
+
+  :is(select, input):user-invalid {
+    outline: 2px solid rgb(255 0 0 / .5);
+    outline-offset: 1px;
+  }
+}

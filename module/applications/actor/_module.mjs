@@ -14,6 +14,7 @@ export { default as BaseConfigSheetV2 } from "./api/base-config-sheet.mjs";
 export { default as MultiActorSheet } from "./api/multi-actor-sheet.mjs";
 
 export { default as AbilityAssignmentDialog } from "./creation/ability-assignment-dialog.mjs";
+export { default as StartingEquipmentDialog } from "./creation/starting-equipment-dialog.mjs";
 
 export { default as AbilityConfig } from "./config/ability-config.mjs";
 export { default as ArmorClassConfig } from "./config/armor-class-config.mjs";

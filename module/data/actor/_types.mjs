@@ -13,6 +13,7 @@
  * @typedef CharacterActorSystemData
  * @property {object} advancement
  * @property {CharacterAbilityAssignmentData} advancement.abilities  Information on how abilities were assigned.
+ * @property {CharacterStartingEquipmentData} advancement.equipment  Information on how starting equipment was granted.
  * @property {Union<AttributesCommonData, AttributesCreatureData>} attributes
  * @property {HitPointsData} attributes.hp
  * @property {number} attributes.hp.bloodied              HP percentage at or below which the creature is bloodied.
@@ -75,7 +76,15 @@
  *                                                        and for `points` it is the steps of increase above the minimum
  *                                                        ability score.
  * @property {"array"|"manual"|"points"|"random"} method  Method used to assign initial ability scores.
- * @property {string[]} rolls                             Serialized JSON for rolls performed for ability assignment.
+ * @property {Roll[]} rolls                               Rolls performed for ability assignment.
+ */
+
+/**
+ * @typedef CharacterStartingEquipmentData
+ * @property {boolean} added                      Starting equipment has been added.
+ * @property {Record<string, string>} background  Equipment selections made for the Background.
+ * @property {Record<string, string>} class       Equipment selections made for the Class.
+ * @property {Roll[]} wealth                      Rolls performed for character's starting wealth under 5e rules.
  */
 
 /**

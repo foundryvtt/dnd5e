@@ -241,14 +241,9 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
    * @protected
    */
   async _prepareRandomContext(context, options) {
-    const { assignments, rolls } = context.source.advancement.abilities;
-    context.rolls = rolls.map((r, index) => {
-      let roll;
-      try {
-        roll = CONFIG.Dice.BasicRoll.fromData(JSON.parse(r));
-      } catch {
-        return null;
-      }
+    const { assignments, rolls } = this.document.system.advancement.abilities;
+    context.rolls = rolls.map((roll, index) => {
+      if ( !(roll instanceof Roll) ) return null;
       const results = roll.dice.flatMap(t => t.results.map(r => ({
         classes: t.getResultCSS(r).filterJoin(" "),
         result: t.getResultLabel(r)
@@ -335,7 +330,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
     if ( event.submitter?.type === "submit" ) {
       if ( !form.reportValidity() ) return result;
 
-      const abilities = this.document.system._source.advancement.abilities;
+      const abilities = this.document.system.advancement.abilities;
       const updates = {};
       switch ( abilities.method ) {
         case "array":
@@ -352,10 +347,7 @@ export default class AbilityAssignmentDialog extends DocumentSheet5e {
           break;
         case "random":
           for ( const [key, index] of foundry.utils.objectEntries(abilities.assignments) ) {
-            let roll;
-            try { roll = JSON.parse(abilities.rolls[index]); }
-            catch { continue; }
-            updates[`system.abilities.${key}.value`] = roll.total ?? 0;
+            updates[`system.abilities.${key}.value`] = abilities.rolls[index]?.total ?? 0;
           }
           break;
         default:
