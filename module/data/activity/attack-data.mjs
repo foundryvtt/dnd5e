@@ -206,17 +206,20 @@ export default class BaseAttackActivityData extends BaseActivityData {
 
   /** @inheritDoc */
   prepareFinalData(rollData) {
-    rollData ??= this.getRollData({ deterministic: true });
-
     if ( this.attack.ability in CONFIG.DND5E.abilities ) this.attack.abilities.add(this.attack.ability);
     else if ( (this.attack.ability === "spellcasting") && this.spellcastingAbility ) {
       this.attack.abilities.add(this.spellcastingAbility);
     } else if ( !this.attack.ability ) {
       for ( const ability of this.availableAbilities ) this.attack.abilities.add(ability);
     }
-    this.attack.abilities = AppliedRules.collect("attack:ability", this.actor, this.item)
-      .filterWith(rollData)
-      .toSet(this.attack.abilities);
+    if ( !rollData?.roll ) rollData = this.getRollData({ deterministic: true, roll: true });
+    if ( this.attack.ability !== "none" ) {
+      this.attack.abilities = AppliedRules.collect("attack:ability", this.actor, this.item)
+        .filterWith(rollData)
+        .toSet(this.attack.abilities);
+      rollData.roll.ability = this.ability;
+      rollData.mod = this.actor?.system.abilities?.[this.ability]?.mod ?? 0;
+    }
 
     if ( this.damage.includeBase && this.item.system.offersBaseDamage && this.item.system.damage.base.formula ) {
       const basePart = this.item.system.damage.base.clone(this.item.system.damage.base.toObject(false));
