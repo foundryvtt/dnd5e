@@ -1,3 +1,4 @@
+import FiltersField from "../fields/filters-field.mjs";
 import BaseActivityBehavior from "./base-activity-behavior.mjs";
 
 const { DocumentUUIDField, NumberField, SetField, StringField } = foundry.data.fields;
@@ -26,8 +27,8 @@ export default class ApplyActiveEffect5eRegionBehaviorType extends foundry.data.
       effects: new SetField(new DocumentUUIDField({ type: "ActiveEffect", nullable: false })),
       dispositions: new SetField(new NumberField({ choices: dispositions })),
       sizes: new SetField(new StringField({ choices: () => CONFIG.DND5E.actorSizes })),
-      types: new SetField(new StringField({ choices: () => CONFIG.DND5E.creatureTypes }))
-      // TODO: Add FiltersField for arbitrary conditions once https://github.com/foundryvtt/dnd5e/issues/6672 is done
+      types: new SetField(new StringField({ choices: () => CONFIG.DND5E.creatureTypes })),
+      filter: new FiltersField()
     };
   }
 
@@ -38,14 +39,16 @@ export default class ApplyActiveEffect5eRegionBehaviorType extends foundry.data.
   /**
    * Check the conditions to decide if effects should be added to this token.
    * @param {TokenDocument5e} token  The token to which to add the effects.
+   * @param {Actor5e} [actor]        Actor associated with the token.
    * @returns {boolean}
    * @protected
    */
-  _evaluateConditions(token) {
+  _evaluateConditions(token, actor=token.actor) {
     if ( token.disposition === CONST.TOKEN_DISPOSITIONS.SECRET ) return false;
     if ( this.dispositions.size && !this.dispositions.has(token.disposition) ) return false;
-    if ( this.sizes.size && !this.sizes.has(token.actor.system.traits?.size) ) return false;
-    if ( this.types.size && !this.types.has(token.actor.system.details?.type?.value) ) return false;
+    if ( this.sizes.size && !this.sizes.has(actor.system.traits?.size) ) return false;
+    if ( this.types.size && !this.types.has(actor.system.details?.type?.value) ) return false;
+    if ( !this.filter.check(actor.getRollData()) ) return false;
     return true;
   }
 
@@ -120,7 +123,7 @@ export default class ApplyActiveEffect5eRegionBehaviorType extends foundry.data.
     const effects = this.effects ? await Promise.all(this.effects.map(fromUuid)) : [];
     const operations = [];
     for ( const token of this.region.tokens ) {
-      const actor = token.actor;
+      let actor = token.actor;
       if ( !actor ) continue;
       const toDelete = this.#getEffectsToDelete(actor);
       if ( toDelete.length ) {
@@ -130,15 +133,18 @@ export default class ApplyActiveEffect5eRegionBehaviorType extends foundry.data.
           ids: toDelete,
           parent: actor
         });
+        actor = actor.clone({}, { keepId: true });
+        toDelete.forEach(id => actor.effects.delete(id));
+        actor.reset();
       }
-      if ( !this._evaluateConditions(token) ) continue;
-      const toCreate = await this._getEffectsToCreate(actor, effects);
+      if ( !this._evaluateConditions(token, actor) ) continue;
+      const toCreate = await this._getEffectsToCreate(token.actor, effects);
       if ( toCreate.length ) {
         operations.push({
           action: "create",
           documentName: "ActiveEffect",
           data: toCreate,
-          parent: actor
+          parent: token.actor
         });
       }
     }
@@ -218,7 +224,8 @@ export class ApplyActiveEffectActivityBehavior extends BaseActivityBehavior {
     return {
       effects: new SetField(new DocumentUUIDField({ type: "ActiveEffect", nullable: false })),
       sizes: new SetField(new StringField()),
-      types: new SetField(new StringField())
+      types: new SetField(new StringField()),
+      filter: new FiltersField()
     };
   }
 
@@ -233,6 +240,7 @@ export class ApplyActiveEffectActivityBehavior extends BaseActivityBehavior {
       system: {
         dispositions: this.getDispositions(activity.target, { relativeTo: disposition }),
         effects: this.effects,
+        filter: this.filter,
         sizes: this.sizes,
         types: this.types
       },
