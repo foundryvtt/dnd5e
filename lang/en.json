@@ -3581,7 +3581,8 @@
     "Or": "or"
   },
   "Warning": {
-    "InvalidOperator": "Filter cannot be processed due to invalid operator `{o}`"
+    "InvalidOperator": "Filter cannot be processed due to invalid operator `{operator}`",
+    "MalformedComparison": "Filter cannot be processed due to comparison operator `{operator}` missing a key"
   }
 },
 

@@ -122,7 +122,8 @@ function _check(data, keyPath, value, operation="exact") {
   if ( operator ) return operator(data, value);
 
   const comparison = COMPARISON_FUNCTIONS[operation];
-  if ( !comparison ) throw new Error(_loc("DND5E.FILTER.Warning.InvalidOperator", { o }));
+  if ( !comparison ) throw new Error(_loc("DND5E.FILTER.Warning.InvalidOperator", { operator }));
+  if ( !keyPath ) throw new Error(_loc("DND5E.FILTER.Warning.MalformedComparison", { operator }));
   return comparison(foundry.utils.getProperty(data, keyPath), value);
 }
 
@@ -157,8 +158,10 @@ function _label(filter=[], options={}) {
   }
 
   else if ( o in COMPARISON_FUNCTIONS ) {
+    if ( !k ) throw new Error(_loc("DND5E.FILTER.Warning.MalformedComparison", { operator: o }));
     const data = { label: getHumanReadableAttributeLabel(k, options) || k };
-    data.value = game.i18n.getListFormatter({ type: o === "hasall" ? "conjunction" : "disjunction" }).format(
+    const type = (o === "hasall") || (o === "subsetof") ? "conjunction" : "disjunction";
+    data.value = game.i18n.getListFormatter({ type }).format(
       (Array.isArray(v) ? v : [v])
         .map(e => o.startsWith("has") && foundry.utils.isPlainObject(e) ? _label(e, options) : String(e))
     );
@@ -167,7 +170,7 @@ function _label(filter=[], options={}) {
     return label;
   }
 
-  throw new Error(_loc("DND5E.FILTER.Warning.InvalidOperator", { o }));
+  throw new Error(_loc("DND5E.FILTER.Warning.InvalidOperator", { operator: o }));
 }
 
 /* -------------------------------------------- */
