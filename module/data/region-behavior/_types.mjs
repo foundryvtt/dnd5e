@@ -12,6 +12,7 @@
 /**
  * @typedef ApplyActiveEffectActivityBehaviorData
  * @property {Set<string>} effects  UUIDs of effects to apply.
+ * @property {Filter} filter        Arbitrary filter checked against actor roll data.
  * @property {Set<string>} sizes    If not empty, only apply effects to tokens with these sizes.
  * @property {Set<string>} types    If not empty, only apply effects to tokens with these creature types.
  */
