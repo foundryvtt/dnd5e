@@ -1,3 +1,4 @@
+import FiltersField from "../fields/filters-field.mjs";
 import BaseActivityData from "./base-activity.mjs";
 import AppliedEffectField from "./fields/applied-effect-field.mjs";
 
@@ -32,6 +33,7 @@ export default class BaseEnchantActivityData extends BaseActivityData {
       restrictions: new SchemaField({
         allowMagical: new BooleanField(),
         categories: new SetField(new StringField()),
+        filter: new FiltersField(),
         properties: new SetField(new StringField()),
         type: new StringField()
       })
