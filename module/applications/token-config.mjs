@@ -23,6 +23,7 @@ export class TokenConfig5e extends foundry.applications.sheets.TokenConfig {
     if ( !this.rendered ) return;
     this._applySenseSyncNotice(this.element);
     this._applyTokenScaleLock(this.element);
+    this._customizeMovementLabels(this.element);
     this._prepareResourceLabels(this.element);
   }
 
@@ -109,6 +110,23 @@ export class TokenConfig5e extends foundry.applications.sheets.TokenConfig {
     target.classList.toggle("fa-lock-open", lockSize);
     target.classList.toggle("fa-lock", !lockSize);
     TokenConfig5e.prototype._applySizeLockState.call(this);
+  }
+
+  /* -------------------------------------------- */
+  /*  Identity                                    */
+  /* -------------------------------------------- */
+
+  /**
+   * Change the labels for custom movement actions to match the labels on the actor.
+   * @param {HTMLElement} html  The rendered markup.
+   * @protected
+   */
+  _customizeMovementLabels(html) {
+    const options = html.querySelectorAll('[name="movementAction"] option[value^="custom-"]');
+    for ( const option of options ) {
+      const label = this.token.actor?.system.attributes?.movement?.custom?.[option.value.slice(7)]?.label;
+      if ( label ) option.innerText = label;
+    }
   }
 
   /* -------------------------------------------- */
@@ -237,6 +255,7 @@ export class PrototypeTokenConfig5e extends foundry.applications.sheets.Prototyp
     if ( !this.rendered ) return;
     TokenConfig5e.prototype._applySenseSyncNotice.call(this, this.element);
     TokenConfig5e.prototype._applyTokenScaleLock.call(this, this.element);
+    TokenConfig5e.prototype._customizeMovementLabels.call(this, this.element);
     TokenConfig5e.prototype._prepareResourceLabels.call(this, this.element);
   }
 

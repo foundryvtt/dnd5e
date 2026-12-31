@@ -1,12 +1,14 @@
 import FormulaField from "../fields/formula-field.mjs";
 import MappingField from "../fields/mapping-field.mjs";
 
-const { BooleanField, NumberField, SetField, StringField } = foundry.data.fields;
+const { BooleanField, NumberField, SchemaField, SetField, StringField, TypedObjectField } = foundry.data.fields;
 
 /**
  * @import { TravelPace5e } from "../actor/fields/_types.mjs";
  * @import { MovementData } from "./_types.mjs";
  */
+
+const VALID_CUSTOM_KEYS = new Set(Array.fromRange(4, 1).map(k => String(k)));
 
 /**
  * Field for storing movement data.
@@ -15,6 +17,10 @@ export default class MovementField extends foundry.data.fields.SchemaField {
   constructor(fields={}, { initialUnits=null, ...options }={}) {
     fields = {
       bonus: new FormulaField({ deterministic: true, label: "DND5E.MOVEMENT.FIELDS.bonus.label" }),
+      custom: new TypedObjectField(new SchemaField({
+        label: new StringField(),
+        value: new FormulaField({ deterministic: true })
+      }), { validateKey: key => VALID_CUSTOM_KEYS.has(key) }),
       multiplier: new NumberField({
         min: 0, initial: 1, persisted: false, label: "DND5E.MOVEMENT.FIELDS.multiplier.label"
       }),

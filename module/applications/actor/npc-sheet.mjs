@@ -369,7 +369,7 @@ export default class NPCActorSheet extends BaseActorSheet {
     context.tools = this._prepareSkillsTools(context, "tools");
 
     // Speed
-    const { speeds: movementSource } = this.actor._source.system.attributes.movement;
+    const { custom: customSource, speeds: movementSource } = this.actor._source.system.attributes.movement;
     context.speed = [
       ...Object.entries(CONFIG.DND5E.movementTypes).filter(([, m]) => !m.hidden).map(([k, { label }]) => {
         const value = attributes.movement.speeds[k];
@@ -379,6 +379,16 @@ export default class NPCActorSheet extends BaseActorSheet {
         if ( (k === "fly") && attributes.movement.hover ) data.icons = [{
           icon: "fas fa-cloud", label: _loc("DND5E.MOVEMENT.Hover")
         }];
+        if ( !value ) {
+          data.displayZero = true;
+          data.tooltip = _loc("DND5E.MOVEMENT.Reduced", { speed: formatLength(base, attributes.movement.units) });
+        }
+        return data;
+      }),
+      ...Object.entries(attributes.movement.custom).map(([number, { label, value }]) => {
+        const base = simplifyBonus(customSource[number]?.value, context.rollData);
+        if ( !value && !base ) return null;
+        const data = { label, value };
         if ( !value ) {
           data.displayZero = true;
           data.tooltip = _loc("DND5E.MOVEMENT.Reduced", { speed: formatLength(base, attributes.movement.units) });

@@ -7,11 +7,11 @@ import BaseConfigSheet from "../actor/api/base-config-sheet.mjs";
 export default class MovementSensesConfig extends BaseConfigSheet {
   /** @override */
   static DEFAULT_OPTIONS = {
-    type: null,
     keyPath: null,
     position: {
       width: 420
-    }
+    },
+    type: null
   };
 
   /* -------------------------------------------- */
@@ -99,6 +99,14 @@ export default class MovementSensesConfig extends BaseConfigSheet {
         value: this.subPath ? context.data[this.subPath][key] : context.data[key],
         placeholder: placeholderData?.[key] ?? ""
       }));
+      if ( context.fields.custom ) {
+        context.custom = Array.fromRange(4, 1).map(number => ({
+          data: context.data.custom[number],
+          fields: context.fields.custom.element.fields,
+          placeholder: _loc(`DND5E.MOVEMENT.FIELDS.custom.placeholder-${number}`),
+          prefix: `system.${this.keyPath}.custom.${number}`
+        }));
+      }
 
       context.unitsOptions = Object.entries(CONFIG.DND5E.movementUnits).map(([value, { label }]) => ({ value, label }));
       context.unitsOptions.blank = false;
@@ -198,5 +206,22 @@ export default class MovementSensesConfig extends BaseConfigSheet {
       value: data.time
     });
     if ( context.fields ) context.legend = _loc("DND5E.MOVEMENT.Speed");
+  }
+
+  /* -------------------------------------------- */
+  /*  Form Handling                               */
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
+  _prepareSubmitData(event, form, formData, updateData) {
+    const submitData = super._prepareSubmitData(event, form, formData, updateData);
+    const custom = foundry.utils.getProperty(submitData, `system.${this.keyPath}.custom`);
+    if ( custom ) {
+      for ( const [key, data] of foundry.utils.objectEntries(custom) ) {
+        if ( data.label || data.value ) continue;
+        custom[key] = _del;
+      }
+    }
+    return submitData;
   }
 }
