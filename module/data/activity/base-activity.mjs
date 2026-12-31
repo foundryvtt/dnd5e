@@ -63,6 +63,8 @@ export default class BaseActivityData extends foundry.abstract.DataModel {
       consumption: new SchemaField({
         scaling: new SchemaField({
           allowed: new BooleanField(),
+          dialogLabel: new StringField(),
+          dialogHint: new StringField(),
           max: new FormulaField({ deterministic: true })
         }),
         spellSlot: new BooleanField({ initial: true }),
