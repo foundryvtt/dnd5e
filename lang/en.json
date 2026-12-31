@@ -2919,7 +2919,7 @@
       },
       "filter": {
         "label": "Filter",
-        "hint": "Arbitrary restrictions on item checked against an item's roll data."
+        "hint": "Arbitrary restrictions on the enchanted item, checked against its roll data."
       },
       "properties": {
         "label": "Valid Properties",
@@ -3554,7 +3554,7 @@
       "gte": "{label} greater than or equal to {value}",
       "has": "{label} has {value}",
       "hasany": "{label} has any of {value}",
-      "hasall": "{label has all of {value}",
+      "hasall": "{label} has all of {value}",
       "icontains": "{label} contains {value} (ignoring case)",
       "iendswith": "{label} ends with {value} (ignoring case)",
       "in": "{label} is in {value}",
@@ -3562,7 +3562,7 @@
       "lt": "{label} less than {value}",
       "lte": "{label} less than or equal to {value}",
       "startswith": "{label} starts with {value}",
-      "subset": "{label} is a subset of {value}"
+      "subsetof": "{label} is a subset of {value}"
     },
     "Operator": {
       "AND": "{conjunction}",
@@ -3579,6 +3579,9 @@
     "And": "and",
     "Not": "not",
     "Or": "or"
+  },
+  "Warning": {
+    "InvalidOperator": "Filter cannot be processed due to invalid operator `{o}`"
   }
 },
 

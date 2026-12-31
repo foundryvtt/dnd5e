@@ -49,7 +49,11 @@ export class Filter {
    * @returns {string}
    */
   makeLabel(options={}) {
-    return _label(this.#definition, options);
+    try {
+      return _label(this.#definition, options);
+    } catch ( err ) {
+      return err.message;
+    }
   }
 
   /* -------------------------------------------- */
@@ -118,7 +122,7 @@ function _check(data, keyPath, value, operation="exact") {
   if ( operator ) return operator(data, value);
 
   const comparison = COMPARISON_FUNCTIONS[operation];
-  if ( !comparison ) throw new Error(`Comparison function "${operation}" could not be found.`);
+  if ( !comparison ) throw new Error(_loc("DND5E.FILTER.Warning.InvalidOperator", { o }));
   return comparison(foundry.utils.getProperty(data, keyPath), value);
 }
 
@@ -130,11 +134,12 @@ function _check(data, keyPath, value, operation="exact") {
  * @param {AttributeLabelOptions} [options={}]
  * @returns {string}
  * @internal
+ * @throws
  */
 function _label(filter=[], options={}) {
   if ( Array.isArray(filter) ) {
-    if ( filter.length === 0 ) return "";
-    if ( filter.length > 1 ) return _label({ o: "AND", v: filter });
+    if ( !filter.length ) return "";
+    if ( filter.length > 1 ) return _label({ o: "AND", v: filter }, options);
     filter = filter[0];
   }
 
@@ -142,23 +147,27 @@ function _label(filter=[], options={}) {
   if ( o in OPERATOR_FUNCTIONS ) {
     let data;
     if ( Array.isArray(v) ) {
-      const values = v.map(value => _label(value));
+      const values = v.map(value => _label(value, options));
       data = {
         conjunction: game.i18n.getListFormatter({ type: "conjunction" }).format(values),
         disjunction: game.i18n.getListFormatter({ type: "disjunction" }).format(values)
       };
-    } else data = { value: _label(v) };
+    } else data = { value: _label(v, options) };
     return _loc(`DND5E.FILTER.Description.Operator.${o}`, data);
   }
 
   else if ( o in COMPARISON_FUNCTIONS ) {
     const data = { label: getHumanReadableAttributeLabel(k, options) || k };
-    if ( o.startsWith("has") && foundry.utils.isPlainObject(v) ) data.value = _label(v);
-    else data.value = String(v);
-    return _loc(`DND5E.FILTER.Description.Comparison.${o}`, data);
+    data.value = game.i18n.getListFormatter({ type: o === "hasall" ? "conjunction" : "disjunction" }).format(
+      (Array.isArray(v) ? v : [v])
+        .map(e => o.startsWith("has") && foundry.utils.isPlainObject(e) ? _label(e, options) : String(e))
+    );
+    const label = _loc(`DND5E.FILTER.Description.Comparison.${o}`, data);
+    if ( (o === "empty") && (v === false) ) return _loc("DND5E.FILTER.Description.Operator.NOT", { value: label });
+    return label;
   }
 
-  return "";
+  throw new Error(_loc("DND5E.FILTER.Warning.InvalidOperator", { o }));
 }
 
 /* -------------------------------------------- */
