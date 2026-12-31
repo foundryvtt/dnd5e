@@ -42,6 +42,15 @@ export default class CastSheet extends ActivitySheet {
   /* -------------------------------------------- */
 
   /** @inheritDoc */
+  async _prepareActivationContext(context, options) {
+    context = await super._prepareActivationContext(context, options);
+    context.showScalingLabels = false;
+    return context;
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
   async _prepareEffectContext(context, options) {
     context = await super._prepareEffectContext(context, options);
 

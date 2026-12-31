@@ -442,8 +442,8 @@ export default class ActivityUsageDialog extends Dialog5e {
       if ( max > 1 ) context.scaling = {
         max,
         field: new NumberField({ min: 1, max, label: _loc("DND5E.ScalingValue") }),
-        dialogHint: this.activity.consumption.scaling.dialogHint,
-        dialogLabel: this.activity.consumption.scaling.dialogLabel,
+        dialogHint: scale.dialogHint,
+        dialogLabel: scale.dialogLabel,
         name: "scalingValue",
         showRange: Number.isFinite(max),
         // Config stores the scaling increase, but scaling value (increase + 1) is easier to understand in the UI

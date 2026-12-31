@@ -216,6 +216,7 @@ export default class ActivitySheet extends PseudoDocumentSheet {
     });
     context.showConsumeSpellSlot = (this.activity.isSpell || this.activity.isRider) && (this.item.system.level !== 0);
     context.showScaling = !this.activity.isSpell || this.activity.isRider;
+    context.showScalingLabels = true;
 
     // Uses recovery
     context.recoveryTypes = [
