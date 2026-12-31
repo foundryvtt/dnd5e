@@ -536,7 +536,9 @@ export default function ActivityMixin(Base) {
         if ( level ) {
           if ( usageConfig.spell?.empower && (this.item.system.level !== 0) ) {
             // Clamp empowered slot to possible spell levels & adjust empower value to match actual change
-            const newLevel = Math.clamp(level + usageConfig.spell.empower, 1, CONFIG.DND5E.spellLevels.max);
+            const newLevel = Math.clamp(
+              level + usageConfig.spell.empower, this.item.system.level, CONFIG.DND5E.spellLevels.max
+            );
             level += usageConfig.spell.empower = newLevel - level;
             foundry.utils.setProperty(messageConfig, "data.system.empowered", usageConfig.spell.empower);
             // TODO: Move to `dnd5e.scaling.empower` if https://github.com/foundryvtt/dnd5e/pull/7867 is merged

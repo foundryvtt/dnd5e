@@ -80,7 +80,7 @@ export default class PropertyField extends TypedSchemaField {
         case "duration": return DurationField.getLabels({ duration, properties }).simple?.titleCase();
         case "label": return _loc(p.label);
         case "level":
-          let label = CONFIG.DND5E.spellLevels[p.level - p.empowered];
+          let label = CONFIG.DND5E.spellLevels[p.level - (p.empowered ?? 0)];
           if ( p.empowered ) label = `${label} (${formatNumber(p.empowered, { signDisplay: "always" })})`;
           return label;
         case "mastery": return CONFIG.DND5E.weaponMasteries[p.mastery]?.label;
