@@ -87,7 +87,7 @@ system:
           choice: false
         override: false
       damage:
-        onSave: half
+        onSave: none
         parts:
           - custom:
               enabled: false
