@@ -1,6 +1,7 @@
 import { convertLength, defaultUnits, filteredKeys, formatLength, formatNumber } from "../../utils.mjs";
 import ItemDataModel from "../abstract/item-data-model.mjs";
 import BaseActivityData from "../activity/base-activity.mjs";
+import CompatibilityStringField from "../fields/compatibility-string-field.mjs";
 import FormulaField from "../fields/formula-field.mjs";
 import DamageField from "../shared/damage-field.mjs";
 import ItemTypeField from "./fields/item-type-field.mjs";
@@ -56,7 +57,7 @@ export default class WeaponData extends ItemDataModel.mixin(
   static defineSchema() {
     return this.mergeSchema(super.defineSchema(), {
       ammunition: new SchemaField({
-        type: new StringField()
+        type: new CompatibilityStringField()
       }),
       armor: new SchemaField({
         value: new NumberField({ integer: true, min: 0 })
@@ -67,7 +68,7 @@ export default class WeaponData extends ItemDataModel.mixin(
         versatile: new DamageField()
       }),
       magicalBonus: new FormulaField({ deterministic: true, label: "DND5E.MagicalBonus" }),
-      mastery: new StringField(),
+      mastery: new CompatibilityStringField(),
       properties: new SetField(new StringField(), { label: "DND5E.ItemWeaponProperties" }),
       proficient: new NumberField({
         required: true, min: 0, max: 1, integer: true, initial: null, label: "DND5E.ProficiencyLevel"

@@ -58,7 +58,7 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
       }),
       properties: new SetField(new StringField(), { label: "DND5E.SpellComponents" }),
       range: new RangeField(),
-      school: new StringField({ required: true, label: "DND5E.SpellSchool" }),
+      school: new CompatibilityStringField({ required: true, label: "DND5E.SpellSchool" }),
       sourceItem: new IdentifierField({ allowType: true, label: "DND5E.SourceItem.Label" }),
       target: new TargetField()
     });
