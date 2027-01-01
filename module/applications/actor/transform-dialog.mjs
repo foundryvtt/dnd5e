@@ -207,8 +207,7 @@ export default class TransformDialog extends Dialog5e {
   /**
    * Handle applying a preset to the settings.
    * @this {TransformDialog}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #setPreset(event, target) {
     const preset = CONFIG.DND5E.transformation.presets[target.dataset.preset];

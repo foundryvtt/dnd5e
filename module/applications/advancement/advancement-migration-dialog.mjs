@@ -34,8 +34,7 @@ export default class AdvancementMigrationDialog extends Dialog5e {
   /**
    * Handle clicking the migrate button.
    * @this {AdvancementMigrationDialog}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #onComplete(event, target) {
     const formData = new foundry.applications.ux.FormDataExtended(this.element.querySelector("form"));

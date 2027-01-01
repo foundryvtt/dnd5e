@@ -182,8 +182,7 @@ export default class TraitConfig extends AdvancementConfig {
   /**
    * Handle adding a new choice.
    * @this {TraitConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #addChoice(event, target) {
     await this.submit({
@@ -201,8 +200,7 @@ export default class TraitConfig extends AdvancementConfig {
   /**
    * Handle removing a choice.
    * @this {TraitConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #removeChoice(event, target) {
     const input = target.closest("li").querySelector("[name='selectedIndex']");

@@ -67,8 +67,7 @@ export default class SkillsConfig extends TraitsConfig {
   /**
    * Open the configuration sheet for a skill.
    * @this {SkillsConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #configureSkill(event, target) {
     const { key } = target.closest("[data-key]").dataset;

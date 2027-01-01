@@ -108,8 +108,7 @@ export default class CastSheet extends ActivitySheet {
   /**
    * Handle removing the associated spell.
    * @this {CastSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #removeSpell(event, target) {
     this.activity.update({ "spell.uuid": null });

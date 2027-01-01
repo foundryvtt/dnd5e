@@ -251,8 +251,7 @@ export default class CalendarHUD extends BaseCalendarHUD {
   /**
    * Handle opening the player's character sheet.
    * @this {CalendarHUD}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #openCharacterSheet(event, target) {
     game.user.character?.sheet.render({ force: true });
@@ -263,8 +262,7 @@ export default class CalendarHUD extends BaseCalendarHUD {
   /**
    * Handle opening the primary party's sheet.
    * @this {CalendarHUD}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #openPartySheet(event, target) {
     game.actors.party?.sheet.render({ force: true });
@@ -275,8 +273,7 @@ export default class CalendarHUD extends BaseCalendarHUD {
   /**
    * Handle opening the set date dialog.
    * @this {CalendarHUD}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #setDate(event, target) {
     if ( !game.user.isGM ) return;

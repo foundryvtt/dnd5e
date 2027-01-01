@@ -112,8 +112,7 @@ export default class AdvancementConfig extends PseudoDocumentSheet {
   /**
    * Handle deleting an existing Item entry from the Advancement.
    * @this {AdvancementConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #deleteDroppedItem(event, target) {
     const uuidToDelete = target.closest("[data-item-uuid]")?.dataset.itemUuid;

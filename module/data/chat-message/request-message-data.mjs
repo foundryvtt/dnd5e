@@ -116,9 +116,7 @@ export default class RequestMessageData extends ChatMessageDataModel {
   /**
    * Handle clicking the button.
    * @this {RequestMessageData}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
-   * @returns {Promise<ChatMessage5e|void>}
+   * @type {ApplicationClickAction}
    */
   static async #handleRequest(event, target) {
     const actor = fromUuidSync(target.closest("[data-uuid]").dataset.uuid);

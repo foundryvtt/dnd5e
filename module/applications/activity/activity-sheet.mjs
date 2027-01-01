@@ -519,8 +519,7 @@ export default class ActivitySheet extends PseudoDocumentSheet {
   /**
    * Handle adding a new entry to the behaviors list.
    * @this {ActivitySheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #addBehavior(event, target) {
     if ( !this.activity.behaviors ) return;
@@ -534,8 +533,7 @@ export default class ActivitySheet extends PseudoDocumentSheet {
   /**
    * Handle adding a new entry to the consumption list.
    * @this {ActivitySheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #addConsumption(event, target) {
     const types = this.activity.validConsumptionTypes;
@@ -557,8 +555,7 @@ export default class ActivitySheet extends PseudoDocumentSheet {
   /**
    * Handle adding a new entry to the damage parts list.
    * @this {ActivitySheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #addDamagePart(event, target) {
     if ( !this.activity.damage?.parts ) return;
@@ -570,8 +567,7 @@ export default class ActivitySheet extends PseudoDocumentSheet {
   /**
    * Handle creating a new active effect and adding it to the applied effects list.
    * @this {ActivitySheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #addEffect(event, target) {
     if ( !this.activity.effects ) return;
@@ -606,8 +602,7 @@ export default class ActivitySheet extends PseudoDocumentSheet {
   /**
    * Handle adding a new entry to the uses recovery list.
    * @this {ActivitySheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #addRecovery(event, target) {
     const periods = new Set(
@@ -628,8 +623,7 @@ export default class ActivitySheet extends PseudoDocumentSheet {
   /**
    * Handle removing an entry from the behaviors list.
    * @this {ActivitySheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #deleteBehavior(event, target) {
     if ( !this.activity.behaviors ) return;
@@ -642,8 +636,7 @@ export default class ActivitySheet extends PseudoDocumentSheet {
   /**
    * Handle removing an entry from the consumption targets list.
    * @this {ActivitySheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #deleteConsumption(event, target) {
     const consumption = this.activity.toObject().consumption.targets;
@@ -656,8 +649,7 @@ export default class ActivitySheet extends PseudoDocumentSheet {
   /**
    * Handle removing an entry from the damage parts list.
    * @this {ActivitySheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #deleteDamagePart(event, target) {
     if ( !this.activity.damage?.parts ) return;
@@ -671,8 +663,7 @@ export default class ActivitySheet extends PseudoDocumentSheet {
   /**
    * Handle deleting an active effect and removing it from the applied effects list.
    * @this {ActivitySheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #deleteEffect(event, target) {
     if ( !this.activity.effects ) return;
@@ -689,8 +680,7 @@ export default class ActivitySheet extends PseudoDocumentSheet {
   /**
    * Handle removing an entry from the uses recovery list.
    * @this {ActivitySheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #deleteRecovery(event, target) {
     const recovery = this.activity.toObject().uses.recovery;

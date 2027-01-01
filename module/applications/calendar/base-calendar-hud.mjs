@@ -69,8 +69,7 @@ export default class BaseCalendarHUD extends Application5e {
   /**
    * Handle moving between set amounts of time.
    * @this {BaseCalendarHUD}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #advanceTime(event, target) {
     const { value, unit } = target.dataset;

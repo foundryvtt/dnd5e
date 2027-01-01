@@ -284,8 +284,7 @@ export default class BaseRestDialog extends Dialog5e {
   /**
    * Handle setting the rest duration to end at the next sunrise.
    * @this {BaseRestDialog}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #onSetDurationSunrise(event, target) {
     const sunrise = Math.round(game.time.calendar.sunrise());

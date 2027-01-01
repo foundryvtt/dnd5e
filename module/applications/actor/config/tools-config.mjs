@@ -58,8 +58,7 @@ export default class ToolsConfig extends TraitsConfig {
   /**
    * Open the configuration sheet for a tool.
    * @this {ToolsConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #configureTool(event, target) {
     const { key } = target.closest("[data-key]").dataset;

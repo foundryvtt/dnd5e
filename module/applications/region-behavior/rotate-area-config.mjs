@@ -60,8 +60,7 @@ export default class RotateAreaConfig extends foundry.applications.sheets.Region
   /**
    * Handle adding a new position.
    * @this {RotateAreaConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #addPosition(event, target) {
     await this.submit();
@@ -78,8 +77,7 @@ export default class RotateAreaConfig extends foundry.applications.sheets.Region
   /**
    * Handle removing a position.
    * @this {RotateAreaConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #deletePosition(event, target) {
     await this.submit();
@@ -92,8 +90,7 @@ export default class RotateAreaConfig extends foundry.applications.sheets.Region
   /**
    * Handle rotating to a specific position.
    * @this {RotateAreaConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #rotateToPosition(event, target) {
     await this.submit();

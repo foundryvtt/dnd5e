@@ -251,8 +251,7 @@ export default class ChatMessageDataModel extends foundry.abstract.TypeDataModel
   /**
    * Handle using an activity.
    * @this {ChatMessageDataModel}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #useActivity(event, target) {
     target.disabled = true;

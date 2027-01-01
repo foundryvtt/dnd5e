@@ -633,8 +633,7 @@ export default class AdvancementManager extends Application5e {
   /**
    * Handle one of the buttons for moving through the process.
    * @this {AdvancementManager}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #process(event, target) {
     target.disabled = true;

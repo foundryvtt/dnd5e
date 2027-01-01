@@ -951,8 +951,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /**
    * Handle removing a favorite.
    * @this {CharacterActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #deleteFavorite(event, target) {
     const { favoriteId } = target.closest("[data-favorite-id]")?.dataset ?? {};
@@ -964,8 +963,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /**
    * Handle deleting an occupant from a facility.
    * @this {CharacterActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #deleteOccupant(event, target) {
     const { facilityId } = target.closest("[data-facility-id]")?.dataset ?? {};
@@ -1011,8 +1009,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /**
    * Handle finding an available item of a given type.
    * @this {CharacterActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #findItem(event, target) {
     if ( !this.isEditable ) return;
@@ -1044,8 +1041,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /**
    * Handle setting the character's spellcasting ability.
    * @this {CharacterActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #setSpellcastingAbility(event, target) {
     const ability = target.closest("[data-ability]")?.dataset.ability;
@@ -1057,8 +1053,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /**
    * Handle toggling the death saves tray.
    * @this {CharacterActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #toggleDeathTray(event, target) {
     this._toggleDeathTray();
@@ -1097,8 +1092,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /**
    * Handle toggling inspiration.
    * @this {CharacterActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #toggleInspiration(event, target) {
     this.submit({ updateData: { "system.attributes.inspiration": !this.actor.system.attributes.inspiration } });
@@ -1109,8 +1103,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /**
    * Handle using a facility.
    * @this {CharacterActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #useFacility(event, target) {
     if ( !target.classList.contains("rollable") ) return;
@@ -1124,8 +1117,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
   /**
    * Handle using a favorited item.
    * @this {CharacterActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #useFavorite(event, target) {
     if ( !this.isEditable || (event.target.tagName === "INPUT") ) return;

@@ -72,8 +72,7 @@ export default class RollTableSheet5e extends ApplicationV2Mixin(RollTableSheet,
   /**
    * Handle changing the sheet mode.
    * @this {RollTableSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #onChangeMode(event, target) {
     this.changeMode();

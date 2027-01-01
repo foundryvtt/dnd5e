@@ -221,8 +221,7 @@ export default class ItemChoiceFlow extends ItemGrantFlow {
   /**
    * Handle opening the compendium browser and displaying the result.
    * @this {ItemChoiceFlow}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #browseCompendium(event, target) {
     // Determine how many items can be selected
@@ -302,8 +301,7 @@ export default class ItemChoiceFlow extends ItemGrantFlow {
   /**
    * Handle deleting a dropped item.
    * @this {ItemChoiceFlow}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #deleteItem(event, target) {
     const uuid = target.closest("[data-uuid]")?.dataset.uuid;

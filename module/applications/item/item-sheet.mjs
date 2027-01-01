@@ -736,9 +736,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
   /**
    * Handle adding a recovery option.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
-   * @returns {any}
+   * @type {ApplicationClickAction}
    */
   static #addRecovery(event, target) {
     return this.submit({ updateData: { "system.uses.recovery": [...this.item.system.toObject().uses.recovery, {}] } });
@@ -760,8 +758,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
   /**
    * Handle removing an document.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #deleteDocument(event, target) {
     const uuid = target.closest("[data-uuid]").dataset?.uuid;
@@ -774,8 +771,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
   /**
    * Handle removing an item currently being crafted.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #deleteCraft(event, target) {
     this.submit({ updateData: { "system.craft": null } });
@@ -786,8 +782,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
   /**
    * Handle removing a recovery option.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #deleteRecovery(event, target) {
     const recovery = this.item.system.toObject().uses.recovery;
@@ -814,8 +809,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
   /**
    * Handle expanding the description editor.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #editDescription(event, target) {
     if ( target.ariaDisabled ) return;
@@ -828,8 +822,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
   /**
    * Handle modifying the choices for an advancement level.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #modifyAdvancementChoices(event, target) {
     const level = target.closest("[data-level]")?.dataset.level;
@@ -842,9 +835,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
   /**
    * Handle opening a configuration application.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
-   * @returns {any}
+   * @type {ApplicationClickAction}
    */
   static #showConfiguration(event, target) {
     switch ( target.dataset.config ) {
@@ -865,8 +856,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
   /**
    * Handle opening a document sheet.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #showDocument(event, target) {
     const uuid = target.closest("[data-uuid]")?.dataset.uuid;
@@ -879,8 +869,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
   /**
    * Handle showing the Item's art.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #showIcon(event, target) {
     const title = this.item.system.identified === false ? this.item.system.unidentified.name : this.item.name;
@@ -896,8 +885,7 @@ export default class ItemSheet5e extends PrimarySheetMixin(DocumentSheet5e) {
   /**
    * Handle toggling Item state.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #toggleState(event, target) {
     const state = target.classList.contains("active");

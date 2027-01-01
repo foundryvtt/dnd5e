@@ -151,8 +151,7 @@ export default class MultiActorSheet extends BaseActorSheet {
   /**
    * Handle expanding the description editor.
    * @this {GroupActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #onEditDescription(event, target) {
     if ( target.ariaDisabled ) return;

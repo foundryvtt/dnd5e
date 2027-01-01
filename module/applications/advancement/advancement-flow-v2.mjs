@@ -192,8 +192,7 @@ export default class AdvancementFlow extends Application5e {
   /**
    * Handle clicking on an item to open its sheet.
    * @this {SubclassFlow}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #viewItem(event, target) {
     const uuid = target.closest("[data-uuid]")?.dataset.uuid;

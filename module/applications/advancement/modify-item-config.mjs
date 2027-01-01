@@ -62,8 +62,7 @@ export default class ModifyItemConfig extends AdvancementConfig {
   /**
    * Handle creating a new effect and associating with a change.
    * @this {ModifyItemConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #addChange(event, target) {
     const effectData = {
@@ -86,8 +85,7 @@ export default class ModifyItemConfig extends AdvancementConfig {
   /**
    * Handle removing a change and deleting it associated effect.
    * @this {ModifyItemConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #deleteChange(event, target) {
     const { effectId } = target.closest("[data-effect-id]")?.dataset ?? {};
@@ -103,8 +101,7 @@ export default class ModifyItemConfig extends AdvancementConfig {
   /**
    * Handle dissociate an effect from a change without deleting it.
    * @this {ModifyItemConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #dissociateEffect(event, target) {
     const { profileId } = target.closest("[data-profile-id]")?.dataset ?? {};

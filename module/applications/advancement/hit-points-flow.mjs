@@ -68,8 +68,7 @@ export default class HitPointsFlow extends AdvancementFlow {
   /**
    * Handle rolling hit points.
    * @this {HitPointsFlow}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #rollHitPoints(event, target) {
     const roll = await this.advancement.actor.rollClassHitPoints(this.advancement.item);

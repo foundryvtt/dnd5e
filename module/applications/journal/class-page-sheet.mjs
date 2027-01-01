@@ -589,8 +589,7 @@ export default class JournalClassPageSheet extends JournalEntryPageHandlebarsShe
   /**
    * Handle deleting a dropped item.
    * @this {JournalClassPageSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #onDeleteItem(event, target) {
     const container = target.closest("[data-item-uuid]");
@@ -613,8 +612,7 @@ export default class JournalClassPageSheet extends JournalEntryPageHandlebarsShe
   /**
    * Handle launching the individual text editing window.
    * @this {JournalClassPageSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #onLaunchTextEditor(event, target) {
     const textKeyPath = target.dataset.target;

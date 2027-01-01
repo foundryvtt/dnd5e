@@ -162,8 +162,7 @@ export default class PseudoDocumentSheet extends Application5e {
   /**
    * Handle click events to copy the UUID of this document to clipboard.
    * @this {PseudoDocumentSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    * @this {PseudoDocumentSheet}
    */
   static #onCopyUuid(event, target) {

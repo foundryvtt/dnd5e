@@ -169,9 +169,7 @@ export default class BastionOrderMessageData extends ChatMessageDataModel {
   /**
    * Handle paying the gold cost of the order.
    * @this {BastionOrderMessageData}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
-   * @returns {Promise<void>}
+   * @type {ApplicationClickAction}
    */
   static async #onPay(event, target) {
     const { actor, costs } = this;

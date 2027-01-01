@@ -1418,8 +1418,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /**
    * Handle resting the actor.
    * @this {BaseActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #rest(event, target) {
     this.actor.initiateRest({ type: target.dataset.type });
@@ -1430,8 +1429,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /**
    * Handle restoring a transformed action.
    * @this {BaseActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #restoreTransformation(event, target) {
     this.actor.revertOriginalForm();
@@ -1442,9 +1440,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /**
    * Handle rolling from the sheet.
    * @this {BaseActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
-   * @returns {any}
+   * @type {ApplicationClickAction}
    */
   static #roll(event, target) {
     if ( !target.classList.contains("rollable") ) return;
@@ -1500,8 +1496,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /**
    * Handle showing the Item's art.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #showArtwork(event, target) {
     new foundry.applications.apps.ImagePopout({
@@ -1516,9 +1511,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /**
    * Handle opening a configuration application.
    * @this {ItemSheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
-   * @returns {any}
+   * @type {ApplicationClickAction}
    */
   static #showConfiguration(event, target) {
     if ( this._showConfiguration(event, target) === false ) return;
@@ -1610,8 +1603,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /**
    * Handle toggling a pip on the character sheet.
    * @this {BaseActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #togglePip(event, target) {
     const n = Number(target.closest("[data-n]")?.dataset.n);
@@ -1629,8 +1621,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   /**
    * Handle toggling the sidebar collapsed state.
    * @this {BaseActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #toggleSidebar(event, target) {
     const collapsed = this._toggleSidebar();

@@ -94,8 +94,7 @@ export default class TableOfContentsCompendium extends TableOfContentsMixin(Comp
   /**
    * Handle opening the configuration application.
    * @this {TableOfContentsCompendium}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #onConfigureTableOfContents(event, target) {
     new CompendiumTOCConfig({ compendium: this.collection }).render({ force: true });

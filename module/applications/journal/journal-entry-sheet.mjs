@@ -127,8 +127,7 @@ export default class JournalEntrySheet5e extends foundry.applications.sheets.jou
   /**
    * Handle opening the table of contents configuration application.
    * @this {JournalEntrySheet5e}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #onConfigureNavigation(event, target) {
     new JournalNavigationConfig({ document: this.document }).render({ force: true });
@@ -138,8 +137,7 @@ export default class JournalEntrySheet5e extends foundry.applications.sheets.jou
 
   /**
    * Handle opening the navigation configuration application.
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #onConfigureTableOfContents(event, target) {
     new JournalTOCConfig({ document: this.entry }).render({ force: true });

@@ -139,8 +139,7 @@ export default class SummonSheet extends ActivitySheet {
   /**
    * Handle adding a new entry to the summoning profiles list.
    * @this {SummonSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #addProfile(event, target) {
     this.activity.update({ profiles: [...this.activity.toObject().profiles, {}] });
@@ -151,8 +150,7 @@ export default class SummonSheet extends ActivitySheet {
   /**
    * Handle removing an entry from the summoning profiles list.
    * @this {SummonSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #deleteProfile(event, target) {
     const profiles = this.activity.toObject().profiles;

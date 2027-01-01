@@ -111,9 +111,7 @@ export default class BastionAttackMessageData extends ChatMessageDataModel {
   /**
    * Handle automatically resolving the attack.
    * @this {BastionAttackMessageData}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
-   * @returns {Promise<ChatMessage5e|void>}
+   * @type {ApplicationClickAction}
    */
   static async #onResolve(event, target) {
     const { deaths, undefended } = this;

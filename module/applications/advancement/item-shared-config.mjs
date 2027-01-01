@@ -29,8 +29,7 @@ export default class ItemSharedConfig extends AdvancementConfig {
   /**
    * Handle toggling the sorting on the item list.
    * @this {ItemSharedConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #toggleSorting(event, target) {
     const sorting = this.advancement.configuration.sorting === "m" ? "a" : "m";

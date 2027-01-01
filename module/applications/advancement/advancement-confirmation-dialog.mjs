@@ -44,8 +44,7 @@ export default class AdvancementConfirmationDialog extends Dialog5e {
   /**
    * Handle clicking the migrate button.
    * @this {AdvancementConfirmationDialog}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #onComplete(event, target) {
     this.result = target.dataset.action === "cancel" ? null

@@ -569,8 +569,7 @@ export default class NPCActorSheet extends BaseActorSheet {
   /**
    * Handle expanding the description editor.
    * @this {NPCActorSheet}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #editDescription(event, target) {
     if ( target.ariaDisabled ) return;

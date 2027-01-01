@@ -167,8 +167,7 @@ export default class BastionTurnMessageData extends ChatMessageDataModel {
   /**
    * Handle claiming generated gold.
    * @this {BastionTurnMessageData}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #onClaimGold(event, target) {
     const gp = this.actor?.system.currency?.[CONFIG.DND5E.defaultCurrency];
@@ -184,8 +183,7 @@ export default class BastionTurnMessageData extends ChatMessageDataModel {
   /**
    * Handle viewing a created item.
    * @this {BastionTurnMessageData}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #onViewItem(event, target) {
     const { uuid } = target.dataset;

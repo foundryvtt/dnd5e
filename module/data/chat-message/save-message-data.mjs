@@ -165,8 +165,7 @@ export default class SaveMessageData extends RollMessageData {
   /**
    * Break concentration as a result of this failed concentration save.
    * @this {SaveMessageData}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #breakConcentration(event, target) {
     target.disabled = true;
@@ -184,8 +183,7 @@ export default class SaveMessageData extends RollMessageData {
   /**
    * Spend a legendary resistance to turn this failed save into a success.
    * @this {SaveMessageData}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #resistSave(event, target) {
     target.disabled = true;

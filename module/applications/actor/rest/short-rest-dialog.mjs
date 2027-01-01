@@ -116,8 +116,7 @@ export default class ShortRestDialog extends BaseRestDialog {
   /**
    * Handle rolling a hit die.
    * @this {ShortRestDialog}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #rollHitDie(event, target) {
     this.#denom = this.form.denom.value;

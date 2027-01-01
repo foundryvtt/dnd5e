@@ -142,8 +142,7 @@ export default class CurrencyManager extends Application5e {
   /**
    * Handle setting the transfer amount based on the buttons.
    * @this {CurrencyManager}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    * @protected
    */
   static #setTransferValue(event, target) {

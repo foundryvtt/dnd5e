@@ -497,8 +497,7 @@ export default class ActivityUsageDialog extends Dialog5e {
   /**
    * Handle clicking the use button.
    * @this {ActivityUsageDialog}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #onUse(event, target) {
     const formData = new foundry.applications.ux.FormDataExtended(this.element.querySelector("form"));

@@ -157,8 +157,7 @@ export default class ArmorClassConfig extends BaseConfigSheet {
   /**
    * Handle adding a new custom formula.
    * @this {ArmorClassConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #onAddFormula(event, target) {
     this.document.update({
@@ -171,8 +170,7 @@ export default class ArmorClassConfig extends BaseConfigSheet {
   /**
    * Handle removing a custom formula.
    * @this {ArmorClassConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #onDeleteFormula(event, target) {
     const formulas = this.document.system.toObject().attributes.ac.formulas;

@@ -122,8 +122,7 @@ export default class PromptMessageData extends ChatMessageDataModel {
   /**
    * End concentration for the actor associated with this message.
    * @this {PromptMessageData}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #endConcentration(event, target) {
     target.disabled = true;
@@ -139,8 +138,7 @@ export default class PromptMessageData extends ChatMessageDataModel {
   /**
    * Perform the roll described by the clicked button.
    * @this {PromptMessageData}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #roll(event, target) {
     const button = this.#getButton(target);

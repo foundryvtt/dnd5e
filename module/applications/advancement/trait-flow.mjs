@@ -102,8 +102,7 @@ export default class TraitFlow extends AdvancementFlow {
   /**
    * Handle removing a previous trait choice.
    * @this {TraitFlow}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #removeTrait(event, target) {
     const key = target.closest("[data-key]")?.dataset.key;

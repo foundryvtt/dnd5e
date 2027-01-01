@@ -69,8 +69,7 @@ export default class SubclassFlow extends AdvancementFlow {
   /**
    * Handle opening the compendium browser and displaying the result.
    * @this {SubclassFlow}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #browseCompendium(event, target) {
     const filters = {
@@ -91,8 +90,7 @@ export default class SubclassFlow extends AdvancementFlow {
   /**
    * Handle removing a selected item.
    * @this {SubclassFlow}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #deleteItem(event, target) {
     await this.advancement.reverse();

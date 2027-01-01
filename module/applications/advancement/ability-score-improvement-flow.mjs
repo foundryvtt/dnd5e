@@ -161,8 +161,7 @@ export default class AbilityScoreImprovementFlow extends AdvancementFlow {
   /**
    * Handle opening the compendium browser and displaying the result.
    * @this {AbilityScoreImprovementFlow}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #browseCompendium(event, target) {
     const filters = {
@@ -191,8 +190,7 @@ export default class AbilityScoreImprovementFlow extends AdvancementFlow {
   /**
    * Handle clicking the plus and minus buttons.
    * @this {AbilityScoreImprovementFlow}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #adjustValue(event, target) {
     const action = target.dataset.action;
@@ -209,8 +207,7 @@ export default class AbilityScoreImprovementFlow extends AdvancementFlow {
   /**
    * Handle removing a selected item.
    * @this {AbilityScoreImprovementFlow}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static async #deleteItem(event, target) {
     await this.advancement.reverse();

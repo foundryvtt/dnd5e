@@ -75,8 +75,7 @@ export default class AbilityScoreImprovementConfig extends AdvancementConfig {
   /**
    * Handle clicking the plus and minus buttons.
    * @this {AbilityScoreImprovementConfig}
-   * @param {Event} event         Triggering click event.
-   * @param {HTMLElement} target  Button that was clicked.
+   * @type {ApplicationClickAction}
    */
   static #adjustValue(event, target) {
     const action = target.dataset.action;
