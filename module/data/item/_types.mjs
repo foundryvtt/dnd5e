@@ -108,6 +108,7 @@
  * @property {string} enchant.max                   Maximum number of items that can have this enchantment.
  * @property {string} enchant.period                Frequency at which the enchantment can be swapped.
  * @property {object} prerequisites
+ * @property {Filter} prerequisites.filter          Arbitrary filter that must me met to choose this feature.
  * @property {Set<string>} prerequisites.items      Items that must be taken first before this item.
  * @property {number} prerequisites.level           Character or class level required to choose this feature.
  * @property {boolean} prerequisites.repeatable     Can this item be selected more than once?
