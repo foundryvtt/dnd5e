@@ -1901,5 +1901,6 @@ function _addListeners(buttons, handler) {
 async function _fetchActivity(uuid, scaling) {
   const activity = await fromUuid(uuid);
   if ( !activity || !scaling ) return activity;
-  return activity.item.scaledClone(scaling).system.activities.get(activity.id);
+  const { min: base, step } = activity.consumption?.scaling ?? {};
+  return activity.item.scaledClone({ base, step, increase: scaling }).system.activities.get(activity.id);
 }

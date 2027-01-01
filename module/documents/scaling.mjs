@@ -1,26 +1,36 @@
 /**
+ * @import { ScalingData } from "./_types.mjs";
+ */
+
+/**
  * Lightweight class containing scaling information for an item that is used in roll data to ensure it is available
  * in the correct format in roll formulas: `@scaling` is the scaling value, and `@scaling.increase` as the scaling
  * steps above baseline.
  */
 export default class Scaling {
   /**
-   * @param {number} increase   Scaling steps above baseline.
+   * @param {ScalingData} [data]  Scaling increase and configuration data.
    */
-  constructor(increase) {
-    this.#increase = increase;
+  constructor(data={}) {
+    this.#config = foundry.utils.mergeObject(
+      { base: 1, increase: 0, step: 1 },
+      Number.isNumeric(data) ? { increase: data } : data,
+      { insertKeys: false }
+    );
   }
 
   /* -------------------------------------------- */
 
   /**
-   * Scaling steps above baseline.
-   * @type {number}
+   * Configuration information for the scaling.
+   * @param {ScalingData}
    */
-  #increase;
+  #config;
+
+  /* -------------------------------------------- */
 
   get increase() {
-    return this.#increase;
+    return this.#config.increase;
   }
 
   /* -------------------------------------------- */
@@ -30,7 +40,7 @@ export default class Scaling {
    * @type {string}
    */
   get value() {
-    return this.#increase + 1;
+    return (this.increase * (this.#config.step ?? 1)) + (this.#config.base ?? 1);
   }
 
   /* -------------------------------------------- */

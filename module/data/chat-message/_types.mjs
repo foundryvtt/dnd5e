@@ -1,7 +1,7 @@
 /**
  * @import { TargetDescriptor5e } from "../../_types.mjs";
  * @import { ActivityUsageChatButton } from "../../documents/activity/_types.mjs";
- * @import { BastionTurnItem, SaveOutcome } from "../../documents/_types.mjs";
+ * @import { BastionTurnItem, SaveOutcome, ScalingData } from "../../documents/_types.mjs";
  * @import { ActivationData, DurationData, RangeData, TargetData } from "../shared/_types.mjs";
  * @import { ActivationsData, ActorDeltasData } from "./fields/_types.mjs";
  */
@@ -277,6 +277,7 @@
  * @property {string} [cause]                     Relative ID of the activity that caused this one on the same actor.
  * @property {ActorDeltasData} deltas             Actor/item consumption from this turn change.
  * @property {string[]} effects                   Relative or absolute UUIDs of effects that can be applied.
+ * @property {ScalingData} scaling                Scaling data for the activation.
  */
 
 /**

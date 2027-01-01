@@ -723,7 +723,8 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
   getRollData(...options) {
     const data = super.getRollData(...options);
     data.item.classIdentifier = this.classIdentifier;
-    data.item.level = data.item.level + (this.parent.getFlag("dnd5e", "scaling")
+    const scaling = this.parent.getFlag("dnd5e", "scaling");
+    data.item.level = data.item.level + ((Number.isNumeric(scaling) ? scaling : scaling?.increase)
       ?? (this.level !== 0 ? this.scalingIncrease : 0));
     data.item.spellLists = this.spellLists;
     return data;

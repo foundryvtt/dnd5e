@@ -6,7 +6,7 @@ import SystemDataModel from "./system-data-model.mjs";
 const TextEditor = foundry.applications.ux.TextEditor.implementation;
 
 /**
- * @import { ItemRollData, RollDataOptions } from "../../documents/_types.mjs";
+ * @import { ItemRollData, RollDataOptions, ScalingData } from "../../documents/_types.mjs";
  * @import { FavoriteData5e, ItemDataModelMetadata } from "./_types.mjs";
  */
 
