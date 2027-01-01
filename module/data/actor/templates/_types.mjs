@@ -57,10 +57,7 @@
  * @property {number} value    Current hit points.
  */
 
-/**
- * @typedef UnarmedCreatureData
- * @property {DamageData} damage
- */
+/* -------------------------------------------- */
 
 /**
  * @typedef CommonTemplateData
@@ -80,6 +77,8 @@
  * @property {number} save.value      Saving throw modifier for this ability.
  */
 
+/* -------------------------------------------- */
+
 /**
  * @typedef {CommonTemplateData} CreatureTemplateData
  * @property {object} bonuses
@@ -88,6 +87,9 @@
  * @property {object} combat
  * @property {object} combat.attacks
  * @property {number} combat.attacks.amount   The number of attacks the creature can make as part of an Action.
+ * @property {object} combat.reach
+ * @property {string} combat.reach.units      Units used to measure the actor's reach.
+ * @property {number} combat.reach.value      Actor's reach with melee attacks.
  * @property {UnarmedCreatureData} combat.unarmed
  * @property {object} rolls
  * @property {object} rolls.ability
@@ -134,6 +136,13 @@
  */
 
 /**
+ * @typedef UnarmedCreatureData
+ * @property {DamageData} damage
+ */
+
+/* -------------------------------------------- */
+
+/**
  * @typedef DetailsCommonData
  * @property {object} biography         Actor's biography data.
  * @property {string} biography.value   Full HTML biography information.
@@ -149,12 +158,16 @@
  * @property {Item5e|string} race  Creature's race item or name.
  */
 
+/* -------------------------------------------- */
+
 /**
  * @typedef GroupTemplateData
  * @property {object} description
  * @property {string} description.full           Description of this group.
  * @property {string} description.summary        Summary description (currently unused).
  */
+
+/* -------------------------------------------- */
 
 /**
  * @typedef TraitsCommonData
