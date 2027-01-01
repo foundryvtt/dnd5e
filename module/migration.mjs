@@ -549,6 +549,11 @@ export function migrateActorData(actor, actorData, migrationData, flags={}, { ac
     updateData["system.source.rules"] = "2014";
   }
 
+  // Mark starting equipment as already granted
+  if ( foundry.utils.isNewerVersion("6.2.0", actorData._stats?.systemVersion) || flags.bypassVersionCheck ) {
+    updateData["system.advancement.equipment.added"] = true;
+  }
+
   // Migrate Owned Items
   if ( !actorData.items ) return updateData;
   const mergeOptions = { inplace: false, applyOperators: true };
