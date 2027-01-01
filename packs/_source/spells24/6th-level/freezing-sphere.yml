@@ -113,7 +113,8 @@ system:
             number: 10
             denomination: '6'
             bonus: ''
-            types: []
+            types:
+              - cold
             scaling:
               mode: whole
               number: 1
@@ -281,7 +282,8 @@ system:
             number: 10
             denomination: '6'
             bonus: ''
-            types: []
+            types:
+              - cold
             scaling:
               mode: whole
               number: 1
