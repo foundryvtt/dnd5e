@@ -144,7 +144,8 @@ system:
           - number: null
             denomination: null
             bonus: ''
-            types: []
+            types:
+              - force
             custom:
               enabled: true
               formula: '50'
