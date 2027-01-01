@@ -1,4 +1,5 @@
 import simplifyRollFormula from "../../dice/simplify-roll-formula.mjs";
+import AppliedRules from "../../documents/applied-rules.mjs";
 import { convertLength, formatLength, formatNumber, simplifyBonus } from "../../utils.mjs";
 import FormulaField from "../fields/formula-field.mjs";
 import D20RollModificationField from "../shared/d20-roll-modification-field.mjs";
@@ -211,6 +212,14 @@ export default class BaseAttackActivityData extends BaseActivityData {
     } else if ( !this.attack.ability ) {
       for ( const ability of this.availableAbilities ) this.attack.abilities.add(ability);
     }
+    if ( !rollData?.roll ) rollData = this.getRollData({ deterministic: true, roll: true });
+    if ( this.attack.ability !== "none" ) {
+      this.attack.abilities = AppliedRules.collect("attack:ability", this.actor, this.item)
+        .filterWith(rollData)
+        .toSet(this.attack.abilities);
+      rollData.roll.ability = this.ability;
+      rollData.mod = this.actor?.system.abilities?.[this.ability]?.mod ?? 0;
+    }
 
     if ( this.damage.includeBase && this.item.system.offersBaseDamage && this.item.system.damage.base.formula ) {
       const basePart = this.item.system.damage.base.clone(this.item.system.damage.base.toObject(false));
@@ -218,8 +227,6 @@ export default class BaseAttackActivityData extends BaseActivityData {
       basePart.locked = true;
       this.damage.parts.unshift(basePart);
     }
-
-    rollData ??= this.getRollData({ deterministic: true });
     super.prepareFinalData(rollData);
     this.prepareDamageLabel(rollData);
 
