@@ -257,6 +257,7 @@ export default class CharacterData extends CreatureTemplate {
 
     AttributesFields.prepareExhaustionLevel.call(this);
     this.prepareAbilities({ rollData, originalSaves });
+    this.prepareCombat({ rollData });
     this.prepareCurrency();
     this.prepareSkills({ rollData, originalSkills });
     this.prepareTools({ rollData });

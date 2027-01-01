@@ -493,20 +493,23 @@ export default class WeaponData extends ItemDataModel.mixin(
     labels.damageTypes = game.i18n.getListFormatter({ style: "narrow" }).format(
       Array.from(this.damage.base.types).map(t => CONFIG.DND5E.damageTypes[t]?.label).filter(t => t)
     );
-
-    if ( this.attackType === "ranged" ) this.range.reach = null;
-    else if ( this.range.reach === null ) {
-      this.range.reach = convertLength(
-        this.properties.has("rch") ? 10 : 5, "ft", { to: this.range.units, legacy: false }
-      ).value;
-    }
-    if ( !this.hasRange ) this.range.value = this.range.long = null;
   }
 
   /* -------------------------------------------- */
 
   /** @inheritDoc */
   prepareFinalData() {
+    if ( this.attackType === "ranged" ) this.range.reach = null;
+    else if ( this.range.reach === null ) {
+      const actorReach = this.parent.actor?.system.combat?.reach;
+      const baseReach = actorReach
+        ? convertLength(actorReach.value, actorReach.units, { to: "ft", legacy: false }).value : 5;
+      this.range.reach = convertLength(
+        baseReach + (this.properties.has("rch") ? 5 : 0), "ft", { to: this.range.units, legacy: false }
+      ).value;
+    }
+    if ( !this.hasRange ) this.range.value = this.range.long = null;
+
     this.prepareFinalActivityData(this.parent.getRollData({ deterministic: true }));
     this.prepareFinalEquippableData();
 

@@ -3,6 +3,7 @@ import ConditionData from "../../../data/active-effect/condition.mjs";
 import Item5e from "../../../documents/item.mjs";
 import {
   bulkFromUuid,
+  convertLength,
   formatLength,
   formatNumber,
   getPluralLocalizationKey,
@@ -420,7 +421,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
    * @protected
    */
   async _prepareSpecialTraitsContext(context, options) {
-    const sections = [];
+    const sections = {};
     const source = context.editable ? this.document._source : this.document;
     const flags = context.flags = {
       classes: Object.values(this.document.classes)
@@ -429,6 +430,29 @@ export default class BaseActorSheet extends PrimarySheetMixin(
       data: source.flags?.dnd5e ?? {},
       disabled: this._mode === this.constructor.MODES.PLAY
     };
+
+    // Combat
+    const combatFields = this.document.system.schema.fields.combat?.fields;
+    if ( combatFields ) sections[_loc("DND5E.CREATURE.FIELDS.combat.label")] = [{
+      fields: [{
+        classes: "label-top",
+        disabled: flags.disabled,
+        field: combatFields.reach.fields.value,
+        label: _loc("DND5E.Value"),
+        placeholder: convertLength(5, "ft", { to: source.system.combat.reach.units, legacy: false }).value,
+        value: source.system.combat.reach.value
+      }, {
+        classes: "label-top",
+        disabled: flags.disabled,
+        field: combatFields.reach.fields.units,
+        label: _loc("DND5E.Unit"),
+        options: Object.entries(CONFIG.DND5E.movementUnits).map(([value, { label }]) => ({ value, label })),
+        value: source.system.combat.reach.units
+      }],
+      group: {
+        label: "DND5E.CREATURE.FIELDS.combat.reach.label"
+      }
+    }];
 
     // Character Flags
     for ( const [key, config] of Object.entries(CONFIG.DND5E.characterFlags) ) {

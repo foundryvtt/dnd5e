@@ -1,6 +1,6 @@
 import * as Trait from "../../../documents/actor/trait.mjs";
 import AppliedRules from "../../../documents/applied-rules.mjs";
-import { simplifyBonus } from "../../../utils.mjs";
+import { convertLength, defaultUnits, simplifyBonus } from "../../../utils.mjs";
 import AdvantageModeField from "../../fields/advantage-mode-field.mjs";
 import FormulaField from "../../fields/formula-field.mjs";
 import MappingField from "../../fields/mapping-field.mjs";
@@ -11,7 +11,7 @@ import RollConfigField from "../../shared/roll-config-field.mjs";
 import SensesField from "../../shared/senses-field.mjs";
 import CommonTemplate from "./common.mjs";
 
-const { EmbeddedDataField, NumberField, SchemaField } = foundry.data.fields;
+const { EmbeddedDataField, NumberField, SchemaField, StringField } = foundry.data.fields;
 
 /**
  * @import { ActorRollData } from "../../../documents/_types.mjs";
@@ -44,6 +44,18 @@ export default class CreatureTemplate extends CommonTemplate {
         spell: new SchemaField({
           dc: new FormulaField({ required: true, deterministic: true })
         })
+      }),
+      combat: new SchemaField({
+        attacks: new SchemaField({
+          amount: new NumberField({ initial: 1, integer: true, nullable: false, min: 0 })
+        }, { persisted: false }),
+        reach: new SchemaField({
+          units: new StringField({ required: true, blank: false, initial: () => defaultUnits("length") }),
+          value: new NumberField({ integer: true, min: 0 })
+        }),
+        unarmed: new SchemaField({
+          damage: new EmbeddedDataField(UnarmedStrikeDamageData)
+        }, { persisted: false })
       }),
       rolls: new SchemaField({
         ability: new SchemaField({
@@ -85,14 +97,6 @@ export default class CreatureTemplate extends CommonTemplate {
           rwak: new DamageRollModificationField({}, { labelPrefix: "DND5E.ROLL.FIELDS.rolls.damage.rwak." })
         })
       }),
-      combat: new SchemaField({
-        attacks: new SchemaField({
-          amount: new NumberField({ initial: 1, integer: true, nullable: false, min: 0 })
-        }),
-        unarmed: new SchemaField({
-          damage: new EmbeddedDataField(UnarmedStrikeDamageData)
-        })
-      }, { persisted: false }),
       skills: new MappingField(new RollConfigField({
         ability: "dex",
         bonuses: new SchemaField({
@@ -239,6 +243,21 @@ export default class CreatureTemplate extends CommonTemplate {
 
   /* -------------------------------------------- */
   /*  Data Preparation                            */
+  /* -------------------------------------------- */
+
+  /**
+   * Prepare combat data for this creature.
+   * @param {object} [options={}]
+   * @param {ActorRollData} [options.rollData={}]
+   */
+  prepareCombat(options={}) {
+    const { reach } = this.combat;
+    reach.value ??= convertLength(5, "ft", { to: reach.units, legacy: false }).value;
+    const unitSystem = dnd5e.settings.metricLengthUnits ? "metric" : "imperial";
+    const converted = convertLength(reach.value, reach.units, { system: unitSystem, legacy: false });
+    Object.assign(reach, { value: converted.value, units: converted.unit });
+  }
+
   /* -------------------------------------------- */
 
   /**
