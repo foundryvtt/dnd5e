@@ -158,12 +158,7 @@ export default class ToolData extends ItemDataModel.mixin(
    */
   get proficiencyMultiplier() {
     if ( Number.isFinite(this.proficient) ) return this.proficient;
-    const actor = this.parent.actor;
-    if ( !actor ) return 0;
-    if ( actor.system.isNPC ) return 1;
-    const baseItemProf = actor.system.tools?.[this.type.baseItem];
-    const categoryProf = actor.system.tools?.[this.type.value];
-    return Math.max(baseItemProf?.value ?? 0, categoryProf?.value ?? 0);
+    return this.constructor.proficiencyMultiplier(this.parent.actor, this.type.value, this.type.baseItem);
   }
 
   /* -------------------------------------------- */
@@ -251,5 +246,25 @@ export default class ToolData extends ItemDataModel.mixin(
   async _preUpdate(changed, options, user) {
     if ( (await super._preUpdate(changed, options, user)) === false ) return false;
     await this.preUpdateIdentifiable(changed, options, user);
+  }
+
+  /* -------------------------------------------- */
+  /*  Helpers                                     */
+  /* -------------------------------------------- */
+
+  /**
+   * Determine proficiency multiplier for an item with the provided type and base item on an actor.
+   * @param {Actor5e} [actor]    Actor to check proficiency against.
+   * @param {string} [type]      Item type.
+   * @param {string} [baseItem]  Base item.
+   * @returns {number}
+   */
+  static proficiencyMultiplier(actor, type, baseItem) {
+    if ( !actor ) return 0;
+    if ( actor.system.isNPC ) return 1;
+
+    const baseItemProf = actor.system.tools?.[baseItem];
+    const categoryProf = actor.system.tools?.[type];
+    return Math.max(baseItemProf?.value ?? 0, categoryProf?.value ?? 0);
   }
 }

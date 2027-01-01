@@ -138,21 +138,8 @@ export async function categories(trait) {
   if ( traitConfig.subtypes ) {
     const map = CONFIG.DND5E[`${trait}ProficienciesMap`];
 
-    // Merge all ID lists together
-    const ids = traitConfig.subtypes.ids.reduce((obj, key) => {
-      foundry.utils.mergeObject(obj, CONFIG.DND5E[key] ?? {});
-      return obj;
-    }, {});
-
-    // Fetch base items for all IDs
-    const baseItems = await Promise.all(Object.entries(ids).map(async ([key, id]) => {
-      if ( foundry.utils.getType(id) === "Object" ) id = id.id;
-      const index = await getBaseItem(id);
-      return [key, index];
-    }));
-
     // Sort base items as children of categories based on subtypes
-    for ( const [key, index] of baseItems ) {
+    for ( const [key, index] of foundry.utils.objectEntries(await getBaseItems(trait)) ) {
       if ( !index ) continue;
 
       // Get the proper subtype, using proficiency map if needed
@@ -271,17 +258,52 @@ export async function mixedChoices(keys) {
 /* -------------------------------------------- */
 
 /**
+ * @typedef BaseItemRetrievalOptions
+ * @param {boolean} [indexOnly]  If set to true, only the index data will be fetched (will never return Promise).
+ * @param {boolean} [fullItem]   If set to true, the full item will be returned as long as `indexOnly` is false.
+ */
+
+/**
+ * Retrieve a mapping of all base items for a specific trait.
+ * @param {string} trait                           Trait as defined in `CONFIG.DND5E.traits`.
+ * @param {BaseItemRetrievalOptions} [options={}]  Options that determine what data is returned.
+ * @returns {Promise<Record<string, Item5e|object>|Record<string, Item5e|object>}   Promise if `indexOnly` is false
+ *                                                 & `fullItem` is true, otherwise record contains index data.
+ */
+export function getBaseItems(trait, options={}) {
+  const traitConfig = CONFIG.DND5E.traits[trait];
+  if ( !traitConfig?.subtypes ) return {};
+
+  // Merge all ID lists together
+  const ids = traitConfig.subtypes.ids.reduce((obj, key) => {
+    foundry.utils.mergeObject(obj, CONFIG.DND5E[key] ?? {});
+    return obj;
+  }, {});
+
+  // Fetch base items for all IDs
+  if ( options.indexOnly ) return Object.fromEntries(Object.entries(ids).map(([key, id]) => {
+    if ( foundry.utils.getType(id) === "Object" ) id = id.id;
+    const index = getBaseItem(id, options);
+    return [key, index];
+  }));
+
+  return Promise.all(Object.entries(ids).map(async ([key, id]) => {
+    if ( foundry.utils.getType(id) === "Object" ) id = id.id;
+    const index = await getBaseItem(id, options);
+    return [key, index];
+  })).then(o => Object.fromEntries(o));
+}
+
+/* -------------------------------------------- */
+
+/**
  * Fetch an item for the provided ID. If the provided ID contains a compendium pack name
  * it will be fetched from that pack, otherwise it will be fetched from the compendium defined
  * in `DND5E.sourcePacks.ITEMS`.
- * @param {string} identifier            Simple ID or compendium name and ID separated by a dot.
- * @param {object} [options]
- * @param {boolean} [options.indexOnly]  If set to true, only the index data will be fetched (will never return
- *                                       Promise).
- * @param {boolean} [options.fullItem]   If set to true, the full item will be returned as long as `indexOnly` is
- *                                       false.
- * @returns {Promise<Item5e>|object}     Promise for a `Document` if `indexOnly` is false & `fullItem` is true,
- *                                       otherwise else a simple object containing the minimal index data.
+ * @param {string} identifier                   Simple ID or compendium name and ID separated by a dot.
+ * @param {BaseItemRetrievalOptions} [options]  Options that determine what data is returned.
+ * @returns {Promise<Item5e>|object}            Promise for a `Document` if `indexOnly` is false & `fullItem` is true,
+ *                                              otherwise else a simple object containing the minimal index data.
  */
 export function getBaseItem(identifier, { indexOnly=false, fullItem=false }={}) {
   const uuid = getBaseItemUUID(identifier);

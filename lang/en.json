@@ -5368,11 +5368,13 @@
 },
 
 "DND5E.StartingEquipment": {
-  "Title": "Starting Equipment",
   "Action": {
     "AddEntry": "Add Entry",
+    "Choose": "Choose Starting Equipment",
     "Configure": "Configure Starting Equipment",
-    "RemoveEntry": "Remove Entry"
+    "Finalize": "Finalize Equipment",
+    "RemoveEntry": "Remove Entry",
+    "SelectGold": "Choose {formula} {currency}"
   },
   "Choice": {
     "Armor": "Choose Armor",
@@ -5389,11 +5391,16 @@
     "OR": "One of…"
   },
   "Prefixes":  "abcdefghijklmnopqrstuvwxyz",
+  "ProficiencyRequired": "Proficiency Required",
   "RequireProficiency": "Require Proficiency",
+  "Section": "{name} Equipment",
   "SpecificItem": "Specific Item",
+  "Title": "Starting Equipment",
   "Warning": {
     "Depth": "Only three levels of depth allowed in starting equipment.",
-    "ItemTypeInvalid": "{type} items cannot be added to starting equipment."
+    "ItemTypeInvalid": "{type} items cannot be added to starting equipment.",
+    "NoDocument": "No {typeLc} on character.",
+    "NoEquipment": "{name} doesn't have any starting equipment."
   },
   "Wealth": {
     "Label": "Starting Wealth",

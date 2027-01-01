@@ -1,0 +1,49 @@
+<fieldset>
+    {{#if document}}
+    <legend>{{ localize "DND5E.StartingEquipment.Section" name=document.name }}</legend>
+    {{#if entries}}
+    {{> ".level" }}
+    {{else}}
+    <p class="no-document">
+        {{ localize "DND5E.StartingEquipment.Warning.NoEquipment" name=document.name }}
+    </p>
+    {{/if}}
+    {{else}}
+    <legend>{{ localize "DND5E.StartingEquipment.Section" name=labels.type }}</legend>
+    <p class="no-document">
+        {{ localize "DND5E.StartingEquipment.Warning.NoDocument" type=labels.type typeLc=labels.typeLowercase }}
+    </p>
+    {{/if}}
+</fieldset>
+
+{{#*inline ".level"}}
+    <ul class="equipment-list unlist">
+        {{#each entries}}
+        <li data-entry-id="{{ entry._id }}" data-entry-type="{{ entry.type }}">
+            <div class="select">
+                {{#if (eq ../parent.type "OR")}}
+                    <input type="radio" name="system.advancement.equipment.{{ @root.documentType }}.{{ ../parent._id }}"
+                           value="{{ entry._id }}" {{ checked (eq ../value entry._id) }} {{#if disabled~}}
+                           data-tooltip="DND5E.StartingEquipment.ProficiencyRequired" disabled{{/if}}>
+                {{/if}}
+            </div>
+            {{#if count}}
+                <div class="count">{{ count }}</div>
+            {{/if}}
+            <div class="details">
+                {{#if options}}
+                    <select name="system.advancement.equipment.{{ @root.documentType }}.{{ entry._id }}">
+                        {{ selectOptions options selected=value }}
+                    </select>
+                {{else if (eq entry.type "currency")}}
+                    {{ label }}
+                {{else if (eq entry.type "linked")}}
+                    {{{ dnd5e-linkForUuid entry.key }}}
+                {{else}}
+                    {{> ".level" entries=entries parent=entry }}
+                {{/if}}
+            </div>
+        </li>
+        {{/each}}
+    </ul>
+{{/inline}}

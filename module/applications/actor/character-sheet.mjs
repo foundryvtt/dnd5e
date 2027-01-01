@@ -6,6 +6,7 @@ import CompendiumBrowser from "../compendium-browser.mjs";
 import ContextMenu5e from "../context-menu.mjs";
 import BaseActorSheet from "./api/base-actor-sheet.mjs";
 import AbilityAssignmentDialog from "./creation/ability-assignment-dialog.mjs";
+import StartingEquipmentDialog from "./creation/starting-equipment-dialog.mjs";
 
 const TextEditor = foundry.applications.ux.TextEditor.implementation;
 
@@ -23,6 +24,7 @@ export default class CharacterActorSheet extends BaseActorSheet {
   static DEFAULT_OPTIONS = {
     actions: {
       assignAbilities: CharacterActorSheet.#assignAbilities,
+      chooseStartingEquipment: CharacterActorSheet.#chooseStartingEquipment,
       deleteFavorite: CharacterActorSheet.#deleteFavorite,
       deleteOccupant: CharacterActorSheet.#deleteOccupant,
       findItem: CharacterActorSheet.#findItem,
@@ -524,6 +526,8 @@ export default class CharacterActorSheet extends BaseActorSheet {
       abbr: CONFIG.DND5E.actorSizes[this.actor.system.traits.size]?.abbreviation ?? "—",
       mod: this.actor.system.attributes.encumbrance.mod
     };
+    context.requiresStartingEquipment = !this.actor.system.advancement.equipment.added
+      && !!this.actor.itemTypes.background.length && !!this.actor.itemTypes.class.length;
     return context;
   }
 
@@ -944,6 +948,17 @@ export default class CharacterActorSheet extends BaseActorSheet {
    */
   static #assignAbilities(event, target) {
     new AbilityAssignmentDialog({ document: this.actor }).render(true);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Handle opening the starting equipment dialog.
+   * @this {CharacterActorSheet}
+   * @type {ApplicationClickAction}
+   */
+  static #chooseStartingEquipment(event, target) {
+    new StartingEquipmentDialog({ document: this.actor }).render(true);
   }
 
   /* -------------------------------------------- */

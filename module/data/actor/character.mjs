@@ -3,6 +3,7 @@ import Proficiency from "../../documents/actor/proficiency.mjs";
 import { defaultUnits, nextSortValue, simplifyBonus } from "../../utils.mjs";
 import FormulaField from "../fields/formula-field.mjs";
 import LocalDocumentField from "../fields/local-document-field.mjs";
+import RollField from "../fields/roll-field.mjs";
 import CreatureTypeField from "../shared/creature-type-field.mjs";
 import MovementField from "../shared/movement-field.mjs";
 import RollConfigField from "../shared/roll-config-field.mjs";
@@ -14,9 +15,10 @@ import DetailsFields from "./templates/details.mjs";
 import TraitsFields from "./templates/traits.mjs";
 
 const {
-  ArrayField, BooleanField, HTMLField, IntegerSortField, JSONField, NumberField,
+  ArrayField, BooleanField, HTMLField, IntegerSortField, NumberField,
   SchemaField, SetField, StringField, TypedObjectField
 } = foundry.data.fields;
+const { isValidId } = foundry.data.validators;
 
 /**
  * @import { ActorFavorites5e, CharacterActorSystemData, ResourceData } from "./_types.mjs";
@@ -60,7 +62,13 @@ export default class CharacterData extends CreatureTemplate {
         abilities: new SchemaField({
           assignments: new TypedObjectField(new NumberField({ min: 0, integer: true })),
           method: new StringField(),
-          rolls: new ArrayField(new JSONField())
+          rolls: new ArrayField(new RollField())
+        }),
+        equipment: new SchemaField({
+          added: new BooleanField(),
+          background: new TypedObjectField( new StringField(), { validateKey: isValidId }),
+          class: new TypedObjectField(new StringField(), { validateKey: isValidId }),
+          wealth: new ArrayField(new RollField())
         })
       }),
       attributes: new SchemaField({
