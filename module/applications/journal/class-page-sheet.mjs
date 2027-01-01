@@ -332,8 +332,7 @@ export default class JournalClassPageSheet extends JournalEntryPageHandlebarsShe
         ] : null);
       }
     } else if ( spellcastingModel?.slots ) {
-      const maxSpellLevel = Object.keys(CONFIG.DND5E.spellLevels).length - 1;
-      const spells = Object.fromEntries(Array.fromRange(maxSpellLevel, 1).map(l => {
+      const spells = Object.fromEntries(Array.fromRange(CONFIG.DND5E.spellLevels.max, 1).map(l => {
         return [spellcastingModel.getSpellSlotKey(l), {}];
       }));
 

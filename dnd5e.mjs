@@ -597,6 +597,11 @@ Hooks.once("i18nInit", () => {
   foundry.helpers.Localization.localizeDataModel(dataModels.settings.TransformationSetting);
 
   // Spellcasting
+  Object.defineProperty(CONFIG.DND5E.spellLevels, "max", {
+    value: Object.keys(CONFIG.DND5E.spellLevels)
+      .map(k => Number(k))
+      .sort((lhs, rhs) => rhs - lhs)[0]
+  });
   dataModels.spellcasting.SpellcastingModel.fromConfig();
 });
 

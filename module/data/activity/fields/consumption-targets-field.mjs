@@ -319,7 +319,7 @@ export class ConsumptionTargetData extends foundry.abstract.DataModel {
    */
   static async consumeSpellSlots(config, updates) {
     const levelNumber = Math.clamp(
-      this.resolveLevel({ config, rolls: updates.rolls }), 1, Object.keys(CONFIG.DND5E.spellLevels).length - 1
+      this.resolveLevel({ config, rolls: updates.rolls }), 1, CONFIG.DND5E.spellLevels.max
     );
     const keyPath = `system.spells.spell${levelNumber}.value`;
     const cost = (await this.resolveCost({ config, delta: { keyPath }, rolls: updates.rolls })).total;
@@ -554,7 +554,7 @@ export class ConsumptionTargetData extends foundry.abstract.DataModel {
    */
   static consumptionLabelsSpellSlots(config, { consumed }={}) {
     const { cost, simplifiedCost, increaseKey, pluralRule } = this._resolveHintCost(config);
-    const levelNumber = Math.clamp(this.resolveLevel({ config }), 1, Object.keys(CONFIG.DND5E.spellLevels).length - 1);
+    const levelNumber = Math.clamp(this.resolveLevel({ config }), 1, CONFIG.DND5E.spellLevels.max);
     const level = CONFIG.DND5E.spellLevels[levelNumber].toLowerCase();
     const available = this.actor.system.spells?.[`spell${levelNumber}`]?.value ?? 0;
     return {

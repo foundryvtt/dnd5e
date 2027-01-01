@@ -404,7 +404,7 @@ export class MultiLevelSpellcasting extends SlotSpellcasting {
 
   /** @override */
   getAvailableLevels(actor) {
-    return Array.fromRange(Object.keys(CONFIG.DND5E.spellLevels).length - 1, 1).reduce((arr, l) => {
+    return Array.fromRange(CONFIG.DND5E.spellLevels.max, 1).reduce((arr, l) => {
       const spells = foundry.utils.getProperty(actor, `system.spells.${this.getSpellSlotKey(l)}`);
       if ( spells?.max ) arr.push(l);
       return arr;
@@ -430,7 +430,7 @@ export class MultiLevelSpellcasting extends SlotSpellcasting {
   /** @override */
   prepareSlots(spells, actor, progression) {
     const slots = this.calculateSlots(progression[this.key]);
-    for ( const level of Array.fromRange(Object.keys(CONFIG.DND5E.spellLevels).length - 1, 1) ) {
+    for ( const level of Array.fromRange(CONFIG.DND5E.spellLevels.max, 1) ) {
       const slot = spells[this.getSpellSlotKey(level)] ??= { value: 0 };
       slot.label = this.getLabel({ level });
       slot.level = level;

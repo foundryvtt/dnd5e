@@ -49,6 +49,8 @@ export default class UsageMessageData extends ItemMessageData {
       concentration: new DocumentIdField({ required: false }),
       deltas: new ActorDeltasField({}, { initial: null, nullable: true }),
       effects: new ArrayField(new StringField({ blank: false })),
+      // TODO: This should probably be moved inside `scaling` if https://github.com/foundryvtt/dnd5e/pull/7867 is done
+      empowered: new NumberField({ integer: true, initial: 0 }),
       scaling: new NumberField({ integer: true, min: 0, initial: 0 })
     };
   }

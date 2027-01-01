@@ -39,7 +39,6 @@ export default class SpellSlotsConfig extends BaseConfigSheet {
 
     const { spells } = this.document.system;
     const source = this.document._source.system.spells;
-    const maxLevel = Object.keys(CONFIG.DND5E.spellLevels).length - 1;
     const spellcastingMethods = new Set([
       "spell",
       ...Object.values(this.document.spellcastingClasses).map(cls => {
@@ -51,7 +50,7 @@ export default class SpellSlotsConfig extends BaseConfigSheet {
     const models = Object.entries(CONFIG.DND5E.spellcasting).sort(([a]) => a === "spell" ? -1 : 0);
     context.overrides = models.reduce((arr, [method, model]) => {
       if ( !model.slots ) return arr;
-      for ( let i = model.isSingleLevel ? maxLevel : 1; i <= maxLevel; i++ ) {
+      for ( let i = model.isSingleLevel ? CONFIG.DND5E.spellLevels.max : 1; i <= CONFIG.DND5E.spellLevels.max; i++ ) {
         const key = model.getSpellSlotKey(i);
         const value = source[key]?.override;
         if ( !value && !spellcastingMethods.has(method) ) continue;
