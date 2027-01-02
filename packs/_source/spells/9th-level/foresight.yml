@@ -180,6 +180,11 @@ effects:
           value: 1
           phase: initial
           priority: null
+        - key: system.rolls.attack.mode
+          type: add
+          value: 1
+          phase: initial
+          priority: null
         - key: system.traits.ci.value
           type: add
           value: surprised
