@@ -213,7 +213,9 @@ effects:
       expired: false
     description: ''
     tint: '#ffffff'
-    statuses: []
+    statuses:
+      - blinded
+      - deafened
     sort: 0
     flags: {}
     _stats:
@@ -247,7 +249,8 @@ effects:
       expired: false
     description: ''
     tint: '#ffffff'
-    statuses: []
+    statuses:
+      - deafened
     sort: 0
     flags: {}
     _stats:
