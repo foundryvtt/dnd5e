@@ -89,7 +89,7 @@ system:
           choice: false
         override: false
       damage:
-        onSave: half
+        onSave: none
         parts:
           - number: 1
             denomination: 6

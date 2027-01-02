@@ -127,7 +127,7 @@ system:
           special: ''
         override: true
       damage:
-        onSave: half
+        onSave: none
         parts:
           - custom:
               enabled: false
