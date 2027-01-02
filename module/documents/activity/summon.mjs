@@ -56,6 +56,16 @@ export default class SummonActivity extends ActivityMixin(BaseSummonActivityData
   }
 
   /* -------------------------------------------- */
+
+  /**
+   * Can antimagic suppress this activity's summons?
+   * @type {boolean}
+   */
+  get isSuppressible() {
+    return this.visibility.requireMagic && (this.duration.units !== "inst");
+  }
+
+  /* -------------------------------------------- */
   /*  Activation                                  */
   /* -------------------------------------------- */
 
@@ -258,6 +268,7 @@ export default class SummonActivity extends ActivityMixin(BaseSummonActivityData
     const prof = rollData.attributes?.prof ?? 0;
 
     // Add flags
+    tokenUpdates.flags = { dnd5e: { summon: { suppressible: this.isSuppressible } } };
     actorUpdates["flags.dnd5e.summon"] = {
       level: this.relevantLevel,
       mod: rollData.mod,

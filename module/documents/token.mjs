@@ -485,6 +485,86 @@ export default class TokenDocument5e extends SystemFlagsMixin(foundry.documents.
   }
 
   /* -------------------------------------------- */
+  /*  Antimagic                                   */
+  /* -------------------------------------------- */
+
+  /** @type {boolean} */
+  #antimagicSuppressed;
+
+  /** @type {foundry.utils.Semaphore} */
+  #antimagicQueue;
+
+  /* -------------------------------------------- */
+
+  /**
+   * Can antimagic suppress this summon?
+   * @type {boolean}
+   */
+  get #isSuppressible() {
+    const suppressible = this.getFlag("dnd5e", "summon.suppressible");
+    if ( (suppressible !== undefined) || this.actorLink ) return !!suppressible;
+
+    // Older unlinked summons store their origin in the delta.
+    const summon = this.delta?.getFlag("dnd5e", "summon");
+    if ( !summon?.origin || !summon.activity ) return false;
+    const item = fromUuidSync(summon.origin, { strict: false });
+    return !!item?.system?.activities?.get(summon.activity)?.isSuppressible;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Does an active antimagic effect suppress this token?
+   * @type {boolean}
+   */
+  get #isSuppressed() {
+    if ( !this.hasStatusEffect("antimagic") || !this.#isSuppressible ) return false;
+    return this.actor.allApplicableEffects().some(effect => {
+      if ( !effect.statuses.has("antimagic") || !effect.active ) return false;
+      if ( foundry.utils.parseUuid(effect.origin)?.type !== "RegionBehavior" ) return true;
+      const behavior = fromUuidSync(effect.origin, { strict: false });
+      if ( !behavior ) return false;
+      if ( behavior.type !== "dnd5e.antimagic" ) return true;
+
+      // Linked tokens share effects, but only tokens inside the field are suppressed.
+      if ( !this.regions.has(behavior.parent) ) return false;
+      const source = behavior.parent.attachment.token;
+      if ( source === this ) return false;
+
+      // Mutually suppressing fields would repeatedly deactivate and reactivate each other.
+      return !source || !source.#isSuppressible || !this.attachments.regions.values().some(r =>
+        !r.hidden && r.tokens.has(source) && r.behaviors.some(b => !b.disabled && (b.type === "dnd5e.antimagic"))
+      );
+    });
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Update visibility only when suppression changes so manual reveals survive unrelated actor updates.
+   * @internal
+   */
+  _syncAntimagic() {
+    const suppressed = this.#isSuppressed;
+    this.#antimagicSuppressed ??= !!this.getFlag("dnd5e", "antimagicSuppressed");
+    if ( suppressed === this.#antimagicSuppressed ) return;
+    this.#antimagicSuppressed = suppressed;
+
+    if ( suppressed && this.movement.user.isSelf && ["paused", "pending"].includes(this.movement.state) ) {
+      this.stopMovement();
+    }
+    if ( !game.user.isDesignated(u => u.active && this.canUserModify(u, "update")) ) return;
+    this.#antimagicQueue ??= new foundry.utils.Semaphore();
+    this.#antimagicQueue.add(async () => {
+      if ( this.parent.tokens.get(this.id) !== this ) return;
+      if ( this.#antimagicSuppressed ) {
+        if ( !this.hidden ) await this.update({ hidden: true, "flags.dnd5e.antimagicSuppressed": true });
+      }
+      else if ( this.getFlag("dnd5e", "antimagicSuppressed") ) await this.update({ hidden: false });
+    });
+  }
+
+  /* -------------------------------------------- */
   /*  Ring Animations                             */
   /* -------------------------------------------- */
 
@@ -571,6 +651,8 @@ export default class TokenDocument5e extends SystemFlagsMixin(foundry.documents.
 
     const { actor } = this;
     const concrete = this.parent?.tokens.get(this.id) === this;
+    if ( concrete ) this._syncAntimagic();
+
     const canUpdateFalling = concrete && actor && (actor.getFlag("dnd5e", "lastMovedToken") === this.uuid)
       && game.user.isDesignated(u => {
         return u.active && actor.canUserModify(u, "update");
@@ -613,10 +695,24 @@ export default class TokenDocument5e extends SystemFlagsMixin(foundry.documents.
   /* -------------------------------------------- */
 
   /** @inheritDoc */
+  async _preUpdate(changed, options, user) {
+    if ( (await super._preUpdate(changed, options, user)) === false ) return false;
+
+    // Once revealed, a token subsequently hidden by the GM must stay hidden when antimagic ends.
+    if ( (changed.hidden === false) && this.getFlag("dnd5e", "antimagicSuppressed") ) {
+      foundry.utils.setProperty(changed, "flags.dnd5e.-=antimagicSuppressed", null);
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
     const distance = foundry.utils.getProperty(options, "dnd5e.fall.distance");
     if ( distance ) playLandingVfx(this, distance);
+
+    if ( ("antimagicSuppressed" in (changed.flags?.dnd5e ?? {})) && this.inCombat ) ui.combat.render();
   }
 
   /* -------------------------------------------- */
