@@ -4,6 +4,10 @@ import { createCheckboxInput } from "../fields.mjs";
 const { BooleanField, DataField, NumberField, StringField } = foundry.data.fields;
 
 /**
+ * @import { FormListOption } from "../../_types.mjs";
+ */
+
+/**
  * Base application for configuring system settings.
  */
 export default class BaseSettingsConfig extends Application5e {
@@ -50,7 +54,7 @@ export default class BaseSettingsConfig extends Application5e {
   /**
    * Create the field data for a specific setting.
    * @param {string} name  Setting key within the dnd5e namespace.
-   * @returns {object}
+   * @returns {FormListOption}
    */
   createSettingField(name) {
     return BaseSettingsConfig.createSettingField(name);
@@ -63,7 +67,7 @@ export default class BaseSettingsConfig extends Application5e {
    * @param {string} name                         Setting key.
    * @param {object} [options={}]
    * @param {string} [options.namespace="dnd5e"]  Namespace for the settings to change.
-   * @returns {object}
+   * @returns {FormListOption}
    */
   static createSettingField(name, { namespace="dnd5e" }={}) {
     const setting = game.settings.settings.get(`${namespace}.${name}`);

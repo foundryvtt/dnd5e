@@ -4,6 +4,7 @@ import FormulaField from "../fields/formula-field.mjs";
 const { BooleanField, SetField, StringField } = foundry.data.fields;
 
 /**
+ * @import { FormListOption } from "../../_types.mjs";
  * @import { TransformationSettingData } from "./_types.mjs";
  */
 
@@ -64,7 +65,7 @@ export default class TransformationSetting extends foundry.abstract.DataModel {
    * @param {object} [options={}]
    * @param {Actor5e} [options.host]   Actor being transformed. Should only be provided if using the dialog.
    * @param {string} [options.prefix]  Prefix before the field name.
-   * @returns {{ category: string, title: string, hint: string, settings: object[] }[]}
+   * @returns {{ category: string, title: string, hint: string, settings: FormListOption[] }[]}
    */
   createFormCategories({ host, prefix="" }={}) {
     const disabledFields = TransformationSetting.BOOLEAN_CATEGORIES.reduce((fields, cat) => {

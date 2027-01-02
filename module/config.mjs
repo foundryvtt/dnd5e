@@ -1,6 +1,7 @@
 import LongRestDialog from "./applications/actor/rest/long-rest-dialog.mjs";
 import ShortRestDialog from "./applications/actor/rest/short-rest-dialog.mjs";
 import CalenderHUD from "./applications/calendar/calendar-hud.mjs";
+import EffectChangeConfig from "./applications/active-effect/effect-change-config.mjs";
 import MapLocationControlIcon from "./canvas/map-location-control-icon.mjs";
 import { ConsumptionTargetData } from "./data/activity/fields/consumption-targets-field.mjs";
 import VehicleData from "./data/actor/vehicle.mjs";
@@ -4075,6 +4076,7 @@ DND5E.activeEffectChangeTypes = Object.freeze({
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.Rules",
     keyOptions: D20_ROLLS,
+    makeValueFields: EffectChangeConfig.makeAdvantageModeFields,
     skipConditions: true
   },
   "dnd5e.bonus": {
@@ -4120,6 +4122,7 @@ DND5E.activeEffectChangeTypes = Object.freeze({
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.DamageApplicationOptions",
     keyOptions: Object.freeze([DAMAGE_ROLLS[0]]),
+    makeValueFields: EffectChangeConfig.makeDamageApplicationOptionsFields,
     skipConditions: true
   },
   "dnd5e.damage.ignore.immunity": {
@@ -4129,6 +4132,7 @@ DND5E.activeEffectChangeTypes = Object.freeze({
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.DamageApplicationOptions",
     keyOptions: Object.freeze([DAMAGE_ROLLS[0]]),
+    makeValueFields: EffectChangeConfig.makeDamageApplicationOptionsFields,
     skipConditions: true
   },
   "dnd5e.damage.ignore.resistance": {
@@ -4138,6 +4142,7 @@ DND5E.activeEffectChangeTypes = Object.freeze({
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.DamageApplicationOptions",
     keyOptions: Object.freeze([DAMAGE_ROLLS[0]]),
+    makeValueFields: EffectChangeConfig.makeDamageApplicationOptionsFields,
     skipConditions: true
   },
   "dnd5e.damage.ignore.vulnerability": {
@@ -4147,6 +4152,7 @@ DND5E.activeEffectChangeTypes = Object.freeze({
     handler: ActiveEffect5e._applyChangeRule,
     group: "DND5E.EFFECT.Change.Group.DamageApplicationOptions",
     keyOptions: Object.freeze([DAMAGE_ROLLS[0]]),
+    makeValueFields: EffectChangeConfig.makeDamageApplicationOptionsFields,
     skipConditions: true
   }
 });

@@ -36,7 +36,7 @@ export default class SelectChoices {
    * Create a list of form options for this object.
    * @param {object} [options={}]
    * @param {string} [options.parentLabel]  Category label prefix.
-   * @returns {FormSelectOptions[]}
+   * @returns {FormSelectOption[]}
    */
   asOptions({ parentLabel }={}) {
     const options = [];
