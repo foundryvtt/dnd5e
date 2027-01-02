@@ -134,7 +134,19 @@ effects:
     _id: MpToumiJ2o3S16K7
     type: base
     system:
-      changes: []
+      changes:
+        - key: system.abilities.dex.save.roll.mode
+          value: -1
+          priority: null
+          type: add
+          phase: initial
+          _id: A1pF1wPZFoHWTfaI
+        - key: system.rolls.attack.mode
+          value: -1
+          priority: null
+          type: add
+          phase: initial
+          _id: swlXE3VLTiCliYo2
       magical: true
       rider:
         statuses: []
